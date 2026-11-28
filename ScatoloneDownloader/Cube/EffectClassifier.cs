@@ -949,10 +949,13 @@ namespace ScatoloneDownloader.Cube
             // discards a card AND YOU DRAW a card" reads as a loot to a pattern
             // that does not check whose cards these are, and it is the same bug
             // that had Jecht, Reluctant Guardian tagged Filter. Ruled 2026-09-20.
-            string oneSidedLoot = TheirDiscardYourDraw.Replace(text, " ");
+            // The cycling reminder is a loot to that pattern too, and is asked by
+            // Cycling instead (see DrawsBesidesItsCycling, 2026-11-28).
+            string oneSidedLoot = TheirDiscardYourDraw.Replace(CyclingReminder.Replace(text, " "), " ");
 
             if (result.HasFlag(CardEffect.CardAdvantage)
-                && (Loot.IsMatch(oneSidedLoot) || Cycling.IsMatch(text) || ReplacesTheDraw.IsMatch(text)
+                && (Loot.IsMatch(oneSidedLoot) || (Cycling.IsMatch(text) && !DrawsBesidesItsCycling(card, text))
+                    || ReplacesTheDraw.IsMatch(text)
                     || ADrawYouCannotCount.IsMatch(text) || EachPlayerMayLoot.IsMatch(text)
                     || (DrawBySacrificingItself.IsMatch(text)
                         && !DrawGrantedToOtherPermanents.IsMatch(text)
@@ -1071,10 +1074,21 @@ namespace ScatoloneDownloader.Cube
             // card carries this shape and a real multi-card impulse as well.
             // Read 2026-10-16: unless the ability that says it comes round again
             // (Fireglass Mentor, every second main phase) — one of two, every
-            // turn, is a card each time. A modal bullet never counts as coming
-            // round (Tectonic Giant, Heroes' Hangout stay Filter).
+            // turn, is a card each time. A "whenever" trigger too, modal or not,
+            // read 2026-11-28: Tectonic Giant's attack trigger, CardAdvantage
+            // alone by hand (+CardAdvantage -Filter); 3 of 3 reviewed that repeat
+            // are tagged (Fireglass Mentor, Tectonic Giant, and Jaya, Fiery
+            // Negotiator, whose +1 keeps its Filter here and gets its card
+            // elsewhere), 5 of 5 that run once are not (Heroes' Hangout, Riverwheel
+            // Sweep, Strongbox Raider, and the two that sacrifice themselves).
+            // Until then only an upkeep trigger with no bullet counted. Asking
+            // only RepeatsWithoutPayingACard was MEASURED AND REJECTED: it read
+            // "Solved — Sacrifice this Case:" (Case of the Burning Masks) and
+            // the "whenever" granted by Feral Encounter as a repeat, and took
+            // Jaya's Filter.
             bool onlyOneOfThem = Abilities(text).Any(a => ExileSeveralAndChooseOne.IsMatch(a)
-                && !(!a.Contains('•') && a.StartsWith("At the beginning of", StringComparison.OrdinalIgnoreCase)
+                && !((a.StartsWith("At the beginning of", StringComparison.OrdinalIgnoreCase)
+                        || a.StartsWith("Whenever", StringComparison.OrdinalIgnoreCase))
                     && !a.Contains("discard", StringComparison.OrdinalIgnoreCase)
                     && RepeatsWithoutPayingACard(a)));
 

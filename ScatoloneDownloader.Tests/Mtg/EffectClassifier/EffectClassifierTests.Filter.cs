@@ -656,10 +656,9 @@ public sealed partial class EffectClassifierTests
     [InlineData("Strongbox Raider", "Creature — Orc Pirate",
         "Raid — When this creature enters, if you attacked this turn, exile the top two cards of your "
         + "library. Choose one of them. Until the end of your next turn, you may play that card.")]
-    [InlineData("Tectonic Giant", "Creature — Elemental Giant",
-        "Whenever this creature attacks or becomes the target of a spell an opponent controls, choose one —\n• "
-        + "This creature deals 3 damage to each opponent.\n• Exile the top two cards of your library. Choose one "
-        + "of them. Until the end of your next turn, you may play that card.")]
+    // Tectonic Giant was here until 2026-11-28, when the human tagged its attack
+    // trigger CardAdvantage alone (EffectClassifierTests.CardAdvantage.cs,
+    // Classify_TheNovember28_OneOfTwoOnAnAttackTrigger_IsCardAdvantageNotFilter).
     [InlineData("Party Thrasher", "Creature — Lizard Wizard",
         "Noncreature spells you cast from exile have convoke. (Each creature you tap while casting a "
         + "noncreature spell from exile pays for {1} or one mana of that creature's color.)\nAt the beginning of "

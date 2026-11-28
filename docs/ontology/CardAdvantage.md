@@ -718,3 +718,46 @@ and Esika, a non-land onto the battlefield on a repeated free trigger is CardAdv
 tribal exception holds: Nissa, Resurgent Animist digs for an Elf or Elemental card and stays out
 ("Tribale mai CA"). Tom Bombadil, which digs on a Saga's final chapter and sends that Saga away, is
 Filter (Filter.md).
+
+Ruled 2026-11-28 (Q3 of the 11-27/28 sitting, "-CA, Filter e Ramp", asked as a rule by the shape and
+not by the name): a rummage "discard any number of cards. If you do, draw that many" is parity, no
+CardAdvantage, even on a trigger that comes back. Neheb, Dreadhorde Champion named (Filter and Ramp
+by hand); 5 of 7 reviewed rummages of any number were untagged already, and Brass's
+Tunnel-Grinder's "that many cards plus one" stays a card. The same sitting corrected by name
+Conciliator's Duelist (an enters draw on a creature is a cantrip) and Wisdom of Ages (a Regrowth of
+several stays Regrowth alone, 36 of 38). Pestilent Cauldron // Restorative Burst keeps the tag for
+its repeatable "{4}, {T}: … Draw a card", not for the Regrowth.
+
+Ruled 2026-11-28 ("CA, salvo solo terre"): every card of a card type, or of the type chosen first,
+revealed off the top and put into your hand is CardAdvantage even when only two are revealed — the
+reading of Marina Vendrell (2026-09-27) said "revealed this way". Winding Way named (+CardAdvantage
+by hand); Alrund, God of the Cosmos reached (Filter alone by hand on 11-05) and handed back with
+CardAdvantage added: its Filter stays, from Hakka's scry 2 on every hit, a separate ability (C4,
+2026-11-12). LANDS ALONE are not this tag: Wrenn and Seven's +1 is its Ramp, and Mulch stays out. A
+printed creature type stays the tribe's (Goblin Ringleader, Kavu Howler, 2026-10-16); a creature
+type chosen first is no tribe (Brass Herald, 2026-10-30). Before the ruling the family split 2 to 2
+among the reviewed (Winding Way and Marina Vendrell against Alrund and Wrenn and Seven).
+
+Read 2026-11-28, each tagged by hand in the 11-27/28 sitting: a draw of its own beside cycling is
+not withdrawn by the cycling reminder (Boon of the Wish-Giver, Reconnaissance Mission; 2 of 2); an
+enters draw and a self-sacrifice draw on two abilities sum to two cards (Spare Supplies); a closing
+"…, you draw a card." before a reminder (Anowon, the Ruin Thief); a creature spell from their
+graveyard on every hit (Whispersteel Dagger) and a copy written "Copy that card." every upkeep
+(Wildfire Devils), the readings of Tinybones and River Song's Diary (2026-11-10); their top played on
+a repeating trigger (The Madcap Jester, Dragon's Smile, 2026-10-16); one of the top two exiled to be
+played on a "whenever" trigger, modal or not, comes round like Fireglass Mentor (Tectonic Giant,
+CardAdvantage alone: 3 of 3 repeating tagged, 5 of 5 one-shots Filter). Out, by the same sitting:
+"if the player does, they draw a card" after an opponent's discard is theirs (Skullknocker Ogre,
+Red Death's reading); one card chosen from a revealed hand and cast later is Hama's one card once
+(Null Summoner; 0 of 4 reviewed); a "you may play that card" followed by a mill reminder is a
+one-card impulse once, not a second hand (Tablet of Discovery); two cards waiting on the opponent
+targeting the card are their choice (Warden of the Woods, C1 of 2026-11-12). Measured: 17 reviewed
+cards right and Alrund the one realigned; exact match 14868 to 14880. Rejected: one of two on any
+ability that repeats (Case of the Burning Masks' "Solved — Sacrifice this Case:" and Feral
+Encounter read as repeats, Jaya, Fiery Negotiator lost its Filter); the bare "if the player does,
+they draw" (Unifying Theory and Horn of Plenty, unreviewed, deal you in like Howling Mine). Moved
+among the unreviewed, to CardAdvantage: Decree of Pain and Hieroglyphic Illumination (a draw of
+their own beside cycling), Metalspinner's Puzzleknot (two one-shot draws), and nine cards that keep
+every card of a type (Ajani Unyielding, Beast Hunt, Brass Herald, Chromescale Drake, Enshrined
+Memories, Garruk, Caller of Beasts, Lair Delve, Vigean Intuition, and Sages of the Anima, which
+replaces each draw with that reveal); out: Curse of Chaos (the attacker's loot).

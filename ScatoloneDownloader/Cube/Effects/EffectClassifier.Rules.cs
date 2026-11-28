@@ -1299,7 +1299,12 @@ namespace ScatoloneDownloader.Cube
                         // you do" (a loot: the parity guard reads it) and "if you
                         // don't" (Shiko and Narset, behind an ability word) were
                         // tried and moved no card.
-                        + @"|\. (?:then )?if [^.\n]{0,80}, draw (?:a|one) card\.$)",
+                        // "…, YOU draw a card." with a reminder after it is the
+                        // same sentence: Anowon, the Ruin Thief's "If the player
+                        // mills at least one creature card this way, you draw a
+                        // card. (To mill …)", +CardAdvantage by hand (read
+                        // 2026-11-28, 1 of 1 reviewed beside Freyalise's Charm).
+                        + @"|\. (?:then )?if [^.\n]{0,80}, (?:you )?draw (?:a|one) card\.(?: \([^)\n]*\))?$)",
                         RegexOptions.Multiline),
                     // A combat trigger of your own whose draw sits past the 160 as a
                     // closing sentence, "Then if you control six or more Humans,
@@ -1451,6 +1456,19 @@ namespace ScatoloneDownloader.Cube
                     // revealing to keep one became Filter and this card with it.
                     Rx(@"(?:look at|reveal) the top \w+ cards of your library[^\n]{0,60}"
                         + @"put all [\w ]{1,30}cards from among them into your hand"),
+                    // …said "revealed this way", RULED 2026-11-28 ("CA, salvo solo
+                    // terre"): every card of a card type, or of the type chosen
+                    // first, is this tag even when two are revealed. Winding Way
+                    // named (+CardAdvantage by hand on 11-28); Alrund, God of the
+                    // Cosmos reached (Filter alone by hand on 11-05, handed back).
+                    // LANDS ALONE are not: Wrenn and Seven's +1 is its Ramp, and
+                    // Mulch stays out. The type is a card type from a list, so a
+                    // printed creature type stays the tribe's (Goblin Ringleader,
+                    // Kavu Howler, the tribal ruling of 2026-10-16); a creature
+                    // type CHOSEN first is no tribe (Brass Herald, 2026-10-30).
+                    Rx(@"(?:look at|reveal) the top \w+ cards of your library[^\n]{0,60}put all "
+                        + @"(?:(?:nonland |noncreature )?(?:artifact|creature|enchantment|instant|sorcery|planeswalker|permanent)"
+                        + @"[\w ]{0,30}? )?cards (?:of the chosen type )?revealed this way into your hand"),
                     // So is "up to two" or "any number of", revealed rather than
                     // looked at (Torsten, Pieces of the Puzzle, Kruphix's Insight):
                     // no reviewed card says it, and without this they would read

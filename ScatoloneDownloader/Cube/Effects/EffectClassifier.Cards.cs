@@ -53,6 +53,17 @@ namespace ScatoloneDownloader.Cube
         //   because its REMINDER text spells out an activated ability that draws.
         private static readonly Regex Cycling = Rx(@"discard this card: draw a card");
 
+        //   …and only the draw OF THE CYCLING, read 2026-11-28: a card that draws
+        //   on its own as well keeps that draw — Boon of the Wish-Giver's "Draw
+        //   four cards", Reconnaissance Mission's draw on every hit, both
+        //   +CardAdvantage by hand on 2026-11-27 (2 of 2 reviewed with a draw of
+        //   their own; Ominous Seas and Unpredictable Cyclone, untagged, only
+        //   replace a draw). The card is asked again with the reminder blanked.
+        private static readonly Regex CyclingReminder = Rx(@"\([^)\n]*discard this card: draw a card[^)\n]*\)");
+
+        private static bool DrawsBesidesItsCycling(Card card, string text) =>
+            Classify(new OneAbility(card, CyclingReminder.Replace(text, " "))).HasFlag(CardEffect.CardAdvantage);
+
         //   And a REPLACEMENT draw adds nothing at all — it spends the draw you
         //   were going to have anyway on something else. Ruled 2026-09-21: all
         //   three reviewed cards written this way are untagged, and each is
@@ -106,7 +117,9 @@ namespace ScatoloneDownloader.Cube
             // or planeswalker", untagged by hand; Surrak, Elusive Hunter and
             // Elrond, Master of Healing, tagged under the 10-16 reading that
             // the board "happens by itself", handed back. 0 of 6 reviewed now.
-            + @"|\bbecomes? the target of a spell or ability an opponent controls, (?:you may )?draws? (?:a|one) card"
+            // Two cards wait on the same choice: Warden of the Woods' "you may
+            // draw two cards", untagged by hand (read 2026-11-28, 1 of 1).
+            + @"|\bbecomes? the target of a spell or ability an opponent controls, (?:you may )?draws? (?:(?:a|one) card|(?:two|three) cards)"
             // …and the card becoming the target of a spell YOU control, which
             // needs a second card of yours aimed at it (Nadu's reading, below):
             // Stormchaser Drake, untagged by hand, the one reviewed card that
@@ -315,6 +328,11 @@ namespace ScatoloneDownloader.Cube
             // graveyard and not one of them is CardAdvantage — they are
             // Reanimate and Steal, because the card was already somebody's.
             + @"|cards? from (?:that|target|an) (?:player|opponent)'?s graveyard"
+            // …and their HAND, one card chosen from it: Null Summoner exiles
+            // it as it enters and may cast it later, Discard alone by hand
+            // (read 2026-11-28, Hama's one card once; 0 of 4 reviewed that
+            // choose and exile a card from a revealed hand are tagged).
+            + @"|reveals their hand\. you choose an? [\w ]{0,20}card from it\. exile that card"
             // …and their SPELL, exiled off the stack and cast for free:
             // Smirking Spelljacker, the one reviewed card written this way,
             // is Counter and Steal by hand and not CardAdvantage (read
@@ -1438,7 +1456,16 @@ namespace ScatoloneDownloader.Cube
             // 2026-10-16 on the one reviewed card written this way (untagged for
             // it, hand: Ramp). Howling Mine's "that player draws an additional
             // card" follows "each player's draw step" and is not this.
-            + @"|an opponent controls\. that player draws (?:a|one) card");
+            + @"|an opponent controls\. that player draws (?:a|one) card"
+            // …and "THEY" after the opponent who just discarded: Skullknocker
+            // Ogre's "that player discards a card at random. If the player does,
+            // they draw a card", Discard alone by hand (read 2026-11-28, the
+            // Red Death reading; 1 of 1 reviewed written so). Only after a
+            // DISCARD: "whenever a player casts a spell, that player may pay {2}.
+            // If the player does, they draw a card" (Unifying Theory, Horn of
+            // Plenty, unreviewed) deals you in, Howling Mine's reading; the bare
+            // "if the player does, they draw" took both, MEASURED AND REJECTED.
+            + @"|\bdiscards? [^.\n]{0,30}\. if the player does, they draw (?:a|one) card");
 
         // Asked by STRIPPING, not by a lookbehind. "Defending player may draw a
         // card" puts "may " between the subject and the verb, so a lookbehind
@@ -1534,7 +1561,11 @@ namespace ScatoloneDownloader.Cube
             // the permission, and Glowcap Lantern is the 24th.
             + @"|look at the top card of your library any time(?=[\s\S]*(?:\b(?:play|cast)\b" + NotOnlyATribesSpells
             + @"[^\n]{0,60}\b(?:top card|from the top)\b|\bexplores\b))"
-            + @"|you may (?:play|cast)[^\n]{0,60}top card of your library"
+            // Not into a reminder: Tablet of Discovery's "mill a card. You may
+            // play that card this turn. (To mill a card, put the top card of
+            // your library …)" is a one-card impulse once, Ramp alone by hand
+            // (read 2026-11-28).
+            + @"|you may (?:play|cast)[^\n(]{0,60}top card of your library"
             // The same permission with the LOOK first and the cast after, which
             // is how a card that turns the top over as a trigger writes it:
             // Planetarium of Wan Shi Tong looks whenever you scry or surveil
@@ -2808,12 +2839,15 @@ namespace ScatoloneDownloader.Cube
             + @"|[^\n:]{0,60}sacrifice this \w+[^\n:]{0,30}: ?(?:you )?draw (?:a|one) card\b)(?! for each)(?!, then)",
             RegexOptions.Multiline);
 
+        // TWO such draws on two abilities sum the same way, read 2026-11-28:
+        // Spare Supplies draws as it enters and again as it sacrifices itself,
+        // CardAdvantage by hand on 2026-11-27 (1 of 1 reviewed).
         private static bool OneDrawOnceIsSeveral(string text)
         {
             string own = Parenthetical.Replace(text, " ");
-            return EntriesOf(text) >= 2
-                && Abilities(own).Any(a => OneDrawOnce.IsMatch(a)
-                    && !a.Contains("discard", StringComparison.OrdinalIgnoreCase));
+            int oneShotDraws = Abilities(own).Count(a => OneDrawOnce.IsMatch(a)
+                && !a.Contains("discard", StringComparison.OrdinalIgnoreCase));
+            return oneShotDraws >= 2 || (oneShotDraws == 1 && EntriesOf(text) >= 2);
         }
 
         // The CardAdvantage readings of the 10-06..10-11 sitting, each tagged by
@@ -2895,8 +2929,14 @@ namespace ScatoloneDownloader.Cube
         // If you do, draw that many cards" (Filter by hand, 2026-10-14). The
         // DrawThatMany count is not asked of it. Fable is the only card in the
         // dump that says it, so it is read as Fable says it.
+        // RULED 2026-11-28 (Q3 of the 11-27/28 sitting, "-CA, Filter e Ramp",
+        // and a rule by the shape, not by the name): "discard ANY NUMBER of
+        // cards. If you do, draw that many" is the same parity, on a trigger
+        // that comes back too. Neheb, Dreadhorde Champion named; 5 of 7
+        // reviewed rummages of any number were untagged already, and Brass's
+        // Tunnel-Grinder's "that many cards PLUS ONE" stays a card.
         private static readonly Regex RummagesThatMany = Rx(
-            @"discard up to \w+ cards\. if you do, draw that many");
+            @"discard (?:up to \w+|any number of) cards\. if you do, draw that many(?! cards plus)");
 
         // A card that sacrifices ITSELF BY NAME to draw one card runs once,
         // the same as "Sacrifice this artifact: Draw a card" — Stone of Erech
@@ -3058,7 +3098,15 @@ namespace ScatoloneDownloader.Cube
             + @"(?:you|they) may play that card"
             // Fishing Gear (read 2026-11-10, above).
             + @"|\bexile the top card of (?:that|target|each|defending) (?:player|opponent)'?s library\. "
-            + @"if it'?s an? [\w ]{0,30}card, you may put it onto the battlefield under your control");
+            + @"if it'?s an? [\w ]{0,30}card, you may put it onto the battlefield under your control"
+            // THEY exile as many as the damage and you play them, on every hit
+            // (Dragon's Smile), and a standing trigger that lets you play
+            // whatever your spells and abilities exile from their library (The
+            // Madcap Jester, whose attack exiles their top card): both
+            // +CardAdvantage by hand on 2026-11-28, read the same day (1 of 1
+            // each, the reading of 2026-10-16).
+            + @"|\bexiles? that many cards from the top of their library\. you may play those cards"
+            + @"|\bcauses? one or more cards to be exiled from an opponent'?s library, you may play those cards");
 
         // Their top several, taken in one go: a draw-two wearing a different coat
         // (the "take more than one" reading, as Petty Larceny's two cards and
@@ -3089,11 +3137,17 @@ namespace ScatoloneDownloader.Cube
         // DEFENDING player's or THEIR graveyard (Blue Mage's Cane, Soundwave),
         // and a spell cast from among the cards EACH PLAYER milled (Locke,
         // Treasure Hunter).
+        // Read 2026-11-28, +CardAdvantage by hand on 1 of 1 each: the copy
+        // written "Copy that card." (Wildfire Devils, every upkeep, from the
+        // graveyard of a player chosen at random), and a SPELL of a type cast
+        // from their graveyard on every hit (Whispersteel Dagger; Sorcerous
+        // Squall, Mill alone by hand, says it once and the gate keeps it out).
         private static readonly Regex TheirGraveyardCardForYou = Rx(
             @"from (?:(?:an|that|target|each|defending) (?:opponent|player)'?s|their) graveyard\."
-            + @"(?: (?:if you do, )?copy (?:the exiled card|it)\.)? "
+            + @"(?: (?:if you do, )?copy (?:the exiled card|that card|it)\.)? "
             + @"you may (?:cast|play) (?:the copy|that card|it|the exiled card)\b"
             + @"|\byou may cast target [^.\n]{0,60}\bcards? from (?:an|that|target|defending) (?:opponent|player)'?s graveyard"
+            + @"|\byou may cast an? [\w ]{0,30}spell from (?:an|that|target|defending) (?:opponent|player)'?s graveyard"
             + @"|\beach player mills (?:a|one|two|three|\d+) cards?\.[^\n]{0,120}\byou may cast a spell from among (?:those|the milled) cards");
 
         // A one-shot that takes SEVERAL of their cards nets more than the card

@@ -1647,10 +1647,9 @@ public sealed partial class EffectClassifierTests
     [InlineData("Strongbox Raider", "Creature — Orc Pirate",
         "Raid — When this creature enters, if you attacked this turn, exile the top two cards of your "
         + "library. Choose one of them. Until the end of your next turn, you may play that card.")]
-    [InlineData("Tectonic Giant", "Creature — Elemental Giant",
-        "Whenever this creature attacks or becomes the target of a spell an opponent controls, choose one —\n• "
-        + "This creature deals 3 damage to each opponent.\n• Exile the top two cards of your library. Choose one "
-        + "of them. Until the end of your next turn, you may play that card.")]
+    // Tectonic Giant was here until 2026-11-28, when the human tagged its attack
+    // trigger CardAdvantage alone: see
+    // Classify_TheNovember28_OneOfTwoOnAnAttackTrigger_IsCardAdvantageNotFilter.
     [InlineData("Party Thrasher", "Creature — Lizard Wizard",
         "Noncreature spells you cast from exile have convoke. (Each creature you tap while casting a "
         + "noncreature spell from exile pays for {1} or one mana of that creature's color.)\nAt the beginning of "
@@ -3350,6 +3349,138 @@ public sealed partial class EffectClassifierTests
         + "an Elf or Elemental card. Put that card into your hand and the rest on the bottom of your library in "
         + "a random order.")]
     public void Classify_TheNovember24A3_ATribalDig_IsNotCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // The readings of 2026-11-28, each tagged by hand in the 11-27/28 sitting: a
+    // draw of its own beside cycling (Boon of the Wish-Giver, Reconnaissance
+    // Mission), an enters draw and a self-sacrifice draw summed (Spare Supplies),
+    // a closing 'you draw a card' before a reminder (Anowon), their graveyard on
+    // every hit and a copy written 'Copy that card' (Whispersteel Dagger, Wildfire
+    // Devils), their top played on a repeating trigger (The Madcap Jester,
+    // Dragon's Smile). Unifying Theory pins the narrowing of the Skullknocker
+    // reading: a symmetric 'if the player does, they draw' deals you in.
+    [InlineData("Boon of the Wish-Giver", "Sorcery",
+        "Draw four cards.\nCycling {1} ({1}, Discard this card: Draw a card.)")]
+    [InlineData("Reconnaissance Mission", "Enchantment",
+        "Whenever a creature you control deals combat damage to a player, you may draw a card.\nCycling {2} "
+        + "({2}, Discard this card: Draw a card.)")]
+    [InlineData("Spare Supplies", "Artifact",
+        "This artifact enters tapped.\nWhen this artifact enters, draw a card.\n{2}, {T}, Sacrifice this "
+        + "artifact: Draw a card.")]
+    [InlineData("Anowon, the Ruin Thief", "Legendary Creature — Vampire Rogue",
+        "Other Rogues you control get +1/+1.\nWhenever one or more Rogues you control deal combat damage to a "
+        + "player, that player mills a card for each 1 damage dealt to them. If the player mills at least one "
+        + "creature card this way, you draw a card. (To mill a card, a player puts the top card of their "
+        + "library into their graveyard.)")]
+    [InlineData("Whispersteel Dagger", "Artifact — Equipment",
+        "Equipped creature gets +2/+0.\nWhenever equipped creature deals combat damage to a player, you may "
+        + "cast a creature spell from that player's graveyard this turn, and you may spend mana as though it "
+        + "were mana of any color to cast that spell.\nEquip {3}")]
+    [InlineData("Wildfire Devils", "Creature — Devil",
+        "When this creature enters and at the beginning of your upkeep, choose a player at random. That "
+        + "player exiles an instant or sorcery card from their graveyard. Copy that card. You may cast the copy "
+        + "without paying its mana cost.")]
+    [InlineData("The Madcap Jester", "Legendary Creature — Clown Wizard",
+        "Whenever The Madcap Jester attacks, each opponent exiles the top card of their library.\nWhenever a "
+        + "spell or ability you control causes one or more cards to be exiled from an opponent's library, you "
+        + "may play those cards until the end of your next turn. Mana of any type can be spent to cast spells "
+        + "this way.")]
+    [InlineData("Dragon's Smile", "Legendary Artifact — Vehicle",
+        "Flying\nOnce during each of your turns, you may pay {0} rather than pay the mana cost for a spell you "
+        + "cast from exile.\nWhenever Dragon's Smile deals combat damage to a player, that player exiles that "
+        + "many cards from the top of their library. You may play those cards this turn.\nCrew 3")]
+    [InlineData("Unifying Theory", "Enchantment",
+        "Whenever a player casts a spell, that player may pay {2}. If the player does, they draw a card.")]
+    public void Classify_TheNovember28Readings_AreCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // The other side of the same sitting: a rummage of any number for that many is
+    // parity even on a trigger that comes back (Neheb, ruled 2026-11-28, Q3), one
+    // card of theirs chosen from a revealed hand (Null Summoner, Hama's reading),
+    // the opponent's draw after a discard (Skullknocker Ogre), a mill reminder
+    // that is no second hand (Tablet of Discovery), and two cards that wait on the
+    // opponent targeting the card (Warden of the Woods, C1 of 2026-11-12).
+    [InlineData("Neheb, Dreadhorde Champion", "Legendary Creature — Zombie Minotaur Warrior",
+        "Trample\nWhenever Neheb deals combat damage to a player or planeswalker, you may discard any number "
+        + "of cards. If you do, draw that many cards and add that much {R}. Until end of turn, you don't lose "
+        + "this mana as steps and phases end.")]
+    [InlineData("Null Summoner", "Creature — Human Warlock",
+        "When this creature enters, if you cast it, target opponent reveals their hand. You choose a nonland "
+        + "card from it. Exile that card.\nThreshold — As long as there are seven or more cards in your "
+        + "graveyard, you may cast the exiled card, and mana of any type can be spent to cast that spell.")]
+    [InlineData("Skullknocker Ogre", "Creature — Ogre",
+        "Whenever this creature deals damage to an opponent, that player discards a card at random. If the "
+        + "player does, they draw a card.")]
+    [InlineData("Tablet of Discovery", "Artifact",
+        "When this artifact enters, mill a card. You may play that card this turn. (To mill a card, put the "
+        + "top card of your library into your graveyard.)\n{T}: Add {R}.\n{T}: Add {R}{R}. Spend this mana only "
+        + "to cast instant and sorcery spells.")]
+    [InlineData("Warden of the Woods", "Creature — Treefolk",
+        "Vigilance (Attacking doesn't cause this creature to tap.)\nWhenever this creature becomes the target "
+        + "of a spell or ability an opponent controls, you may draw two cards.")]
+    public void Classify_TheNovember28Readings_AreNotCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // One of the top two exiled to be played, on a 'whenever' trigger, modal or
+    // not, comes round like Fireglass Mentor's: Tectonic Giant, +CardAdvantage
+    // -Filter by hand (read 2026-11-28).
+    [InlineData("Tectonic Giant", "Creature — Elemental Giant",
+        "Whenever this creature attacks or becomes the target of a spell an opponent controls, choose one —\n• "
+        + "This creature deals 3 damage to each opponent.\n• Exile the top two cards of your library. Choose one "
+        + "of them. Until the end of your next turn, you may play that card.")]
+    public void Classify_TheNovember28_OneOfTwoOnAnAttackTrigger_IsCardAdvantageNotFilter(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.CardAdvantage));
+        Assert.False(result.HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // RULED 2026-11-28 ('CA, salvo solo terre'): every card of a card type, or of
+    // the type chosen first, revealed and put into your hand is CardAdvantage,
+    // even off two cards. Winding Way named, Alrund reached.
+    [InlineData("Winding Way", "Sorcery",
+        "Choose creature or land. Reveal the top four cards of your library. Put all cards of the chosen type "
+        + "revealed this way into your hand and the rest into your graveyard.")]
+    [InlineData("Alrund, God of the Cosmos // Hakka, Whispering Raven", "Legendary Creature — God // Legendary Creature — Bird",
+        "Alrund gets +1/+1 for each card in your hand and each foretold card you own in exile.\nAt the "
+        + "beginning of your end step, choose a card type, then reveal the top two cards of your library. Put "
+        + "all cards of the chosen type revealed this way into your hand and the rest on the bottom of your "
+        + "library in any order.\nFlying\nWhenever Hakka deals combat damage to a player, return it to its "
+        + "owner's hand, then scry 2.")]
+    public void Classify_TheNovember28Ruling_EveryCardOfACardType_IsCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // …but lands alone are not: Wrenn and Seven's +1 is its Ramp, and Mulch stays
+    // out. Goblin Ringleader's printed creature type stays the tribe's
+    // (2026-10-16).
+    [InlineData("Wrenn and Seven", "Legendary Planeswalker — Wrenn",
+        "+1: Reveal the top four cards of your library. Put all land cards revealed this way into your hand "
+        + "and the rest into your graveyard.\n0: Put any number of land cards from your hand onto the "
+        + "battlefield tapped.\n−3: Create a green Treefolk creature token with reach and \"This token's power "
+        + "and toughness are each equal to the number of lands you control.\"\n−8: Return all permanent cards "
+        + "from your graveyard to your hand. You get an emblem with \"You have no maximum hand size.\"")]
+    [InlineData("Mulch", "Sorcery",
+        "Reveal the top four cards of your library. Put all land cards revealed this way into your hand and "
+        + "the rest into your graveyard.")]
+    [InlineData("Goblin Ringleader", "Creature — Goblin",
+        "Haste (This creature can attack and {T} as soon as it comes under your control.)\nWhen this creature "
+        + "enters, reveal the top four cards of your library. Put all Goblin cards revealed this way into your "
+        + "hand and the rest on the bottom of your library in any order.")]
+    public void Classify_TheNovember28Ruling_LandsAlone_AreNotCardAdvantage(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
     }
