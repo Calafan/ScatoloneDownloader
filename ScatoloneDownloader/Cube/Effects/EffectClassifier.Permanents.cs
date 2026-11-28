@@ -1093,15 +1093,24 @@ namespace ScatoloneDownloader.Cube
         // spell. An Adventure or an Omen is one of them.
         private static bool SpellFaceMakesABody(Card card, string text)
         {
-            string[] faces = (card.TypeLine ?? string.Empty).Split(" // ");
-            if (faces.Length < 2 || (!faces[1].Contains("Instant", StringComparison.Ordinal)
-                && !faces[1].Contains("Sorcery", StringComparison.Ordinal)))
+            if (SpellFaceTypeLine(card) is null)
             {
                 return false;
             }
 
             string face = text[(text.LastIndexOf('\n') + 1)..];
             return BodiesMadeBy(Parenthetical.Replace(Quoted.Replace(face, " "), " ")) is not null;
+        }
+
+        /// <summary>The type line of the card's second face when that face is an
+        /// instant or a sorcery, else null.</summary>
+        private static string? SpellFaceTypeLine(Card card)
+        {
+            string[] faces = (card.TypeLine ?? string.Empty).Split(" // ");
+            bool castOnItsOwn = faces.Length >= 2
+                && (faces[1].Contains("Instant", StringComparison.Ordinal) || faces[1].Contains("Sorcery", StringComparison.Ordinal));
+
+            return castOnItsOwn ? faces[1] : null;
         }
 
         /// <summary>True when the card makes creature bodies and EVERY ability

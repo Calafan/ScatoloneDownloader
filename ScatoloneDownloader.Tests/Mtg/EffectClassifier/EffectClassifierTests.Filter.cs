@@ -1603,4 +1603,78 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
     }
+
+    [Theory]
+    // Read 2026-11-28 from the sitting of 11-27/28. An Adventure's spell face that
+    // only selects is a spell doing nothing else (Bilbo's Take a Glance,
+    // "l'avventura conta a sé", 10-30), and an EVOKE creature is a spell whose
+    // enters loot is what it does (Q2, "Filter: evoke = spell"; Wistfulness,
+    // Filter and Disenchant). A dig until a type that takes its one card, said with
+    // exile, on a mutate trigger that comes again only for a card cast onto it
+    // (Illuna). Several under a cap, once, said as a dig until X permanent cards
+    // (Aurora Awakener, United Battlefront 11-06).
+    [InlineData("Bilbo Baggins, Burglar // Take a Glance", "Legendary Creature — Halfling Rogue // Sorcery — Adventure",
+        "When Bilbo Baggins enters, draw a card.\nScry 2. (Then exile this card. You may cast the creature "
+        + "later from exile.)")]
+    [InlineData("Wistfulness", "Creature — Elemental Incarnation",
+        "When this creature enters, if {G}{G} was spent to cast it, exile target artifact or enchantment an "
+        + "opponent controls.\nWhen this creature enters, if {U}{U} was spent to cast it, draw two cards, then "
+        + "discard a card.\nEvoke {G/U}{G/U} (You may cast this spell for its evoke cost. If you do, it's "
+        + "sacrificed when it enters.)")]
+    [InlineData("Illuna, Apex of Wishes", "Legendary Creature — Beast Elemental Dinosaur",
+        "Mutate {3}{R/G}{U}{U} (If you cast this spell for its mutate cost, put it over or under target "
+        + "non-Human creature you own. They mutate into the creature on top plus all abilities from under "
+        + "it.)\nFlying, trample\nWhenever this creature mutates, exile cards from the top of your library until "
+        + "you exile a nonland permanent card. Put that card onto the battlefield or into your hand.")]
+    [InlineData("Aurora Awakener", "Creature — Giant Druid",
+        "Trample\nVivid — When this creature enters, reveal cards from the top of your library until you "
+        + "reveal X permanent cards, where X is the number of colors among permanents you control. Put any "
+        + "number of those permanent cards onto the battlefield, then put the rest of the revealed cards on the "
+        + "bottom of your library in a random order.")]
+    public void Classify_TheNovember28Filter_TheSpellIsWhatTheCardIsFor_IsFilter(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // The conditional gain of Q9 (2026-11-06, "Ovunque, come la Q5") said with
+    // INSTEAD, read 2026-11-28: a loot when the condition fails, a card when it
+    // holds. Rix Maadi Reveler's spectacle (CardAdvantage and Filter by hand) and
+    // The Destined Thief's full party (Filter alone by hand on 10-26, before Q5,
+    // reached).
+    [InlineData("Rix Maadi Reveler", "Creature — Human Shaman",
+        "Spectacle {2}{B}{R} (You may cast this spell for its spectacle cost rather than its mana cost if an "
+        + "opponent lost life this turn.)\nWhen this creature enters, discard a card, then draw a card. If this "
+        + "creature's spectacle cost was paid, instead discard your hand, then draw three cards.")]
+    [InlineData("The Destined Thief", "Legendary Creature — Human Rogue",
+        "The Destined Thief can't be blocked.\n{U}, {T}: Another target creature you control can't be blocked "
+        + "this turn.\nWhenever one or more creatures you control deal combat damage to one or more players, "
+        + "draw a card, then discard a card. If you have a full party, instead draw three cards.")]
+    public void Classify_TheNovember28Filter_ALootThatInsteadDrawsMore_IsCardAdvantageAndFilter(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Filter));
+        Assert.True(result.HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // Read 2026-11-28. A delayed trigger fires once, so Charming Prince's flicker
+    // mode returning at the next end step does not make its enters Scry 2 come
+    // again: the one-shot rider of 09-27 (untagged by hand). And the mutate dig
+    // that puts ALL of X permanent cards in chooses nothing (Auspicious Starrix,
+    // untagged).
+    [InlineData("Charming Prince", "Creature — Human Noble",
+        "When this creature enters, choose one —\n• Scry 2.\n• You gain 3 life.\n• Exile another target creature "
+        + "you own. Return it to the battlefield under your control at the beginning of the next end step.")]
+    [InlineData("Auspicious Starrix", "Creature — Elk Beast",
+        "Mutate {5}{G} (If you cast this spell for its mutate cost, put it over or under target non-Human "
+        + "creature you own. They mutate into the creature on top plus all abilities from under it.)\nWhenever "
+        + "this creature mutates, exile cards from the top of your library until you exile X permanent cards, "
+        + "where X is the number of times this creature has mutated. Put those permanent cards onto the "
+        + "battlefield.")]
+    public void Classify_TheNovember28Filter_ADelayedReturnOrAllOfThem_IsNotFilter(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
+    }
 }

@@ -761,3 +761,9 @@ their own beside cycling), Metalspinner's Puzzleknot (two one-shot draws), and n
 every card of a type (Ajani Unyielding, Beast Hunt, Brass Herald, Chromescale Drake, Enshrined
 Memories, Garruk, Caller of Beasts, Lair Delve, Vigean Intuition, and Sages of the Anima, which
 replaces each draw with that reveal); out: Curse of Chaos (the attacker's loot).
+
+Read 2026-11-28 with Filter (see there): a loot followed by "if …, instead draw three cards" is the
+conditional gain of Filter Q9 (2026-11-06), CardAdvantage and Filter. Rix Maadi Reveler's spectacle
+is both by hand; The Destined Thief's full party, Filter alone since 10-26, is REACHED
+(+CardAdvantage, handed back), and Ceta Sanctuary, unreviewed, gains Filter beside its
+CardAdvantage.

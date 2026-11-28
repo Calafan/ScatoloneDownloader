@@ -426,3 +426,30 @@ keeps) are Filter, both REACHED and handed back. This overturns the note that ke
 out because it shuffles, and the "may" clause of Q1 (2026-11-06) that kept it out because the
 creature must go in. The rule reads "sacrifice a/an/another/one of/this creature/it … reveal cards …
 until … onto the battlefield or into your hand".
+
+Ruled 2026-11-28 (Q2, "Filter: evoke = spell"): an EVOKE creature is a spell. Cast for its evoke
+cost it is sacrificed as it enters, so what its enters triggers do is what the card is for, like an
+Adventure's spell (10-24). Wistfulness's "draw two cards, then discard a card" when {U}{U} was spent
+keeps the tag beside its Disenchant: an exception to Q9 bis, where the same loot on an enters
+trigger is the rider (Steamcore Scholar). Counted: 1 of 1 reviewed evoke creature selects as it
+enters, and no unreviewed one.
+
+Read 2026-11-28, from the sitting of 11-27/28 (reviewed: 715 of 720 found and 1 proposed wrongly
+before, 720 and 1 after, that 1 the card handed back below). AN ADVENTURE'S SPELL FACE that only
+selects is a spell that does nothing else, Opt ("l'avventura conta a sé", 2026-10-30): Bilbo
+Baggins, Burglar's Take a Glance, "Scry 2.", Filter by hand, while its creature's enters draw is
+another card's business. Young Blue Dragon's Sand Augury, "Scry 1, then draw a card.", untagged on
+10-23 before both readings, is REACHED (+Filter, handed back). A DELAYED trigger fires once:
+Charming Prince's flicker mode, back "at the beginning of the next end step", does not make its
+enters Scry 2 come again, so the scry is the one-shot rider (untagged by hand).
+
+Read the same day: Illuna, Apex of Wishes's "exile cards from the top of your library until you
+exile a nonland permanent card. Put that card onto the battlefield or into your hand" is the Q1 dig
+of 2026-11-06 said with exile, and its "whenever this creature mutates" comes again only for a
+creature card cast onto it, one card in for each card out (Q2, 2026-11-24); the mutate dig that
+puts ALL of X cards in chooses nothing (Auspicious Starrix, untagged). Aurora Awakener's dig until
+X permanent cards, any number of them onto the battlefield as it enters, is several under a cap
+once (United Battlefront, 2026-11-06). And the conditional gain of Q9 said with INSTEAD — a loot,
+then "if …, instead draw three cards" — is both tags: Rix Maadi Reveler's spectacle (CardAdvantage
+and Filter by hand) and The Destined Thief's full party (Filter alone on 10-26, before Q5: REACHED,
++CardAdvantage, handed back); Ceta Sanctuary, unreviewed, follows.

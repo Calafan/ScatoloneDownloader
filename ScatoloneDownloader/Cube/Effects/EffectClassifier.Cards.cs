@@ -1768,8 +1768,17 @@ namespace ScatoloneDownloader.Cube
         // Rediscover the Way's "I, II — Look at the top three cards of your
         // library" looks at six cards over two turns and keeps two of them
         // (SeveralChapters).
-        private static bool AbilityRepeats(string ability) =>
-            RepeatableWording.IsMatch(ability) || SeveralChapters.IsMatch(ability);
+        // A DELAYED trigger fires once: Charming Prince's "return it to the
+        // battlefield … at the beginning of the next end step", one mode of its
+        // enters trigger, read as a repeat and kept its Scry 2 out of the rider
+        // (untagged by hand, 2026-11-28; a reading of the 09-27 rider ruling).
+        // The same subtraction BodyAbilityRepeats has made since 2026-10-15.
+        private static bool AbilityRepeats(string ability)
+        {
+            string asked = DelayedOnce.Replace(ability, " ");
+
+            return RepeatableWording.IsMatch(asked) || SeveralChapters.IsMatch(asked);
+        }
 
         // The same question with the self-consuming costs subtracted: Lupinflower
         // Village sacrifices itself. The impulse family deliberately does NOT
@@ -1942,6 +1951,37 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex ConniveAimedAtTargets = Rx(
             @"\beach of x target creatures you control connive\b");
 
+        // The SPELL face of an Adventure or an Omen is cast on its own ("l'avventura
+        // conta a sé", 2026-10-30, see SpellFaceMakesABody), so a face that only
+        // selects is a spell that does nothing else, Opt: Bilbo Baggins, Burglar's
+        // Take a Glance, "Scry 2." (Filter by hand, 2026-11-28), read like Tempest
+        // Hart's Scan the Clouds (10-24). Its creature's enters trigger is another
+        // card's business. Asked of the face alone, classified as the spell it is.
+        private static string? SelectingSpellFace(Card card, string text)
+        {
+            string? faceTypeLine = SpellFaceTypeLine(card);
+            if (card.MacroType == MacroType.Spell || faceTypeLine is null)
+            {
+                return null;
+            }
+
+            string face = text[(text.LastIndexOf('\n') + 1)..];
+            CardEffect alone = Classify(new OneAbility(card, face, faceTypeLine));
+
+            return alone.HasFlag(CardEffect.Filter) && (alone & ~CardEffect.Filter & ~CardEffect.CardAdvantage) == CardEffect.None
+                ? face
+                : null;
+        }
+
+        // EVOKE makes the creature a spell, ruled 2026-11-28 (Q2, "Filter: evoke =
+        // spell"): cast for its evoke cost it is sacrificed as it enters, so what
+        // its enters triggers do is what the card is for, like an Adventure's
+        // spell. Wistfulness's "draw two cards, then discard a card" when {U}{U}
+        // was spent keeps the tag beside its Disenchant; without evoke the same
+        // loot on entering is the rider of Q9 bis (Steamcore Scholar). 1 of 1
+        // reviewed evoke creature selects as it enters, no unreviewed one.
+        private static readonly Regex EvokeKeyword = Rx(@"^evoke\b", RegexOptions.Multiline);
+
         private static bool SelectsOnlyInPassing(Card card, string text, CardEffect others)
         {
             bool spell = card.MacroType == MacroType.Spell;
@@ -1964,8 +2004,16 @@ namespace ScatoloneDownloader.Cube
             // GRAVEYARD for (Survivor of Korlis, named), which from 2026-10-14
             // had run once and been noise (the exile out of the graveyard was
             // subtracted from AbilityRepeats here; that helper is gone).
+            string? selectingFace = SelectingSpellFace(card, text);
+            bool evoke = EvokeKeyword.IsMatch(text);
+
+            bool IsWhatTheCardIsFor(string a) =>
+                AbilityRepeats(Quoted.Replace(Parenthetical.Replace(a, " "), " "))
+                || a == selectingFace
+                || (evoke && EntersTrigger.IsMatch(a));
+
             string repeating = string.Join('\n', Abilities(text).Select(a =>
-                AbilityRepeats(Quoted.Replace(Parenthetical.Replace(a, " "), " ")) ? a
+                IsWhatTheCardIsFor(a) ? a
                 : spell ? string.Join('\n', a.Split('\n').Select(line =>
                     line.TrimStart().StartsWith('•') ? line : BlankOutsideQuotes(QuotedOrOneScryOrLoot, line)))
                 : BlankOutsideQuotes(OnceTrigger.IsMatch(a) ? QuotedOrOneScryOrPermanentLoot : QuotedOrOneScry, a)));
@@ -2025,6 +2073,19 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex DrawThenDiscardUnless = Rx(
             @"\b(draws? (?:a|one|two|three|four|x) cards?)[.,] then (discards? (?:a|one|two|three|x) cards?)"
             + @"(?: at random)? unless ([^.\n]*)\.?");
+
+        // The same conditional gain said with INSTEAD, read 2026-11-28 under Q9
+        // ("Ovunque, come la Q5"): a loot when the condition fails and a card when
+        // it holds. Rix Maadi Reveler's enters loot, "If this creature's
+        // spectacle cost was paid, instead discard your hand, then draw three
+        // cards" (CardAdvantage and Filter by hand, 2026-11-28), and The Destined
+        // Thief's combat loot, "If you have a full party, instead draw three
+        // cards" (Filter alone by hand on 10-26, before Q5, REACHED +CardAdvantage).
+        // 2 of 2 reviewed cards carry Filter. On entering the loot met is no rider:
+        // the price paid makes it a card (unlike Q9 bis, met at parity).
+        private static readonly Regex LootInsteadDrawsMore = Rx(
+            @"(?:draw a card, then discard a card|discard a card, then draw a card)\. if [^.\n]{1,80}, instead "
+            + @"(?:discard your hand, then )?draw (?:two|three|four|x|\d+) cards");
 
         private static bool DrawThenDiscardUnlessGainsWhenMet(Card card, string text) =>
             Abilities(text).Any(a =>
@@ -2179,13 +2240,14 @@ namespace ScatoloneDownloader.Cube
         }
 
         /// <summary>The card with the text of ONE of its abilities, for
-        /// <see cref="SelectsAndGainsOnDifferentAbilities"/>.</summary>
-        private sealed class OneAbility(Card card, string ability) : Card(new JsonCard
+        /// <see cref="SelectsAndGainsOnDifferentAbilities"/>, or of its spell face
+        /// with that face's type line, for <see cref="SelectingSpellFace"/>.</summary>
+        private sealed class OneAbility(Card card, string ability, string? typeLine = null) : Card(new JsonCard
         {
             Name = card.Name,
             Layout = card.Layout,
             ReleasedAt = card.ReleasedAt.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-            TypeLine = card.TypeLine,
+            TypeLine = typeLine ?? card.TypeLine,
             OracleText = ability,
             Keywords = card.Keywords,
             ManaCost = card.ManaCost,
@@ -3325,6 +3387,22 @@ namespace ScatoloneDownloader.Cube
             @"reveal cards from the top of your library until you reveal "
             + @"(?:an? [\w ]{0,30}card|a card of the chosen kind)\. (?:put (?:that|the revealed) card into your hand and the rest on the bottom of your library"
             + @"|you may put that card onto the battlefield)");
+
+        // …and the same dig said with EXILE, its one card onto the battlefield or
+        // into your hand: Illuna, Apex of Wishes's "exile cards from the top of
+        // your library until you exile a nonland permanent card. Put that card
+        // onto the battlefield or into your hand" (Filter by hand, 2026-11-28, the
+        // Q1 dig of 2026-11-06). Its trigger, "whenever this creature mutates",
+        // comes again only when another creature card is cast onto it, one card
+        // in for each card out, the zero balance of Q2 (2026-11-24): MutateTrigger
+        // is subtracted before the repeat gate. The mutate dig that puts ALL of X
+        // cards in chooses nothing (Auspicious Starrix, untagged); a dig that
+        // casts its card is Cheat's (Nico Minoru, Kang Prime, CardAdvantage).
+        private static readonly Regex ExilesUntilATypeAndTakesIt = Rx(
+            @"exile cards from the top of your library until you exile an? [\w ]{0,30}card\. "
+            + @"put that card (?:onto the battlefield or )?into your hand");
+
+        private static readonly Regex MutateTrigger = Rx(@"^whenever this creature mutates\b");
 
         // The same dig to the HAND on a trigger that comes back and costs
         // nothing, ruled 2026-11-24 (A3, "proposta accettata"): a card every time,

@@ -1546,6 +1546,16 @@ namespace ScatoloneDownloader.Cube
                     // in the store that exiles the top card and keeps it only if it
                     // is a land; no other reviewed card says it.
                     Rx(@"exile the top card of your library\. if it's a land card, put it into your hand\. otherwise, put an? \w+ counter on it"),
+                    // SEVERAL UNDER A CAP, ONCE, is still this tag (United
+                    // Battlefront, read 2026-11-06), said as a dig: Aurora
+                    // Awakener's "reveal cards … until you reveal X permanent cards
+                    // … Put any number of those permanent cards onto the
+                    // battlefield, then put the rest … on the bottom" as it enters,
+                    // Filter by hand (2026-11-28, 1 of 1). The dig that puts ALL of
+                    // them in chooses nothing (Auspicious Starrix, untagged), and a
+                    // land dug for is Ramp (Open the Way, Will Riker).
+                    Rx(@"reveal cards from the top of your library until you reveal (?:x|two|three|\d+) permanent cards\b[^.\n]{0,80}\. "
+                        + @"put any number of those permanent cards onto the battlefield"),
                     // A dig for a creature of the SACRIFICED creature's type, which
                     // TribalCard keeps from being Cheat: Descendants' Fury, Filter
                     // by hand like Call to the Kindred's look at five (read

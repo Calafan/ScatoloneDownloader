@@ -1450,8 +1450,9 @@ namespace ScatoloneDownloader.Cube
             // A dig until a card type turns up, made once, is a card for a card.
             // Added after the in-passing gate, which only blanks a scry or a
             // loot, so it is not asked again. See RevealsUntilATypeIntoHand.
-            if (Abilities(text).Any(a => RevealsUntilATypeIntoHand.IsMatch(a)
-                    && !AbilityRepeats(Quoted.Replace(Parenthetical.Replace(a, " "), " "))))
+            // The exile form and the mutate trigger: see ExilesUntilATypeAndTakesIt.
+            if (Abilities(text).Any(a => (RevealsUntilATypeIntoHand.IsMatch(a) || ExilesUntilATypeAndTakesIt.IsMatch(a))
+                    && !AbilityRepeats(MutateTrigger.Replace(Quoted.Replace(Parenthetical.Replace(a, " "), " "), " "))))
             {
                 result |= CardEffect.Filter;
             }
@@ -1480,7 +1481,7 @@ namespace ScatoloneDownloader.Cube
             // a one-shot enters look (Wall of Omens' count) out of CardAdvantage.
             // A permanent or a card for the draw is the same shape, ruled
             // 2026-11-07: see PaysAPermanentOrACardForTheDraw.
-            if (DrawThenDiscardUnlessGainsWhenMet(card, text)
+            if (DrawThenDiscardUnlessGainsWhenMet(card, text) || LootInsteadDrawsMore.IsMatch(text)
                 || (result.HasFlag(CardEffect.CardAdvantage) && SelectsEveryTimeGainsSometimes(text))
                 || PaysAPermanentOrACardForTheDraw(card, text)
                 || OneOfEachKeywordFromTheTop.IsMatch(text))
