@@ -345,3 +345,23 @@ is the one card it moves; the Vows' "gets +2/+2, has …, and can't attack you" 
 form stays out: Sandwurm Convergence's "Creatures with flying can't attack you or planeswalkers you
 control." is Tokens alone, though Elephant Grass's "Black creatures can't attack you." is Pacify by
 hand.
+
+RULED 2026-11-28 on Zhalfirin Decoy (Q13 of the 11-27/28 sitting: "Le creature entrano per la
+maggior parte dei casi a velocità sorcery quindi non funzionano come Pacify"): a bare tap that in
+practice comes only on YOUR turn is the stop at sorcery speed of 2026-10-27, a trick for your own
+attack. Zhalfirin Decoy's "{T}: Tap target creature. Activate only if you had a creature enter the
+battlefield under your control this turn", untagged by hand, is named and stays without the tag;
+it is the one reviewed card written so. Read the same day, all unreviewed and losing the proposal:
+a creature of yours entering as the trigger (Court Street Denizen's "another white creature",
+Binding Mummy's "another Zombie") and your own upkeep (Harrier Griffin, as Piercing Rays'
+forecast). Asked the same day and ruled "Fuori, come gli altri": an ARTIFACT of yours entering
+(Lumengrid Sentinel, unreviewed), beside the land (Makindi Ox) and the enchantment (Rimefur
+Reindeer) already out. A lock on the line still keeps the tag at any speed (Guardian of Tazeem's
+Island, Junk Winder). "Activate only as a sorcery" has no bare tap in the store: Zygon Infiltrator,
+Constrictor Sage and Cryotheory Adept each stun, and keep the tag. A condition that does not tie
+the tap to your turn stays in (Celestial Enforcer's flier, Kelpie Guide's eight lands, Sinew
+Dancer's poison).
+
+Read the same day: "can't become untapped" is "doesn't untap" (Frozen in Ice, Pacify by hand and
+never proposed; the Auras that keep their creature tapped are 26 of 28 tagged). Blossombind,
+unreviewed, gains the proposal.

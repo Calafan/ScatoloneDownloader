@@ -1011,6 +1011,45 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // Ruled 2026-11-28 on Zhalfirin Decoy ("Le creature entrano per la maggior
+    // parte dei casi a velocità sorcery quindi non funzionano come Pacify"): a
+    // bare tap that in practice comes only on your turn clears a blocker, like
+    // the attack trigger. Its activation condition (a creature of yours entered
+    // this turn), a creature of yours entering as the trigger (Court Street
+    // Denizen, Binding Mummy's Zombie), your own upkeep (Harrier Griffin), and an
+    // artifact of yours entering ("Fuori, come gli altri": Lumengrid Sentinel).
+    [InlineData("Zhalfirin Decoy", "Creature — Human Soldier",
+        "{T}: Tap target creature. Activate only if you had a creature enter the battlefield under your "
+        + "control this turn.")]
+    [InlineData("Court Street Denizen", "Creature — Human Soldier",
+        "Whenever another white creature you control enters, tap target creature an opponent controls.")]
+    [InlineData("Binding Mummy", "Creature — Zombie",
+        "Whenever another Zombie you control enters, you may tap target artifact or creature.")]
+    [InlineData("Harrier Griffin", "Creature — Griffin",
+        "Flying\nAt the beginning of your upkeep, tap target creature.")]
+    [InlineData("Lumengrid Sentinel", "Creature — Human Wizard",
+        "Flying\nWhenever an artifact you control enters, you may tap target permanent.")]
+    public void Classify_TheNovember28Ruling_ATapOnlyOnYourTurn_IsNotPacify(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
+    }
+
+    [Theory]
+    // Read 2026-11-28: "can't become untapped" is the "doesn't untap" lock
+    // (Frozen in Ice, Pacify by hand; the Auras that keep a creature tapped are
+    // 26 of 28 tagged). Blossombind, unreviewed, is the one card it adds.
+    [InlineData("Frozen in Ice", "Enchantment — Aura",
+        "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature loses all "
+        + "abilities and can't become untapped.")]
+    [InlineData("Blossombind", "Enchantment — Aura",
+        "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature can't become "
+        + "untapped and can't have counters put on it.")]
+    public void Classify_TheNovember28Reading_CantBecomeUntapped_IsPacify(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
+    }
+
+    [Theory]
     // Read 2026-11-12: a creature only an opponent controls phased out saves
     // nothing of yours (Divine Smite; Sapphire Charm handed back).
     [InlineData("Divine Smite", "Instant",

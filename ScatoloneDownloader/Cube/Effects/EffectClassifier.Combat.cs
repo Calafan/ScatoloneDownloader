@@ -1767,7 +1767,11 @@ namespace ScatoloneDownloader.Cube
         // Marble Titan, Mudslide, Dream Tides, Magnetic Mountain, Thelon's
         // Curse, An-Zerrin Ruins and Wrath of Marit Lage all write it, and the
         // rule only knew the singular "doesn't". Found 2026-09-22.
-        private static readonly Regex AnyUntapLock = Rx(@"do(?:es)?(n'?t| not) untap");
+        // "Can't become untapped" is the same lock, read 2026-11-28 on Frozen
+        // in Ice ("Enchanted creature loses all abilities and can't become
+        // untapped", Pacify by hand; the Auras that keep a creature tapped are
+        // 26 of 28 tagged).
+        private static readonly Regex AnyUntapLock = Rx(@"do(?:es)?(n'?t| not) untap|can'?t become untapped");
 
         // …and the lock must not be on LANDS ALONE. Ruled 2026-09-22, "per le
         // terre niente Pacify": Choke and Curse of Marit Lage stop Islands
@@ -2219,6 +2223,26 @@ namespace ScatoloneDownloader.Cube
         // unreviewed, so its stored Pacify is an old proposal and not a hand tag).
         private static readonly Regex ActivatedOnlyOnItsOwnAttack = Rx(
             @"^boast — |\bactivate (?:this ability )?only if [^.\n]{0,40}\bis attacking\b");
+
+        // A tap that in practice comes only on YOUR turn is the same trick,
+        // ruled 2026-11-28 on Zhalfirin Decoy ("Le creature entrano per la
+        // maggior parte dei casi a velocità sorcery quindi non funzionano come
+        // Pacify"): "{T}: Tap target creature. Activate only if you had a
+        // creature enter the battlefield under your control this turn",
+        // untagged by hand, the one reviewed card written so. Read the same
+        // day, unreviewed: a creature of yours entering as the trigger (Court
+        // Street Denizen's white creature, Binding Mummy's Zombie), and your
+        // own upkeep (Harrier Griffin), which is Piercing Rays' forecast of
+        // 2026-10-27. An ARTIFACT of yours entering was ruled the same day
+        // ("Fuori, come gli altri": Lumengrid Sentinel, unreviewed). A land or
+        // an enchantment of yours entering was already out (Makindi Ox,
+        // Rimefur Reindeer); "activate only as a sorcery" has no bare tap in
+        // the store, each of the three stuns.
+        private static readonly Regex OnlyOnYourTurn = Rx(
+            @"\bactivate (?:this ability )?only if [^.\n]{0,40}\bcreatures? enter(?:ed)?\b[^.\n]{0,40}\bthis turn\b"
+            + @"|^(?:[\w' ]+ — )?at the beginning of your upkeep\b"
+            + @"|^(?:[\w' ]+ — )?whenever (?:an?|another|one or more) (?:[\w-]+ ){0,2}"
+            + @"(?:creatures?|artifacts?|(?-i:[A-Z][a-z]+)) you control enters?\b");
 
         private static readonly Regex OwnEntering = Rx(@"^(?:[\w' ]+ — )?when(?:ever)? (?<subject>[^,\n]{1,40}?) enters\b");
 

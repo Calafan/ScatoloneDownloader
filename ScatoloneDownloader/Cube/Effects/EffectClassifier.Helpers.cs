@@ -385,12 +385,14 @@ namespace ScatoloneDownloader.Cube
         /// <summary>Whether the ability a line opens happens only on your own
         /// turn: the card's own ETB without flash, a land of yours entering, a
         /// Saga chapter, an ability limited to the card's own attack (a boast,
-        /// ActivatedOnlyOnItsOwnAttack), or any line of a sorcery (Piercing Rays' forecast is
-        /// activated in your upkeep alone, and it is the one sorcery whose tap
-        /// is not the spell's own text).</summary>
+        /// ActivatedOnlyOnItsOwnAttack), an ability that in practice comes only
+        /// on your turn (OnlyOnYourTurn), or any line of a sorcery (Piercing
+        /// Rays' forecast is activated in your upkeep alone, and it is the one
+        /// sorcery whose tap is not the spell's own text).</summary>
         private static bool AtSorcerySpeed(string opener, bool sorcery, bool flash, string name)
         {
-            if (sorcery || LandOrChapterTrigger.IsMatch(opener) || ActivatedOnlyOnItsOwnAttack.IsMatch(opener))
+            if (sorcery || LandOrChapterTrigger.IsMatch(opener) || ActivatedOnlyOnItsOwnAttack.IsMatch(opener)
+                || OnlyOnYourTurn.IsMatch(opener))
             {
                 return true;
             }
