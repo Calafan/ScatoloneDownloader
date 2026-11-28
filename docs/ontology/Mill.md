@@ -5,7 +5,8 @@ in [`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg/EffectGlossary.cs).
 
 **Definition, 2026-11-10** ("Sì, così"; Glimpse the Unthinkable is the card): ANOTHER player loses
 cards off the TOP of their library — or the BOTTOM, see the end — to your card, put into their
-graveyard, or exiled when the card plays none of them. "Target player" counts, and so does "each player" (13 of 13 reviewed for
+graveyard, or exiled when the card plays none of them (three or more that you may play are Mill again
+since 2026-11-28, see the end). "Target player" counts, and so does "each player" (13 of 13 reviewed for
 "mills"), and so do rad counters handed to a player (16 of 16). Out: your own library, which is
 fuel (0 of 7 reviewed "you mill"), and the top exiled for cards you then play, which is
 CardAdvantage at most (0 of 25 reviewed, 21 of them in the sitting of 2026-11-10). Every ruling
@@ -83,3 +84,25 @@ Erasure, Watcher of the Wayside), and 14 take three once and keep it (Drownyard 
 Bad). Of the cards the 11-10 look-at reading reached, Wu Spy and Dimir Charm put two cards into the
 graveyard once and lose it, unreviewed, with Thought Scour, Pilfered Plans, Psychic Strike and 11
 more.
+
+RULED 2026-11-28, Q11 of the 11-27/28 sitting, "Mill quando sono più carte" (Dragon's Smile, Mill
+added by hand beside CardAdvantage), and "Da 3" when asked where it starts: another player's top
+EXILED for THREE cards or more that YOU may play is Mill beside CardAdvantage, in part overturning
+the reading of 2026-10-15 — the cards you do not play stay exiled and are lost, as the rest of Thief
+of Sanity's top is. A count, not a card found: the top three or more, X, "that many", "a number of".
+One card stays CardAdvantage alone (The Madcap Jester, the same sitting), and so do two (Fallen
+Shinobi, confirmed CardAdvantage alone that day; Sifa Grent and Maralen, unreviewed), and so does a
+reveal until a nonland card, which plays the one card it finds (The Caretaker, CardAdvantage alone
+the same day). Read with it: lands only (Cosima, Oblivion Sower) and one chosen out of several (Ensign
+Pavel Chekov, You Find Some Prisoners, Lord of the Void), the rest lost all the same, and the verb in
+front, "exile the top X cards of target opponent's library" (Gix, Kotis, Korvold and the Noble
+Thief), which no Mill rule had read. Out: the rest put back into their library (Lieutenant Nyota
+Uhura), the players who play their own cards (Memory Vessel, Expedited Inheritance, Knowledge Pool),
+and Ensnared by the Mara, whose branch of four exiled cards plays none of them and stays as reviewed.
+Eight reviewed cards reached, CardAdvantage alone by hand, and handed back with +Mill (Outrageous
+Robbery, Bloodsoaked Insight, Cosima, Gix, Kotis, Korvold and the Noble Thief, Laughing Jasper Flint,
+You Find Some Prisoners); eight unreviewed follow (Villainous Wealth, Inside Information, Doom Reigns
+Supreme, Jeleva, Ensign Pavel Chekov, Lord of the Void, Oblivion Sower, Ashiok, Nightmare Weaver). Not
+read: the verb in front with no play (Grimoire Thief, Mindreaver, Jester's Scepter, unreviewed; 0
+reviewed say it), and Dream Harvest's "until they have exiled cards with total mana value 5 or
+greater", which plays several but finds them by a sum.

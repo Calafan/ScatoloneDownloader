@@ -150,7 +150,7 @@
 
             [CardEffect.Mill] =
                 "ANOTHER player loses cards off the top or bottom of their library to your card (Glimpse the Unthinkable): into "
-                + "their graveyard, blind or chosen by you, or exiled when nobody plays them; three cards or more "
+                + "their graveyard, blind or chosen by you, or exiled, for you to play only when three or more; three cards or more "
                 + "once, any number again and again. Not your own library (fuel), not a reveal they keep part of.",
 
             [CardEffect.Regrowth] =

@@ -262,4 +262,105 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
+
+    [Theory]
+    // RULED 2026-11-28, Q11 'Mill quando sono più carte' and 'Da 3': another
+    // player's top exiled for three cards or more (X, that many) that YOU may play
+    // is Mill, the cards you do not play lost (Dragon's Smile named; Outrageous
+    // Robbery, Bloodsoaked Insight). Read with it: lands only (Cosima), one chosen
+    // out of several (You Find Some Prisoners), put under your control (Oblivion
+    // Sower), the play on the next line (Jeleva), and the verb in front (Kotis,
+    // Gix).
+    [InlineData("Dragon's Smile", "Legendary Artifact — Vehicle",
+        "Flying\nOnce during each of your turns, you may pay {0} rather than pay the mana cost for a spell you "
+        + "cast from exile.\nWhenever Dragon's Smile deals combat damage to a player, that player exiles that "
+        + "many cards from the top of their library. You may play those cards this turn.\nCrew 3")]
+    [InlineData("Outrageous Robbery", "Instant",
+        "Target opponent exiles the top X cards of their library face down. You may look at and play those "
+        + "cards for as long as they remain exiled. If you cast a spell this way, you may spend mana as though "
+        + "it were mana of any type to cast it.")]
+    [InlineData("Bloodsoaked Insight // Sanguine Morass", "Sorcery // Land",
+        "This spell costs {1} less to cast for each 1 life your opponents have lost this turn.\nTarget "
+        + "opponent exiles the top three cards of their library. Until the end of your next turn, you may play "
+        + "those cards. If you cast a spell this way, mana of any type can be spent to cast it.\nThis land "
+        + "enters tapped.\n{T}: Add {B} or {R}.")]
+    [InlineData("Cosima, God of the Voyage // The Omenkeel", "Legendary Creature — God // Legendary Artifact — Vehicle",
+        "At the beginning of your upkeep, you may exile Cosima. If you do, it gains \"Whenever a land you "
+        + "control enters, if Cosima is exiled, you may put a voyage counter on it. If you don't, return Cosima "
+        + "to the battlefield with X +1/+1 counters on it and draw X cards, where X is the number of voyage "
+        + "counters on it.\"\nWhenever a Vehicle you control deals combat damage to a player, that player exiles "
+        + "that many cards from the top of their library. You may play lands from among those cards for as long "
+        + "as they remain exiled.\nCrew 1")]
+    [InlineData("You Find Some Prisoners", "Instant",
+        "Choose one —\n• Break Their Chains — Destroy target artifact.\n• Interrogate Them — Exile the top "
+        + "three cards of target opponent's library. Choose one of them. Until the end of your next turn, you "
+        + "may play that card, and you may spend mana as though it were mana of any color to cast it.")]
+    [InlineData("Oblivion Sower", "Creature — Eldrazi",
+        "When you cast this spell, target opponent exiles the top four cards of their library, then you may "
+        + "put any number of land cards that player owns from exile onto the battlefield under your control.")]
+    [InlineData("Jeleva, Nephalia's Scourge", "Legendary Creature — Vampire Wizard",
+        "Flying\nWhen Jeleva enters, each player exiles the top X cards of their library, where X is the "
+        + "amount of mana spent to cast Jeleva.\nWhenever Jeleva attacks, you may cast an instant or sorcery "
+        + "spell from among cards exiled with Jeleva without paying its mana cost.")]
+    [InlineData("Kotis, the Fangkeeper", "Legendary Creature — Zombie Warrior",
+        "Indestructible\nWhenever Kotis deals combat damage to a player, exile the top X cards of their "
+        + "library, where X is the amount of damage dealt. You may cast any number of spells with mana value X "
+        + "or less from among them without paying their mana costs.")]
+    [InlineData("Gix, Yawgmoth Praetor", "Legendary Creature — Phyrexian Praetor",
+        "Whenever a creature deals combat damage to one of your opponents, its controller may pay 1 life. If "
+        + "they do, they draw a card.\n{4}{B}{B}{B}, Discard X cards: Exile the top X cards of target opponent's "
+        + "library. You may play lands and cast spells from among cards exiled this way without paying their "
+        + "mana costs.")]
+    // One chosen out of seven, put under your control, the rest lost (Lord of the
+    // Void, unreviewed): 'that player's library' after the verb in front.
+    [InlineData("Lord of the Void", "Creature — Demon",
+        "Flying\nWhenever this creature deals combat damage to a player, exile the top seven cards of that "
+        + "player's library, then put a creature card from among them onto the battlefield under your control.")]
+    public void Classify_TheNovember28Ruling_ThreeOrMoreOfTheirTopExiledForYouToPlay_IsMill(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
+    }
+
+    [Theory]
+    // The same ruling's other side: one card exiled for you to play stays
+    // CardAdvantage alone (The Madcap Jester), and so do two (Fallen Shinobi, 'Da
+    // 3'), and a reveal until a nonland card that plays the one card it finds (The
+    // Caretaker). Not when the rest go back to their library (Lieutenant Nyota
+    // Uhura), nor when the players play their own cards (Memory Vessel, Expedited
+    // Inheritance, Knowledge Pool).
+    [InlineData("The Madcap Jester", "Legendary Creature — Clown Wizard",
+        "Whenever The Madcap Jester attacks, each opponent exiles the top card of their library.\nWhenever a "
+        + "spell or ability you control causes one or more cards to be exiled from an opponent's library, you "
+        + "may play those cards until the end of your next turn. Mana of any type can be spent to cast spells "
+        + "this way.")]
+    [InlineData("Fallen Shinobi", "Creature — Zombie Ninja",
+        "Ninjutsu {2}{U}{B} ({2}{U}{B}, Return an unblocked attacker you control to hand: Put this card onto "
+        + "the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to "
+        + "a player, that player exiles the top two cards of their library. Until end of turn, you may play "
+        + "those cards without paying their mana costs.")]
+    [InlineData("The Caretaker", "Legendary Creature — Elemental",
+        "Vigilance, ward {2}\nAt the beginning of each end step, if you faced a dilemma this turn, target "
+        + "opponent exiles cards from the top of their library until they exile a nonland card. You may cast "
+        + "that card without paying its mana cost. (You face a dilemma as you choose one or more modes for a "
+        + "spell or ability.)")]
+    [InlineData("Lieutenant Nyota Uhura", "Legendary Creature — Human Officer",
+        "Strange new worlds — {4}, {T}: Target opponent exiles the top X cards of their library, where X is "
+        + "the number of differently named lands you control. You may cast an instant or sorcery spell from "
+        + "among them without paying its mana cost. Then that player puts the rest on the bottom of their "
+        + "library in a random order.")]
+    [InlineData("Memory Vessel", "Artifact",
+        "{T}, Exile this artifact: Each player exiles the top seven cards of their library. Until your next "
+        + "turn, players may play cards they exiled this way, and they can't play cards from their hand. "
+        + "Activate only as a sorcery.")]
+    [InlineData("Expedited Inheritance", "Enchantment",
+        "Whenever a creature is dealt damage, its controller may exile that many cards from the top of their "
+        + "library. They may play those cards until the end of their next turn.")]
+    [InlineData("Knowledge Pool", "Artifact",
+        "Imprint — When this artifact enters, each player exiles the top three cards of their "
+        + "library.\nWhenever a player casts a spell from their hand, that player exiles it. If the player does, "
+        + "they may cast a spell from among other cards exiled with this artifact without paying its mana cost.")]
+    public void Classify_TheNovember28Ruling_FewerThanThreeOrNotLostOrTheirOwn_IsNotMill(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
+    }
 }

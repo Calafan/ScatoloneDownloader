@@ -280,13 +280,10 @@ public sealed partial class EffectClassifierTests
         + "exile a nonland card, then you may cast that card without paying its mana cost, or that player exiles "
         + "the top four cards of their library and Ensnared by the Mara deals damage equal to the total mana "
         + "value of those exiled cards to that player.")]
-    [InlineData("Outrageous Robbery", "Instant", CardEffect.Mill,
-        "Target opponent exiles the top X cards of their library face down. You may look at and play those "
-        + "cards for as long as they remain exiled. If you cast a spell this way, you may spend mana as though "
-        + "it were mana of any type to cast it.")]
-    [InlineData("Oblivion Sower", "Creature — Eldrazi", CardEffect.Mill,
-        "When you cast this spell, target opponent exiles the top four cards of their library, then you may put "
-        + "any number of land cards that player owns from exile onto the battlefield under your control.")]
+    // Outrageous Robbery and Oblivion Sower were here until 2026-11-28, when
+    // Mill's Q11 "Mill quando sono più carte" ("Da 3") made three cards or more
+    // that you may play Mill; they are in EffectClassifierTests.Mill.cs now,
+    // expected Mill.
     [InlineData("Nightveil Specter", "Creature — Specter", CardEffect.Mill,
         "Flying\nWhenever this creature deals combat damage to a player, that player exiles the top card of "
         + "their library.\nYou may play lands and cast spells from among cards exiled with this creature.")]

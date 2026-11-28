@@ -496,6 +496,16 @@ namespace ScatoloneDownloader.Cube
         private const string KeepsPartOfTheReveal =
             @"\b(?:may )?puts? (?:a|an|all|any number of) [\w ]{0,40}?(?:(?:from )?among them|revealed this way) onto the battlefield(?! under your control)";
 
+        /// <summary>The exiled cards nobody played go back to their library
+        /// (Lieutenant Nyota Uhura: "Then that player puts the rest on the bottom
+        /// of their library"), so they are not lost. Read 2026-11-28 with Mill's
+        /// Q11; the one card the rule after it reaches that says so. The other
+        /// wordings (Gríma's "the exiled cards that weren't cast", Wand of
+        /// Wonder's "shuffles the rest into") are on reveals until a card, which
+        /// that rule does not read.</summary>
+        private const string TheRestBackInTheirLibrary =
+            @"\bputs? the rest on the bottom of their library";
+
         private static readonly Regex[] MillPatterns =
         [
             // The run in between may not say "YOU": Sivriss, Nightmare Speaker's
@@ -527,7 +537,8 @@ namespace ScatoloneDownloader.Cube
             // Crabomination, Gríma, Ian Malcolm; Ensnared by the Mara, whose
             // OTHER villainous branch casts; measured 2026-11-10) — unless it is
             // the card itself cast face down (Raven Guild Master's megamorph
-            // reminder).
+            // reminder). Three cards or more that YOU may play are Mill again
+            // since 2026-11-28, the rule after this one.
             // EACH PLAYER exiling counts as each player milling does, by the
             // definition of 2026-11-10 ("each player" 13 of 13 for "mills"): the
             // five reviewed cards that say it (Memory Vessel, Triple Triad,
@@ -551,6 +562,31 @@ namespace ScatoloneDownloader.Cube
                 // Flourish: "they may cast"), so the
                 // veto already keeps them out; 11 unreviewed, 1 of them proposed.
                 + @"[\w ,]{0,40}exiles? (?:the top [\w ]{0,30}|cards from the top )of their library",
+                RegexOptions.Multiline),
+            // …unless THREE cards or more are exiled and YOU may play them, ruled
+            // 2026-11-28 Q11 "Mill quando sono più carte" (Dragon's Smile, Mill by
+            // hand) and "Da 3": the cards you do not play stay exiled, lost as the
+            // rest of Thief of Sanity's top is. A count, not a card found: the top
+            // three or more, X, "that many", "a number of". One card stays
+            // CardAdvantage alone (The Madcap Jester), and so do two (Fallen
+            // Shinobi; Sifa Grent and Maralen, unreviewed), and a reveal until a
+            // nonland card, which plays the one card it finds (The Caretaker,
+            // CardAdvantage alone in the same sitting). Read with it: lands only
+            // (Cosima, Oblivion Sower) and one chosen out of several (Ensign Pavel
+            // Chekov, You Find Some Prisoners, Lord of the Void), the rest lost all
+            // the same; and the verb in front, "exile the top X cards of target
+            // opponent's library" (Gix, Kotis, Korvold and the Noble Thief), which
+            // the rule above has never read. "You" after the exile keeps out the
+            // players who play their own (Memory Vessel's "players may play",
+            // Expedited Inheritance, Knowledge Pool) and a villainous branch that
+            // exiles four and plays none (Ensnared by the Mara, whose cast comes
+            // first). Not when the rest go back to their library (Lieutenant Nyota
+            // Uhura). Not read: the verb in front with no play (Grimoire Thief,
+            // Mindreaver, Jester's Scepter, three, unreviewed, 0 reviewed say it).
+            Rx(@"^(?![^\n]*(?:\n[^\n]*)?" + TheRestBackInTheirLibrary + @")"
+                + @"[^\n]*?\bexiles? (?:the top (?:three|four|five|six|seven|eight|nine|ten|x) cards|that many cards from the top)"
+                + @" of (?:their|that player's|target opponent's) library"
+                + @"[^\n]*?(?:\n[^\n]*?)?\b(?:you may (?:look at and )?(?:play|cast)|under your control)\b",
                 RegexOptions.Multiline),
             // ANOTHER player's top REVEALED or LOOKED AT, and cards from it put
             // into THEIR graveyard: the definition of 2026-11-10 read on the
