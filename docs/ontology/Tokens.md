@@ -244,3 +244,18 @@ become an X/X Elemental creature" after its counters. A copy of a creature spell
 a creature type" is not tribal: Volo, Guide to Monsters (Archmage of Echoes, Tawnos and Thurid, the
 tribal ones, stay out). And a copy of a PLANESWALKER is not a creature body: Jace, Mirror Mage's
 "token that's a copy of Jace" is not this tag.
+
+RULED 2026-11-28 ("Tokens: è di massa", Rampage of the Clans): a MASS destroy or exile that hands
+every controller a body is "each player creates" again, and makes one for you too: "Destroy all
+artifacts and enchantments. For each permanent destroyed this way, its controller creates a 3/3",
+Tokens and Disenchant by name. The Phasing of Zhalfir's chapter III, reviewed untagged, is reached
+and handed back; March of Souls follows unreviewed. A TARGETED destroy stays the victim's, as on
+2026-10-15 (0 of 14), and so it does with several targets: Rowan, Scholar of Sparks's −7, Soul of
+Emancipation and The Curse of Fenric are reviewed untagged (0 of 3), and Terastodon, Hour of Need,
+Descent of the Dragons and Curse of the Swine stay out unreviewed. So does the board of ONE target
+player, whose bodies all go to "that player" (Mogg Infestation, unreviewed).
+
+Left as a disagreement on purpose, 2026-11-28 ("Disaccordo noto"): Captive Audience enters under an
+opponent's control and makes its five Zombies for "each opponent" of that player, which is you and
+your partner; it is Tokens, Discard and Burn by hand, read from the side that receives it, and no
+rule reads it, being one card.

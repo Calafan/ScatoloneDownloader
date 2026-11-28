@@ -713,8 +713,19 @@ namespace ScatoloneDownloader.Cube
         // Master of Ceremonies' Citizens, tagged by hand; the Food, Treasures
         // and Powerstones handed over the same way (Oath of the Grey Host,
         // Bloodroot Apothecary, Thran Spider) are still no body.
+        //
+        // A MASS destroy or exile that hands every controller a body is "each
+        // player creates" again, ruled 2026-11-28 on Rampage of the Clans ("è di
+        // massa"): "destroy all artifacts and enchantments. For each permanent
+        // destroyed this way, its controller creates a 3/3". It reaches The
+        // Phasing of Zhalfir's chapter III and March of Souls. A TARGETED one
+        // stays the victim's even with several targets (Rowan's −7, Soul of
+        // Emancipation, The Curse of Fenric: 0 of 3 reviewed tagged), and so
+        // does a board of ONE target player, whose bodies all go to "that
+        // player" (Mogg Infestation, unreviewed).
         private const string SomebodyElseCreatesWording =
-            @"(?<!\byou and )(?:its controller|that player|each opponent|target opponent|an opponent"
+            @"(?<!\byou and )(?:(?<!\b(?:destroy|exile) (?:all|each)\b[^\n]{0,80}\.\s+for each [\w ]{1,30} this way,\s)"
+            + @"its controller|that player|each opponent|target opponent|an opponent"
             + @"|the exiled card's owner|they|opponents?)\s+(?:may have you |each )?creates?\b"
             + @"|(?<=(?:destroy|exile)[^\n]{0,120}\.\s)that (?:creature|permanent)'s controller creates\b"
             + @"|have an opponent create";

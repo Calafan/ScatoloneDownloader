@@ -744,6 +744,15 @@ public sealed partial class EffectClassifierTests
         + "player, create a Treasure token.\" (It can't be blocked except by two or more creatures. The token is "
         + "an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nWhen enchanted creature "
         + "dies, draw a card.")]
+    // A TARGETED destroy stays the victim's with several targets too (Soul of
+    // Emancipation, 0 of 3 reviewed tagged), and so does the board of ONE target
+    // player (Mogg Infestation), 2026-11-28.
+    [InlineData("Soul of Emancipation", "Creature — Avatar",
+        "When this creature enters, destroy up to three other target nonland permanents. For each of those "
+        + "permanents, its controller creates a 3/3 white Angel creature token with flying.")]
+    [InlineData("Mogg Infestation", "Sorcery",
+        "Destroy all creatures target player controls. For each creature that died this way, that player "
+        + "creates two 1/1 red Goblin creature tokens.")]
     public void Classify_TokensThatAreNotYourCreatures_IsNotTokens(string name, string typeLine, string oracle)
     {
         Card card = MakeCard(name, typeLine, oracle);
@@ -775,6 +784,17 @@ public sealed partial class EffectClassifierTests
     [InlineData("Liege of the Hollows", "Creature — Spirit",
         "When this creature dies, each player may pay any amount of mana. Then each player creates a number "
         + "of 1/1 green Squirrel creature tokens equal to the amount of mana they paid this way.")]
+    // A MASS destroy that hands every controller a body is each player again,
+    // ruled 2026-11-28 ("è di massa"): Rampage of the Clans by name, The Phasing
+    // of Zhalfir reached.
+    [InlineData("Rampage of the Clans", "Instant",
+        "Destroy all artifacts and enchantments. For each permanent destroyed this way, its controller "
+        + "creates a 3/3 green Centaur creature token.")]
+    [InlineData("The Phasing of Zhalfir", "Enchantment — Saga",
+        "Read ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. "
+        + "Skipped chapters don't trigger. Sacrifice after III.)\nI, II — Another target nonland permanent "
+        + "phases out. It can't phase in for as long as you control this Saga.\nIII — Destroy all creatures. For "
+        + "each creature destroyed this way, its controller creates a 2/2 black Phyrexian creature token.")]
     public void Classify_CreatureTokensForYou_IsTokens(string name, string typeLine, string oracle)
     {
         Card card = MakeCard(name, typeLine, oracle);
