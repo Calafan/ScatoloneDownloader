@@ -676,7 +676,16 @@ namespace ScatoloneDownloader.Cube
             // "artifact or creature card in an opponent's graveyard THAT WAS PUT
             // THERE from their library this turn", both named. Counted broad: 3
             // reviewed, Afterlife from the Loam already tagged; 4 unreviewed.
-            Rx(@"\b" + APermanentCardType + @"\b[\w ,']{0,30}?cards? in [\w ']{0,30}graveyard(?: that [\w ']{0,60})?\. put (?:those cards|that card|them|it) onto the battlefield"
+            // RETURNED instead of put, read 2026-11-29 on Drana, the Last
+            // Bloodchief ("defending player chooses a nonlegendary creature card
+            // in your graveyard. You return that card to the battlefield",
+            // Reanimate by hand, 11-27). Counted broad, 1 reviewed tagged and 3
+            // untagged: Bortuk Bonerattle's return "if its mana value is …
+            // Otherwise, put it into your hand" is Regrowth (the "if" stops it),
+            // and Brought Back and Othelm, Sigardian Outcast bring back what died
+            // this turn, Protection alone (11-12, WithoutHeldUpUndo).
+            Rx(@"\b" + APermanentCardType + @"\b[\w ,']{0,30}?cards? in [\w ']{0,30}graveyard(?: that [\w ']{0,60})?\. "
+                + @"(?:put (?:those cards|that card|them|it) onto the battlefield|(?:you )?return (?:those cards|that card|them|it) to the battlefield(?! if\b))"
                 + @"|creature cards? (?:in|from) your graveyard[^\n]{0,160}\breturn (?:each card chosen this way|the other) to the battlefield"),
             // A creature card PUT INTO a graveyard and then put onto the
             // battlefield, the same ruling: Helm of Obedience mills until one

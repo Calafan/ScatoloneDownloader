@@ -668,4 +668,59 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
     }
+
+    [Theory]
+    // Read 2026-11-29: a creature card CHOSEN in your graveyard, by anyone, and
+    // then RETURNED to the battlefield, the return wording of the 11-08 'put it'
+    // (Drana, the Last Bloodchief, Reanimate by hand on 11-27).
+    [InlineData("Drana, the Last Bloodchief", "Legendary Creature — Vampire Cleric",
+        "Flying\nWhenever Drana attacks, defending player chooses a nonlegendary creature card in your "
+        + "graveyard. You return that card to the battlefield with an additional +1/+1 counter on it. The "
+        + "creature is a Vampire in addition to its other types.")]
+    public void Classify_TheNovember29Reading_ChosenInYourGraveyardThenReturned_IsReanimate(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
+    }
+
+    [Theory]
+    // The same return under an IF, the hand otherwise: Bortuk Bonerattle is
+    // Regrowth alone by hand (10-16), so the 11-29 return stops at 'to the
+    // battlefield if'.
+    [InlineData("Bortuk Bonerattle", "Legendary Creature — Troll Shaman",
+        "Domain — When Bortuk Bonerattle enters, if you cast it, choose target creature card in your "
+        + "graveyard. Return that card to the battlefield if its mana value is less than or equal to the number "
+        + "of basic land types among lands you control. Otherwise, put it into your hand.")]
+    public void Classify_TheNovember29Reading_ReturnedOnlyIfItsManaValueAllows_IsNotReanimate(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
+    }
+
+    [Theory]
+    // RULED 2026-11-29 ('Mai: Gyruda è un errore'): a creature card put onto the
+    // battlefield from among the milled cards is a dig off the library, not
+    // Reanimate, whoever was milled. The 10-13 'Cheat, not Reanimate' on Vorinclex
+    // and Bramble Familiar stands (its Cheat overturned 11-03); Gyruda, Doom of
+    // Depths, Reanimate by hand on 11-28, was the error and keeps Mill alone.
+    [InlineData("Gyruda, Doom of Depths", "Legendary Creature — Demon Kraken",
+        "Companion — Your starting deck contains only cards with even mana values. (If this card is your "
+        + "chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)\nWhen "
+        + "Gyruda enters, each player mills four cards. Put a creature card with an even mana value from among "
+        + "the milled cards onto the battlefield under your control.")]
+    [InlineData("Vorinclex // The Grand Evolution", "Legendary Creature — Phyrexian Praetor // Enchantment — Saga",
+        "Reach, trample\nWhen Vorinclex enters, search your library for up to two Forest cards, reveal them, "
+        + "put them into your hand, then shuffle.\n{6}{G}{G}: Exile Vorinclex, then return it to the battlefield "
+        + "transformed under its owner's control. Activate only as a sorcery.\n(As this Saga enters and after "
+        + "your draw step, add a lore counter.)\nI — Mill ten cards. Put up to two creature cards from among the "
+        + "milled cards onto the battlefield.\nII — Distribute seven +1/+1 counters among any number of target "
+        + "creatures you control.\nIII — Until end of turn, creatures you control gain \"{1}: This creature "
+        + "fights target creature you don't control.\" Exile this Saga, then return it to the battlefield (front "
+        + "face up).")]
+    [InlineData("Bramble Familiar // Fetch Quest", "Creature — Elemental Raccoon // Sorcery — Adventure",
+        "{T}: Add {G}.\n{1}{G}, {T}, Discard a card: Return this creature to its owner's hand.\nMill seven "
+        + "cards. Then put a creature, enchantment, or land card from among the milled cards onto the "
+        + "battlefield.")]
+    public void Classify_TheNovember29Ruling_PutFromAmongTheMilledCards_IsNotReanimate(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
+    }
 }

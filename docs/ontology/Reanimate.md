@@ -174,3 +174,18 @@ mana value cap, and the hand beside it takes nothing away. Nissa of Shadowed Bou
 creature card with mana value less than or equal to the number of lands you control onto the
 battlefield from your hand or graveyard" (Reanimate by hand; the zone comes after "onto the
 battlefield", 1 of 1).
+
+Read 2026-11-29: a card CHOSEN in a graveyard and then RETURNED to the battlefield, the return
+wording of the 11-08 "put it" (Drana, the Last Bloodchief, "defending player chooses a nonlegendary
+creature card in your graveyard. You return that card to the battlefield", Reanimate by hand on
+11-27). Not when the return depends on an IF with the hand otherwise: Bortuk Bonerattle is Regrowth
+alone (10-16). Brought Back and Othelm, Sigardian Outcast say the same words and stay Protection
+alone under the 11-12 ruling.
+
+RULED 2026-11-29, "Mai: Gyruda è un errore": a creature card put onto the battlefield FROM AMONG THE
+MILLED CARDS is a dig off the library and not this tag, whoever was milled. The 10-13 "Cheat, not
+Reanimate" on Vorinclex // The Grand Evolution and Bramble Familiar // Fetch Quest stands (its Cheat
+overturned on 11-03, Cheat.md); Gyruda, Doom of Depths, tagged Reanimate and Mill by hand on 11-28,
+was the error and keeps Mill alone. No unreviewed card says it. The 11-08 readings keep their tag
+(Helm of Obedience, Colossal Grave-Reaver: a creature card PUT INTO a graveyard and then put onto
+the battlefield), the wording being a different one.
