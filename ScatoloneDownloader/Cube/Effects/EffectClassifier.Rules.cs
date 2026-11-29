@@ -152,8 +152,10 @@ namespace ScatoloneDownloader.Cube
                     Rx(@"\beach(?: [\w-]{1,15}){0,3} creature\b(?:(?! you control\b)[^.\n]){0,60}? gets (?:twice )?-[\dX]+/-[1-9X]"),
                     Rx(@"-1/-1 counters? on each(?: [\w-]{1,15}){0,3} creature\b(?! you control)"),
                     // "X PLUS 2 damage" is an amount too (Let the Galaxy Burn, Wipe
-                    // by hand, read 2026-11-03).
-                    Rx(@"deals? (?:[\dX]+(?: plus [\dX]+)? |that much )?damage (?:equal to [^.\n]{1,60}? )?to each(?: [\w/-]{1,20}){0,4} creature\b(?!s? you control)"),
+                    // by hand, read 2026-11-03), and so is "TWICE X damage"
+                    // (Nylea's Intervention's mode, Wipe by hand, read 2026-11-29;
+                    // 15 of 15 reviewed "damage to each creature with" are Wipe).
+                    Rx(@"deals? (?:(?:twice )?[\dX]+(?: plus [\dX]+)? |that much )?damage (?:equal to [^.\n]{1,60}? )?to each(?: [\w/-]{1,20}){0,4} creature\b(?!s? you control)"),
                     Rx(@"damage to [^.\n]{1,60}\band each creature (?:that player|they)\b[^.\n]{0,40}controls?"
                         + @"|damage divided [^.\n]{0,30}among all creatures"
                         // …and the same side swept after a kill with a count of

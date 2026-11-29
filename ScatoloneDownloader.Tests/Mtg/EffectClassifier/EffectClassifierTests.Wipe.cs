@@ -591,4 +591,37 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
     }
+
+    [Theory]
+    // RULED 2026-11-29 ('Sì, Wipe'): an overload spell cast for its overload cost
+    // reads 'each' for 'target', so a creature kill overloaded is a sweeper. Damn
+    // was Removal and Wipe by hand, Winds of Abandon Removal alone, the same day
+    // (handed back with Wipe); Removal stays from the printed text.
+    [InlineData("Damn", "Sorcery",
+        "Destroy target creature. A creature destroyed this way can't be regenerated.\nOverload {2}{W}{W} (You "
+        + "may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")")]
+    [InlineData("Winds of Abandon", "Sorcery",
+        "Exile target creature you don't control. For each creature exiled this way, its controller searches "
+        + "their library for a basic land card. Those players put those cards onto the battlefield tapped, then "
+        + "shuffle.\nOverload {4}{W}{W} (You may cast this spell for its overload cost. If you do, change "
+        + "\"target\" in its text to \"each.\")")]
+    public void Classify_TheNovember29Ruling_TheOverloadCast_IsWipeAndKeepsRemoval(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Wipe));
+        Assert.True(result.HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // Read 2026-11-29: 'twice X damage to each creature with flying' is an amount
+    // too (Nylea's Intervention, Wipe by hand; 15 of 15 reviewed 'damage to each
+    // creature with' are Wipe).
+    [InlineData("Nylea's Intervention", "Sorcery",
+        "Choose one —\n• Search your library for up to X land cards, reveal them, put them into your hand, "
+        + "then shuffle.\n• Nylea's Intervention deals twice X damage to each creature with flying.")]
+    public void Classify_TheNovember29Readings_TwiceXDamageToEachCreature_IsWipe(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
+    }
 }

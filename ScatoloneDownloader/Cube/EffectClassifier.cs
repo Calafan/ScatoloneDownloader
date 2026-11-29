@@ -193,6 +193,28 @@ namespace ScatoloneDownloader.Cube
 
         private static readonly Regex CleaveBracket = Rx(@"[\[\]]");
 
+        /// <summary>The OVERLOAD line with its reminder, and the word it
+        /// changes. See <see cref="WithTheOverloadCast"/>.</summary>
+        private static readonly Regex OverloadLine = Rx(@"^overload \{[^\n]*change ""target"" in its text to ""each\.""\)", RegexOptions.Multiline);
+
+        private static readonly Regex TargetWord = Rx(@"\btarget\b");
+
+        /// <summary>The text with the spell cast for its OVERLOAD cost added
+        /// after it, "target" read as "each" in every line above the overload
+        /// line; the text itself when it has none. Asked of the Wipe patterns
+        /// only, ruled 2026-11-29 ("Sì, Wipe"): Damn was Removal and Wipe by
+        /// hand, Winds of Abandon Removal alone, the same day.</summary>
+        private static string WithTheOverloadCast(string text)
+        {
+            Match overload = OverloadLine.Match(text);
+            if (!overload.Success)
+            {
+                return text;
+            }
+
+            return text + "\n" + TargetWord.Replace(text[..overload.Index], "each");
+        }
+
         /// <summary>The front type line of a card nobody casts: a token, a
         /// dungeon, an emblem or a designation ("Card"). See the veto at the
         /// top of <see cref="Classify"/>.</summary>
@@ -282,6 +304,16 @@ namespace ScatoloneDownloader.Cube
                         }
                     }
                 }
+            }
+
+            // An OVERLOAD spell is a sweeper when cast for the overload cost:
+            // "destroy target creature" becomes "destroy each creature" (Damn),
+            // ruled 2026-11-29 ("Sì, Wipe"). Removal stays, from the printed
+            // text. Only Wipe is asked; the vetoes below read the same text.
+            string sweptText = WithTheOverloadCast(text);
+            if (sweptText != text && WipePatterns.Any(p => p.IsMatch(sweptText)))
+            {
+                result |= CardEffect.Wipe;
             }
 
             if (card.Keywords != null)
@@ -712,7 +744,7 @@ namespace ScatoloneDownloader.Cube
             if (result.HasFlag(CardEffect.Wipe)
                 && (FlippedOntoTheTable.IsMatch(text)
                     || !WipePatterns.Any(p => p.IsMatch(
-                        SweepsOneCreatureType.Replace(SweepsOnlyWhatIsInCombat.Replace(text, " "), " ")))))
+                        SweepsOneCreatureType.Replace(SweepsOnlyWhatIsInCombat.Replace(sweptText, " "), " ")))))
             {
                 result &= ~CardEffect.Wipe;
             }

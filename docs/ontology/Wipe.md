@@ -168,3 +168,14 @@ up to three Zombies. When you sacrifice one or more Zombies this way, each oppon
 many creatures of their choice": "possiamo mettere Wipe", -Removal +Wipe). The tribe named in the
 COST is the creatures you sacrifice, not the ones they lose, so the one-creature-type exclusion does
 not apply to it.
+
+RULED 2026-11-29 ("Sì, Wipe"): an OVERLOAD spell is read as cast for its overload cost too, "target"
+changed to "each", so a creature kill overloaded is a sweeper: Damn's "destroy target creature"
+(Removal and Wipe by hand) and Winds of Abandon's "exile target creature you don't control"
+(Removal alone by hand the same day, handed back with Wipe), the only two reviewed overload cards
+with a kill. Removal stays, from the printed text. Only this tag reads the overload: Vandalblast
+(artifacts), Break the Ice (lands) and Blustersquall (a tap) sweep no creature. Proposed with it,
+unreviewed: Cyclonic Rift, Electrickery, Mizzium Mortars and Street Spasm.
+
+Read 2026-11-29: "TWICE X damage to each creature with flying" is an amount too (Nylea's
+Intervention, Wipe by hand; 15 of 15 reviewed "damage to each creature with" are Wipe).
