@@ -257,3 +257,12 @@ Read 2026-11-24: "Return THE EXILED CARDS to the battlefield … at the beginnin
 step" is a blink (Disorder in the Court, Removal never by hand; 0 of 7 reviewed temporary exiles
 tagged). The plural only: "the exiled CARD" is also the O-Ring's return when it leaves (Fiend
 Hunter, Faceless Butcher), which stays this tag.
+
+Read 2026-11-29 from the sitting of 11-27/28, three cards by the hand tags. The O-Ring on any
+nonland permanent "until THIS CREATURE leaves the battlefield" is RemovePermanent alone (Deputy of
+Detention, by the 2026-11-06 ruling): the card's own name is not the creature it answers, so Angel of
+Sanctions and Sundering Archaic, unreviewed, lose this tag too. "Faces a villainous choice — THEY
+sacrifice a nontoken creature" is the villainous edict of 2026-10-14 (Damocles Base, Sword of Kang;
+3 of 3 reviewed villainous sacrifices tagged). An Aura that hands its creature "At the beginning of
+your upkeep, sacrifice a creature." is one player's edict every turn, beside Mana Chains (Inevitable
+End, the one reviewed Aura written so): not the every-player edict Wipe keeps (Wipe.md, Q1).

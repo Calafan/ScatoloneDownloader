@@ -1053,4 +1053,53 @@ public sealed partial class EffectClassifierTests
         Assert.False(result.HasFlag(CardEffect.Removal));
         Assert.True(result.HasFlag(CardEffect.Pacify));
     }
+
+    [Theory]
+    // Read 2026-11-29: the exile filler stopped on the card's own 'until THIS
+    // CREATURE leaves the battlefield', so an O-Ring on any nonland permanent read
+    // as a creature kill. Deputy of Detention is RemovePermanent alone by hand
+    // (the 2026-11-06 ruling, 99 of 101); Angel of Sanctions, unreviewed, is the
+    // plain form.
+    [InlineData("Deputy of Detention", "Creature — Vedalken Wizard",
+        "When this creature enters, exile target nonland permanent an opponent controls and all other nonland "
+        + "permanents that player controls with the same name as that permanent until this creature leaves the "
+        + "battlefield.")]
+    [InlineData("Angel of Sanctions", "Creature — Angel",
+        "Flying\nWhen this creature enters, you may exile target nonland permanent an opponent controls until "
+        + "this creature leaves the battlefield.\nEmbalm {5}{W} ({5}{W}, Exile this card from your graveyard: "
+        + "Create a token that's a copy of it, except it's a white Zombie Angel with no mana cost. Embalm only "
+        + "as a sorcery.)")]
+    public void Classify_TheNovember29Reading_AnORingUntilThisCreatureLeaves_IsRemovePermanentNotRemoval(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.RemovePermanent));
+        Assert.False(result.HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // Read 2026-11-29: 'faces a villainous choice — THEY sacrifice a nontoken
+    // creature' is the villainous edict of 2026-10-14 in the other subject
+    // (Damocles Base, Removal by hand; 3 of 3 reviewed villainous sacrifices
+    // tagged).
+    [InlineData("Damocles Base, Sword of Kang", "Legendary Artifact — Vehicle",
+        "Flying, deathtouch\nWhenever Damocles Base deals combat damage to a player, that player faces a "
+        + "villainous choice — They sacrifice a nontoken creature of their choice, or they lose 2 life and you "
+        + "draw two cards.\nCrew 3")]
+    public void Classify_TheNovember29Reading_AVillainousChoiceTheySacrifice_IsRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // Read 2026-11-29: an Aura that hands its creature 'At the beginning of your
+    // upkeep, sacrifice a creature.' is one player's edict every turn, beside Mana
+    // Chains' cumulative upkeep (Inevitable End, Removal by hand). Not the every-
+    // player edict Wipe keeps (Wipe Q1, 2026-11-08).
+    [InlineData("Inevitable End", "Enchantment — Aura",
+        "Enchant creature\nEnchanted creature has \"At the beginning of your upkeep, sacrifice a creature.\"")]
+    public void Classify_TheNovember29Reading_AnAuraHandingAnUpkeepEdict_IsRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
 }

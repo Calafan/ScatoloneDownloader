@@ -424,7 +424,12 @@ namespace ScatoloneDownloader.Cube
                     // A hyphen may stand in the list, 2026-11-24: Gelatinous Cube's
                     // "exile target NON-OOZE creature an opponent controls" (Removal
                     // by hand); the "non" keeps its hyphen when it is not a creature.
-                    Rx(@"exile target(?:(?! cards?\b)[\w -])*(?<!non)(?<!non-)creature"),
+                    // Nor may it stop on the card's OWN name, read 2026-11-29:
+                    // Deputy of Detention's "exile target nonland permanent … until
+                    // THIS CREATURE leaves the battlefield" is the O-Ring on any
+                    // permanent, RemovePermanent alone by hand (2026-11-06 ruling
+                    // on Minimus Containment, 99 of 101).
+                    Rx(@"exile target(?:(?! cards?\b)[\w -])*(?<!non)(?<!non-)(?<!\bthis )creature"),
                     Rx(@"destroy target[\w ]*((?<!non)creature|planeswalker)"),
                     // A type list that closes on the planeswalker, and any number
                     // of them, read 2026-11-12: Fracture's "destroy target
@@ -511,7 +516,13 @@ namespace ScatoloneDownloader.Cube
                     // Pacify"): Decomposition's "Cumulative upkeep—Pay 1 life"
                     // was Burn and Pacify by hand and is now Burn and Removal —
                     // a tax the controller can pay is not a lock (2026-09-16).
-                    Rx(@"enchanted creature has ""cumulative upkeep(?: \{|—pay \d+ life)"),
+                    // …and the one that hands it an EDICT every upkeep, read
+                    // 2026-11-29: Inevitable End's "Enchanted creature has 'At the
+                    // beginning of your upkeep, sacrifice a creature.'" (Removal
+                    // by hand, the one reviewed Aura written so). One player's
+                    // edict, so not the every-player edict of Wipe Q1 (2026-11-08).
+                    Rx(@"enchanted creature has ""cumulative upkeep(?: \{|—pay \d+ life)"
+                        + @"|enchanted creature has ""at the beginning of your upkeep, sacrifice a creature\."""),
                     // A fireball split between several things still kills one of them.
                     // The amount may be "equal to" something, read 2026-10-27 (2 of
                     // 2 reviewed: Captain America, First Avenger's Equipment's mana
@@ -619,7 +630,10 @@ namespace ScatoloneDownloader.Cube
                     Rx(@"(?:target player|target opponent|each opponent|(?<!unless )defending player)[\w ,]{0,30}(?:sacrifices?|exiles?) (?:a|an|one)[\w -]{0,25}(?<!non)(?<!non-)creature"
                         + @"|each player sacrifices (?:a|an|one|the) [\w -]{0,25}(?<!non)(?<!non-)creature"
                         + @"|(?:each|target) opponent chooses (?:a|an|one) [\w ,-]{0,30}creature they control and (?:exiles|sacrifices) it"
-                        + @"|villainous choice — that player sacrifices a [\w ]{0,25}(?<!non)creature"
+                        // "THEY sacrifice" is the same villainous choice, read
+                        // 2026-11-29 (Damocles Base, Sword of Kang; 3 of 3
+                        // reviewed villainous sacrifices tagged).
+                        + @"|villainous choice — (?:that player sacrifices|they sacrifice) a [\w ]{0,25}(?<!non)creature"
                         + @"|loses? [\dX]+ life unless they sacrifice a (?:nontoken )?creature\b(?!,)"
                         // PUNISHER = Removal, ruled 2026-10-16: an opponent (or each
                         // player) choosing between losing a creature and something
