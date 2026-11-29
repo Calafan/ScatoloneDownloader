@@ -591,6 +591,41 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // Read 2026-11-29, both Buff by hand. Q4: a lord whose tribe the card itself
+    // hands to any creature, again and again, is no tribe (Beorn the Fierce makes
+    // a Bear each combat). R4: a creature prepared again on every trigger casts
+    // its spell face each time, so its one counter is a repeated pump (Abigale,
+    // Poet Laureate).
+    [InlineData("Beorn the Fierce", "Legendary Creature — Bear Shapeshifter Warrior",
+        "Trample\nOther Bears you control get +2/+2.\nAt the beginning of combat on your turn, put a trample "
+        + "counter on up to one target creature you control. It becomes a Bear in addition to its other types. "
+        + "Then if you control three or more Bears, draw two cards.")]
+    [InlineData("Abigale, Poet Laureate // Heroic Stanza", "Legendary Creature — Bird Bard // Sorcery",
+        "Flying\nWhenever you cast a creature spell, Abigale becomes prepared. (While it's prepared, you may "
+        + "cast a copy of its spell. Doing so unprepares it.)\nPut a +1/+1 counter on target creature.")]
+    public void Classify_TheNovember29Readings_IsBuff(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
+    }
+
+    [Theory]
+    // The two boundaries of the readings above. Prepared once as it enters, a one-
+    // counter spell face stays a creature's small rider (Adventurous Eater,
+    // untagged 11-29). A tribe that must already be there to make more of itself
+    // is still a tribe (Captivating Vampire taps five Vampires to steal and make
+    // one).
+    [InlineData("Adventurous Eater // Have a Bite", "Creature — Human Warlock // Sorcery",
+        "This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so "
+        + "unprepares it.)\nPut a +1/+1 counter on target creature. You gain 1 life.")]
+    [InlineData("Captivating Vampire", "Creature — Vampire",
+        "Other Vampire creatures you control get +1/+1.\nTap five untapped Vampires you control: Gain control "
+        + "of target creature. It becomes a Vampire in addition to its other types.")]
+    public void Classify_TheNovember29Readings_TheBoundaries_AreNotBuff(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
+    }
+
+    [Theory]
     // Apothecary Stomper's two counters on entry ("come se fosse un 6/6") stood
     // here until 2026-11-13, when "Basta 2 per entrambi" overturned the bar of
     // three. See Classify_TheNovember13BuffPass_IsBuff.

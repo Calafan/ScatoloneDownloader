@@ -547,7 +547,7 @@ namespace ScatoloneDownloader.Cube
         /// </summary>
         private static bool OnlyPumpsATribe(string text)
         {
-            if (!TribalPump.IsMatch(text))
+            if (!TribalPump.IsMatch(text) || PumpsATribeItMakes(text))
             {
                 return false;
             }
@@ -561,6 +561,40 @@ namespace ScatoloneDownloader.Cube
                 && !CreaturesYouControlGet.IsMatch(rest)
                 && !(CounterOnSomebodyElse.IsMatch(rest) && !CounterForAnOpponent.IsMatch(rest));
         }
+
+        /// <summary>A lord whose tribe the card itself hands to any creature, again
+        /// and again, is no tribe: ruled 2026-11-29 (Q4, "Buff: la tribù se la fa",
+        /// 1 of 1 reviewed) for Beorn the Fierce, whose "Other Bears you control
+        /// get +2/+2" pumps whatever creature its combat trigger made "a Bear in
+        /// addition to its other types". The grant must repeat (a trigger or an
+        /// activated ability, Chainer's reanimated Nightmares follow, unreviewed)
+        /// and must not need the tribe first: Captivating Vampire steals by
+        /// tapping five Vampires, so its Vampires stay a tribe.</summary>
+        private static bool PumpsATribeItMakes(string text)
+        {
+            foreach (Match grant in RepeatedGrantOfAType.Matches(text))
+            {
+                string tribe = grant.Groups["tribe"].Value;
+                string beforeTheType = grant.Value[..(grant.Groups["tribe"].Index - grant.Index)];
+                Regex namesTheTribe = new(@"\b" + Regex.Escape(tribe) + @"s?\b", RegexOptions.CultureInvariant);
+                if (namesTheTribe.IsMatch(beforeTheType))
+                {
+                    continue;
+                }
+
+                if (TribalPump.Matches(text).Any(pump => namesTheTribe.IsMatch(pump.Value)))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        // Case-SENSITIVE like TribalPump: the type is the capitalised word.
+        private static readonly Regex RepeatedGrantOfAType = new(
+            @"^(?:(?i:at the beginning of|whenever)|[^\n:]{1,80}:)[^\n]*?\b(?:becomes|is) an? (?<tribe>[A-Z][\w']+) in addition to its other (?:creature )?types",
+            RegexOptions.Multiline | RegexOptions.CultureInvariant);
 
         /// <summary>True when what the card makes is a CREATURE — said outright,
         /// said in a named token's reminder text, or made as a copy of one.

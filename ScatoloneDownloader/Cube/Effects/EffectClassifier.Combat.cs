@@ -3343,6 +3343,9 @@ namespace ScatoloneDownloader.Cube
             return best;
         }
 
+        private static readonly Regex PreparedOnEveryTrigger = Rx(
+            @"^(?:whenever|at the beginning of)[^\n]{0,80}\bbecomes prepared\b", RegexOptions.Multiline);
+
         /// <summary>Does this one pump earn Buff under the 2026-09-25 rule? See
         /// the block comment above for B1, B2, B3 and the bite.</summary>
         private static bool PumpCounts(Card card, string head, string piece, string line, PumpTiming timing, CardEffect otherTags)
@@ -3366,7 +3369,9 @@ namespace ScatoloneDownloader.Cube
 
             // The tribe is judged on its own: Take to the Streets pumps the
             // whole team and then Citizens a little more, and the team is Buff.
-            if ((TribalPump.IsMatch(piece) && !PumpNumbers.IsMatch(TribalPump.Replace(piece, " "))
+            // A tribe the card makes itself is none (Beorn, PumpsATribeItMakes).
+            if ((TribalPump.IsMatch(piece) && !PumpsATribeItMakes(card.OracleText ?? string.Empty)
+                    && !PumpNumbers.IsMatch(TribalPump.Replace(piece, " "))
                     && !PumpCounters.IsMatch(TribalPump.Replace(piece, " ")))
                 || CountersMakeTheBody.IsMatch(piece))
             {
@@ -3490,6 +3495,19 @@ namespace ScatoloneDownloader.Cube
             if (size >= 2)
             {
                 return true;
+            }
+
+            // A creature PREPARED again on every trigger casts its spell face
+            // again each time, so a counter there is the repeated one B3 counts
+            // for a creature (Galadriel). Read 2026-11-29 (R4, 1 of 1):
+            // Abigale, Poet Laureate's "Whenever you cast a creature spell,
+            // Abigale becomes prepared" with Heroic Stanza's one counter, Buff
+            // by hand. Prepared once as it enters, the same counter stays a
+            // creature's small rider: Adventurous Eater, Emergency Phytomedic
+            // and Vigorbloom Vanguard (3 of 3 untagged, 11-28/29).
+            if (creature && PreparedOnEveryTrigger.IsMatch(card.OracleText ?? string.Empty))
+            {
+                return PumpCounters.IsMatch(CounterAsACondition.Replace(piece, " "));
             }
 
             // B2 at either speed: a SPELL that is only the pump is Buff however

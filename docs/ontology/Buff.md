@@ -311,3 +311,18 @@ tag. Terror of Mount Velus ("creatures you control gain double strike") and Siga
 ("those creatures gain double strike"), Buff by hand; Resolute Blademaster and War Machine, Avenging
 Arsenal, unreviewed, follow. Out: Toph, Greatest Earthbender's "Land creatures you control have
 double strike", untagged by hand, measured and not moved by this reading.
+
+RULED 2026-11-29 (Q4, "Buff: la tribù se la fa", 1 of 1): a lord whose tribe the card itself hands
+to any creature, again and again, is no tribe, extending the chosen type of 10-30. Beorn the
+Fierce's "Other Bears you control get +2/+2" pumps whatever creature its combat trigger made "a
+Bear in addition to its other types" (Buff by hand, never proposed). The grant must repeat, a
+trigger or an activated ability (Chainer, Dementia Master's reanimated Nightmares follow,
+unreviewed), and must not need the tribe first: Captivating Vampire taps five Vampires to steal a
+creature and make it one, so its Vampires stay a tribe.
+
+Read 2026-11-29 (R4, 1 of 1), answering the "not asked" of 11-13: a creature PREPARED again on
+every trigger casts its spell face each time, so a counter there is a repeated pump, the B3 of a
+creature (Abigale, Poet Laureate's "Whenever you cast a creature spell, Abigale becomes prepared"
+with Heroic Stanza's one counter, Buff by hand). Prepared once as it enters, the same counter stays
+a creature's small rider: Adventurous Eater, Emergency Phytomedic and Vigorbloom Vanguard (3 of 3
+untagged, 11-28/29).
