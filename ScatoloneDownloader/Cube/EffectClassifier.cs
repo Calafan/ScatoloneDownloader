@@ -103,9 +103,11 @@ namespace ScatoloneDownloader.Cube
             @"(?:each opponent|target opponent|target player|that player|that opponent|each player"
             + @"|its controller|its owner|they|defending player|the chosen player|that spell's controller"
             // 2026-11-29 (A, "Burn, come ogni punitore", asked on Revenge of
-            // Ravens against Gloom Sower and Vicious Battlerager): the controller
-            // of the creature that attacks you, blocks or dies is a face, the Q4
-            // punisher of 2026-11-06. 1 of 4 reviewed was tagged.
+            // Ravens): the controller of the creature that attacks you, blocks or
+            // dies is a face. Revoked that afternoon on Baneblade Scoundrel and
+            // ruled again the same session, narrower: "se è grande o ripetuto e
+            // non su attacco o blocco specifico" — never on the card's OWN combat,
+            // see OwnCombatPunisher.
             + @"|that creature's controller)"
             + @"(?: (?:who|dealt)\b[\w ,'-]{0,90}|[\w ,'-]{0,45})\b";
 
@@ -949,6 +951,13 @@ namespace ScatoloneDownloader.Cube
             // …nor the charge on a player beside a kill. See ChargeBesideAKill.
             if (result.HasFlag(CardEffect.Burn) && ChargeBesideAKill.IsMatch(text)
                 && !Classify(new OneAbility(card, WithoutTheChargeBesideAKill(text))).HasFlag(CardEffect.Burn))
+            {
+                result &= ~CardEffect.Burn;
+            }
+
+            // …nor a punisher on the card's own combat. See OwnCombatPunisher.
+            if (result.HasFlag(CardEffect.Burn) && OwnCombatPunisher.IsMatch(text)
+                && !Classify(new OneAbility(card, OwnCombatPunisher.Replace(text, " "))).HasFlag(CardEffect.Burn))
             {
                 result &= ~CardEffect.Burn;
             }

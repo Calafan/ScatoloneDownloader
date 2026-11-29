@@ -334,7 +334,26 @@ Vicious Battlerager): "THAT CREATURE'S CONTROLLER loses N life", on the creature
 blocks or dies, is the Q4 punisher and a face; one point counts when it repeats. 1 of 4 reviewed
 was tagged: Revenge of Ravens is named; Gloom Sower, Vicious Battlerager and Baneblade Scoundrel
 are handed back with the tag; Banewasp Affliction, Blood Reckoning, Carnage Gladiator, Death
-Charmer, Marchesa's Decree, Rakdos Ickspitter and Shriveling Rot, unreviewed, gain it.
+Charmer, Marchesa's Decree, Rakdos Ickspitter and Shriveling Rot, unreviewed, gain it. NARROWED the
+same afternoon, below.
+
+Ruled 2026-11-29 in the Burn session (narrowing A, "se è grande o ripetuto e non su attacco o blocco
+specifico"): a PUNISHER ON THE CARD'S OWN COMBAT is never Burn, at any size: the controller of the
+creature that blocks this one, that it blocks, that it damages or that dies blocking it (Vicious
+Battlerager's 5, Meglonoth's power). Asked on Baneblade Scoundrel, untagged by hand against A: the
+human first revoked A ("Togliamo il ruling di questa mattina. Non regge alla fine"), then, shown
+the damage punishers of the same shape (Heat of Battle) and Kokusho, ruled card by card. Gloom
+Sower, Vicious Battlerager and Bellowing Fiend (Burn since 09-08, "senza rimetterlo in review") are
+named without Burn; Assembled Alphas, Death Charmer and Meglonoth, unreviewed, lose the proposal.
+The same charge on ANY creature's combat or death repeats and is Burn whatever else the card does:
+Gimli, Counter of Kills, Carnage Gladiator (regenerate) and Tetsuko Umezawa, Pursuer ("Aggiungilo a
+Burn") are named, with Heat of Battle, Battle Strain, Dingus Staff, Revenge of Ravens, Blood
+Reckoning, Marchesa's Decree, Shriveling Rot and Rakdos Ickspitter as A had them. A punisher that
+fires once is Burn from 3 ("3+", Impending Doom's 3 on its creature's death): no card in the store
+charges 2 once in this shape, so the classifier does not read the threshold, and Banewasp
+Affliction's toughness stays as A proposed it. Kokusho, the Evening Star is no punisher (each
+opponent loses 5) and stays Burn. Two readings were tried in the questions and dropped: "only when
+the punisher is the whole card" and "never on a creature" (Carnage Gladiator and Gimli are Burn).
 
 Ruled 2026-11-29 (B, "Burn, come each player loses 2", asked on Scourge of the Skyclaves): EACH
 PLAYER losing half their life is Burn, as "each player loses 2 life" already was, which overturns

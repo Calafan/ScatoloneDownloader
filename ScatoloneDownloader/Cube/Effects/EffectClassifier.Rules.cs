@@ -2538,6 +2538,31 @@ namespace ScatoloneDownloader.Cube
         private static string WithoutTheChargeBesideAKill(string text) =>
             ChargeBesideAKill.Replace(text, match => match.Groups["kill"].Value + " ");
 
+        // A PUNISHER ON THE CARD'S OWN COMBAT is never Burn. Ruled 2026-11-29 in
+        // the Burn session, after ruling A ("that creature's controller" is a
+        // face) was revoked on Baneblade Scoundrel and asked again card by card:
+        // "se è grande o ripetuto e non su attacco o blocco specifico". The
+        // charge on the controller of the creature that blocks THIS creature,
+        // that it blocks or damages, is the card's combat, at any size: Vicious
+        // Battlerager's 5 and Meglonoth's power are out with Gloom Sower's 2.
+        // Named without Burn: Gloom Sower, Vicious Battlerager and Bellowing
+        // Fiend ("whenever this creature deals damage to a creature", Burn since
+        // 09-08, "senza rimetterlo in review"); Baneblade Scoundrel's "a creature
+        // blocking this creature dies" was already untagged. Assembled Alphas,
+        // Death Charmer, Flayed Nim and Meglonoth, unreviewed, follow. The same
+        // charge on ANY creature's combat or death repeats and stays Burn: Gimli,
+        // Carnage Gladiator and Tetsuko Umezawa, Pursuer named, with Heat of
+        // Battle, Dingus Staff and Revenge of Ravens. The size that makes a
+        // one-time punisher Burn is 3, ruled the same day ("3+", Impending
+        // Doom's 3 on its creature's death): no card in the store charges 2
+        // once in this shape, so the classifier does not read the threshold.
+        // "Attacks" is not among the verbs: no card charges the controller of
+        // "that creature" when this one attacks, there being no other creature.
+        private static readonly Regex OwnCombatPunisher = Rx(
+            @"\bwhenever (?:this creature|a creature blocking this creature)\b[^.\n]{0,40}?"
+            + @"\b(?:blocks|becomes blocked|deals (?:combat )?damage to a creature|dies)\b[^.\n]{0,100}?"
+            + @"\b(?:that creature's controller loses|damage to that creature's controller)\b[^.\n]*\.?");
+
         // Damage a TOKEN does, printed inside the quotes the token is created
         // with. Ruled 2026-09-20 with the opposite answer to the one Tokens
         // gives: the card makes a body, and what the body then does is the

@@ -878,8 +878,12 @@ public sealed partial class EffectClassifierTests
     // the next end step (Ilharg, Zara). Under Q2: the haste granted on another
     // line (Purphoros) and the copy of a creature spell given haste and sacrificed
     // (Choreographed Sparks). A: the punisher on that creature's controller
-    // (Revenge of Ravens; Gloom Sower handed back with it). B: each player losing
-    // half their life (Scourge of the Skyclaves).
+    // (Revenge of Ravens), narrowed the same afternoon: Gloom Sower moved to
+    // Classify_TheNovember29Rulings_OwnCombatPunisher_IsNotBurn. B: each player
+    // losing half their life (Scourge of the Skyclaves).
+    [InlineData("Revenge of Ravens", "Enchantment",
+        "Whenever a creature attacks you or a planeswalker you control, that creature's controller loses 1 "
+        + "life and you gain 1 life.")]
     [InlineData("Ilharg, the Raze-Boar", "Legendary Creature — Boar God",
         "Trample\nWhenever Ilharg attacks, you may put a creature card from your hand onto the battlefield "
         + "tapped and attacking. Return that creature to your hand at the beginning of the next end step.\nWhen "
@@ -897,12 +901,6 @@ public sealed partial class EffectClassifierTests
         "This spell can't be copied.\nChoose one or both —\n• Copy target instant or sorcery spell you control. "
         + "You may choose new targets for the copy.\n• Copy target creature spell you control. The copy gains "
         + "haste and \"At the beginning of the end step, sacrifice this token.\"")]
-    [InlineData("Revenge of Ravens", "Enchantment",
-        "Whenever a creature attacks you or a planeswalker you control, that creature's controller loses 1 "
-        + "life and you gain 1 life.")]
-    [InlineData("Gloom Sower", "Creature — Horror",
-        "Whenever this creature becomes blocked by a creature, that creature's controller loses 2 life and "
-        + "you gain 2 life.")]
     [InlineData("Scourge of the Skyclaves", "Creature — Demon",
         "Kicker {4}{B}\nWhen you cast this spell, if it was kicked, each player loses half their life, rounded "
         + "up.\nScourge of the Skyclaves's power and toughness are each equal to 20 minus the highest life total "
@@ -930,6 +928,56 @@ public sealed partial class EffectClassifierTests
     public void Classify_TheNovember28And29Rulings_AChargeBesideAKill_IsNotBurn(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // Ruled 2026-11-29 in the Burn session, narrowing A ('se è grande o ripetuto e
+    // non su attacco o blocco specifico'): a punisher on the card's OWN combat is
+    // never Burn, at any size. Gloom Sower and Vicious Battlerager were Burn under
+    // A's test; with Bellowing Fiend's damage to a creature, all three are named.
+    [InlineData("Gloom Sower", "Creature — Horror",
+        "Whenever this creature becomes blocked by a creature, that creature's controller loses 2 life and "
+        + "you gain 2 life.")]
+    [InlineData("Vicious Battlerager", "Creature — Dwarf Barbarian",
+        "When this creature enters, you take the initiative.\nSpiked Retribution — Whenever this creature "
+        + "becomes blocked by a creature, that creature's controller loses 5 life.")]
+    // Bellowing Fiend: the damage the card itself deals to a creature, Burn since
+    // 09-08, named ('senza rimetterlo in review').
+    [InlineData("Bellowing Fiend", "Creature — Spirit",
+        "Flying\nWhenever this creature deals damage to a creature, this creature deals 3 damage to that "
+        + "creature's controller and 3 damage to you.")]
+    // Baneblade Scoundrel, the question that revoked A: the charge on a creature
+    // blocking this one that dies, untagged by hand.
+    [InlineData("Baneblade Scoundrel // Baneclaw Marauder", "Creature — Human Rogue Werewolf // Creature — Werewolf",
+        "Whenever this creature becomes blocked, each creature blocking it gets -1/-1 until end of "
+        + "turn.\nDaybound (If a player casts no spells during their own turn, it becomes night next "
+        + "turn.)\nWhenever this creature becomes blocked, each creature blocking it gets -1/-1 until end of "
+        + "turn.\nWhenever a creature blocking this creature dies, that creature's controller loses 1 "
+        + "life.\nNightbound (If a player casts at least two spells during their own turn, it becomes day next "
+        + "turn.)")]
+    public void Classify_TheNovember29Rulings_OwnCombatPunisher_IsNotBurn(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // What the own-combat veto of 2026-11-29 leaves Burn: the same charge on ANY
+    // creature's combat or death repeats, whatever else the card does. Gimli,
+    // Carnage Gladiator (regenerate) and Tetsuko Umezawa, Pursuer ('Aggiungilo a
+    // Burn', against Carnage's 'whenever a creature blocks') are named.
+    [InlineData("Gimli, Counter of Kills", "Legendary Creature — Dwarf Warrior",
+        "Trample\nWhenever a creature an opponent controls dies, Gimli deals 1 damage to that creature's "
+        + "controller.")]
+    [InlineData("Carnage Gladiator", "Creature — Skeleton Warrior",
+        "Whenever a creature blocks, that creature's controller loses 1 life.\n{1}{B}{R}: Regenerate this "
+        + "creature.")]
+    [InlineData("Tetsuko Umezawa, Pursuer", "Legendary Creature — Human Mercenary",
+        "Double strike\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of "
+        + "turn.)\nWhenever a creature an opponent controls with power or toughness 1 or less blocks, Tetsuko "
+        + "Umezawa deals 1 damage to that creature's controller.")]
+    public void Classify_TheNovember29Rulings_PunisherOnAnyCreature_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
     }
 
     [Theory]
