@@ -367,6 +367,7 @@ namespace ScatoloneDownloader.Cube
 
             if (CostsLessToCast.IsMatch(TribalCostReduction.Replace(CostsLessForItself.Replace(text, " "), " "))
                 || (card.MacroType != MacroType.Land && ActivatedManaAbility.IsMatch(ownMana))
+                || (card.MacroType != MacroType.Land && NonlandTapsAsALand.IsMatch(text))
                 || ExtraLandDrop.IsMatch(text)
                 || (ManaMultiplier.IsMatch(text) && !ManaOnlyForUpkeep.IsMatch(text))
                 || (card.MacroType == MacroType.Land && LandPutsItselfFromHand.IsMatch(text))

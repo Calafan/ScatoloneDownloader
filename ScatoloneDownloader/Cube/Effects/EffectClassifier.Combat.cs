@@ -183,9 +183,13 @@ namespace ScatoloneDownloader.Cube
         // beside a kill, a counter, a sweep or a regrowth and are untagged —
         // 4 of 5 reviewed. The fifth, The Last Agni Kai's excess damage as {R},
         // lost its hand Ramp on 2026-11-09 (the mana rides on the fight).
+        // A THREATEN is another action the mana rides on (the 11-09
+        // definition): Traitorous Greed's "Gain control of target creature
+        // until end of turn … Add two mana of any one color" lost Ramp by hand
+        // in the 11-27/28 sitting, the one reviewed spell that steals and adds.
         private const CardEffect AnswersARitualRidesOn =
             CardEffect.Removal | CardEffect.Counter | CardEffect.Wipe | CardEffect.Regrowth
-            | CardEffect.RemovePermanent | CardEffect.Burn;
+            | CardEffect.RemovePermanent | CardEffect.Burn | CardEffect.Steal;
 
         // The table's Ramp rule, named so the land-face strip can ask it again.
         private static readonly Regex TapAddsMana = Rx(@"\{t\}: add ");
@@ -217,22 +221,27 @@ namespace ScatoloneDownloader.Cube
         // the mana stays: see AttackManaKeptTheTurn.
         // The mana may come a sentence later, "IF YOU DO, add three mana in any
         // combination of its colors" (Omnath, Locus of All, Ramp by hand;
-        // 2026-10-16).
+        // 2026-10-16), also behind another verb, "If you do, draw that many
+        // cards AND ADD THAT MUCH {R}" (Neheb, Dreadhorde Champion, Ramp by hand
+        // in the 11-27/28 sitting: its attack mana stays the turn, the 11-12
+        // ruling; the one reviewed card worded so).
         private static readonly Regex TriggeredMana = Rx(
             @"(?:\bwhenever\b|\bat the beginning of\b)[^.\n]*?,[^.\n]*?\b(?:you |that player |target player |each player )?adds? "
             + @"(?:\{|one mana|two mana|three mana|x mana|an amount|that much|\w+ mana of|mana)"
-            + @"|(?:\bwhenever\b|\bat the beginning of\b)[^.\n]*?,[^\n]{0,200}?\bif you do, (?:you )?adds? (?:\{|\w+ mana\b)"
-            // …or after "IF IT WAS a land card", the mana conditioned on what the
-            // trigger just exiled: Klothys, God of Destiny's "exile target card
-            // from a graveyard. If it was a land card, add {R} or {G}", Ramp by
-            // hand (11-15), ruled 2026-11-24 ("mana ogni turno, condizionato a una
-            // terra in un cimitero"). The only card in the store worded so. Any
-            // "If …, add" after a period on a trigger was measured 2026-11-24 and
-            // rejected: Klothys is the only reviewed card, and it would give Ramp
-            // to three unreviewed more (Koth, the Geomancer's "If that land is a
-            // Mountain, add {R}", Omnath, Locus of Creation's second landfall,
-            // Exploratory Mission), which no hand tag has read.
-            + @"|\bat the beginning of\b[^.\n]*?,[^\n]{0,200}?\bif it was a land card, (?:you )?adds? (?:\{|\w+ mana\b)");
+            + @"|(?:\bwhenever\b|\bat the beginning of\b)[^.\n]*?,[^\n]{0,200}?\bif you do, (?:[^.\n]{0,80}\band )?(?:you )?adds? (?:\{|\w+ mana\b|that much)"
+            // …or after any "IF …," in a later sentence, the mana conditioned on
+            // what the trigger did or counted. First read on 2026-11-24 for
+            // Klothys, God of Destiny's "exile target card from a graveyard. If it
+            // was a land card, add {R} or {G}" alone ("mana ogni turno,
+            // condizionato a una terra in un cimitero"): the broad "If …, add"
+            // was rejected that day because no hand tag had read it beyond
+            // Klothys. Widened 2026-11-29 once one did: Omnath, Locus of
+            // Creation's "If it's the second time, add {R}{G}{W}{U}" on a landfall,
+            // Ramp by hand in the 11-27/28 sitting. 5 of 5 reviewed trigger lines
+            // with the wording are Ramp (Klothys, Omnath twice, Ashling, Flame
+            // Dancer, Megatron); Koth, the Geomancer and Exploratory Mission,
+            // unreviewed, follow.
+            + @"|(?:\bwhenever\b|\bat the beginning of\b)[^.\n]*?,[^\n]{0,200}?\. if [^,.\n]{0,80}, (?:you )?adds? (?:\{|\w+ mana\b)");
 
         // The trigger words shared with AttackTriggerWithItsModes.
         private const string AttackTriggerWords = @"\bwhenever [^,.\n]*\b(?:attacks?|attack with|deals? combat damage)\b";
@@ -2417,8 +2426,32 @@ namespace ScatoloneDownloader.Cube
             // "{T}, Sacrifice two other creatures: … You add {B}{B} and draw a
             // card" (Priest of Forgotten Gods, Ramp by hand, read 2026-11-12).
             + @"|^(?:[^\n:—]{1,40} — )?\{t\}(?:, [^\n:]{1,40})?: [^\n]{0,150}?\. you add \{"
-            + @"|^\{t\}: put a charge counter on this \w+\. add (?:x|\w+) mana\b",
+            + @"|^\{t\}: put a charge counter on this \w+\. add (?:x|\w+) mana\b"
+            // …and the mana after "IF YOU DO" in the ability, "0: You may
+            // sacrifice a creature. If you do, add {B}{B}{B}" (Thomil, the
+            // Destroyer, Ramp by hand in the 11-27/28 sitting; the one store card
+            // worded so). Not any mana a sentence later: Tamiyo, Seasoned
+            // Scholar's "If it's a green card, add one mana" rides on a regrowth
+            // and is untagged (a later "add" on an ability: 15 Ramp, 5 not, the
+            // other four lands).
+            + @"|^[^\n:]{1,70}: [^\n]{0,80}?\bif you do, (?:you )?adds? (?:\{|\w+ mana\b)",
             RegexOptions.Multiline);
+
+        // A NONLAND of yours that taps as a land is a mana source, read
+        // 2026-11-29 from two cards tagged Ramp by hand in the 11-27/28 sitting:
+        // creatures that ARE a basic land type, "Nontoken creatures you control
+        // are Forest lands in addition to their other types" (Ashaya, Soul of the
+        // Wild), and a permanent with the abilities of the lands ON THE
+        // BATTLEFIELD, "This artifact has all activated abilities of all lands
+        // on the battlefield" (Manascape Refractor). The basic type is what
+        // carries the mana: Toph, the First Metalbender's artifacts are lands
+        // that "don't gain the ability to {T} for mana" and are untagged. Lands
+        // in a graveyard are not asked: Mirran Safehouse and Steward of the
+        // Harvest borrow the abilities of land cards there and are untagged, the
+        // 2026-10-13 reading of a graveyard's lands.
+        private static readonly Regex NonlandTapsAsALand = Rx(
+            @"\b(?:creatures?|artifacts?|permanents?)[\w ]{0,20} you control are (?:forest|plains|island|swamp|mountain)s?(?: lands?)? in addition to their other types"
+            + @"|\bhas all activated abilities of all lands on the battlefield\b");
 
         // A token with a mana ability of its own, made by an ACTIVATED ability:
         // the Treasure's reading for a token not named Treasure (Kibo, Uktabi

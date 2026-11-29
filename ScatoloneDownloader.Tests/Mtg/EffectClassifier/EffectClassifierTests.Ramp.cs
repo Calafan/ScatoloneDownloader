@@ -1113,4 +1113,59 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
+
+    [Theory]
+    // Read 2026-11-29 from the 11-27/28 sitting, each tagged Ramp by hand: attack
+    // mana that stays the turn behind 'if you do, draw that many cards and add'
+    // (Neheb), 'If ..., add' in a later sentence of a trigger (Omnath, Locus of
+    // Creation), 'If you do, add' on a loyalty ability (Thomil), creatures that
+    // are Forest lands (Ashaya) and the abilities of all lands on the battlefield
+    // (Manascape Refractor).
+    [InlineData("Neheb, Dreadhorde Champion", "Legendary Creature — Zombie Minotaur Warrior",
+        "Trample\nWhenever Neheb deals combat damage to a player or planeswalker, you may discard any number "
+        + "of cards. If you do, draw that many cards and add that much {R}. Until end of turn, you don't lose "
+        + "this mana as steps and phases end.")]
+    [InlineData("Omnath, Locus of Creation", "Legendary Creature — Elemental",
+        "When Omnath enters, draw a card.\nLandfall — Whenever a land you control enters, you gain 4 life if "
+        + "this is the first time this ability has resolved this turn. If it's the second time, add "
+        + "{R}{G}{W}{U}. If it's the third time, Omnath deals 4 damage to each opponent and each planeswalker "
+        + "you don't control.")]
+    [InlineData("Thomil, the Destroyer", "Legendary Planeswalker — Thomil",
+        "+2: Create a 2/2 black Zombie creature token.\n0: You may sacrifice a creature. If you do, add "
+        + "{B}{B}{B}.\n−5: Create a Lord of the Pit token. (It's a {4}{B}{B}{B} 7/7 Demon creature with flying, "
+        + "trample, and \"At the beginning of your upkeep, sacrifice another creature. If you can't, this token "
+        + "deals 7 damage to you.\")\nThomil, the Destroyer can be your commander.")]
+    [InlineData("Ashaya, Soul of the Wild", "Legendary Creature — Elemental",
+        "Ashaya's power and toughness are each equal to the number of lands you control.\nNontoken creatures "
+        + "you control are Forest lands in addition to their other types. (They're still affected by summoning "
+        + "sickness.)")]
+    [InlineData("Manascape Refractor", "Artifact",
+        "This artifact enters tapped.\nThis artifact has all activated abilities of all lands on the "
+        + "battlefield.\nYou may spend mana as though it were mana of any color to pay the activation costs of "
+        + "this artifact's abilities.")]
+    public void Classify_TheNovember29Readings_IsRamp(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
+    }
+
+    [Theory]
+    // Read 2026-11-29: a threaten's mana rides on the steal (Traitorous Greed,
+    // Ramp taken off by hand in the 11-27/28 sitting); lands without a basic type
+    // do not tap for mana (Toph, the First Metalbender); the abilities of land
+    // cards in a graveyard are not a source (Steward of the Harvest).
+    [InlineData("Traitorous Greed", "Sorcery",
+        "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of "
+        + "turn. Add two mana of any one color. (The creature can attack and {T} this turn.)")]
+    [InlineData("Toph, the First Metalbender", "Legendary Creature — Human Warrior Ally",
+        "Nontoken artifacts you control are lands in addition to their other types. (They don't gain the "
+        + "ability to {T} for mana.)\nAt the beginning of your end step, earthbend 2. (Target land you control "
+        + "becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or "
+        + "is exiled, return it to the battlefield tapped.)")]
+    [InlineData("Steward of the Harvest", "Creature — Human Druid",
+        "When this creature enters, exile up to three target land cards from your graveyard.\nCreatures you "
+        + "control have all activated abilities of all land cards exiled with this creature.")]
+    public void Classify_TheNovember29Readings_IsNotRamp(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
+    }
 }

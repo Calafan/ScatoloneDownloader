@@ -266,4 +266,19 @@ giving a land one mana (both untagged by hand). Auras granting TWO mana (Grafted
 Path, Discreet Retreat) stay, 3 of 3. And mana every turn, conditioned on a land in a graveyard, is
 this tag: Klothys, God of Destiny's "If it was a land card, add" (Ramp by hand, the only card worded
 so; any "If ..., add" after a period was measured and rejected, it adds Koth, the Geomancer, Omnath,
-Locus of Creation and Exploratory Mission, unreviewed).
+Locus of Creation and Exploratory Mission, unreviewed — widened 2026-11-29, below).
+
+Read 2026-11-29, from the cards the human tagged in the 11-27/28 sitting (Ramp 1016 reviewed: FP 1
+and FN 5 before, 0 and 0 after). This tag: attack mana that stays the turn behind another verb, "If
+you do, draw that many cards and add that much {R}" (Neheb, Dreadhorde Champion, the 2026-11-12
+ruling); any "If ..., add" in a later sentence of a trigger, now that a hand tag reads it beyond
+Klothys (Omnath, Locus of Creation's "If it's the second time, add {R}{G}{W}{U}"; 5 of 5 reviewed
+trigger lines so worded are Ramp, and Koth, the Geomancer and Exploratory Mission, unreviewed,
+follow); "If you do, add" on an activated ability (Thomil, the Destroyer's "0: You may sacrifice a
+creature. If you do, add {B}{B}{B}"; not any mana a sentence later, Tamiyo, Seasoned Scholar's green
+regrowth stays out); creatures of yours that ARE a basic land type (Ashaya, Soul of the Wild's
+"Forest lands"), and a permanent with the abilities of all lands on the battlefield (Manascape
+Refractor). Not this tag: a threaten's mana, which rides on the steal like a kill's (Traitorous
+Greed, Ramp taken off by hand, the 11-09 definition); lands without a basic type, which "don't gain
+the ability to {T} for mana" (Toph, the First Metalbender); the abilities of land cards in a
+graveyard, the 2026-10-13 reading (Mirran Safehouse, Steward of the Harvest).
