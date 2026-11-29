@@ -179,3 +179,17 @@ unreviewed: Cyclonic Rift, Electrickery, Mizzium Mortars and Street Spasm.
 
 Read 2026-11-29: "TWICE X damage to each creature with flying" is an amount too (Nylea's
 Intervention, Wipe by hand; 15 of 15 reviewed "damage to each creature with" are Wipe).
+
+RULED 2026-11-29 ("Wipe invece di Bounce", then "Wipe" for the second, both named): every creature
+phased out while "permanents can't phase in" holds it there is a board swept, the Out of Time of
+11-12 held by another card. The City on the Edge of Forever's chapter I, "All artifacts and
+creatures phase out. Create a 0/1 white Human creature token with "Permanents can't phase in."",
+was Bounce by hand (-Bounce +Wipe; Bounce.md has phasing out since 11-08); Disciple of Caelus Nin,
+"each player chooses up to five permanents they control. All permanents other than this creature
+that weren't chosen this way phase out. Permanents can't phase in.", was untagged since 10-16 and
+keeps five a player as a Cataclysm keeps four (+Wipe). Out: Teferi, Timeless Voyager's −8, "until
+the end of your next turn, they can't phase in", a turn and not a board (Bounce and CardAdvantage
+by hand).
+
+Read 2026-11-29: a board put under the libraries is a board exiled, "Put all creatures on the
+bottom of their owners' libraries" (Terminus, Hallowed Burial; no reviewed card, never proposed).

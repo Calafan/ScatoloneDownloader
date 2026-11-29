@@ -340,6 +340,13 @@ public sealed partial class EffectClassifierTests
         + "puts an Island or blue permanent onto the battlefield, that player sacrifices an Island or blue "
         + "permanent of their choice.\nWhenever a player puts a Swamp or black permanent onto the battlefield, "
         + "that player sacrifices a Swamp or black permanent of their choice.")]
+    // Ruled out 2026-11-29 with The City on the Edge of Forever: Teferi, Timeless
+    // Voyager's -8 holds the board out until the end of your next turn, which is a
+    // turn, not a board.
+    [InlineData("Teferi, Timeless Voyager", "Legendary Planeswalker — Teferi",
+        "+1: Draw a card.\n−3: Put target creature on top of its owner's library.\n−8: Each creature target "
+        + "opponent controls phases out. Until the end of your next turn, they can't phase in. (Treat them and "
+        + "anything attached to them as though they don't exist.)")]
     public void Classify_ASweeperRuledOut_IsNotWipe(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
@@ -620,8 +627,39 @@ public sealed partial class EffectClassifierTests
     [InlineData("Nylea's Intervention", "Sorcery",
         "Choose one —\n• Search your library for up to X land cards, reveal them, put them into your hand, "
         + "then shuffle.\n• Nylea's Intervention deals twice X damage to each creature with flying.")]
-    public void Classify_TheNovember29Readings_TwiceXDamageToEachCreature_IsWipe(string name, string typeLine, string oracle)
+    // Read 2026-11-29: a board put under the libraries is a board exiled
+    // (Terminus, Hallowed Burial; no reviewed card, never proposed).
+    [InlineData("Terminus", "Sorcery",
+        "Put all creatures on the bottom of their owners' libraries.\nMiracle {W} (You may cast this card for "
+        + "its miracle cost when you draw it if it's the first card you drew this turn.)")]
+    [InlineData("Hallowed Burial", "Sorcery",
+        "Put all creatures on the bottom of their owners' libraries.")]
+    public void Classify_TheNovember29Readings_IsWipe(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
+    }
+
+    [Theory]
+    // Ruled 2026-11-29 (2 of 2, both named): every creature phased out while
+    // 'permanents can't phase in' holds them there is a board swept, like Out of
+    // Time. The City on the Edge of Forever's token holds them (Wipe instead of
+    // Bounce); Disciple of Caelus Nin keeps five permanents a player, as a
+    // Cataclysm keeps four.
+    [InlineData("The City on the Edge of Forever", "Enchantment — Saga",
+        "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — All "
+        + "artifacts and creatures phase out. Create a 0/1 white Human creature token with \"Permanents can't "
+        + "phase in.\" (Treat phased-out permanents and anything attached to them as though they don't "
+        + "exist.)\nII — You draw two cards and each player loses 2 life.\nIII — Sacrifice a creature token. If "
+        + "you do, you gain 5 life.")]
+    [InlineData("Disciple of Caelus Nin", "Creature — Human Wizard",
+        "When this creature enters, starting with you, each player chooses up to five permanents they "
+        + "control. All permanents other than this creature that weren't chosen this way phase out.\nPermanents "
+        + "can't phase in.")]
+    public void Classify_TheNovember29Ruling_ABoardThatCantPhaseIn_IsWipeNotBounce(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Wipe));
+        Assert.False(result.HasFlag(CardEffect.Bounce));
     }
 }

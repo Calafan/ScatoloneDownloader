@@ -144,6 +144,23 @@ namespace ScatoloneDownloader.Cube
                     // DamageEqualTo no longer reads "each creature" for it).
                     Rx(@"\bexile this \w+, all creatures\b(?! you control)"
                         + @"|\ball creatures\b[^.\n]{0,40}\bphase out until this \w+ leaves the battlefield"
+                        // …and the same board held out by whatever says
+                        // "permanents can't phase in", ruled 2026-11-29 (2 of 2,
+                        // both named): The City on the Edge of Forever's chapter
+                        // I, "All artifacts and creatures phase out. Create a 0/1
+                        // … token with "Permanents can't phase in."" (Wipe instead
+                        // of Bounce), and Disciple of Caelus Nin, whose "all
+                        // permanents … that weren't chosen this way phase out"
+                        // keeps five a player like a Cataclysm keeps four.
+                        // Teferi, Timeless Voyager's "until the end of your next
+                        // turn, they can't phase in" is a turn, not a board, and
+                        // stays out.
+                        + @"|\ball(?: [\w-]{1,15},?){0,4}(?: and| or)? (?:creatures|permanents)\b[^.\n]{0,80}\bphase out\.[^.]{0,80}\bpermanents can't phase in\b"
+                        // A board put under the libraries is a board exiled, read
+                        // 2026-11-29: Terminus and Hallowed Burial, "Put all
+                        // creatures on the bottom of their owners' libraries"
+                        // (no reviewed card, never proposed).
+                        + @"|\bput all(?: [\w-]{1,15}){0,3} creatures on the (?:top|bottom) of their owners' libraries"
                         // …a qualified one too, ruled 2026-11-24: The Akroan War's
                         // chapter III, "each TAPPED creature deals damage to itself
                         // equal to its power" (Wipe by hand, not Removal).
