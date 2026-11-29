@@ -266,3 +266,9 @@ sacrifice a nontoken creature" is the villainous edict of 2026-10-14 (Damocles B
 3 of 3 reviewed villainous sacrifices tagged). An Aura that hands its creature "At the beginning of
 your upkeep, sacrifice a creature." is one player's edict every turn, beside Mana Chains (Inevitable
 End, the one reviewed Aura written so): not the every-player edict Wipe keeps (Wipe.md, Q1).
+
+Read 2026-11-29 (R8; 2 of 2 with Mega Flare): one target per opponent hit "to each of THOSE
+creatures" is Mega Flare's "each of the chosen creatures" of 10-27 again (Shellshock, "For each
+opponent, choose up to one target creature that player controls. Shellshock deals X damage to each
+of those creatures", Removal by hand). Choking Vines' 1 damage to "each of those creatures"
+attacking stays untagged, as reviewed on 09-08.

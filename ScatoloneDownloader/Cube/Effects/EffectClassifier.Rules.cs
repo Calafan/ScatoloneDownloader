@@ -605,10 +605,13 @@ namespace ScatoloneDownloader.Cube
                     // which is the edict of 2026-09-27 (The Horus Heresy — Call to
                     // the Void's two each is Wipe by hand); and one creature per
                     // opponent named by its power and "destroy those creatures"
-                    // (Highcliff Felidar, Removal and not Wipe by hand).
+                    // (Highcliff Felidar, Removal and not Wipe by hand). The
+                    // per-opponent target hit "to each of THOSE creatures" is
+                    // Mega Flare's again, read 2026-11-29 (R8; Shellshock's X
+                    // damage, Removal by hand, 2 of 2 with Mega Flare).
                     Rx(@"choose (?:any number of )?target [\w ]{0,40}creatures?(?! that's)[^\n]*?(?:exile|destroy) the chosen (?:creature|permanent)s?"
                         + @"|each player chooses a creature you don't control\. destroy the chosen creatures"
-                        + @"|choose up to one target creature that player controls\.[^\n]*? damage [^.\n]{0,80}?to each of the chosen creatures"
+                        + @"|choose up to one target creature that player controls\.[^\n]*? damage [^.\n]{0,80}?to each of (?:the chosen|those) creatures"
                         + @"|each player chooses a creature\. destroy each creature chosen this way"
                         + @"|for each opponent, choose a creature [^.\n]{0,80}\. destroy those creatures"),
                     // An edict, in every wording. "EACH PLAYER sacrifices A creature"

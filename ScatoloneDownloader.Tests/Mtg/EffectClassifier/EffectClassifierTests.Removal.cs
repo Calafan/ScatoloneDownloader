@@ -1102,4 +1102,21 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
+
+    [Theory]
+    // Read 2026-11-29 (R8; 2 of 2 with Mega Flare): one target per opponent hit
+    // 'to each of THOSE creatures' is Mega Flare's 'each of the chosen creatures'
+    // again (Shellshock's X damage, Removal by hand).
+    [InlineData("Shellshock", "Instant",
+        "For each opponent, choose up to one target creature that player controls. Shellshock deals X damage "
+        + "to each of those creatures. You create a Mutagen token for each creature dealt damage this way. "
+        + "(They're artifacts with \"{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. "
+        + "Activate only as a sorcery.\")")]
+    public void Classify_TheNovember29Reading_OneTargetPerOpponentHitAsThoseCreatures_IsRemoval(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Removal));
+        Assert.False(result.HasFlag(CardEffect.Wipe));
+    }
 }
