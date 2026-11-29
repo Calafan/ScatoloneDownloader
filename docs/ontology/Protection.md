@@ -282,3 +282,9 @@ by hand; 6 of 6 reviewed flash creatures returning your own creature or artifact
 two unreviewed cards follow, Fleetfoot Panther's flash "a green or white creature you control"
 (the shape of Whitemane Lion's) and Escape Routes's activated "target white or black creature you
 control" (the shape of Vedalken Mastermind's).
+
+Read 2026-11-29 (R5, R6; 2 of 2 reviewed tagged): a NUMBER before "target" is the same instant
+blink of your own as Semester's End and Planar Incision (11-05), returned at the next end step
+(Temporal Tribulation's "Exile two target permanents you control") or on the spot (Lake-town
+Mariners' Gone Fishing, "Exile two target creatures and/or lands you control, then return them").
+Ghostly Flicker follows, unreviewed.

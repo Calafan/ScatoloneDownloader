@@ -840,6 +840,17 @@ public sealed partial class EffectClassifierTests
         + "end step, return each of them to the battlefield under its owner's control. Each of them enters with "
         + "an additional +1/+1 counter on it if it's a creature and an additional loyalty counter on it if it's "
         + "a planeswalker.")]
+    // Read 2026-11-29 (R5, R6; 2 of 2 reviewed tagged): a NUMBER before target is
+    // the same blink of your own, returned at the end step (Temporal Tribulation)
+    // or on the spot (Gone Fishing).
+    [InlineData("Temporal Tribulation", "Instant",
+        "Exile two target permanents you control. Return those cards to the battlefield under their owner's "
+        + "control at the beginning of the next end step.\nFlashback {5}{U} (You may cast this card from your "
+        + "graveyard for its flashback cost. Then exile it.)")]
+    [InlineData("Lake-town Mariners // Gone Fishing", "Creature — Human Citizen // Instant — Adventure",
+        "Vigilance\nWard {2} (Whenever this creature becomes the target of a spell or ability an opponent "
+        + "controls, counter it unless that player pays {2}.)\nExile two target creatures and/or lands you "
+        + "control, then return them to the battlefield under their owner's control.")]
     public void Classify_TheNovember5ProtectionPass_ExileYoursAndBringThemBack_IsProtectionNotRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));

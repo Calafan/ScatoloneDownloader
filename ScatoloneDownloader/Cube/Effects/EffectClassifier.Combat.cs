@@ -1338,7 +1338,13 @@ namespace ScatoloneDownloader.Cube
             // creature you own and the top two cards of your library in a
             // face-down pile, shuffle that pile, then cloak those cards" (an
             // instant, Tokens and Protection by hand; read 2026-11-10, 1 of 1).
-            @"exile (?:up to \w+ |x |any number of |another )?(?:other )?target [\w ,]{0,30}?(?:creatures?|permanents?)(?:,? [\w /]{0,20})? you (?:control|own)\b[\s\S]{0,120}?\b(?:return|cloak)"
+            // A NUMBER may stand before "target", read 2026-11-29 (R5, R6; 2
+            // of 2 reviewed tagged): Temporal Tribulation's "Exile two target
+            // permanents you control. Return those cards … at the beginning of
+            // the next end step" and Gone Fishing's "Exile two target creatures
+            // and/or lands you control, then return them" (Ghostly Flicker
+            // follows, unreviewed).
+            @"exile (?:up to \w+ |x |any number of |another |(?:one|two|three|four|five) )?(?:other )?target [\w ,]{0,30}?(?:creatures?|permanents?)(?:,? [\w /]{0,20})? you (?:control|own)\b[\s\S]{0,120}?\b(?:return|cloak)"
             // …and ANYBODY'S, returned on the spot (Planar Incision's "Exile
             // target artifact or creature, then return it to the battlefield
             // under its owner's control", read 2026-11-05): the same save as
