@@ -2474,6 +2474,14 @@ namespace ScatoloneDownloader.Cube
             @"^[^\n:""]{1,70}: (?:each player|you) creates? [^\n""]{0,80}\btoken[^\n""]{0,40} with ""\{t\}, sacrifice this token: add ",
             RegexOptions.Multiline);
 
+        // A token whose own mana is MORE than one is the mana itself, however
+        // it is made: Kwia Vigorbloom's Lotus, "{T}, Sacrifice this token: Add
+        // three mana of any one color", made once a turn on a trigger, is Ramp
+        // by hand (read 2026-11-29, R7, 1 of 1). The one Treasure per trigger
+        // of 2026-09-29 is one mana that fixes; Black Lotus is Ramp.
+        private static readonly Regex ManaRichToken = Rx(
+            @"\btoken[^\n""]{0,60} with ""\{t\}, sacrifice this token: add (?:(?:two|three|four|five|x) mana\b|\{[^}]+\}\{)");
+
         // Mana KEPT from one step to the next for good is more mana, ruled
         // 2026-10-24 ("Ramp se è standing"): Horizon Stone, tagged by hand, and
         // Kruphix, Upwelling and Omnath, Locus of Mana with it. Mana from

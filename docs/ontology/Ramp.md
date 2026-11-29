@@ -282,3 +282,9 @@ Refractor). Not this tag: a threaten's mana, which rides on the steal like a kil
 Greed, Ramp taken off by hand, the 11-09 definition); lands without a basic type, which "don't gain
 the ability to {T} for mana" (Toph, the First Metalbender); the abilities of land cards in a
 graveyard, the 2026-10-13 reading (Mirran Safehouse, Steward of the Harvest).
+
+Read 2026-11-29 (R7, 1 of 1): a token whose own mana is MORE than one is the mana itself, however
+it is made. Kwia Vigorbloom's "Whenever you gain life, create a colorless artifact token named Lotus
+with "{T}, Sacrifice this token: Add three mana of any one color."" (once each turn) is Ramp by
+hand: the one Treasure per trigger of 09-29 is one mana that fixes, and Black Lotus is Ramp.
+Arzakon's −3 Black Lotus token follows, unreviewed.

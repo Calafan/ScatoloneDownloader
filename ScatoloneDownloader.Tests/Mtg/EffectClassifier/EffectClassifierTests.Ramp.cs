@@ -560,6 +560,25 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // Read 2026-11-29 (R7, 1 of 1): a token whose own mana is more than one is the
+    // mana itself, however it is made. Kwia Vigorbloom's Lotus adds three, once a
+    // turn on a trigger, and is Ramp by hand; the one Treasure per trigger of
+    // 09-29 is one mana that fixes. Arzakon's Black Lotus token follows,
+    // unreviewed.
+    [InlineData("Kwia Vigorbloom", "Legendary Creature — Elder Sphinx",
+        "Flying, vigilance, lifelink, ward {2}\nWhenever you gain life, create a colorless artifact token "
+        + "named Lotus with \"{T}, Sacrifice this token: Add three mana of any one color.\" This ability triggers "
+        + "only once each turn.")]
+    [InlineData("Arzakon", "Legendary Planeswalker — Arzakon",
+        "+2: Arzakon deals 3 damage to any other target.\n−3: Create a Black Lotus token. (It's a {0} artifact "
+        + "with \"{T}, Sacrifice this token: Add three mana of any one color.\")\n−7: Each player shuffles their "
+        + "hand and graveyard into their library, then draws seven cards.\nArzakon can be your commander.")]
+    public void Classify_TheNovember29Reading_ATokenWithMoreThanOneMana_IsRamp(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
+    }
+
+    [Theory]
     // Guild Globe pays {2} for two mana, which adds none, and Civic Gardener
     // untaps "target creature or land" (0 of 8 reviewed). Both untagged Ramp
     // 2026-10-29.

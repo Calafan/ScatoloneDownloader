@@ -418,6 +418,7 @@ namespace ScatoloneDownloader.Cube
                 || (MakesAPowerstone.IsMatch(text) && !PowerstoneForSomebodyElse.IsMatch(text))
                 || TreasureAlsoRamps(text)
                 || ActivatedManaTokenMaker.IsMatch(text)
+                || ManaRichToken.IsMatch(text)
                 || ManaKeptForGood.IsMatch(text))
             {
                 result |= CardEffect.Ramp;
