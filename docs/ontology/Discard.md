@@ -94,3 +94,13 @@ card" and its reminder ("counter it unless that player discards a card") are the
 spell, the way ward paid in life is Protection: 9 of the 10 reviewed ward-discard cards are
 untagged. The tenth, Spectral Snatcher (reviewed 2026-09-12, Discard and ManaFixing), is reached and
 handed back; Titania, Rugged Rumbler, unreviewed, loses the proposal.
+
+Read 2026-11-29, from the 11-27/28 sitting. The card YOU choose from their GRAVEYARD OR HAND after
+they reveal it is the same attack as the one chosen "from it": Memory Leak and Covetous Urge, "you
+choose a nonland card from that player's graveyard or hand and exile it", Discard by hand, 2 of 2
+reviewed; that YOU may cast it afterwards (Covetous Urge) changes nothing, as Elder Brain. Never
+Happened and Psychic Intrusion, the same words unreviewed, gain the proposal.
+
+Left as a disagreement on purpose, 2026-11-28 (Q15, "Disaccordo noto"): Captive Audience enters
+under an opponent's control, and its "discard your hand" is that player's; it is Tokens, Discard and
+Burn by hand, read from the side that receives it, and no rule reads it, being one card.

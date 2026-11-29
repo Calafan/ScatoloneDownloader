@@ -14,6 +14,15 @@ public sealed partial class EffectClassifierTests
     [InlineData("Intimidation Tactics", "Sorcery",
         "Target opponent reveals their hand. You choose an artifact or creature card from it. Exile that "
         + "card.\nCycling {3} ({3}, Discard this card: Draw a card.)")]
+    // Read 2026-11-29 (the 11-27/28 sitting): the card chosen from their graveyard
+    // OR hand, Discard by hand on 2 of 2 reviewed.
+    [InlineData("Memory Leak", "Sorcery",
+        "Target opponent reveals their hand. You choose a nonland card from that player's graveyard or hand "
+        + "and exile it.\nCycling {1} ({1}, Discard this card: Draw a card.)")]
+    [InlineData("Covetous Urge", "Sorcery",
+        "Target opponent reveals their hand. You choose a nonland card from that player's graveyard or hand "
+        + "and exile it. You may cast that card for as long as it remains exiled, and you may spend mana as "
+        + "though it were mana of any color to cast that spell.")]
     public void Classify_ExilingFromTheirRevealedHand_IsDiscard(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));

@@ -1151,7 +1151,12 @@ namespace ScatoloneDownloader.Cube
                 // blanked and the question asked again in Classify.
                 (CardEffect.Discard, [
                     Rx(OtherPlayer + @"[\w ,]{0,30}discards?\b"),
-                    Rx(@"reveals? their hand[^\n]{0,60}choose [^\n]{0,60}(?:from it|from among)[^\n]{0,40}exile"),
+                    // …and the card chosen from their GRAVEYARD OR HAND, read
+                    // 2026-11-29 (the 11-27/28 sitting): Memory Leak and Covetous
+                    // Urge, "you choose a nonland card from that player's graveyard
+                    // or hand and exile it", Discard by hand, 2 of 2 reviewed.
+                    Rx(@"reveals? their hand[^\n]{0,60}choose [^\n]{0,60}"
+                        + @"(?:from it|from among|from (?:that player's|their) graveyard or hand)[^\n]{0,40}exile"),
                     // …and the punisher that offers the OPPONENTS the choice outright,
                     // "each opponent MAY sacrifice a nonland permanent or discard a
                     // card", then punishes who did neither (Osseous Sticktwister).
