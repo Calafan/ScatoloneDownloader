@@ -8,8 +8,9 @@ or life they pay to stop the card; two or more, or one point that comes again an
 Bolt is the card. The rest follows from the sentence: damage only a creature can take is Removal,
 and "any target" is both; the life YOU lose or pay is a price (Ancient Tomb, Reanimate); one point
 once is a rider (Mind Drain); a creature with haste gone at the end of the turn is the damage
-itself, wherever it came from (Ball Lightning, Through the Breach, Shallow Grave); the charge on the
-controller of what the card just destroyed is a rider on the kill (Detonate, Choking Sands). Four
+itself, wherever it came from (Ball Lightning, Through the Breach, Shallow Grave); a charge beside
+what the card just destroyed, damage or life, on its controller or on a separate target, is a
+rider on the kill (Detonate, Bitter Downfall, Bedazzle). Four
 exceptions are kept, each with its why. Life that BUYS something for whoever pays it is a price: a
 fixed "target player draws N cards and loses N life" (Blood Pact) and a ward paid in life, the toll
 on their own spell (Zul Ashur, Parnesse), though a variable X pointed at a player is a kill
@@ -119,9 +120,9 @@ dropped only when nothing else on the card reads as Burn once they are blanked.
 
 Ruled 2026-10-16 (B2, "Sempre Burn"): an opponent, a target player or a defending player losing HALF
 THEIR LIFE is always Burn. Alpharael, Stonechosen and Betor, Kin to All were untagged and are handed
-back with it; "its owner" (Personal Incarnation) and "each player" (Shahrazad) aim at nobody and
-stay out. Blooming Blast's 3 damage to the controller is no Burn (B3, "Nessun Burn", named): it
-rides an answer, which is the Misthios's Fury rule.
+back with it; "its owner" (Personal Incarnation) and "each player" (Shahrazad; OVERTURNED
+2026-11-29, B below) aim at nobody and stay out. Blooming Blast's 3 damage to the controller is no
+Burn (B3, "Nessun Burn", named): it rides an answer, which is the Misthios's Fury rule.
 
 Read the same day: damage to "each of your opponents" (Aurelia, the Law Above), a life gain answered
 with "that much life" lost (Enduring Tenacity; the broad "loses that much life" measured 1 tagged of
@@ -300,3 +301,46 @@ are named +Burn; Ral, Izzet Viceroy, unreviewed, follows. This overturns the emb
 2026-09-20 key, "this token (and the emblem)": the token's damage stays the token's. And a token the
 OPPONENT creates whose ability damages its own controller every upkeep is the drain put on them:
 Relic Robber's Goblin Construct, "a 1 that repeats".
+
+Ruled 2026-11-28 with the sitting of 11-27/28, two answers on the body that attacks once. Q6
+("Burn: Q2 per le carte", Ilharg, the Raze-Boar): a creature CARD an attack trigger puts onto the
+battlefield from a hand TAPPED AND ATTACKING and returns at the next end step is Burn, the Q2 shot
+with legs; Q3 stays for the bodies a card creates and for Arthur, Marigold Knight (off the library,
+gone at end of combat). Q7 ("Burn: vale ogni mano", Zara, Renegade Recruiter): the same from the
+DEFENDING player's hand, because the card was never on their battlefield and this is no Act of
+Treason; Slave of Bolas, from the battlefield, stays out. Both named, 2 of 2. Read the same day
+under Q2: the haste granted on another line beside a Sneak Attack (Purphoros, Bronze-Blooded's
+"Other creatures you control have haste") and the copy of a creature spell given haste and
+sacrificed at the end step (Choreographed Sparks, the token copy of 2026-10-23).
+
+Ruled 2026-11-28 (Q9, "Rider anche a parte", asked on Bedeck // Bedazzle): damage to a player
+beside a kill on the same spell is a rider on a SEPARATE TARGET too, which extends Q1. Bedazzle is
+named; The Fall of Kroog, Burn since 10-22, was handed back without it; Angrath's Fury and Extended
+Absence, unreviewed, lose the proposal.
+
+Ruled 2026-11-29 (C, "Rider anche la vita, sotto 4", then "Rider sempre, vita e danno"): the LIFE
+the controller of what the card just destroyed loses is the same rider, at any amount, because Q1
+never had a threshold. Bitter Downfall, Dalek Drone, Exterminate!, Inevitable Defeat and Suspended
+Sentence, Burn by hand (6 of 6 with Liliana, Death Mage, which keeps Burn through its −7), are
+handed back without it; Certain Death, Death Bomb, Despoil, Hideous End, Launch Party, Sip of
+Hemlock, Soul Reap and Spreading Rot, unreviewed, lose the proposal. The human's 11-12 note on a
+large charge ("tipo 4+") stays open: Detonate, Judgment Bolt and Synchronized Spellcraft charge X
+and Kamahl's Sledge 4, all riders today. Not a rider: a charge in a trigger of its own (Mage
+Hunters' Onslaught's blocker), a mode or an ability on a line of its own (Consuming Sinkhole, Nicol
+Bolas, Planeswalker), and a target that is a card (Klothys, God of Destiny).
+
+Ruled 2026-11-29 (A, "Burn, come ogni punitore", asked on Revenge of Ravens against Gloom Sower and
+Vicious Battlerager): "THAT CREATURE'S CONTROLLER loses N life", on the creature that attacks you,
+blocks or dies, is the Q4 punisher and a face; one point counts when it repeats. 1 of 4 reviewed
+was tagged: Revenge of Ravens is named; Gloom Sower, Vicious Battlerager and Baneblade Scoundrel
+are handed back with the tag; Banewasp Affliction, Blood Reckoning, Carnage Gladiator, Death
+Charmer, Marchesa's Decree, Rakdos Ickspitter and Shriveling Rot, unreviewed, gain it.
+
+Ruled 2026-11-29 (B, "Burn, come each player loses 2", asked on Scourge of the Skyclaves): EACH
+PLAYER losing half their life is Burn, as "each player loses 2 life" already was, which overturns
+the "each player" half of B2. Scourge is named; Fraying Omnipotence and Pox Plague, unreviewed, gain
+the tag. Shahrazad ("each player who doesn't win the subgame") and Personal Incarnation stay out.
+
+Left as a known disagreement on 2026-11-28 (Q15, "Disaccordo noto"): Captive Audience, Tokens,
+Discard and Burn by hand, read from the opponent who receives it; its "your life total becomes 4"
+is that player's own and no rule reads it as Burn. Blim, Yurlok and Deadpool stay as above.

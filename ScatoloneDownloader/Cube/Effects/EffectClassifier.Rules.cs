@@ -1899,11 +1899,14 @@ namespace ScatoloneDownloader.Cube
                     // HALF their life, aimed at an opponent, is always Burn —
                     // ruled 2026-10-16 ("sempre Burn") on Aphelia, Rush of Dread,
                     // Unstoppable Slasher and Grievous Wound against Alpharael and
-                    // Betor, which were handed back. The subjects are only the ones
-                    // that point at somebody else: "its OWNER" is Personal
-                    // Incarnation charging the player who owns it, and "EACH
-                    // player" is Shahrazad, which halves you as well.
-                    Rx(@"(?:each opponent|target opponent|target player|that player|\bthey|defending player)"
+                    // Betor, which were handed back. "Its OWNER" stays out: it is
+                    // Personal Incarnation charging the player who owns it. "EACH
+                    // PLAYER" was out too, for Shahrazad, until 2026-11-29 (B,
+                    // "Burn, come each player loses 2", asked on Scourge of the
+                    // Skyclaves, Burn by hand): the halving that takes you too is
+                    // read as "each player loses 2 life" already is. Shahrazad's
+                    // "each player who doesn't win the subgame" never matched.
+                    Rx(@"(?:each opponent|target opponent|target player|that player|\bthey|defending player|each player)"
                         + @" loses? half their life"),
                     // Damage DIVIDED among "targets" — bare, so a face can be one of
                     // them. Ruled 2026-09-20: five of the six reviewed cards written
@@ -2075,6 +2078,28 @@ namespace ScatoloneDownloader.Cube
                     // gains haste. Exile it at the beginning of the next end
                     // step", Reanimate and Burn by hand, 1 of 1).
                     Rx(@"\btarget creature cards? in your graveyard\.[^\n]{0,120}\breturn the other to the battlefield\b[^\n]{0,40}\bhaste\b[^\n]{0,20}\bexile it at the beginning of the next end step"),
+                    // …one put TAPPED AND ATTACKING from a hand and returned at the
+                    // next end step, ruled 2026-11-28: Q6 ("Burn: Q2 per le carte",
+                    // Ilharg, the Raze-Boar) and Q7 ("Burn: vale ogni mano", Zara,
+                    // Renegade Recruiter's "creature card from it", the defending
+                    // player's hand). It attacks once and is gone, as Sneak Attack's
+                    // does. Q3 stands for the bodies a card creates and for Arthur,
+                    // Marigold Knight (off the library, gone at end of combat). 2 of
+                    // 2 by hand; the tribal guard of the rule above holds.
+                    Rx(@"\b(?<!(?-i:\b[A-Z][a-z]+) )creature card from (?:[\w' ]{0,30}\bhand|it)\b[^.\n]{0,80}\bonto the battlefield\b"
+                        + @"[^.\n]{0,80}\btapped and attacking\b[^.\n]{0,80}\.\s?return (?:it|that creature|the creature) to [\w' ]{0,20}\bhand"
+                        + @" at the beginning of the next end step"),
+                    // …and the haste granted on another line: Purphoros, Bronze-
+                    // Blooded's "Other creatures you control have haste" beside its
+                    // Sneak Attack, read 2026-11-29 under Q2 (Burn and Cheat by
+                    // hand, 1 of 1).
+                    Rx(@"\bcreatures you control have haste\b[\s\S]*\bput [^.\n]{0,60}\bcreature cards?\b[^.\n]{0,80}\bhand\b"
+                        + @"[^.\n]{0,40}\bonto the battlefield\b[^.\n]{0,60}\.\s?sacrifice it at the beginning of the next end step"),
+                    // …and the COPY of a creature spell given haste and sacrificed
+                    // at the end step, the token copy of 2026-10-23 made from a
+                    // spell: Choreographed Sparks' second mode, Burn by hand (read
+                    // 2026-11-28, 1 of 1).
+                    Rx(@"\bcopy target creature spell\b[^\n]{0,60}\bhaste\b[^\n]{0,80}\bsacrifice this token\b"),
                     // …and the keyword that does it, handed to OTHER cards: unearth
                     // in the graveyard (Dregscape Sliver, Sedris, Ghost Ark), blitz
                     // on the creature spells you cast (Henzie). The cards that have
@@ -2458,6 +2483,39 @@ namespace ScatoloneDownloader.Cube
         // da guardare".
         private static readonly Regex ExcessDamageToTheController = Rx(
             @"(?:if [^.\n]{0,60}, )?excess damage is dealt to (?:that|the) (?:creature|permanent|planeswalker)'s controller instead\.?");
+
+        // A CHARGE ON A PLAYER BESIDE A KILL is a rider on the kill, the Q1 rule
+        // of 2026-11-06 ("Mai Burn, terre comprese") read in the two shapes
+        // ChargesForAKillItJustMade does not. Ruled 2026-11-28 (Q9, "Rider anche a
+        // parte", asked on Bedeck // Bedazzle): DAMAGE to a player on a separate
+        // target of the same spell — Bedazzle's "Destroy target nonbasic land.
+        // Bedazzle deals 2 damage to target opponent or planeswalker" (named),
+        // The Fall of Kroog's "that player" (handed back 11-28), Angrath's Fury and
+        // Extended Absence (unreviewed). Ruled 2026-11-29 (C, "Rider anche la
+        // vita", then "Rider sempre, vita e danno": no threshold, the 11-12 note on
+        // 4+ stays open): the LIFE the controller loses — "Destroy target
+        // creature. Its controller loses 2 life" (Bitter Downfall, Liliana, Death
+        // Mage, Exterminate!, Dalek Drone, Suspended Sentence, Inevitable Defeat:
+        // 6 of 6 Burn by hand, handed back without it). A target that is a CARD
+        // is no kill (Klothys, God of Destiny, Burn by hand). The charge may sit
+        // on the next line only an ability word away (Foolish Fate's Infusion):
+        // a line of its own is another ability or another mode (Consuming
+        // Sinkhole, Invader Parasite, Nicol Bolas's −9, and Mage Hunters'
+        // Onslaught's "whenever a creature blocks this turn, its controller
+        // loses 1 life", the blocker's), four cards the first draft took. Two
+        // guards were tried and neutralised the same day, a GRAVEYARD target
+        // beside the card and a charge inside a trigger: neither turned a test
+        // red and no card moved without them. Only the charge is blanked, and the
+        // card is asked again, so a burn of its own elsewhere stays.
+        private static readonly Regex ChargeBesideAKill = Rx(
+            @"(?<kill>\b(?:destroy|exile) target (?![^.\n]*\bcards?\b)[^.\n]*\.(?:[^\n]{0,60}?|\n[\w' ]{1,20} — ))"
+            + @"(?<charge>[^.\n]*\b(?:deals? [\dX]+ damage to (?:target (?:player|opponent)|that player|each opponent)"
+            + @"|(?:its controller|that player|that creature's controller) loses? [\dX]+ life)\b[^.\n]*\.?)");
+
+        /// <summary>The text with every charge beside a kill blanked out and the
+        /// kill kept. See ChargeBesideAKill.</summary>
+        private static string WithoutTheChargeBesideAKill(string text) =>
+            ChargeBesideAKill.Replace(text, match => match.Groups["kill"].Value + " ");
 
         // Damage a TOKEN does, printed inside the quotes the token is created
         // with. Ruled 2026-09-20 with the opposite answer to the one Tokens

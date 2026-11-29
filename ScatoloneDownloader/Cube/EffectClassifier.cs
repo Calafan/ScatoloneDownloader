@@ -101,7 +101,12 @@ namespace ScatoloneDownloader.Cube
         /// narrower subject list — see the Burn table.</summary>
         private const string LosesLifeSubject =
             @"(?:each opponent|target opponent|target player|that player|that opponent|each player"
-            + @"|its controller|its owner|they|defending player|the chosen player|that spell's controller)"
+            + @"|its controller|its owner|they|defending player|the chosen player|that spell's controller"
+            // 2026-11-29 (A, "Burn, come ogni punitore", asked on Revenge of
+            // Ravens against Gloom Sower and Vicious Battlerager): the controller
+            // of the creature that attacks you, blocks or dies is a face, the Q4
+            // punisher of 2026-11-06. 1 of 4 reviewed was tagged.
+            + @"|that creature's controller)"
             + @"(?: (?:who|dealt)\b[\w ,'-]{0,90}|[\w ,'-]{0,45})\b";
 
         // The subjects that make an effect land on something OTHER than the card
@@ -904,6 +909,13 @@ namespace ScatoloneDownloader.Cube
             // ExcessDamageToTheController; the card is asked again without it.
             if (result.HasFlag(CardEffect.Burn) && ExcessDamageToTheController.IsMatch(text)
                 && !Classify(new OneAbility(card, ExcessDamageToTheController.Replace(text, " "))).HasFlag(CardEffect.Burn))
+            {
+                result &= ~CardEffect.Burn;
+            }
+
+            // …nor the charge on a player beside a kill. See ChargeBesideAKill.
+            if (result.HasFlag(CardEffect.Burn) && ChargeBesideAKill.IsMatch(text)
+                && !Classify(new OneAbility(card, WithoutTheChargeBesideAKill(text))).HasFlag(CardEffect.Burn))
             {
                 result &= ~CardEffect.Burn;
             }

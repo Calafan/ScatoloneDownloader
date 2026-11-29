@@ -873,6 +873,90 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // Ruled 2026-11-28/29, each named in its question or read under one. Q6 and
+    // Q7: a creature card put tapped and attacking from any hand and returned at
+    // the next end step (Ilharg, Zara). Under Q2: the haste granted on another
+    // line (Purphoros) and the copy of a creature spell given haste and sacrificed
+    // (Choreographed Sparks). A: the punisher on that creature's controller
+    // (Revenge of Ravens; Gloom Sower handed back with it). B: each player losing
+    // half their life (Scourge of the Skyclaves).
+    [InlineData("Ilharg, the Raze-Boar", "Legendary Creature — Boar God",
+        "Trample\nWhenever Ilharg attacks, you may put a creature card from your hand onto the battlefield "
+        + "tapped and attacking. Return that creature to your hand at the beginning of the next end step.\nWhen "
+        + "Ilharg dies or is put into exile from the battlefield, you may put it into its owner's library third "
+        + "from the top.")]
+    [InlineData("Zara, Renegade Recruiter", "Legendary Creature — Human Pirate",
+        "Flying\nWhenever Zara attacks, look at defending player's hand. You may put a creature card from it "
+        + "onto the battlefield under your control tapped and attacking that player or a planeswalker they "
+        + "control. Return that creature to its owner's hand at the beginning of the next end step.")]
+    [InlineData("Purphoros, Bronze-Blooded", "Legendary Enchantment Creature — God",
+        "Indestructible\nAs long as your devotion to red is less than five, Purphoros isn't a creature.\nOther "
+        + "creatures you control have haste.\n{2}{R}: You may put a red creature card or an artifact creature "
+        + "card from your hand onto the battlefield. Sacrifice it at the beginning of the next end step.")]
+    [InlineData("Choreographed Sparks", "Instant",
+        "This spell can't be copied.\nChoose one or both —\n• Copy target instant or sorcery spell you control. "
+        + "You may choose new targets for the copy.\n• Copy target creature spell you control. The copy gains "
+        + "haste and \"At the beginning of the end step, sacrifice this token.\"")]
+    [InlineData("Revenge of Ravens", "Enchantment",
+        "Whenever a creature attacks you or a planeswalker you control, that creature's controller loses 1 "
+        + "life and you gain 1 life.")]
+    [InlineData("Gloom Sower", "Creature — Horror",
+        "Whenever this creature becomes blocked by a creature, that creature's controller loses 2 life and "
+        + "you gain 2 life.")]
+    [InlineData("Scourge of the Skyclaves", "Creature — Demon",
+        "Kicker {4}{B}\nWhen you cast this spell, if it was kicked, each player loses half their life, rounded "
+        + "up.\nScourge of the Skyclaves's power and toughness are each equal to 20 minus the highest life total "
+        + "among players.")]
+    public void Classify_TheNovember28And29Rulings_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // Q9 (2026-11-28, 'Rider anche a parte') and C (2026-11-29, 'Rider sempre,
+    // vita e danno'): the charge on a player beside a kill on the same spell is a
+    // rider, damage on a separate target (Bedeck // Bedazzle, named) or life the
+    // controller loses (Bitter Downfall, handed back), one ability word away on
+    // the next line too (Foolish Fate).
+    [InlineData("Bedeck // Bedazzle", "Instant // Instant",
+        "Target creature gets +3/-3 until end of turn.\nDestroy target nonbasic land. Bedazzle deals 2 damage "
+        + "to target opponent or planeswalker.")]
+    [InlineData("Bitter Downfall", "Instant",
+        "This spell costs {3} less to cast if it targets a creature that was dealt damage this turn.\nDestroy "
+        + "target creature. Its controller loses 2 life.")]
+    [InlineData("Foolish Fate", "Instant",
+        "Destroy target creature.\nInfusion — If you gained life this turn, that creature's controller loses 3 "
+        + "life.")]
+    public void Classify_TheNovember28And29Rulings_AChargeBesideAKill_IsNotBurn(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // What the kill rider of 2026-11-29 leaves alone: a charge in a trigger of its
+    // own (Mage Hunters' Onslaught, the blocker's controller), a mode or an
+    // ability on a line of its own (Consuming Sinkhole, Nicol Bolas, Planeswalker)
+    // and a target that is a card, not a kill (Klothys, God of Destiny).
+    [InlineData("Mage Hunters' Onslaught", "Sorcery",
+        "Destroy target creature or planeswalker.\nWhenever a creature blocks this turn, its controller loses "
+        + "1 life.")]
+    [InlineData("Consuming Sinkhole", "Instant",
+        "Devoid (This card has no color.)\nChoose one —\n• Exile target land creature.\n• Consuming Sinkhole "
+        + "deals 4 damage to target player or planeswalker.")]
+    [InlineData("Nicol Bolas, Planeswalker", "Legendary Planeswalker — Bolas",
+        "+3: Destroy target noncreature permanent.\n−2: Gain control of target creature.\n−9: Nicol Bolas deals "
+        + "7 damage to target player or planeswalker. That player or that planeswalker's controller discards "
+        + "seven cards, then sacrifices seven permanents of their choice.")]
+    [InlineData("Klothys, God of Destiny", "Legendary Enchantment Creature — God",
+        "Indestructible\nAs long as your devotion to red and green is less than seven, Klothys isn't a "
+        + "creature.\nAt the beginning of your first main phase, exile target card from a graveyard. If it was a "
+        + "land card, add {R} or {G}. Otherwise, you gain 2 life and Klothys deals 2 damage to each opponent.")]
+    public void Classify_TheNovember29Edges_AChargeNotOnTheKill_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
     // 2026-11-24: an emblem's damage is the card's burn, whatever sets it off
     // ("Tutti Burn": Narset on each spell cast, Koth on a Mountain, Chandra on an
     // artifact, Karn on a tap); Relic Robber hands the opponent a token that pings
