@@ -1236,7 +1236,8 @@ namespace ScatoloneDownloader.Cube
                 || (ImpulseDraw.IsMatch(text) && StormKeyword.IsMatch(text))
                 || ExiledPileIntoTheHandEachTurn.IsMatch(text)
                 || (MilledCreaturesBackToHand.IsMatch(text) && !SacrificedAtTheEndStep.IsMatch(text))
-                || FaceDownCardDiesAndIsCast.IsMatch(text))
+                || FaceDownCardDiesAndIsCast.IsMatch(text)
+                || DrawBeforeEachConnive.IsMatch(text))
             {
                 result |= CardEffect.CardAdvantage;
             }

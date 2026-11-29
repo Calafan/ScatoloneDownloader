@@ -1458,9 +1458,16 @@ namespace ScatoloneDownloader.Cube
         // NB "that player" keeps its "may". Without it the rule reads Howling
         // Mine's "that player draws an additional card" as somebody else's draw,
         // when the whole point of the card is that it draws for YOU too.
+        // …and "that player MAY draw" after "each player's step" is Howling Mine
+        // too, the drawback the drawer accepts included: ruled 2026-11-29 (Q3,
+        // "CA a entrambe"), Peace in Our Time's "at the beginning of combat on
+        // each player's turn, that player may draw a card. If they do, they
+        // can't attack" and Academy Loremaster's "spells they cast this turn
+        // cost {2} more" (named, +CardAdvantage). Soldevi Sentry's "choose
+        // target opponent … that player may draw" stays theirs.
         private static readonly Regex TheirDraw = Rx(
             @"(?:(?:defending player|its controller|an opponent|each opponent|target opponent"
-            + @"|another player)(?: may)?|that player may) draws? "
+            + @"|another player)(?: may)?|(?<!\beach player'?s [\w ]{0,20}, )that player may) draws? "
             + @"(?:a|one|two|three|four|five|x|\d+|that many|cards)"
             // "At the beginning of each OPPONENT'S draw step, that player
             // draws an additional card" is Malignant Growth handing the
@@ -1486,7 +1493,14 @@ namespace ScatoloneDownloader.Cube
             // If the player does, they draw a card" (Unifying Theory, Horn of
             // Plenty, unreviewed) deals you in, Howling Mine's reading; the bare
             // "if the player does, they draw" took both, MEASURED AND REJECTED.
-            + @"|\bdiscards? [^.\n]{0,30}\. if the player does, they draw (?:a|one) card");
+            + @"|\bdiscards? [^.\n]{0,30}\. if the player does, they draw (?:a|one) card"
+            // …and the player the card just hit, wheeling THEIR hand: Miss
+            // Highwater's "deals combat damage to a player …, they may discard
+            // their hand. If they do, they draw seven cards" (Tokens alone by
+            // hand, read 2026-11-29 on Red Death's reading; 1 of 1). Gix,
+            // Yawgmoth Praetor's "its controller may pay 1 life. If they do,
+            // they draw a card" is your creatures' draw and keeps the tag.
+            + @"|\bthey may discard their hand\. if they do, they draw");
 
         // Asked by STRIPPING, not by a lookbehind. "Defending player may draw a
         // card" puts "may " between the subject and the verb, so a lookbehind
@@ -3487,7 +3501,23 @@ namespace ScatoloneDownloader.Cube
         // rummage of Fable (RummagesThatMany): Indominus Rex, Alpha discards any
         // number of creature cards and draws one per keyword counter they gave
         // it (Filter by hand, read 2026-10-27, 1 of 1).
+        // …and the wheel of your own hand written with an X: Balin, Loremaster's
+        // "you may discard your hand. Draw X cards, where X is the number of
+        // cards discarded this way" is Change of Fortune's (2026-11-06), on a
+        // trigger that comes back (Filter by hand, read 2026-11-29; 2 of 2 with
+        // Change of Fortune). A count tied to anything else stays a card:
+        // Narset, Smellerbee, Jackdaw (9 of 9 reviewed tagged).
         private static readonly Regex DrawsForWhatItDiscarded = Rx(
-            @"discard any number of [^.\n]{0,40}cards\b[\s\S]{0,400}\bdraw a card for each counter on it");
+            @"discard any number of [^.\n]{0,40}cards\b[\s\S]{0,400}\bdraw a card for each counter on it"
+            + @"|\bdiscard your hand\. draw x cards, where x is the number of cards discarded this way");
+
+        // A card IN ADDITION to every connive, when the card connives every turn:
+        // Leader, Super-Genius's "if a creature you control would connive,
+        // instead you draw a card, then that creature connives" beside its
+        // connive at each combat (CardAdvantage and Filter by hand, read
+        // 2026-11-29 on the ADDITIONAL card of CardAdvantage.md; 1 of 1). The
+        // connive's loot reminder had withdrawn the draw.
+        private static readonly Regex DrawBeforeEachConnive = Rx(
+            @"\bwould connive, instead you draw a card, then that creature connives");
     }
 }

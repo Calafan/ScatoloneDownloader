@@ -767,3 +767,21 @@ conditional gain of Filter Q9 (2026-11-06), CardAdvantage and Filter. Rix Maadi 
 is both by hand; The Destined Thief's full party, Filter alone since 10-26, is REACHED
 (+CardAdvantage, handed back), and Ceta Sanctuary, unreviewed, gains Filter beside its
 CardAdvantage.
+
+Ruled 2026-11-29 (Q3 of the 11-29 sitting, "CA a entrambe"): "that player MAY draw" after "each
+player's" step is Howling Mine's reading, the drawback the drawer accepts included. Peace in Our
+Time's "at the beginning of combat on each player's turn, that player may draw a card. If they do,
+they can't attack this turn" was CardAdvantage by hand; Academy Loremaster's "if they do, spells
+they cast this turn cost {2} more", untagged on 10-16, is named (+CardAdvantage, stays reviewed).
+Soldevi Sentry's "choose target opponent … that player may draw" stays theirs (untagged, 09-08).
+Ludevic, Necro-Alchemist, unreviewed, follows (+CardAdvantage).
+
+Read 2026-11-29, each by hand in the same sitting: the wheel of your own hand written with an X,
+"discard your hand. Draw X cards, where X is the number of cards discarded this way", is Change of
+Fortune's and Filter (Balin, Loremaster, -CardAdvantage; see Filter.md); the player the card hit
+wheeling THEIR hand, "they may discard their hand. If they do, they draw seven cards", is their
+draw, Red Death's reading (Miss Highwater, -CardAdvantage; 1 of 1), while Gix, Yawgmoth Praetor's
+"its controller may pay 1 life. If they do, they draw a card" is your creatures' and keeps the tag;
+a card drawn IN ADDITION to every connive, on a card that connives every combat, is the ADDITIONAL
+card above (Leader, Super-Genius, CardAdvantage beside the connive's Filter; 1 of 1). Measured:
+CardAdvantage FP 2 FN 2 to 0 0, exact match 15115 to 15119 with Academy Loremaster's ruling.

@@ -453,3 +453,9 @@ once (United Battlefront, 2026-11-06). And the conditional gain of Q9 said with 
 then "if …, instead draw three cards" — is both tags: Rix Maadi Reveler's spectacle (CardAdvantage
 and Filter by hand) and The Destined Thief's full party (Filter alone on 10-26, before Q5: REACHED,
 +CardAdvantage, handed back); Ceta Sanctuary, unreviewed, follows.
+
+Read 2026-11-29: Balin, Loremaster's "Whenever Balin or another Dwarf you control enters, you may
+discard your hand. Draw X cards, where X is the number of cards discarded this way" is the wheel of
+2026-11-06 written with an X, on a trigger that comes back: Filter by hand and no card (2 of 2 with
+Change of Fortune). A count tied to anything else stays a card: Narset, Jeskai Waymaster,
+Smellerbee, Rebel Fighter, Jackdaw (9 of 9 reviewed CardAdvantage).

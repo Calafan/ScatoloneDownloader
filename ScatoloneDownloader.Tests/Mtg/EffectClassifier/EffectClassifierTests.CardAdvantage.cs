@@ -3484,4 +3484,54 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
     }
+
+    [Theory]
+    // Ruled 2026-11-29 (Q3, 'CA a entrambe'): 'that player may draw' after each
+    // player's step is Howling Mine's reading, the drawback the drawer accepts
+    // included. Academy Loremaster named.
+    [InlineData("Peace in Our Time", "Enchantment",
+        "At the beginning of combat on each player's turn, that player may draw a card. If they do, they "
+        + "can't attack this turn and you put a peace counter on this enchantment.\nAt the beginning of your "
+        + "upkeep, if this enchantment has twelve or more peace counters on it, you win the game.")]
+    [InlineData("Academy Loremaster", "Creature — Human Wizard",
+        "At the beginning of each player's draw step, that player may draw an additional card. If they do, "
+        + "spells they cast this turn cost {2} more to cast.")]
+    public void Classify_TheNovember29Ruling_EachPlayersMayDrawWithADrawback_IsCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // The edge of the same ruling: 'choose target opponent ... that player may
+    // draw' stays their draw (Soldevi Sentry, untagged 2026-09-08). And Miss
+    // Highwater's 'they may discard their hand. If they do, they draw seven cards'
+    // wheels the hand of the player it hit (read 2026-11-29, Red Death's reading).
+    [InlineData("Soldevi Sentry", "Artifact Creature — Soldier",
+        "{1}: Choose target opponent. Regenerate this creature. When it regenerates this way, that player may "
+        + "draw a card.")]
+    [InlineData("Miss Highwater", "Legendary Creature — Demon Advisor",
+        "Menace\nWhenever Miss Highwater deals combat damage to a player who doesn't have a contract counter, "
+        + "they may discard their hand. If they do, they draw seven cards and get a contract counter. For as "
+        + "long as they have a contract counter, when they lose the game, for each artifact and creature they "
+        + "controlled, create a token that's a copy of it.")]
+    public void Classify_TheNovember29_AMayDrawAfterAnOpponentIsNamed_IsNotCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // Read 2026-11-29: a card drawn IN ADDITION to every connive, on a card that
+    // connives every combat, is CardAdvantage beside the connive's Filter (Leader,
+    // Super-Genius, both by hand; 1 of 1).
+    [InlineData("Leader, Super-Genius", "Legendary Creature — Gamma Scientist Villain",
+        "If a creature you control would connive, instead you draw a card, then that creature connives.\nAt "
+        + "the beginning of combat on your turn, target creature you control connives. (Draw a card, then "
+        + "discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)")]
+    public void Classify_TheNovember29_ACardBeforeEachConnive_IsCardAdvantageAndFilter(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.CardAdvantage));
+        Assert.True(result.HasFlag(CardEffect.Filter));
+    }
 }

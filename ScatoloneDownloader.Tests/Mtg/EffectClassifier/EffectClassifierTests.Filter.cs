@@ -1677,4 +1677,21 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
     }
+
+    [Theory]
+    // Read 2026-11-29: 'discard your hand. Draw X cards, where X is the number of
+    // cards discarded this way' is Change of Fortune's wheel (2026-11-06) on a
+    // trigger that comes back (Balin, Loremaster, Filter by hand).
+    [InlineData("Balin, Loremaster", "Legendary Creature — Dwarf Bard",
+        "Storied (If you control three or more artifacts, legendaries, and/or Sagas, you have an enduring "
+        + "story for the rest of the game.)\nWhenever Balin or another Dwarf you control enters, you may discard "
+        + "your hand. Draw X cards, where X is the number of cards discarded this way. If you have an enduring "
+        + "story, Balin deals X damage to each opponent.")]
+    public void Classify_TheNovember29Filter_AWheelOfYourHandWithAnX_IsFilterNotCardAdvantage(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Filter));
+        Assert.False(result.HasFlag(CardEffect.CardAdvantage));
+    }
 }
