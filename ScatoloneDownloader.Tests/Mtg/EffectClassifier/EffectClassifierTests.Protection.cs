@@ -324,6 +324,16 @@ public sealed partial class EffectClassifierTests
         "{U}, {T}: Return target permanent you control to its owner's hand.")]
     [InlineData("Narrow Escape", "Instant",
         "Return target permanent you control to its owner's hand. You gain 4 life.")]
+    // The type may come as a pair, read 2026-11-29: Rescue's artifact or creature
+    // (Protection by hand), Fleetfoot Panther's green or white creature and Escape
+    // Routes's activated white or black creature (both unreviewed).
+    [InlineData("Rescue, Pepper Potts", "Legendary Artifact Creature — Human Hero",
+        "Flash\nFlying\nWhen Rescue enters, return up to one other target artifact or creature you control to "
+        + "its owner's hand. If it was an artifact, put a +1/+1 counter on Rescue.")]
+    [InlineData("Fleetfoot Panther", "Creature — Cat",
+        "Flash\nWhen this creature enters, return a green or white creature you control to its owner's hand.")]
+    [InlineData("Escape Routes", "Enchantment",
+        "{2}{U}: Return target white or black creature you control to its owner's hand.")]
     public void Classify_AnUnsummonOfYourOwn_IsProtectionNotBounce(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
@@ -444,6 +454,13 @@ public sealed partial class EffectClassifierTests
         "Affinity for Equipment (This spell costs {1} less to cast for each Equipment you control.)\nRebel "
         + "Salvo deals 5 damage to target creature or planeswalker. That permanent loses indestructible until "
         + "end of turn.")]
+    // IT after a sentence that names the card by its NAME is the card too, read
+    // 2026-11-29 (Silvar, untagged by hand; a sacrifice-fed self-shield is
+    // untagged on 10 of 10).
+    [InlineData("Silvar, Devourer of the Free", "Legendary Creature — Cat Nightmare",
+        "Partner with Trynn, Champion of Freedom (When this creature enters, target player may put Trynn into "
+        + "their hand from their library, then shuffle.)\nMenace\nSacrifice a Human: Put a +1/+1 counter on "
+        + "Silvar. It gains indestructible until end of turn.")]
     public void Classify_NotASaveHeldUpForSomethingElse_IsNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));

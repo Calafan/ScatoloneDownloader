@@ -271,3 +271,14 @@ its flash.
 Ruled 2026-11-24 (Q4, Alchemist's Retrieval): "Due modi, + Protection": no change, Bounce cleaved
 and Protection printed (the tests of 2026-11-08 pin both). A prevention for "you and creatures you
 control" is not Pacify (Blessed Sanctuary, see Pacify.md) and not Protection either, being static.
+
+Read 2026-11-29, two readings of the 11-27/28 sitting. "IT" opening a sentence after one that
+names the card by its NAME is the card, as after "this creature" (09-29): Silvar, Devourer of the
+Free's "Sacrifice a Human: Put a +1/+1 counter on Silvar. It gains indestructible until end of
+turn" is untagged by hand, and so is every sacrifice-fed self-shield (0 of 10 reviewed). And your
+own unsummoned at instant speed (the 09-29 evening ruling) may name its type as a PAIR: Rescue,
+Pepper Potts's flash "return up to one other target artifact or creature you control" (Protection
+by hand; 6 of 6 reviewed flash creatures returning your own creature or artifact are tagged), and
+two unreviewed cards follow, Fleetfoot Panther's flash "a green or white creature you control"
+(the shape of Whitemane Lion's) and Escape Routes's activated "target white or black creature you
+control" (the shape of Vedalken Mastermind's).

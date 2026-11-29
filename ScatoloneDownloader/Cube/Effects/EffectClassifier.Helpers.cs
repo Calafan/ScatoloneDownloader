@@ -916,11 +916,18 @@ namespace ScatoloneDownloader.Cube
                     // beneficiary and kept a self-shield tagged. A reading of the
                     // 2026-09-29 ruling ("IT opening a sentence after 'this
                     // creature' was read as the card itself"), 2026-10-24.
+                    // The sentence before may name the card by its NAME instead,
+                    // read 2026-11-29 under the same ruling: Silvar's "Sacrifice a
+                    // Human: Put a +1/+1 counter on Silvar. It gains indestructible
+                    // until end of turn" shields Silvar (a sacrifice-fed self-shield
+                    // is untagged on 10 of 10 reviewed cards).
                     string sentenceBefore = previous[(Math.Max(previous.LastIndexOf(". ", StringComparison.Ordinal),
                         previous.LastIndexOf(':')) + 1)..];
+                    bool sentenceBeforeIsAboutItself = SelfReference.IsMatch(sentenceBefore)
+                        || (ownName.Length > 0 && sentenceBefore.Contains(ownName, StringComparison.OrdinalIgnoreCase));
 
                     if (ItOpensTheSentence.IsMatch(before)
-                        && SelfReference.IsMatch(sentenceBefore)
+                        && sentenceBeforeIsAboutItself
                         && !Beneficiary.IsMatch(sentenceBefore))
                     {
                         sawSelf = true;

@@ -1365,7 +1365,14 @@ namespace ScatoloneDownloader.Cube
             // …and the same with the clock first: "At the beginning of the next
             // end step, return that card" (Phelia, ruled 2026-09-29).
             + @"|exile (?:up to \w+ |x |another )?(?:other )?target [\w ,/]{0,40}\. at the beginning of the next end step, return (?:it|that card|the exiled cards?|those cards)"
-            + @"|(?<!additional cost to cast this spell, )\breturn (?:up to one |another |an? )?(?:other )?(?:target )?(?:nonland )?(?:permanent|creature)s? you control to (?:its|their) owner'?s? hands?(?!:)"
+            // The type may come as a pair, read 2026-11-29 under the flash-unsummon
+            // ruling of 2026-09-29: Rescue, Pepper Potts's flash "return up to one
+            // other target artifact or creature you control to its owner's hand"
+            // (Protection by hand; a flash creature returning your own creature or
+            // artifact is tagged on 6 of 6 reviewed cards). The pair may be two
+            // colours too, Fleetfoot Panther's flash "return a green or white
+            // creature you control" (unreviewed), the shape of Whitemane Lion's.
+            + @"|(?<!additional cost to cast this spell, )\breturn (?:up to one |another |an? )?(?:other )?(?:target )?(?:\w+ (?:or|and/or) (?:\w+ )?)?(?:nonland )?(?:permanent|creature)s? you control to (?:its|their) owner'?s? hands?(?!:)"
             // …and an exile its CONTROLLER may accept, marked with a counter and
             // brought back by a second activation, the way Safe Haven's is
             // (Livio, Oathsworn Sentinel's aegis counters, 2026-10-24, 1 of 1
