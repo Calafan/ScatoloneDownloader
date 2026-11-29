@@ -123,3 +123,12 @@ to"): the card a delve exiled out of your graveyard and the card later returned 
 (Ethereal Forager's "return an instant or sorcery card exiled with this creature to its owner's
 hand"), and the hand and the graveyard exchanged, which puts every card of your graveyard into your
 hand (Harness Infinity). Regrowth by hand, 1 of 1 each; no unreviewed card moves.
+
+RULED 2026-11-29, "+Regrowth" on Wake to Slaughter (Reanimate and Burn by hand on 11-12): target
+cards chosen in your graveyard and returned to the hand a sentence or two later, with no d20 in
+between, are Regrowth even when an opponent picks which one comes back and the other is reanimated.
+Asked on the pair with Deliver Unto Evil ("Choose up to four target cards in your graveyard. If you
+control a Bolas planeswalker, return those cards to your hand", Regrowth by hand on 11-28); it is the
+definition of 11-08, and 7 of the 8 reviewed Reanimate cards that also put a graveyard card into the
+hand already carried the tag (Cosmic Rebirth, Back for Seconds, Blood for Bones). Wake to Slaughter
+is corrected by name and stays reviewed; counted broad, no unreviewed card moves.

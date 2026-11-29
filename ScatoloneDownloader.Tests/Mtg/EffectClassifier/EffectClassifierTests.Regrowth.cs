@@ -494,4 +494,23 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
+
+    [Theory]
+    // Read 2026-11-29 on Deliver Unto Evil (Regrowth by hand) and ruled the same
+    // day on Wake to Slaughter ('+Regrowth', the definition of 2026-11-08): target
+    // cards chosen in your graveyard, returned to the hand a sentence or two later
+    // with no d20 in between.
+    [InlineData("Deliver Unto Evil", "Sorcery",
+        "Choose up to four target cards in your graveyard. If you control a Bolas planeswalker, return those "
+        + "cards to your hand. Otherwise, an opponent chooses two of them. Leave the chosen cards in your "
+        + "graveyard and put the rest into your hand.\nExile Deliver Unto Evil.")]
+    [InlineData("Wake to Slaughter", "Sorcery",
+        "Choose up to two target creature cards in your graveyard. An opponent chooses one of them. Return "
+        + "that card to your hand. Return the other to the battlefield under your control. It gains haste. "
+        + "Exile it at the beginning of the next end step.\nFlashback {4}{B}{R} (You may cast this card from "
+        + "your graveyard for its flashback cost. Then exile it.)")]
+    public void Classify_TheNovember29Pass_TargetCardsInYourGraveyardThenReturnedToHand_IsRegrowth(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
+    }
 }

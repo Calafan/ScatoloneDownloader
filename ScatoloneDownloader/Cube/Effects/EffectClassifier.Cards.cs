@@ -824,6 +824,18 @@ namespace ScatoloneDownloader.Cube
                 // permanent cards in your graveyard. Roll a d20 … Return those
                 // cards to your hand" on every row, Regrowth by hand, 1 of 1).
                 + @"|target [\w ,'\-/]{0,50}cards? in your graveyard\. roll a d20\b[\s\S]{0,200}?\breturn those cards to your hand"
+                // …and with no roll, the return a sentence or two later, read
+                // 2026-11-29 on Deliver Unto Evil ("Choose up to four target
+                // cards in your graveyard. If you control a Bolas planeswalker,
+                // return those cards to your hand", Regrowth by hand) and ruled
+                // the same day on Wake to Slaughter ("… An opponent chooses one
+                // of them. Return that card to your hand. Return the other to
+                // the battlefield", Reanimate by hand, "+Regrowth": the
+                // definition of 2026-11-08, and 7 of the 8 reviewed Reanimate
+                // cards that also put a graveyard card into the hand carry it).
+                // Counted broad, "it" and "them" too: the same 2 reviewed cards,
+                // none unreviewed.
+                + @"|target [\w ,'\-/]{0,50}cards? in your graveyard\.[^\n]{0,200}\breturn (?:that card|those cards) to your hand"
                 // A permanent card PLAYED from your graveyard this turn, read
                 // 2026-11-12 on Kaldring, the Rimestaff ("{T}: You may play
                 // target snow permanent card from your graveyard this turn",
