@@ -159,9 +159,16 @@ namespace ScatoloneDownloader.Cube
         /// generic permanent. Vetoing the wording cost those three and bought only
         /// Earth Kingdom Jailer, which names an artifact and was then tagged here
         /// by hand too (2026-10-15).
+        /// </para>
+        /// <para>
+        /// "Return THOSE CARDS" is the same blink, read 2026-11-30: Ghostly
+        /// Flicker's "Exile two target artifacts, creatures, and/or lands you
+        /// control, then return those cards to the battlefield" (Protection,
+        /// unreviewed) was proposed Disenchant. It was the one card in the store
+        /// with this wording and a Disenchant proposal.
         /// </para></summary>
         private static readonly Regex ExileThatComesBack = Rx(
-            @"return (?:it|them|the exiled cards?|that card)[\w ,'\-]{0,40}to the battlefield");
+            @"return (?:it|them|the exiled cards?|that card|those cards)[\w ,'\-]{0,40}to the battlefield");
 
         /// <summary>Destroying your own is never an answer: Rats of Rath reads
         /// "destroy target artifact, creature, or land you control".

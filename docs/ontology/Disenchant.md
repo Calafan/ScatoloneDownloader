@@ -83,3 +83,9 @@ unreviewed and the one card that says it, is Pacify alone. A Saga that keeps som
 stays here: Vault 13: Dweller's Journey returns two and puts the rest on the bottom of their
 libraries (Disenchant by hand on 2026-10-16); the whole Saga O-Ring rule of Pacify would have
 taken the tag from it, so only the later-chapter return is read.
+
+Read 2026-11-30: an exile that returns "THOSE CARDS" to the battlefield is the same blink as "return
+it" or "the exiled cards". Ghostly Flicker ("Exile two target artifacts, creatures, and/or lands
+you control, then return those cards to the battlefield under your control") was proposed
+Disenchant beside its Protection; it was the one card in the store with this wording and the tag,
+unreviewed, and loses it.

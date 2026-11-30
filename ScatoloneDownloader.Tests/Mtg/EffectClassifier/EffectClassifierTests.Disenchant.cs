@@ -80,6 +80,10 @@ public sealed partial class EffectClassifierTests
         + "up to one target nontoken artifact or creature.\nII — Investigate. (Create a Clue token. It's an "
         + "artifact with \"{2}, Sacrifice this token: Draw a card.\")\nIII — Return the exiled card to the "
         + "battlefield under its owner's control. You gain 2 life.")]
+    // Read 2026-11-30: "return THOSE CARDS" is the same blink.
+    [InlineData("Ghostly Flicker", "Instant",
+        "Exile two target artifacts, creatures, and/or lands you control, then return those cards to the "
+        + "battlefield under your control.")]
     public void Classify_WhatOnlyReadsLikeAnArtifactAnswer_IsNotDisenchant(
         string name, string typeLine, string oracle)
     {
