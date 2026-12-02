@@ -48,6 +48,9 @@ def main():
         raise SystemExit(f"no review log at {log}: nothing reviewed since it was last cleared")
     rows = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines() if line.strip()]
     rows = [r for r in rows if r["at"] >= since]
+    # A rating set from the compare view is not a review: it leaves the tags as
+    # they were, so counting it would only inflate "cards saved".
+    rows = [r for r in rows if r.get("kind") != "rating"]
 
     handed = set()
     if args.handed_back:

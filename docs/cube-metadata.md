@@ -44,7 +44,7 @@ state:
 
 | File | Contents |
 |---|---|
-| `metadata/review-log.jsonl` | Append-only history, one JSON object per save from the tagger: `at`, `oracleId`, `name`, `before`, `after`, `firstReview`, `changed`. |
+| `metadata/review-log.jsonl` | Append-only history, one JSON object per save from the tagger: `at`, `oracleId`, `name`, `before`, `after`, `firstReview`, `changed`. A rating set from the compare view, which changes the rating and nothing else, writes a line with `kind: "rating"`, `ratingBefore` and `ratingAfter`; its `before` and `after` are the card's unchanged effects and `firstReview` is false. |
 
 `before` is what the reviewer was SHOWN — on a first pass, the classifier's
 proposal — and `after` is what they left. The tier files keep only the final

@@ -263,6 +263,12 @@ namespace ScatoloneDownloader.Cli.Cube
                     column = CardAnalyzer.EffectColumn(m.Card.ColorCategory),
                     identity = string.Concat(m.Card.ColorIdentity),
                     cost = CostBucket.Of(m.Card.Cmc),
+                    // What the compare view prints next to the image. The oracle
+                    // text of a multi-face card is its faces' texts, one per line.
+                    cmc = m.Card.Cmc,
+                    manaCost = m.Card.ManaCost,
+                    typeLine = m.Card.TypeLine,
+                    oracle = m.Card.OracleText,
                     turns = ReadingTurns(m.Card),
                     reviewed = m.Card.Reviewed,
                     folder = RelativeFolder(masterDir, m.Path),
@@ -300,6 +306,17 @@ namespace ScatoloneDownloader.Cli.Cube
                 SaveRequest? req = JsonSerializer.Deserialize<SaveRequest>(body, JsonOpts);
 
                 bool ok = ApplySave(req);
+                WriteJson(ctx, new { ok });
+                return;
+            }
+
+            if (path == "/api/rate" && ctx.Request.HttpMethod == "POST")
+            {
+                using StreamReader reader = new(ctx.Request.InputStream, ctx.Request.ContentEncoding);
+                string body = reader.ReadToEnd();
+                RateRequest? req = JsonSerializer.Deserialize<RateRequest>(body, JsonOpts);
+
+                bool ok = ApplyRate(req);
                 WriteJson(ctx, new { ok });
                 return;
             }
@@ -510,6 +527,90 @@ namespace ScatoloneDownloader.Cli.Cube
             public int Rating { get; set; }
             public string? Status { get; set; }
             public string[]? Effects { get; set; }
+        }
+
+        /// <summary>
+        /// Handles one <c>POST /api/rate</c> from the compare view: the rating and
+        /// nothing else. Returns <c>false</c> without writing when the request is
+        /// malformed, the rating is missing or outside 0-5, or the card is unknown.
+        /// </summary>
+        private bool ApplyRate(RateRequest? req)
+        {
+            if (req == null || req.Rating is not int rating || req.Index < 0 || req.Index >= matched.Count)
+            {
+                return false;
+            }
+
+            lock (saveLock)
+            {
+                return ApplyRating(matched[req.Index].Card, metadata, metadataDir, rating);
+            }
+        }
+
+        /// <summary>
+        /// Changes only the rating of <paramref name="card"/> and persists it through
+        /// <see cref="CubeMetadataStore.SaveEntry"/>, which moves the entry to the tier
+        /// file the new rating belongs in. Effects, status, <c>Reviewed</c> and
+        /// <c>reviewedAt</c> are left as they are: rating a card from the compare
+        /// view is not a review. The caller holds the save lock.
+        /// </summary>
+        internal static bool ApplyRating(Card card, CubeMetadata metadata, string metadataDir, int rating)
+        {
+            if (rating < 0 || rating > 5 || string.IsNullOrEmpty(card.OracleId))
+            {
+                return false;
+            }
+
+            metadata.Cards.TryGetValue(card.OracleId, out CardMetadataEntry? existing);
+            CardMetadataEntry entry = existing ?? EntryOf(card);
+            int ratingBefore = entry.Rating;
+            int? previousRating = existing?.Rating;
+
+            card.Rating = rating;
+            entry.Rating = rating;
+            metadata.Cards[card.OracleId] = entry;
+            CubeMetadataStore.SaveEntry(metadataDir, card.OracleId, entry, previousRating);
+
+            LogRating(metadataDir, card.OracleId, entry, ratingBefore);
+            return true;
+        }
+
+        private static CardMetadataEntry EntryOf(Card card)
+        {
+            return new CardMetadataEntry
+            {
+                Name = card.Name,
+                Rating = card.Rating,
+                ScryfallId = card.Id,
+                Status = StatusResolver.ToName(card.Status),
+                Effects = EffectResolver.ToNames(card.Effects),
+            };
+        }
+
+        // A rating line is told apart by its kind. Its before/after hold the
+        // unchanged effects, so a reader that only looks at tags sees no move.
+        private static void LogRating(string metadataDir, string oracleId, CardMetadataEntry entry, int ratingBefore)
+        {
+            ReviewLog.Append(metadataDir, new ReviewLog.Entry
+            {
+                At = DateTimeOffset.UtcNow,
+                OracleId = oracleId,
+                Name = entry.Name,
+                Before = entry.Effects,
+                After = entry.Effects,
+                Kind = ReviewLog.RatingKind,
+                RatingBefore = ratingBefore,
+                RatingAfter = entry.Rating,
+            });
+        }
+
+        /// <summary>Wire shape of a <c>POST /api/rate</c> body: the card's index into
+        /// <see cref="matched"/> (as in <see cref="SaveRequest"/>) and the new rating.
+        /// The rating is nullable so a body without one is rejected, not read as 0.</summary>
+        private sealed class RateRequest
+        {
+            public int Index { get; set; }
+            public int? Rating { get; set; }
         }
 
         private static readonly JsonSerializerOptions JsonOpts = new()

@@ -37,6 +37,8 @@ namespace ScatoloneDownloader.Metadata
     {
         internal const string FileName = "review-log.jsonl";
 
+        internal const string RatingKind = "rating";
+
         private static readonly ILogger Logger = AppLogger.CreateLogger(nameof(ReviewLog));
 
         // Compact, one object per line: this file is read by tools, not by hand,
@@ -82,6 +84,19 @@ namespace ScatoloneDownloader.Metadata
             /// card is the case the tier files could not distinguish.</summary>
             [JsonPropertyName("changed")]
             public bool Changed { get; set; }
+
+            /// <summary>Set to <see cref="RatingKind"/> on a rating-only change made
+            /// from the compare view; absent on a regular review, so every existing
+            /// line and reader is untouched. A rating line is never a first review
+            /// and carries the card's unchanged effects in before/after.</summary>
+            [JsonPropertyName("kind")]
+            public string? Kind { get; set; }
+
+            [JsonPropertyName("ratingBefore")]
+            public int? RatingBefore { get; set; }
+
+            [JsonPropertyName("ratingAfter")]
+            public int? RatingAfter { get; set; }
         }
 
         /// <summary>Appends one line. Creates the file on first use. Callers are

@@ -49,7 +49,7 @@
   #stats { display:grid; grid-template-columns:1fr auto; gap:3px 8px; font-size:12px; color:var(--muted); border-top:1px solid var(--line); padding-top:12px; }
   #stats b { color:var(--txt); font-variant-numeric:tabular-nums; font-weight:600; }
   #queuepos { font-size:19px; font-weight:600; color:var(--txt); font-variant-numeric:tabular-nums; }
-  #shufmode { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:7px; cursor:pointer; user-select:none; }
+  #shufmode, #comparemode { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:7px; cursor:pointer; user-select:none; }
 
   /* --- right panel --- */
   #name { font-size:21px; font-weight:600; line-height:1.2; }
@@ -110,6 +110,31 @@
   .row .rstat, .row .rfolder, .row .reff, .row .rbadge { color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .row .rbadge.new { color:var(--accent); }
   .row .rbadge.auto { color:#e0a33e; }
+
+  /* --- compare view: the filtered cards as a grid, rated in place. Replaces the
+     card and the panel while it is on; the rail stays, so the filters keep working. */
+  #compare { display:none; flex:1 1 auto; min-width:0; overflow-y:auto; padding:16px; }
+  body.compare #compare { display:block; }
+  body.compare #imgwrap, body.compare #panel, body.compare #mobilenav { display:none; }
+  #compareCount { font-size:13px; color:var(--muted); margin-bottom:12px; }
+  #compareGrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(440px, 1fr)); gap:12px; }
+  .ccell { display:grid; grid-template-columns:190px 1fr; gap:12px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px; align-content:start; }
+  .cimg { position:relative; width:100%; aspect-ratio:745 / 1040; overflow:hidden; border-radius:8px; background:#0d0f14; }
+  .cimg img { position:absolute; top:50%; left:50%; width:100%; height:auto; transform:translate(-50%, -50%); }
+  .cbody { min-width:0; display:flex; flex-direction:column; gap:6px; }
+  .cname { font-size:16px; font-weight:600; line-height:1.25; }
+  .ccost { font-weight:400; color:var(--muted); font-size:13px; margin-left:6px; }
+  .ctype { font-size:12px; color:var(--muted); }
+  .coracle { font-size:13px; white-space:pre-line; }
+  .ceff { font-size:12px; color:#9fc7a3; }
+  .crate { display:flex; gap:2px; margin-top:auto; }
+  .crate .star { font-size:26px; padding:2px 5px; border-bottom:2px solid transparent; }
+  .crate .star.current { border-bottom-color:var(--accent); }
+  .crate.busy { opacity:.5; pointer-events:none; }
+  .cerr { font-size:12px; font-weight:600; color:#ff9b9b; }
+  .cerr[hidden] { display:none; }
+  #compareMore { display:block; margin:16px auto; background:#0d0f14; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:10px 22px; font:600 14px system-ui,Segoe UI,sans-serif; cursor:pointer; }
+  #compareMore[hidden] { display:none; }
 
   /* Narrow windows: drop the rails to keep the card readable. */
   @media (max-width: 1400px) {
@@ -186,6 +211,12 @@
     .row .rstat, .row .rfolder, .row .reff { display:none; }
 
     #mobilenav { display:flex; }
+
+    /* Compare view: one column, the card beside its text, the rail last as always. */
+    #compare { order:2; flex:0 0 auto; overflow:visible; padding:12px; }
+    #compareGrid { grid-template-columns:1fr; }
+    .ccell { grid-template-columns:130px 1fr; }
+    .crate .star { font-size:34px; padding:2px 4px; }
   }
 </style>
 </head>
@@ -224,6 +255,7 @@
     <div class="field"><label for="costSel">Cost</label><select id="costSel"></select></div>
     <div class="field"><label for="yearSel">Year</label><select id="yearSel"></select></div>
     <div class="field"><label for="folderSel">Set</label><select id="folderSel"></select></div>
+    <label id="comparemode"><input type="checkbox" id="compareBox"> compare view: rate the filtered cards side by side</label>
     <div id="filter"></div>
     <div id="stats">
       <span>in queue</span><span id="queuepos"></span>
@@ -233,6 +265,12 @@
       <span>auto-pending</span><b id="nAuto"></b>
     </div>
     <label id="shufmode"><input type="checkbox" id="shufBox"> shuffle the queue</label>
+  </div>
+
+  <div id="compare">
+    <div id="compareCount"></div>
+    <div id="compareGrid"></div>
+    <button type="button" id="compareMore" hidden></button>
   </div>
 
   <div id="imgwrap"><canvas id="card" role="img" aria-label="card"></canvas></div>
@@ -760,30 +798,10 @@ function render() {
   const c = cur();
   showCard(c);
 
-  const taggedTotal = cards.filter(x => x.effects.size > 0).length;
-  const reviewedTotal = cards.filter(x => x.reviewed).length;
-  const autoTotal = cards.filter(isAutoPending).length;
-
   const posText = `${pos+1} / ${order.length}`;
   document.getElementById("queuepos").textContent = posText;
   document.getElementById("mpos").textContent = posText;
-  document.getElementById("nPending").textContent = (cards.length - reviewedTotal).toLocaleString();
-  document.getElementById("nTagged").textContent = `${taggedTotal.toLocaleString()} / ${cards.length.toLocaleString()}`;
-  document.getElementById("nReviewed").textContent = reviewedTotal.toLocaleString();
-  document.getElementById("nAuto").textContent = autoTotal.toLocaleString();
-
-  const filterEl = document.getElementById("filter");
-  filterEl.textContent = filterFellBack
-    ? "Nothing matches this combination — showing every card."
-    : `Showing: ${FILTERS[filterMode].label} · ${RATING_FILTERS[ratingMode].label}`
-      + (statusSel ? ` · ${statusLabel()}` : "")
-      + (colorSel ? ` · ${colorLabel()}` : "")
-      + (typeSel ? ` · ${typeLabel()}` : "")
-      + (effectSpecial || effectNames.size ? ` · ${effectLabel()}` : "")
-      + (costSel ? ` · ${costLabel(costSel)}` : "")
-      + (folderSel || yearSel ? ` · ${folderSel || yearSel}` : "");
-  filterEl.className = filterFellBack ? "fellback" : "";
-  document.getElementById("shufBox").checked = shuffled;
+  renderRail();
 
   document.getElementById("name").textContent = c.name;
   document.getElementById("folder").textContent = c.folder;
@@ -822,6 +840,32 @@ function render() {
   });
   if (listOpen) renderList();
   preload();
+}
+
+// The scope side of the rail, shared by the single view and the compare view:
+// the counters, the "Showing" line and the shuffle box.
+function renderRail() {
+  const taggedTotal = cards.filter(x => x.effects.size > 0).length;
+  const reviewedTotal = cards.filter(x => x.reviewed).length;
+  const autoTotal = cards.filter(isAutoPending).length;
+
+  document.getElementById("nPending").textContent = (cards.length - reviewedTotal).toLocaleString();
+  document.getElementById("nTagged").textContent = `${taggedTotal.toLocaleString()} / ${cards.length.toLocaleString()}`;
+  document.getElementById("nReviewed").textContent = reviewedTotal.toLocaleString();
+  document.getElementById("nAuto").textContent = autoTotal.toLocaleString();
+
+  const filterEl = document.getElementById("filter");
+  filterEl.textContent = filterFellBack
+    ? "Nothing matches this combination — showing every card."
+    : `Showing: ${FILTERS[filterMode].label} · ${RATING_FILTERS[ratingMode].label}`
+      + (statusSel ? ` · ${statusLabel()}` : "")
+      + (colorSel ? ` · ${colorLabel()}` : "")
+      + (typeSel ? ` · ${typeLabel()}` : "")
+      + (effectSpecial || effectNames.size ? ` · ${effectLabel()}` : "")
+      + (costSel ? ` · ${costLabel(costSel)}` : "")
+      + (folderSel || yearSel ? ` · ${folderSel || yearSel}` : "");
+  filterEl.className = filterFellBack ? "fellback" : "";
+  document.getElementById("shufBox").checked = shuffled;
 }
 
 // Fills the hint box above the effect grid. An empty name puts the placeholder
@@ -986,7 +1030,165 @@ document.getElementById("mprev").onclick = () => move(-1);
 document.getElementById("mnext").onclick = () => move(1);
 document.getElementById("mconfirm").onclick = () => confirmAndAdvance();
 
-function requeue() { pos = 0; buildOrder(); render(); }
+function requeue() { pos = 0; buildOrder(); compareOn ? renderCompare() : render(); }
+
+// --- Compare view -----------------------------------------------------------
+// The same cards the single view would walk through (`order`, already cut by
+// every filter) laid out as a grid, sorted by mana value then name, so a group
+// can be rated against each other. `order` is rebuilt only when a filter
+// changes, never on a save: a card whose rating just made it stop matching
+// therefore stays in the grid until the next filter change, like in the queue.
+// Cells are drawn COMPARE_BATCH at a time because a set runs to thousands.
+const COMPARE_BATCH = 60;
+let compareOn = false, compareCards = [], compareShown = 0, compareReturnIndex = -1;
+
+// "Nothing matches" makes buildOrder fall back to every card, which is right for
+// the single view and wrong here: a grid of the whole library is not an answer.
+function compareList() {
+  if (filterFellBack) return [];
+  return order.map(i => cards[i]).sort((a, b) => a.cmc - b.cmc || a.name.localeCompare(b.name));
+}
+
+function setCompare(on) {
+  compareOn = on;
+  document.body.classList.toggle("compare", on);
+  if (on) { compareReturnIndex = order[pos]; renderCompare(); return; }
+  const back = order.indexOf(compareReturnIndex);
+  if (back >= 0) pos = back;
+  render();
+}
+
+function renderCompare() {
+  compareCards = compareList();
+  compareShown = 0;
+  document.getElementById("compareGrid").innerHTML = "";
+  document.getElementById("queuepos").textContent = String(compareCards.length);
+  renderRail();
+  if (filterFellBack) {
+    const filterEl = document.getElementById("filter");
+    filterEl.textContent = "Nothing matches this combination.";
+    filterEl.className = "fellback";
+  }
+  document.getElementById("compareCount").textContent =
+    `${compareCards.length.toLocaleString()} cards · by mana value, then name`;
+  showMoreCompare();
+}
+
+function showMoreCompare() {
+  const grid = document.getElementById("compareGrid");
+  compareCards.slice(compareShown, compareShown + COMPARE_BATCH).forEach(c => grid.appendChild(compareCell(c)));
+  compareShown = Math.min(compareShown + COMPARE_BATCH, compareCards.length);
+
+  const left = compareCards.length - compareShown;
+  const more = document.getElementById("compareMore");
+  more.hidden = left === 0;
+  more.textContent = `show more (${left.toLocaleString()} left)`;
+}
+
+function compareCell(c) {
+  const cell = document.createElement("div");
+  cell.className = "ccell";
+
+  const imgWrap = document.createElement("div");
+  imgWrap.className = "cimg";
+  imgWrap.appendChild(compareImage(c, imgWrap));
+  cell.appendChild(imgWrap);
+
+  const body = document.createElement("div");
+  body.className = "cbody";
+  body.append(
+    textDiv("cname", c.name, c.manaCost),
+    textDiv("ctype", c.typeLine),
+    textDiv("coracle", c.oracle),
+    textDiv("ceff", compareEffects(c)),
+    compareRating(c, cell),
+    textDiv("cerr", ""),
+  );
+  body.lastChild.hidden = true;
+  cell.appendChild(body);
+  return cell;
+}
+
+function textDiv(className, text, extra) {
+  const div = document.createElement("div");
+  div.className = className;
+  div.textContent = text;
+  if (extra) {
+    const span = document.createElement("span");
+    span.className = "ccost";
+    span.textContent = extra;
+    div.appendChild(span);
+  }
+  return div;
+}
+
+function compareEffects(c) {
+  const names = effectOrder.map(i => effects[i]).filter(n => c.effects.has(n));
+  return names.length ? names.join(", ") : "no effects";
+}
+
+// The same image the single view paints, turned the same way (a double or split
+// master is stored sideways). The wrapper takes the turned shape once the image
+// has loaded and the picture is stood up inside it.
+function compareImage(c, wrap) {
+  const img = new Image();
+  img.loading = "lazy";
+  img.alt = c.name;
+  img.onload = () => {
+    const turn = c.turns[c.turnAt];
+    const sideways = turn === 90 || turn === 270;
+    wrap.style.aspectRatio = sideways ? `${img.naturalHeight} / ${img.naturalWidth}` : `${img.naturalWidth} / ${img.naturalHeight}`;
+    img.style.width = sideways ? `${100 * img.naturalWidth / img.naturalHeight}%` : "100%";
+    img.style.transform = `translate(-50%, -50%) rotate(${turn}deg)`;
+  };
+  img.src = cardUrl(c);
+  return img;
+}
+
+// Same values as the single view's control (0 = unrated, then 1-5 stars), plus a
+// mark under the exact current rating, since 0 has no star to fill.
+function compareRating(c, cell) {
+  const box = document.createElement("div");
+  box.className = "crate";
+  for (let r = 0; r <= 5; r++) {
+    const span = document.createElement("span");
+    span.className = "star" + (r > 0 && r <= c.rating ? " active" : "") + (r === c.rating ? " current" : "");
+    span.textContent = r === 0 ? "0" : "★";
+    span.title = r === 0 ? "Unrated" : `Rating ${r}`;
+    span.onclick = () => rateFromCompare(c, r, cell);
+    box.appendChild(span);
+  }
+  return box;
+}
+
+// Only the rating moves: /api/rate leaves effects and the reviewed mark alone, so
+// the card is NOT marked reviewed here either. The page's card and the cell take
+// the new rating only once the server has it.
+async function rateFromCompare(c, r, cell) {
+  if (r === c.rating) return;
+  const rate = cell.querySelector(".crate");
+  const err = cell.querySelector(".cerr");
+  rate.classList.add("busy");
+  err.hidden = true;
+  try {
+    const res = await fetch("/api/rate", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ index: c.index, rating: r }),
+    });
+    let ok = res.ok;
+    if (ok) { try { const j = await res.json(); ok = !j || j.ok !== false; } catch { ok = false; } }
+    if (!ok) throw new Error("not saved");
+    c.rating = r;
+    rate.replaceWith(compareRating(c, cell));
+  } catch {
+    err.textContent = "Rating not saved — the old rating is kept.";
+    err.hidden = false;
+    rate.classList.remove("busy");
+  }
+}
+
+document.getElementById("compareMore").onclick = () => showMoreCompare();
+document.getElementById("compareBox").onchange = e => { e.target.blur(); setCompare(e.target.checked); };
 
 // Every picker hands focus straight back to the page. Without the blur the
 // select keeps the keyboard, so the next arrow key would change the selection
@@ -1031,6 +1233,9 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") { if (listOpen) { e.preventDefault(); closeList(); } return; }
 
   if (inFormField(e.target)) return;
+  // The hotkeys act on the current card, which the grid does not have: a stray
+  // digit there would rate a card nobody is looking at.
+  if (compareOn) return;
 
   if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") { e.preventDefault(); move(1); return; }
   if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); return; }
