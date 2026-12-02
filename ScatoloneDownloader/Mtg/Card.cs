@@ -187,7 +187,7 @@ namespace ScatoloneDownloader.Mtg
 
             Cmc = jsonCard.Cmc;
             ColorIdentity = jsonCard.ColorIdentity ?? [];
-            ManaCost = jsonCard.ManaCost ?? string.Empty;
+            ManaCost = ResolveManaCost(jsonCard);
             PromoTypes = jsonCard.PromoTypes ?? [];
 
             CollectorNumber = jsonCard.CollectorNumber ?? string.Empty;
@@ -266,6 +266,30 @@ namespace ScatoloneDownloader.Mtg
             return string.Join(" // ", jsonCard.CardFaces
                 .Select(face => face.TypeLine)
                 .Where(typeLine => !string.IsNullOrEmpty(typeLine)));
+        }
+
+        /// <summary>The top-level <c>mana_cost</c> when present, otherwise the per-face
+        /// costs joined with " // ", the way Scryfall writes a split card's. Transform
+        /// and modal double-faced cards carry their cost only on the faces, so 482
+        /// library cards with a non-land front read as costless, with no coloured
+        /// pips, until 2026-12-02. A face with
+        /// no cost (a transformed back, a land face) adds nothing: Delver of Secrets
+        /// reads {U}.</summary>
+        private static string ResolveManaCost(JsonCard jsonCard)
+        {
+            if (!string.IsNullOrEmpty(jsonCard.ManaCost))
+            {
+                return jsonCard.ManaCost;
+            }
+
+            if (jsonCard.CardFaces == null)
+            {
+                return string.Empty;
+            }
+
+            return string.Join(" // ", jsonCard.CardFaces
+                .Select(face => face.ManaCost)
+                .Where(manaCost => !string.IsNullOrEmpty(manaCost)));
         }
 
         internal static Card CreateCard(JsonCard jsonCard)

@@ -13,6 +13,9 @@ namespace ScatoloneDownloader.Json.Cards
         [JsonPropertyName("oracle_text")]
         public string? OracleText { get; set; }
 
+        [JsonPropertyName("mana_cost")]
+        public string? ManaCost { get; set; }
+
         [JsonPropertyName("type_line")]
         public string? TypeLine { get; set; }
 

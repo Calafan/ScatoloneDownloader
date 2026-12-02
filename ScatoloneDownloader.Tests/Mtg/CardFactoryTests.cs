@@ -169,6 +169,57 @@ public sealed class CardFactoryTests
     }
 
     [Fact]
+    public void CreateCard_Transform_TakesTheFrontFacesCost_WhenTopLevelMissing()
+    {
+        // A transform card carries mana_cost only on its faces, and the back's is empty.
+        JsonCard json = MakeCard(name: "Delver of Secrets // Insectile Aberration", imageUris: null);
+        json.ManaCost = null;
+        json.CardFaces =
+        [
+            new JsonCardFace { Name = "Delver of Secrets", ManaCost = "{U}", ImageUris = MakePngUri("https://test/f.png") },
+            new JsonCardFace { Name = "Insectile Aberration", ManaCost = "", ImageUris = MakePngUri("https://test/r.png") },
+        ];
+
+        ScatoloneDownloader.Mtg.Card card = ScatoloneDownloader.Mtg.Card.CreateCard(json);
+
+        Assert.Equal("{U}", card.ManaCost);
+        Assert.Equal(1, card.ManaPips);
+    }
+
+    [Fact]
+    public void CreateCard_ModalDoubleFaced_JoinsBothFaceCosts_WhenTopLevelMissing()
+    {
+        JsonCard json = MakeCard(name: "Valki, God of Lies // Tibalt, Cosmic Impostor", imageUris: null);
+        json.ManaCost = null;
+        json.CardFaces =
+        [
+            new JsonCardFace { Name = "Valki, God of Lies", ManaCost = "{1}{B}", ImageUris = MakePngUri("https://test/f.png") },
+            new JsonCardFace { Name = "Tibalt, Cosmic Impostor", ManaCost = "{5}{B}{R}", ImageUris = MakePngUri("https://test/r.png") },
+        ];
+
+        ScatoloneDownloader.Mtg.Card card = ScatoloneDownloader.Mtg.Card.CreateCard(json);
+
+        Assert.Equal("{1}{B} // {5}{B}{R}", card.ManaCost);
+    }
+
+    [Fact]
+    public void CreateCard_TopLevelCost_WinsOverTheFaces()
+    {
+        // Split cards already carry the joined cost at the top level.
+        JsonCard json = MakeCard(name: "Assault // Battery", imageUris: null);
+        json.ManaCost = "{R} // {3}{G}";
+        json.CardFaces =
+        [
+            new JsonCardFace { Name = "Assault", ManaCost = "{R}" },
+            new JsonCardFace { Name = "Battery", ManaCost = "{3}{G}" },
+        ];
+
+        ScatoloneDownloader.Mtg.Card card = ScatoloneDownloader.Mtg.Card.CreateCard(json);
+
+        Assert.Equal("{R} // {3}{G}", card.ManaCost);
+    }
+
+    [Fact]
     public void CreateCard_NoOracleTextOrKeywords_DefaultToEmpty()
     {
         JsonCard json = MakeCard(imageUris: MakePngUri("https://test/x.png"));
