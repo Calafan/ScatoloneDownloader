@@ -145,6 +145,17 @@ public sealed class TagCommandTests
         Assert.Contains("bare hostname", ex.Message);
     }
 
+    [Theory]
+    [InlineData("gzip, deflate, br, zstd", true)] // what Chrome sends
+    [InlineData("GZIP", true)]
+    [InlineData("identity", false)]
+    [InlineData("", false)]
+    [InlineData(null, false)]
+    public void AcceptsGzip_OnlyWhenTheClientListsIt(string? acceptEncoding, bool expected)
+    {
+        Assert.Equal(expected, TagCommand.AcceptsGzip(acceptEncoding));
+    }
+
     [Fact]
     public void ReadingTurns_StandsADoubleUp_WithAQuarterTurnClockwise()
     {

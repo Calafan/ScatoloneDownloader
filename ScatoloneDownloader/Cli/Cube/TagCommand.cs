@@ -1,6 +1,7 @@
 using System.Buffers;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.IO.Compression;
 using System.Net;
 using System.Text;
 using System.Text.Json;
@@ -621,7 +622,36 @@ namespace ScatoloneDownloader.Cli.Cube
         private static void WriteJson(HttpListenerContext ctx, object payload)
         {
             byte[] bytes = JsonSerializer.SerializeToUtf8Bytes(payload, JsonOpts);
+
+            // /api/cards carries every card's oracle text for the compare view, which
+            // more than doubled it, and the phone reaches the tagger over Tailscale:
+            // compress whenever the client accepts it.
+            if (AcceptsGzip(ctx.Request.Headers["Accept-Encoding"]))
+            {
+                bytes = Gzip(bytes);
+                ctx.Response.AddHeader("Content-Encoding", "gzip");
+            }
+
             TryWrite(ctx, 200, "application/json; charset=utf-8", bytes);
+        }
+
+        /// <summary>Whether a request's <c>Accept-Encoding</c> lists gzip. Every
+        /// browser sends it; a client that does not (curl without
+        /// <c>--compressed</c>) gets plain JSON.</summary>
+        internal static bool AcceptsGzip(string? acceptEncoding)
+        {
+            return acceptEncoding != null && acceptEncoding.Contains("gzip", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static byte[] Gzip(byte[] bytes)
+        {
+            using MemoryStream output = new();
+            using (GZipStream gzip = new(output, CompressionLevel.Optimal))
+            {
+                gzip.Write(bytes);
+            }
+
+            return output.ToArray();
         }
 
         private static void TryWrite(HttpListenerContext ctx, int status, string contentType, byte[] body)
