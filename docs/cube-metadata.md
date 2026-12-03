@@ -188,7 +188,8 @@ the first line instead of as a mysteriously empty store.
    "which part of the library am I on?" are independent, so collapsing them
    into one list would force choosing between *pool* and *to review* instead
    of asking for both:
-   - **Rating** (picker): any / pool (3-5) / fringe (1-2, the UI filter spans bench.json and fringe.json) /
+   - **Rating** (picker): any / any value (1-5: every rated card, the
+     complement of unrated) / pool (3-5) / fringe (1-2, the UI filter spans bench.json and fringe.json) /
      unrated / each exact star. The first three mirror the store's own tier
      files, so "pool" here means what it means in `pool.json` — the ~2600
      cards that actually make the cube, against 30k in the library.

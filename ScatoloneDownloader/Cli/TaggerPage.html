@@ -409,8 +409,11 @@ const FILTERS = [
 // force choosing between "pool" and "to review" instead of asking for both. The
 // first three groups mirror the store's own tier files (pool 3-5, fringe 1-2,
 // unrated 0), so "pool" here means the same thing it means in pool.json.
+// "any rating" takes every card, the unrated included; "any value" takes every
+// card that HAS a rating, whatever it is — the complement of "unrated".
 const RATING_FILTERS = [
   { id: "any",     short: "",        label: "any rating", match: () => true },
+  { id: "rated",   short: "rated",   label: "any value ★1-5", match: c => c.rating >= 1 },
   { id: "pool",    short: "pool",    label: "pool ★3-5",  match: c => c.rating >= 3 },
   { id: "fringe",  short: "fringe",  label: "fringe ★1-2",match: c => c.rating >= 1 && c.rating <= 2 },
   { id: "unrated", short: "unrated", label: "unrated",    match: c => c.rating === 0 },
