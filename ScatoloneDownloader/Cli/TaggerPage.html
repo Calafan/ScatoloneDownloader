@@ -39,11 +39,14 @@
   .pick summary { padding:6px 7px; cursor:pointer; user-select:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .pickpanel { border-top:1px solid var(--line); padding:6px 7px; }
   .pickmode { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-bottom:6px; }
-  .pickmode label, .pickopt { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--txt); cursor:pointer; }
+  /* ".pick .pickopt", not ".pickopt": the rows are labels inside a .field, and
+     ".field label" (11px, muted) outranks a lone class, so the rows came out in
+     the field caption's size and colour instead of their own. */
+  .pickmode label, .pick .pickopt { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--txt); cursor:pointer; }
   .pickclear { margin-left:auto; background:none; color:var(--accent); border:1px solid var(--line); border-radius:5px; padding:2px 8px; font:12px system-ui,Segoe UI,sans-serif; cursor:pointer; }
   .picklist { max-height:260px; overflow-y:auto; display:flex; flex-direction:column; }
   .pickopt { padding:3px 2px; }
-  .pickopt.pseudo { color:var(--muted); }
+  .pick .pickopt.pseudo { color:var(--muted); }
   .pickhead { font-size:11px; color:var(--muted); padding:6px 2px 2px; }
   .pickhead:first-child { padding-top:0; }
   #filter { font-size:11px; color:var(--accent); line-height:1.35; }
@@ -191,7 +194,7 @@
     .star { font-size:34px; padding:2px 5px; }
     .stat, .eff { padding:12px; border-radius:10px; }
     /* Thumb-sized rows in the type and effect pickers, text at 16px like .eff. */
-    .pick summary, .pickopt, .pickmode label { min-height:40px; font-size:16px; }
+    .pick summary, .pick .pickopt, .pickmode label { min-height:40px; font-size:16px; }
     .pick summary { display:flex; align-items:center; }
     .pickclear { min-height:40px; font-size:16px; padding:2px 14px; }
     .picklist { max-height:50vh; }
