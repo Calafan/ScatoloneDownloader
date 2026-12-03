@@ -195,7 +195,15 @@ the first line instead of as a mysteriously empty store.
    - **Status** (picker): any, none, Banned, Token or Jolly.
    - **Colour** (picker): the colour categories grouped Mono / Guilds /
      Shards & wedges, plus multicolour and "incl. multi" per colour.
-   - **Type** (picker): Creature, Land, Other permanent, Spell, or all but lands.
+   - **Type** (multi-select panel): tick any number of card types (every
+     card type the library holds, read off every face, so a modal
+     "Sorcery // Land" is both; supertypes and subtypes are not offered) and
+     choose whether a card must carry all of them or any of them, "any" by
+     default. The same panel offers the analysis groups — creatures, other
+     permanents, spells, lands, all but lands — one at a time and instead of
+     the types: they are the buckets the stats count in, and the stats page
+     links into the tagger with them (`type=`), while the card types travel
+     as `types=` and `typematch=`.
    - **Effect** (multi-select panel): tick any number of effects and choose
      whether a card must carry all of them or any of them; it also asks the two
      questions a name cannot ask — which cards carry nothing at all, and which

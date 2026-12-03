@@ -255,6 +255,8 @@ namespace ScatoloneDownloader.Cli.Cube
                     // ontology does and a reordered enum cannot silently
                     // re-point the filter at a different bucket.
                     macro = m.Card.MacroType.ToString(),
+                    // Every card type on every face, for the finer type filter.
+                    types = CardTypeResolver.Resolve(m.Card.TypeLine),
                     // Colour and cost are sent as display names ("2 Azorius",
                     // and the cost bucket), which the page filters on directly.
                     color = ColorCategoryClassifier.NumberedName(m.Card.ColorCategory),
@@ -280,6 +282,8 @@ namespace ScatoloneDownloader.Cli.Cube
                 {
                     effects = effectNames,
                     glossary = EffectGlossary.DescribeAll(effectNames),
+                    // The card types in the order the type filter lists them.
+                    cardTypes = CardTypeResolver.All,
                     cards = dto,
                 });
                 return;
