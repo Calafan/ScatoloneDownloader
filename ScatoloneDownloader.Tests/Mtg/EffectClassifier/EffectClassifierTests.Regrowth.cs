@@ -116,6 +116,11 @@ public sealed partial class EffectClassifierTests
     [InlineData("Bone Harvest", "Instant",
         "Put any number of target creature cards from your graveyard on top of your library.\n"
         + "Draw a card at the beginning of the next turn's upkeep.")]
+    // Every creature of yours that dies goes back on top, read 2026-12-08
+    // (Regrowth by hand 12-06, 1 of 1).
+    [InlineData("Mortuary", "Enchantment",
+        "Whenever a creature is put into your graveyard from the battlefield, put that card on top of your "
+        + "library.")]
     public void Classify_OutOfAGraveyardOntoALibrary_IsRegrowth(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
@@ -186,6 +191,10 @@ public sealed partial class EffectClassifierTests
         "Whenever Neerdiv becomes tapped, target player mills cards equal to its power.\n"
         + "Whenever you cast a spell from your graveyard or activate an ability of a card in your graveyard, "
         + "draw a card and put a +1/+1 counter on Neerdiv.")]
+    // Only ITSELF back on top when it dies, read 2026-12-08 beside Mortuary
+    // (untagged 09-08).
+    [InlineData("Undying Beast", "Creature — Beast",
+        "When this creature dies, put it on top of its owner's library.")]
     public void Classify_ASecondCastForItself_IsNotRegrowth(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));

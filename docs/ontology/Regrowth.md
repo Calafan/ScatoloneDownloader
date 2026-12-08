@@ -132,3 +132,10 @@ control a Bolas planeswalker, return those cards to your hand", Regrowth by hand
 definition of 11-08, and 7 of the 8 reviewed Reanimate cards that also put a graveyard card into the
 hand already carried the tag (Cosmic Rebirth, Back for Seconds, Blood for Bones). Wake to Slaughter
 is corrected by name and stays reviewed; counted broad, no unreviewed card moves.
+
+READ 2026-12-08, from the sitting of 12-06: every creature of yours that dies put back on top of
+your library is Regrowth, the top of the library being in the definition of 11-08. Mortuary
+("Whenever a creature is put into your graveyard from the battlefield, put that card on top of your
+library", Regrowth by hand on 12-06, 1 of 1) was never proposed. The card that puts only itself back
+("When this creature dies, put it on top of its owner's library": Undying Beast, untagged on 09-08;
+Dark Revenant) is the card itself and stays out. No unreviewed card moves.

@@ -850,7 +850,15 @@ namespace ScatoloneDownloader.Cube
                 + @"|the top card of [\w' ]{0,25}graveyard is [^,\n]{0,30}, put that card on top of"),
             Rx(@"cards? of your graveyard\.[^.\n]{0,60}put the other (?:one )?into your hand"
                 + @"|from your graveyard[^\n]{0,120}put that pile into your hand"
-                + @"|put (?:a|an) [\w ,'\-/]{0,40}cards? from your graveyard on top of your library"),
+                + @"|put (?:a|an) [\w ,'\-/]{0,40}cards? from your graveyard on top of your library"
+                // Every creature of yours that dies goes back on top, read
+                // 2026-12-08 on Mortuary ("Whenever a creature is put into your
+                // graveyard from the battlefield, put that card on top of your
+                // library", Regrowth by hand 12-06, 1 of 1). The card that puts
+                // only ITSELF back ("When this creature dies, put it on top of
+                // its owner's library": Undying Beast, untagged 09-08; Dark
+                // Revenant) is a second life for itself and stays out.
+                + @"|\bwhenever an? (?:nontoken )?creature (?:you control )?(?:dies|is put into your graveyard from the battlefield), (?:you may )?put that card on top of your library"),
             // A card EXILED out of your graveyard and then cast or played — the
             // card or its copy. Ruled 2026-10-13 ("Sì", 17 tagged: Kaervek,
             // Arcane Bombardment, Capricious Hellraiser, Scholar of Combustion,
