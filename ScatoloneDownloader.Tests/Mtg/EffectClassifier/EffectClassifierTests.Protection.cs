@@ -7,9 +7,14 @@ public sealed partial class EffectClassifierTests
 {
     [Theory]
     // Damage prevention is the other half of Protection, ruled 2026-09-15. Both
-    // wordings count: the effect first, and the source first.
-    [InlineData("Circle of Protection: Red", "Enchantment",
-        "{1}: The next time a red source of your choice would deal damage to you this turn, prevent that damage.")]
+    // wordings count: the effect first, and the source first. The source first
+    // was pinned on Circle of Protection: Red until 2026-12-06, when a
+    // prevention to you alone became Pacify and not Protection (see
+    // Classify_TheDecember6Ruling_ASourceFirstPreventionToYou_IsPacifyAndNotProtection);
+    // Samite Blessing aims it at a creature.
+    [InlineData("Samite Blessing", "Enchantment — Aura",
+        "Enchant creature\nEnchanted creature has \"{T}: The next time a source of your choice would deal "
+        + "damage to target creature this turn, prevent that damage.\"")]
     [InlineData("Healing Salve", "Instant",
         "Choose one —\n• Target player gains 3 life.\n• Prevent the next 3 damage that would be dealt to any target this turn.")]
     [InlineData("Orim, Samite Healer", "Legendary Creature — Human Cleric",

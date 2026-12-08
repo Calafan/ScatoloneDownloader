@@ -1065,4 +1065,103 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
+
+    [Theory]
+    // Read 2026-12-06, Pacify by hand and never proposed: a target creature that
+    // can't attack this turn (Change of Heart, an instant), an Aura that sends its
+    // creature home after every attack (Contempt), a target creature that becomes
+    // an enchantment and loses all abilities (Soul Sculptor, One with the Stars
+    // from an activation), and a mass tap of permanents at instant speed
+    // (Turnabout). Breath of the Sleepless casts its creature during an opponent's
+    // turn and keeps the tag the Onslaught ruling takes away.
+    [InlineData("Change of Heart", "Instant",
+        "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into "
+        + "your hand as it resolves.)\nTarget creature can't attack this turn.")]
+    [InlineData("Contempt", "Enchantment — Aura",
+        "Enchant creature\nWhen enchanted creature attacks, return it and this Aura to their owners' hands at "
+        + "end of combat.")]
+    [InlineData("Soul Sculptor", "Creature — Human",
+        "{1}{W}, {T}: Target creature becomes an enchantment and loses all abilities until a player casts a "
+        + "creature spell.")]
+    [InlineData("Turnabout", "Instant",
+        "Choose artifact, creature, or land. Tap all untapped permanents of the chosen type target player "
+        + "controls, or untap all tapped permanents of that type that player controls.")]
+    [InlineData("Breath of the Sleepless", "Enchantment",
+        "You may cast Spirit spells as though they had flash.\nWhenever you cast a creature spell during an "
+        + "opponent's turn, tap up to one target creature.")]
+    public void Classify_TheDecember6Readings_IsPacify(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
+    }
+
+    [Theory]
+    // Read 2026-12-06, untagged by hand and proposed until then: a tap of up to
+    // two on the card's own attack (Cho-Arrim Bruiser), a 'can't attack or block
+    // IF' about the card itself (Wirecat), damage prevented from a target instant
+    // or sorcery SPELL (Hidden Retreat, Protection alone), and a tap on a creature
+    // spell you cast, ruled 'Nessun Pacify' (Onslaught: a creature is cast at
+    // sorcery speed). Mercenaries prevents its own damage to you and stays out of
+    // the source-first prevention.
+    [InlineData("Cho-Arrim Bruiser", "Creature — Ogre Rebel",
+        "Whenever this creature attacks, you may tap up to two target creatures.")]
+    [InlineData("Wirecat", "Artifact Creature — Cat",
+        "This creature can't attack or block if an enchantment is on the battlefield.")]
+    [InlineData("Hidden Retreat", "Enchantment",
+        "Put a card from your hand on top of your library: Prevent all damage that would be dealt by target "
+        + "instant or sorcery spell this turn.")]
+    [InlineData("Onslaught", "Enchantment",
+        "Whenever you cast a creature spell, tap target creature.")]
+    [InlineData("Mercenaries", "Creature — Human Mercenary",
+        "{3}: The next time this creature would deal damage to you this turn, prevent that damage. Any player "
+        + "may activate this ability.")]
+    public void Classify_TheDecember6Readings_IsNotPacify(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
+    }
+
+    [Theory]
+    // Ruled 2026-12-06 ('Regole scritte'): the source-first prevention to you
+    // alone, on a permanent that repeats it, is Pacify and not Protection. Rune of
+    // Protection and Cho-Arrim Alchemist named; Forcefield's unblocked creature of
+    // your choice, handed back, is reached.
+    [InlineData("Rune of Protection: Red", "Enchantment",
+        "{W}: The next time a red source of your choice would deal damage to you this turn, prevent that "
+        + "damage.\nCycling {2} ({2}, Discard this card: Draw a card.)")]
+    [InlineData("Cho-Arrim Alchemist", "Creature — Human Spellshaper",
+        "{1}{W}{W}, {T}, Discard a card: The next time a source of your choice would deal damage to you this "
+        + "turn, prevent that damage. You gain life equal to the damage prevented this way.")]
+    [InlineData("Forcefield", "Artifact",
+        "{1}: The next time an unblocked creature of your choice would deal combat damage to you this turn, "
+        + "prevent all but 1 of that damage.")]
+    // Moved here from Classify_PreventingDamageForSomebodyElse_IsProtection on
+    // 2026-12-06, the ruling it pinned overturned; handed back +Pacify the next
+    // day.
+    [InlineData("Circle of Protection: Red", "Enchantment",
+        "{1}: The next time a red source of your choice would deal damage to you this turn, prevent that "
+        + "damage.")]
+    public void Classify_TheDecember6Ruling_ASourceFirstPreventionToYou_IsPacifyAndNotProtection(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Pacify));
+        Assert.False(result.HasFlag(CardEffect.Protection));
+    }
+
+    [Theory]
+    // The same ruling: cast once from a spell it is a Fog with no tag, and Reverse
+    // Damage and Invulnerability lose their Protection.
+    [InlineData("Reverse Damage", "Instant",
+        "The next time a source of your choice would deal damage to you this turn, prevent that damage. You "
+        + "gain life equal to the damage prevented this way.")]
+    [InlineData("Invulnerability", "Instant",
+        "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into "
+        + "your hand as it resolves.)\nThe next time a source of your choice would deal damage to you this turn, "
+        + "prevent that damage.")]
+    public void Classify_TheDecember6Ruling_ASourceFirstPreventionToYouCastOnce_IsNeither(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.False(result.HasFlag(CardEffect.Pacify));
+        Assert.False(result.HasFlag(CardEffect.Protection));
+    }
 }

@@ -365,3 +365,34 @@ Dancer's poison).
 Read the same day: "can't become untapped" is "doesn't untap" (Frozen in Ice, Pacify by hand and
 never proposed; the Auras that keep their creature tapped are 26 of 28 tagged). Blossombind,
 unreviewed, gains the proposal.
+
+RULED 2026-12-06 (Q1 of that sitting, "Regole scritte"): the SOURCE-FIRST prevention to the player
+alone is the prevention to you of 2026-09-22 written the other way round, and the same reading
+holds — "The next time a source of your choice would deal damage to you this turn, prevent that
+damage" on a permanent that repeats it is this tag alone, not Protection; from a spell, once, it
+is a Fog (2026-10-13). Rune of Protection x7 (untagged) and Cho-Arrim Alchemist (Protection) were
+named; the Circles of Protection x7, Greater Realm of Preservation, Bone Mask, Pentagram of the
+Ages, Prismatic Circle, Righteous Aura and Seasoned Tactician, Protection by hand, were reached
+and handed back, and so was Forcefield ("an unblocked creature of your choice would deal combat
+damage to you this turn, prevent all but 1", 2026-12-07). Circle of Solace, Haazda Shield Mate,
+Rhystic Circle and Story Circle, unreviewed, follow. Out: "this creature would deal damage to
+you" is Mercenaries' own damage, and Nine Lives' "If a source would deal damage to you" was ruled
+out by name on 2026-12-07 ("solo Forcefield").
+
+Ruled the same night (Q3, "Nessun Pacify"): a tap on a CREATURE SPELL you cast is a stop at
+sorcery speed, because a creature is cast at sorcery speed — the one exception to the cast trigger
+of 2026-11-24 (Devoted Grafkeeper). Onslaught ("Whenever you cast a creature spell, tap target
+creature") is named and stays untagged; no unreviewed card says it. A creature cast "during an
+opponent's turn" keeps the tag (Breath of the Sleepless). And Crosswinds' "-2/-0" was untagged by
+name (Q9): under -5 a shrink until end of turn stays a trick (2026-11-12).
+
+Read the same night, one reviewed card each unless counted. In, Pacify by hand and never proposed:
+a target creature that "can't attack this turn" is a stop at instant speed (Change of Heart; Netter
+en-Dal and Martyred Rusalka, unreviewed, follow — the mass "Creatures can't attack this turn" stays
+out, Festival); an Aura that returns its creature to the hand after every attack (Contempt); a
+target creature that becomes an enchantment and loses all abilities (Soul Sculptor, One with the
+Stars from an activation); and a mass tap of all PERMANENTS (Turnabout's chosen type, an instant,
+2 of 2 with Dovin, Architect of Law). Out, untagged by hand and proposed until then: a tap of UP TO
+TWO on the card's own attack (Cho-Arrim Bruiser); "this creature can't attack or block IF …", the
+card's own price like "unless" (Wirecat, 0 of 5 reviewed); and damage prevented from a target
+instant or sorcery SPELL, which is no creature (Hidden Retreat, Protection alone).

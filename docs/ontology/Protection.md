@@ -288,3 +288,17 @@ blink of your own as Semester's End and Planar Incision (11-05), returned at the
 (Temporal Tribulation's "Exile two target permanents you control") or on the spot (Lake-town
 Mariners' Gone Fishing, "Exile two target creatures and/or lands you control, then return them").
 Ghostly Flicker follows, unreviewed.
+
+RULED 2026-12-06 ("Regole scritte", Q1 of that sitting): the SOURCE-FIRST prevention to the player
+alone — "The next time a source of your choice would deal damage to you this turn, prevent that
+damage" — follows the 2026-09-22 ruling above and is NOT this tag, overturning the Circle of
+Protection reading of 2026-09-15: on a permanent that does it again and again it is Pacify alone,
+and from a spell, once, a Fog with neither tag. Rune of Protection x7 and Cho-Arrim Alchemist were
+named; the Circles of Protection x7, Greater Realm of Preservation, Bone Mask, Pentagram of the
+Ages, Prismatic Circle, Righteous Aura and Seasoned Tactician were reached and handed back with
+Pacify, and Reverse Damage, Invulnerability and New Way Forward without Protection (New Way
+Forward keeps its CardAdvantage). Forcefield's "unblocked creature of your choice" is the same
+shape. The code no longer proposes it here: Circle of Solace, Haazda Shield Mate, Rhystic Circle and
+Story Circle move to Pacify among the unreviewed, Deflecting Palm and Intervention Pact lose the
+tag. A prevention for "you and/or creatures you control" (Shadowbane) or for a creature (Samite
+Blessing) stays.

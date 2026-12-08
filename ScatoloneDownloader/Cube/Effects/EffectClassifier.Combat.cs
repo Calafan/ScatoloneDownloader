@@ -1888,6 +1888,11 @@ namespace ScatoloneDownloader.Cube
             // Containment's Treasure, named, keep their Removal and
             // RemovePermanent besides.
             + @"|^enchanted (?:creature|permanent) is an? [^\n]{0,60}(?:artifact|enchantment)\b[^\n]{0,200}loses all other (?:card types|abilities)"
+            // A target creature that BECOMES an enchantment is One with the
+            // Stars from an activation, read 2026-12-06 (Soul Sculptor, "Target
+            // creature becomes an enchantment and loses all abilities until a
+            // player casts a creature spell", Pacify by hand, 1 of 1).
+            + @"|target creature becomes an enchantment and loses all abilities"
             + @"|attacking creatures get -"
             + @"|(?<!(?:under your control|you control enchanted creature)[\s\S]*)"
             + @"(?:gets? -[\dX]+/-0 and loses all abilities|^enchanted creature gets -[\dX]+/-0)"
@@ -1953,7 +1958,18 @@ namespace ScatoloneDownloader.Cube
         // Protection as well (Ultimate Magic: Holy).
         // The words are shared with PreventsDamageToYouOnce and
         // PreventsDamageToThePlayerAlone.
-        private const string PreventsDamageToYouText = @"prevent (?:all|the next)[\w \d]{0,25}damage that would be dealt to you";
+        // The SOURCE-FIRST wording to you alone is the same, ruled 2026-12-06
+        // ("Regole scritte"): "The next time a source of your choice would deal
+        // damage to you this turn, prevent that damage" on a permanent is Pacify
+        // alone (Rune of Protection x7 and Cho-Arrim Alchemist named; the
+        // Circles of Protection, Seasoned Tactician and the rest reached, and
+        // Forcefield's "unblocked creature of your choice"), and from a spell a
+        // Fog with no tag (Reverse Damage, Invulnerability). "This creature"
+        // is Mercenaries' own damage, and Nine Lives' "If a source would" was
+        // ruled out by name on 2026-12-07.
+        private const string PreventsDamageToYouText =
+            @"(?:prevent (?:all|the next)[\w \d]{0,25}damage that would be dealt to you"
+            + @"|\bthe next time (?!(?:this|it)\b)[^.\n]{0,60}would deal (?:combat )?damage to you this turn, prevent (?:that|all))";
 
         private static readonly Regex PreventsDamageToYouAlone = Rx(PreventsDamageToYouText);
 
@@ -1991,8 +2007,10 @@ namespace ScatoloneDownloader.Cube
         // in Goblin Snowman and at a creature YOU untapped in Elvish Scout, and
         // both of those are out; nothing in the reviewed set uses the pronoun for
         // somebody else's creature. Adding it bought one card and cost another.
+        // A target INSTANT OR SORCERY is a spell, not a creature, read 2026-12-06
+        // (Hidden Retreat, Protection alone by hand; the one card written so).
         private static readonly Regex PreventsWhatACreatureDeals = Rx(
-            @"damage that would be dealt (?:to and dealt )?by (?:target|enchanted|that|all|each)");
+            @"damage that would be dealt (?:to and dealt )?by (?:target|enchanted|that|all|each)(?! (?:instant|sorcery)\b)");
 
         // And the creature has to be theirs. Ebony Horse and Foxfire say the same
         // sentence, but Ebony Horse unhorses one of YOURS — that is vigilance
@@ -2056,6 +2074,13 @@ namespace ScatoloneDownloader.Cube
             // Convergence's "Creatures with flying can't attack you or
             // planeswalkers you control." stays out by the same answer.
             Rx(@"^enchanted creature can'?t attack you or planeswalkers you control\.", RegexOptions.Multiline),
+            // A target creature that "can't attack this turn" is a stop at
+            // instant speed, read 2026-12-06 (Change of Heart, Pacify by hand,
+            // 1 of 1 reviewed). The mass form stays out (Festival's "Creatures
+            // can't attack this turn", untagged; Peace in Our Time's "they
+            // can't attack this turn" is the drawing player's own choice), and so
+            // does "can't BLOCK this turn", your own trick (1 of 59 tagged).
+            Rx(@"target creature can'?t attack this turn"),
             // A TAP, in every shape the game prints it. Ruled 2026-09-22 after
             // the hand tags were found contradicting themselves on identical
             // wording — Twiddle against Twitch, Riptide against Blinding Light,
@@ -2087,8 +2112,13 @@ namespace ScatoloneDownloader.Cube
             // alone by hand (2026-10-16).
             Rx(@"\btaps? target[\w ,'-]{0,35}(?:creature|permanent)(?!\. it deals damage)"),
             // The mass tap names CREATURES on purpose: "tap all Islands" is the
-            // land lock of ruling 7, which is not this tag.
-            Rx(@"\btaps? all [\w ,'-]{0,35}creatures"),
+            // land lock of ruling 7, which is not this tag. All PERMANENTS take
+            // the creatures with them, read 2026-12-06 (Turnabout's "Tap all
+            // untapped permanents of the chosen type target player controls",
+            // an instant, and Dovin, Architect of Law's −9: 2 of 2 reviewed).
+            // Not in BareTap: tried there and no card moved, none taps all
+            // permanents at sorcery speed.
+            Rx(@"\btaps? all [\w ,'-]{0,35}creatures|\btaps? all (?:untapped )?permanents\b"),
             // The twiddle has to reach a creature too: Hyperion Blacksmith taps
             // or untaps an ARTIFACT an opponent controls and is untagged, while
             // Twiddle, Twitch, Jolt and Elder Druid all say "artifact,
@@ -2100,6 +2130,11 @@ namespace ScatoloneDownloader.Cube
             // "{4}, {T}: Remove target attacking or blocking creature from
             // combat"). Balduvian Warlord, unreviewed, is reached.
             Rx(@"remove target (?:attacking|blocking)(?: or blocking)? creature from combat"),
+            // An Aura that sends its creature home after every attack, read
+            // 2026-12-06 (Contempt, "When enchanted creature attacks, return it
+            // and this Aura to their owners' hands at end of combat", Pacify by
+            // hand; the one card in the store written so).
+            Rx(@"when(?:ever)? enchanted creature attacks, return it and this aura to their owners'? hands"),
             NeutralisesWithoutKilling,
             PhasesSomethingOut,
             PhasesTheirsOut,
@@ -2181,9 +2216,11 @@ namespace ScatoloneDownloader.Cube
         // è tuo": a price YOU pay does not undo the lock. Its tap is blanked
         // here and its "stun counter on the chosen creature" keeps the tag.
         // "Attacks ALONE" is the same trigger (Imperial Subduer, untagged; read
-        // 2026-10-27).
+        // 2026-10-27). So is a tap of UP TO TWO, read 2026-12-06 (Cho-Arrim
+        // Bruiser's "you may tap up to two target creatures", untagged; the one
+        // card in the store written so).
         private static readonly Regex TapsOnItsOwnAttack = Rx(
-            @"(?:whenever|when)[^\n]{0,60}attacks?(?: alone)?,[^\n]{0,40}tap (?:up to one )?target[\w ,'-]{0,40}creature"
+            @"(?:whenever|when)[^\n]{0,60}attacks?(?: alone)?,[^\n]{0,40}tap (?:up to \w+ )?target[\w ,'-]{0,40}creature"
             + @"(?![^.\n]{0,40}\band put a stun counter on it)"
             + @"|at the beginning of combat on your turn,[^\n]{0,90}tap target[\w ,'-]{0,40}creature"
             // "Whenever you attack a player" is the same trigger said of the
@@ -2260,8 +2297,16 @@ namespace ScatoloneDownloader.Cube
         // an enchantment of yours entering was already out (Makindi Ox,
         // Rimefur Reindeer); "activate only as a sorcery" has no bare tap in
         // the store, each of the three stuns.
+        // A CREATURE SPELL you cast is the same, ruled 2026-12-06 ("Nessun
+        // Pacify", Onslaught's "Whenever you cast a creature spell, tap target
+        // creature", untagged by hand): the exception to the cast trigger of
+        // 2026-11-24 (Devoted Grafkeeper), because a creature is cast at
+        // sorcery speed. The other cast triggers keep the tag, and so does a
+        // creature cast "during an opponent's turn" (Breath of the Sleepless,
+        // Pacify by hand), hence the comma.
         private static readonly Regex OnlyOnYourTurn = Rx(
             @"\bactivate (?:this ability )?only if [^.\n]{0,40}\bcreatures? enter(?:ed)?\b[^.\n]{0,40}\bthis turn\b"
+            + @"|^(?:[\w' ]+ — )?whenever you cast a creature spell,"
             + @"|^(?:[\w' ]+ — )?at the beginning of your upkeep\b"
             + @"|^(?:[\w' ]+ — )?whenever (?:an?|another|one or more) (?:[\w-]+ ){0,2}"
             + @"(?:creatures?|artifacts?|(?-i:[A-Z][a-z]+)) you control enters?\b");
@@ -2278,7 +2323,10 @@ namespace ScatoloneDownloader.Cube
         // "Can't ATTACK unless" alone is the same price, read 2026-11-24: Gadrak,
         // the Crown-Scourge's "can't attack unless you control four or more
         // artifacts" (ManaFixing alone by hand, ruled a self restriction).
-        private static readonly Regex CantAttackOrBlockUnless = Rx(@"can'?t attack(?: or block)? unless");
+        // "…IF <condition>" is the same price, read 2026-12-06 (Wirecat's "This
+        // creature can't attack or block if an enchantment is on the
+        // battlefield"; 0 of 5 reviewed cards written so are tagged).
+        private static readonly Regex CantAttackOrBlockUnless = Rx(@"can'?t attack(?: or block)? (?:unless|if)\b");
 
         // Tapping a creature YOU control is a cost — Energy Tap and Arena buy
         // something with it. Same question as everywhere else: whose creature?
