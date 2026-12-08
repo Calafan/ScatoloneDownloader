@@ -521,7 +521,17 @@ namespace ScatoloneDownloader.Cube
                         + @"|deals? (?:twice )?that (?:much|amount of) damage to target [\w ]{0,20}(?<!non)creature"
                         // "It deals THAT damage to target creature INSTEAD" (Soltari
                         // Guerrillas), read 2026-10-16.
-                        + @"|deals? that damage to target [\w ]{0,20}(?<!non)creature instead"),
+                        + @"|deals? that damage to target [\w ]{0,20}(?<!non)creature instead"
+                        // Damage REDIRECTED onto a target creature, read 2026-12-08
+                        // (R12): Kor Chant's "All damage that would be dealt this turn
+                        // to target creature you control by a source of your choice is
+                        // dealt to another target creature instead" (Removal and
+                        // Protection by hand 12-06, the one reviewed card written so).
+                        // Not "dealt to THIS creature instead", the bodyguard that
+                        // takes the hit: the broad "dealt to … creature instead" is
+                        // tagged on Kor Chant alone, 1 of 11 reviewed (Veteran
+                        // Bodyguard, Martyrs of Korlis untagged).
+                        + @"|\bis dealt to (?:another )?target creature instead"),
                     Rx(@"deals damage to [\w ]{0,20}target [\w -]{0,28}(?<!non)creature equal to"),
                     // A target CHOSEN first and hit after, read 2026-10-16:
                     // "Choose target creature or planeswalker. … deals that much
@@ -540,8 +550,14 @@ namespace ScatoloneDownloader.Cube
                     // beginning of your upkeep, sacrifice a creature.'" (Removal
                     // by hand, the one reviewed Aura written so). One player's
                     // edict, so not the every-player edict of Wipe Q1 (2026-11-08).
+                    // …and the one that makes it pay its MANA COST every upkeep,
+                    // read 2026-12-08 (R12): Pendrell Flux's "Enchanted creature
+                    // has 'At the beginning of your upkeep, sacrifice this creature
+                    // unless you pay its mana cost.'" (Removal by hand 12-06, the one
+                    // card written so), Mana Chains' tax in another coin.
                     Rx(@"enchanted creature has ""cumulative upkeep(?: \{|—pay \d+ life)"
-                        + @"|enchanted creature has ""at the beginning of your upkeep, sacrifice a creature\."""),
+                        + @"|enchanted creature has ""at the beginning of your upkeep, sacrifice a creature\."""
+                        + @"|enchanted creature has ""at the beginning of your upkeep, sacrifice this creature unless you pay its mana cost\."""),
                     // A fireball split between several things still kills one of them.
                     // The amount may be "equal to" something, read 2026-10-27 (2 of
                     // 2 reviewed: Captain America, First Avenger's Equipment's mana
@@ -576,7 +592,12 @@ namespace ScatoloneDownloader.Cube
                     // Impostor's chapter III, "Exile a creature with the greatest
                     // power among creatures target opponent controls", Removal
                     // and Buff by hand, read 2026-11-05, 1 of 1 reviewed).
-                    Rx(@"(?:destroy|exile) (?:the|a) creature with the (?:least|lowest|greatest|highest|most) (?:power|toughness)"),
+                    // DAMAGE is the same edict, read 2026-12-08 (R12): Purging
+                    // Scythe's "deals 2 damage to the creature with the least
+                    // toughness" every upkeep (Removal by hand 12-06; 4 of 4
+                    // reviewed "creature with the least" tagged).
+                    Rx(@"(?:destroy|exile) (?:the|a) creature with the (?:least|lowest|greatest|highest|most) (?:power|toughness)"
+                        + @"|deals? [\dX]+ damage to the creature with the (?:least|lowest|greatest|highest) (?:power|toughness)"),
                     // Loyalty taken off a planeswalker of theirs is the same
                     // answer to a planeswalker as damage is (the tag's own line,
                     // "one creature OR PLANESWALKER"): Confront the Past's "Remove
@@ -613,7 +634,15 @@ namespace ScatoloneDownloader.Cube
                         + @"|each player chooses a creature you don't control\. destroy the chosen creatures"
                         + @"|choose up to one target creature that player controls\.[^\n]*? damage [^.\n]{0,80}?to each of (?:the chosen|those) creatures"
                         + @"|each player chooses a creature\. destroy each creature chosen this way"
-                        + @"|for each opponent, choose a creature [^.\n]{0,80}\. destroy those creatures"),
+                        + @"|for each opponent, choose a creature [^.\n]{0,80}\. destroy those creatures"
+                        // A creature of theirs you choose, killed on a coin flip,
+                        // read 2026-12-08 (R12): Mogg Assassin's "You choose target
+                        // creature an opponent controls, and that opponent chooses
+                        // target creature. Flip a coin. If you win the flip, destroy
+                        // the creature you chose." (Removal by hand 12-06, the one
+                        // card written so). The flip is a mode like any random one
+                        // (Umaro, 2026-10-16).
+                        + @"|you choose target creature an opponent controls\b[^\n]*? destroy the creature you chose"),
                     // An edict, in every wording. "EACH PLAYER sacrifices A creature"
                     // costs you one too, and was declined here until 2026-09-27, when
                     // the hand tags were found split three to two between this and
@@ -649,9 +678,21 @@ namespace ScatoloneDownloader.Cube
                     // A hyphen may stand in the type, 2026-11-24: Pharika's Spawn's
                     // "each opponent sacrifices a NON-GORGON creature of their choice"
                     // (Removal by hand).
-                    Rx(@"(?:target player|target opponent|each opponent|(?<!unless )defending player)[\w ,]{0,30}(?:sacrifices?|exiles?) (?:a|an|one)[\w -]{0,25}(?<!non)(?<!non-)creature"
+                    // EACH OTHER PLAYER is each opponent, read 2026-12-08 (R12):
+                    // Grave Pact's "Whenever a creature you control dies, each other
+                    // player sacrifices a creature of their choice" (Removal by hand
+                    // 12-06), Sothera's edict on the same trigger. On a TRIBE's death
+                    // the card sets off by itself it is the same edict, ruled the same
+                    // day ("Removal, restituita"): Rampage of the Valkyries' "Whenever
+                    // an Angel you control dies", untagged on 11-05, handed back.
+                    // The opponent who CHOOSES the victim and then sees it destroyed,
+                    // read the same day: Imperial Edict's "Target opponent chooses a
+                    // creature they control. Destroy that creature." (Removal by hand
+                    // 12-06; Wei Assassins, unreviewed, is written so too).
+                    Rx(@"(?:target player|target opponent|each opponent|each other player|(?<!unless )defending player)[\w ,]{0,30}(?:sacrifices?|exiles?) (?:a|an|one)[\w -]{0,25}(?<!non)(?<!non-)creature"
                         + @"|each player sacrifices (?:a|an|one|the) [\w -]{0,25}(?<!non)(?<!non-)creature"
                         + @"|(?:each|target) opponent chooses (?:a|an|one) [\w ,-]{0,30}creature they control and (?:exiles|sacrifices) it"
+                        + @"|(?:each|target) opponent chooses (?:a|an|one) [\w ,-]{0,30}creature they control\. (?:destroy|exile) that creature"
                         // "THEY sacrifice" is the same villainous choice, read
                         // 2026-11-29 (Damocles Base, Sword of Kang; 3 of 3
                         // reviewed villainous sacrifices tagged).
@@ -686,7 +727,15 @@ namespace ScatoloneDownloader.Cube
                         // choice: ruled 2026-10-27 ("No, togli Removal"), 6 of the
                         // 7 reviewed cards untagged, Nazgûl Battle-Mace corrected
                         // by name.
-                        + @"|choose two target creatures controlled by the same (?:opponent|player)\. that player (?:chooses and )?sacrifices one of (?:those creatures|them)"
+                        // …and the same pair when YOU exile one of them, read
+                        // 2026-12-08 (R12): Cannibalize's "Exile one of those
+                        // creatures and put two +1/+1 counters on the other"
+                        // (Removal by hand 12-06); "THEIR CONTROLLER chooses and
+                        // sacrifices one of them" is Retribution's again (Barrin's
+                        // Spite, unreviewed). 3 cards say "two target creatures
+                        // controlled by the same player", all three this tag.
+                        + @"|choose two target creatures controlled by the same (?:opponent|player)\. (?:that player|their controller) (?:chooses and )?sacrifices one of (?:those creatures|them)"
+                        + @"|choose two target creatures controlled by the same (?:opponent|player)\. exile one of those creatures"
                         + @"|secretly choose a creature that player controls\.[^\n]*?that player sacrifices those creatures"
                         + @"|\bunless (?:they|that player) sacrifices? (?:a|an|another) (?:nontoken )?creature\b(?!,)"
                         + @"|that player may sacrifice a [\w ]{0,25}(?<!non)creature of their choice\. if that player doesn't"

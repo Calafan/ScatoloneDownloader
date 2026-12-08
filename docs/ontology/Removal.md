@@ -272,3 +272,19 @@ creatures" is Mega Flare's "each of the chosen creatures" of 10-27 again (Shells
 opponent, choose up to one target creature that player controls. Shellshock deals X damage to each
 of those creatures", Removal by hand). Choking Vines' 1 damage to "each of those creatures"
 attacking stays untagged, as reviewed on 09-08.
+
+Read 2026-12-08 (R12 of the sitting of 12-06, seven cards Removal by hand and never proposed), all
+by the definition: the opponent who CHOOSES the victim and then sees it destroyed, "Target opponent
+chooses a creature they control. Destroy that creature." (Imperial Edict; Wei Assassins follows);
+EACH OTHER PLAYER is each opponent, on Sothera's trigger (Grave Pact; Savra, Shattergang Brothers
+and Syphon Flesh follow); an Aura that makes its creature "sacrifice this creature unless you pay
+its mana cost" every upkeep, Mana Chains' tax in another coin (Pendrell Flux); the smallest hit by
+DAMAGE, "deals 2 damage to the creature with the least toughness" (Purging Scythe, Drop of Honey's
+edict); the creature of theirs you chose, destroyed on a coin flip (Mogg Assassin); damage
+REDIRECTED onto "another target creature" (Kor Chant; Kor Dirge, Carom, Razia, Zealous Inquisitor
+and Karona's Zealot follow), while the bodyguard's "dealt to this creature instead" stays out; and
+the pair of one player's creatures of which you exile one (Cannibalize; Barrin's Spite's "their
+controller chooses and sacrifices one of them" is Retribution's). Ruled the same day ("Removal,
+restituita"): an edict on a TRIBE's death the card sets off by itself is the same edict, Rampage
+of the Valkyries ("Whenever an Angel you control dies", reviewed 11-05 before the definition) is
+handed back with this tag.

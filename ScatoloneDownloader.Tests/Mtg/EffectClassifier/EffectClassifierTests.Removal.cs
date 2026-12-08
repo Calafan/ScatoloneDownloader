@@ -1119,4 +1119,45 @@ public sealed partial class EffectClassifierTests
         Assert.True(result.HasFlag(CardEffect.Removal));
         Assert.False(result.HasFlag(CardEffect.Wipe));
     }
+
+    [Theory]
+    // Read 2026-12-08 (R12 of the 12-06 sitting), each card Removal by hand on
+    // 12-06 and none proposed before: the opponent who chooses the victim and then
+    // sees it destroyed (Imperial Edict), 'each other player' as each opponent on
+    // Sothera's trigger (Grave Pact; Rampage of the Valkyries handed back with the
+    // tag the same day), an Aura that makes the creature pay its mana cost every
+    // upkeep, like Mana Chains (Pendrell Flux), the damage edict on the smallest
+    // (Purging Scythe), the creature of theirs you chose, killed on a coin flip
+    // (Mogg Assassin), damage redirected onto another target creature (Kor Chant),
+    // and the pair of one player's creatures of which you exile one (Cannibalize).
+    [InlineData("Imperial Edict", "Sorcery",
+        "Target opponent chooses a creature they control. Destroy that creature.")]
+    [InlineData("Grave Pact", "Enchantment",
+        "Whenever a creature you control dies, each other player sacrifices a creature of their choice.")]
+    [InlineData("Pendrell Flux", "Enchantment — Aura",
+        "Enchant creature\nEnchanted creature has \"At the beginning of your upkeep, sacrifice this creature "
+        + "unless you pay its mana cost.\"")]
+    [InlineData("Purging Scythe", "Artifact",
+        "At the beginning of your upkeep, this artifact deals 2 damage to the creature with the least "
+        + "toughness. If two or more creatures are tied for least toughness, you choose one of them.")]
+    [InlineData("Mogg Assassin", "Creature — Goblin Assassin",
+        "{T}: You choose target creature an opponent controls, and that opponent chooses target creature. "
+        + "Flip a coin. If you win the flip, destroy the creature you chose. If you lose the flip, destroy the "
+        + "creature your opponent chose.")]
+    [InlineData("Kor Chant", "Instant",
+        "All damage that would be dealt this turn to target creature you control by a source of your choice "
+        + "is dealt to another target creature instead.")]
+    [InlineData("Cannibalize", "Sorcery",
+        "Choose two target creatures controlled by the same player. Exile one of those creatures and put two "
+        + "+1/+1 counters on the other.")]
+    // Retribution's edict between two of one player's creatures, written 'their
+    // controller chooses and sacrifices one of them' (Barrin's Spite, unreviewed,
+    // read the same day).
+    [InlineData("Barrin's Spite", "Sorcery",
+        "Choose two target creatures controlled by the same player. Their controller chooses and sacrifices "
+        + "one of them. Return the other to its owner's hand.")]
+    public void Classify_TheDecember8Readings_IsRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
 }
