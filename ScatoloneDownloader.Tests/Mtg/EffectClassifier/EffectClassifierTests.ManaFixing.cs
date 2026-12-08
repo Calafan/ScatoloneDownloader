@@ -70,6 +70,20 @@ public sealed partial class EffectClassifierTests
         + "from among them and put it into your hand. Put the rest on the bottom of your library in a random "
         + "order. If you didn't put a card into your hand this way, proliferate. (Choose any number of "
         + "permanents and/or players, then give each another counter of each kind already there.)")]
+    // …and the keep said THIS WAY, ruled 2026-12-08 (R16 of the 2026-12-06
+    // sitting, "MF a tutte"): all the lands revealed (Mulch, Wrenn and Seven's +1
+    // word for word), one land milled again and again (Sparring Dummy,
+    // CardAdvantage too), or a basic type (Merfolk Wayfinder).
+    [InlineData("Mulch", "Sorcery",
+        "Reveal the top four cards of your library. Put all land cards revealed this way into your hand and "
+        + "the rest into your graveyard.")]
+    [InlineData("Sparring Dummy", "Artifact Creature — Scarecrow",
+        "Defender\n{T}: Mill a card. You may put a land card milled this way into your hand. You gain 2 life "
+        + "if a Lesson card is milled this way. (To mill a card, put the top card of your library into your "
+        + "graveyard.)")]
+    [InlineData("Merfolk Wayfinder", "Creature — Merfolk Scout",
+        "Flying\nWhen this creature enters, reveal the top three cards of your library. Put all Island cards "
+        + "revealed this way into your hand and the rest on the bottom of your library in any order.")]
     public void Classify_ALandKeptFromTheFew_IsManaFixingAndNotFilter(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
@@ -437,6 +451,10 @@ public sealed partial class EffectClassifierTests
         + "battlefield tapped if it's a land card. Otherwise, put it into your hand. Then shuffle.\n• Put a "
         + "+1/+1 counter on target creature you control. It deals damage equal to its power to target creature "
         + "you don't control.\n• Exile target artifact or enchantment.")]
+    // …and so is "all creature and land cards" revealed (Lair Delve), 2026-12-08.
+    [InlineData("Lair Delve", "Sorcery",
+        "Reveal the top two cards of your library. Put all creature and land cards revealed this way into "
+        + "your hand and the rest on the bottom of your library in any order.")]
     public void Classify_TheNovember5Ruling_ACreatureOrLandSearch_IsNotManaFixing(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));

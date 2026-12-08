@@ -2856,10 +2856,20 @@ namespace ScatoloneDownloader.Cube
         //   ManaFixing, ruled 2026-09-27 — "in caso di terre è ManaFix". Ainok
         //   Wayfarer, Ostrich-Horse and Town Greeter mill a few and keep a land,
         //   the land fetched to hand the ManaFixing ruling already names.
+        //   The keep said "THIS WAY" with no "from among" was not read until
+        //   2026-12-08 (R16 of the 2026-12-06 sitting, "MF a tutte"): Mulch's
+        //   "put all land cards revealed this way into your hand", tagged, said
+        //   word for word by Wrenn and Seven's +1, untagged on 11-06, and Sparring
+        //   Dummy's repeating "put a land card milled this way into your hand",
+        //   CardAdvantage alone on 10-16 — both handed back with the tag. A basic
+        //   type counts as the land search to hand does (Merfolk Wayfinder's
+        //   "Island cards", unreviewed); "all creature and land cards" stays out,
+        //   a tutor like Archdruid's Charm (Lair Delve, unreviewed).
         private static readonly Regex LandFromAmongThemToHand = Rx(
             @"(?:\bmill|reveal the top|look at the top) (?:\w+|x) cards?[^\n]{0,120}?"
             + @"(?:put|reveal) (?:a|up to \w+|any number of) (?:basic )?land cards? from among (?:them|the cards milled this way|the milled cards)"
-            + @"(?: and put (?:it|them))? into your hand");
+            + @"(?: and put (?:it|them))? into your hand"
+            + @"|\bput (?:all|a) (?:basic )?(?:land|plains|island|swamp|mountain|forest) cards? (?:revealed|milled) this way into your hand");
 
         //   A card looked at and CAST FOR FREE was vetoed here from 2026-09-27,
         //   on Perception Bobblehead (Ramp and Cheat by hand). Withdrawn

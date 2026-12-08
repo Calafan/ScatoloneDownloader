@@ -142,3 +142,11 @@ Ruled 2026-12-06 (Q6, "CA + ManaFixing"), written 2026-12-08: the land dug up to
 BASIC land card", Hermit Druid's "{G}, {T}: Reveal … until you reveal a basic land card. Put that
 card into your hand", named like House Cartographer (2 of 2 reviewed); it is CardAdvantage too
 (see CardAdvantage.md).
+
+Ruled 2026-12-08 (R16 of the 2026-12-06 sitting, "MF a tutte"): the land kept THIS WAY, with no
+"from among them", is the land kept out of the few. Mulch's "put all land cards revealed this way
+into your hand" was tagged on 12-06; Wrenn and Seven's +1, the same words, and Sparring Dummy's
+repeating "put a land card milled this way into your hand" (CardAdvantage too) were untagged and
+went back for review with the tag. A basic type counts, as it does in the land search to hand
+(Merfolk Wayfinder's "Island cards"); "all creature and land cards" stays out, a tutor like
+Archdruid's Charm (Lair Delve).
