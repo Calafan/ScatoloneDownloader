@@ -2241,8 +2241,9 @@ namespace ScatoloneDownloader.Cube
                     LandSearchToHand, LandSearchToTop, LandSearchSplitToHand,
                     // …and dug up to hand, "reveal cards from the top of your
                     // library until you reveal a land card. Put that card into
-                    // your hand" (House Cartographer, 2026-10-16).
-                    Rx(@"until you reveal a land card\. put that card into your hand"),
+                    // your hand" (House Cartographer, 2026-10-16), or "a BASIC land
+                    // card" (Hermit Druid, Q6 of 2026-12-06) — see LandDugUpIntoHand.
+                    LandDugUpIntoHand,
                     // A land made the BASIC TYPE you choose is the colour you are
                     // short of, ruled 2026-10-16 ("MF a entrambe") on Mystic
                     // Compass, which repeats it, and Jinx, which does it once.

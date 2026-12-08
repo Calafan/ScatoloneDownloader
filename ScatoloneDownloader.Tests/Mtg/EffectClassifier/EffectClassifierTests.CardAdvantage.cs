@@ -3319,6 +3319,13 @@ public sealed partial class EffectClassifierTests
         + "you exert a creature, reveal cards from the top of your library until you reveal an Equipment card. "
         + "Put that card onto the battlefield attached to that creature, then put the rest on the bottom of "
         + "your library in a random order.")]
+    // Q7 of 2026-12-06 ('CardAdvantage'): Oath of Druids' creature put in by the
+    // player whose upkeep it is, every upkeep, named; it had been Filter by hand.
+    [InlineData("Oath of Druids", "Enchantment",
+        "At the beginning of each player's upkeep, that player chooses target player who controls more "
+        + "creatures than they do and is their opponent. The first player may reveal cards from the top of "
+        + "their library until they reveal a creature card. If the first player does, that player puts that "
+        + "card onto the battlefield and all other cards revealed this way into their graveyard.")]
     public void Classify_TheNovember24A3_ARepeatedDigAtNoCost_IsCardAdvantage(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
@@ -3331,6 +3338,12 @@ public sealed partial class EffectClassifierTests
         "Survival — At the beginning of your second main phase, if this creature is tapped, reveal cards from "
         + "the top of your library until you reveal a land card. Put that card into your hand and the rest on "
         + "the bottom of your library in a random order.")]
+    // Q6 of 2026-12-06 ('CA + ManaFixing'): Hermit Druid digs a BASIC land up to
+    // the hand on an activation that pays mana and a tap, no card, named like
+    // House Cartographer.
+    [InlineData("Hermit Druid", "Creature — Human Druid",
+        "{G}, {T}: Reveal cards from the top of your library until you reveal a basic land card. Put that "
+        + "card into your hand and all other cards revealed this way into your graveyard.")]
     public void Classify_TheNovember24A3_ARepeatedLandDig_IsCardAdvantageAndManaFixing(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));

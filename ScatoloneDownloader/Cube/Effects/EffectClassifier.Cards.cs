@@ -2481,7 +2481,15 @@ namespace ScatoloneDownloader.Cube
             // 2026-11-24 (A3, "twin of Songbirds' Blessing, CA by hand like Atla
             // Palani and Esika: a non-land onto the battlefield on a repeated
             // free trigger is CA 3/3"): Rohirrim Chargers, REACHED, 1 of 1.
-            + @"|\buntil you reveal an equipment card\. put that card onto the battlefield attached to that creature");
+            + @"|\buntil you reveal an equipment card\. put that card onto the battlefield attached to that creature"
+            // …and the creature put in by the player whose upkeep it is, ruled
+            // 2026-12-06 (Q7, "CardAdvantage"): Oath of Druids' "The first
+            // player may reveal cards … until they reveal a creature card. If
+            // the first player does, that player puts that card onto the
+            // battlefield" every upkeep, named (Filter by hand before; in an
+            // Oath deck the condition almost always holds). 1 of 1: no other
+            // card says it.
+            + @"|\buntil they reveal a creature card\. if the first player does, that player puts that card onto the battlefield");
 
         private static readonly Regex SwapsYourOwn = Rx(
             @"\bsacrifice (?:a|an|another) |\bexile (?:another )?target [\w ]{0,40}you control\b");
@@ -3423,9 +3431,14 @@ namespace ScatoloneDownloader.Cube
         // Filter): the kind may be CHOSEN first, Abundant Harvest's "Choose land
         // or nonland. Reveal cards … until you reveal a card of the chosen kind",
         // Filter by hand (1 of 1, a spell, once).
+        // Read 2026-12-08 (R16 of the 2026-12-06 sitting): the rest may be "ALL
+        // OTHER CARDS REVEALED THIS WAY" put on the bottom, Abundance's draw
+        // replaced by the dig (Filter by hand, 1 of 1; Pavel Chekov, First
+        // Posting, unreviewed, says the same).
         private static readonly Regex RevealsUntilATypeIntoHand = Rx(
             @"reveal cards from the top of your library until you reveal "
-            + @"(?:an? [\w ]{0,30}card|a card of the chosen kind)\. (?:put (?:that|the revealed) card into your hand and the rest on the bottom of your library"
+            + @"(?:an? [\w ]{0,30}card|a card of the chosen kind)\. (?:put (?:that|the revealed) card into your hand and "
+            + @"(?:the rest|put all other cards revealed this way) on the bottom of your library"
             + @"|you may put that card onto the battlefield)");
 
         // …and the same dig said with EXILE, its one card onto the battlefield or
@@ -3459,6 +3472,17 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex RepeatedRevealUntilIntoHand = Rx(
             @"^(?:[\w ]{1,20} — )?(?:whenever|at the beginning of)\b",
             RegexOptions.Multiline);
+
+        // A LAND dug up to the hand, ruled 2026-12-06 (Q6, "CA + ManaFixing"):
+        // Hermit Druid's "{G}, {T}: Reveal … until you reveal a basic land card.
+        // Put that card into your hand and all other cards revealed this way
+        // into your graveyard", named, is House Cartographer's dig (11-27) on an
+        // activation that pays mana and a tap, no card: CardAdvantage when the
+        // ability repeats without paying a card, and ManaFixing always (the
+        // rule of 2026-10-16, which reads this field). Counted: 2 reviewed cards
+        // dig a land into the hand, both CardAdvantage and ManaFixing.
+        private static readonly Regex LandDugUpIntoHand = Rx(
+            @"until you reveal an? (?:basic )?land card\. put that card into your hand");
 
         private static readonly Regex LoyaltyRevealsUntilIntoHand = Rx(
             @"^[+−-]?\d+: reveal cards from the top of your library until you reveal [^.\n]{0,80}\.[^\n]{0,80}\bput (?:that card|it) into your hand",

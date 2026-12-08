@@ -137,3 +137,8 @@ hand across "where X is …" (Oreskos Explorer, Prismatic Undercurrents) moved w
 Read 2026-11-12, out: mana from SNOW sources spent as though it were any colour on the cards the
 card itself exiled (Draugr Necromancer, Reanimate alone by hand), and Treasures an opponent creates
 (Ingenious Mastery).
+
+Ruled 2026-12-06 (Q6, "CA + ManaFixing"), written 2026-12-08: the land dug up to the hand may be "a
+BASIC land card", Hermit Druid's "{G}, {T}: Reveal … until you reveal a basic land card. Put that
+card into your hand", named like House Cartographer (2 of 2 reviewed); it is CardAdvantage too
+(see CardAdvantage.md).

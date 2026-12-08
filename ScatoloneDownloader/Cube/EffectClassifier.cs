@@ -1225,6 +1225,9 @@ namespace ScatoloneDownloader.Cube
                 || ExchangesHandAndGraveyard.IsMatch(text)
                 || Abilities(text).Any(a => RepeatedRevealUntilIntoHand.IsMatch(a) && RevealsUntilATypeIntoHand.IsMatch(a)
                     && !TribalCard.IsMatch(a) && !SwapsYourOwn.IsMatch(a) && RepeatsWithoutPayingACard(a))
+                // …and a land dug up to the hand by one that pays no card (Q6,
+                // 2026-12-06) — see LandDugUpIntoHand.
+                || Abilities(text).Any(a => LandDugUpIntoHand.IsMatch(a) && RepeatsWithoutPayingACard(a))
                 // Unearth and encore sum the entries (ruled 2026-11-05) — see EntriesOf.
                 || OneDrawOnceIsSeveral(text)
                 || LifePaidForADraw.IsMatch(text) || SplicedCantrip.IsMatch(text)

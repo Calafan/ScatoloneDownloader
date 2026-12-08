@@ -465,3 +465,21 @@ as the COST of an activation selects nothing. Hidden Retreat's and Penance's "Pu
 hand on top of your library:" pay for a prevention (Protection alone by hand, 2 of 2), and the
 put-back of Brainstorm and Dream Cache, which pays for a draw, is the only one read. Leashling,
 unreviewed, loses the Filter it had from it.
+
+Ruled 2026-12-06 (Q6, Q7 of that sitting), written 2026-12-08: Hermit Druid's basic land dug up to
+the hand on "{G}, {T}:" and Oath of Druids' creature put in every upkeep are CardAdvantage, which
+keeps Filter off them (the exclusivity of 2026-09-27; see CardAdvantage.md). Both named, both Filter
+by hand before.
+
+Confirmed 2026-12-08 ("A4 resta"): a dig paid with a sacrificed permanent stays at zero balance and
+stays this tag, the A4 of 2026-11-24. The -Filter of 2026-12-07 on Aspiring Champion and
+Descendants' Fury ("forma Oath, niente CA: creatura data per creatura") came from the CardAdvantage
+question, where Oath of Druids lost Filter by becoming CardAdvantage, not because the dig chooses
+nothing; Kethek, Crucible Goliath, Descendants' Fury's shape, is Filter by hand since 11-27. The two
+cards get the tag back in the store and stay handed back. The code had never stopped proposing it.
+
+Read 2026-12-08 (R16 of the 2026-12-06 sitting): Abundance's "If you would draw a card, you may
+instead choose land or nonland and reveal … until you reveal a card of the chosen kind. Put that
+card into your hand and put all other cards revealed this way on the bottom" is Abundant Harvest's
+dig (2026-11-24) in place of every draw, Filter by hand (1 of 1); the rest may be "all other cards
+revealed this way". Pavel Chekov, First Posting, unreviewed, says the same and is proposed with it.

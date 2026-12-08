@@ -1452,6 +1452,12 @@ public sealed partial class EffectClassifierTests
         + "them. If you do, reveal cards from the top of your library until you reveal a creature card that "
         + "shares a creature type with the sacrificed creature. Put that card onto the battlefield and the rest "
         + "on the bottom of your library in a random order.")]
+    // Read 2026-12-08 (R16 of the 2026-12-06 sitting): Abundance's draw replaced
+    // by the dig, the rest said 'all other cards revealed this way' on the bottom.
+    [InlineData("Abundance", "Enchantment",
+        "If you would draw a card, you may instead choose land or nonland and reveal cards from the top of "
+        + "your library until you reveal a card of the chosen kind. Put that card into your hand and put all "
+        + "other cards revealed this way on the bottom of your library in any order.")]
     public void Classify_TheNovember24Q2_ARevealUntilAtZeroNet_IsFilter(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));

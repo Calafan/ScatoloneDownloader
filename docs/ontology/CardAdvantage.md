@@ -785,3 +785,13 @@ draw, Red Death's reading (Miss Highwater, -CardAdvantage; 1 of 1), while Gix, Y
 a card drawn IN ADDITION to every connive, on a card that connives every combat, is the ADDITIONAL
 card above (Leader, Super-Genius, CardAdvantage beside the connive's Filter; 1 of 1). Measured:
 CardAdvantage FP 2 FN 2 to 0 0, exact match 15115 to 15119 with Academy Loremaster's ruling.
+
+Ruled 2026-12-06 (Q6, "CA + ManaFixing"), written 2026-12-08: Hermit Druid's "{G}, {T}: Reveal
+cards from the top of your library until you reveal a basic land card. Put that card into your
+hand and all other cards revealed this way into your graveyard" is House Cartographer's land dig
+(11-27) on an activation that pays mana and a tap, no card: CardAdvantage and ManaFixing, named
+(Filter by hand before). Ruled the same day (Q7, "CardAdvantage"): Oath of Druids' creature put
+onto the battlefield by the player whose upkeep it is comes back every upkeep, a creature off the
+top that repeats (Atla Palani, Bag of Tricks); in an Oath deck the condition almost always holds.
+Named, Filter by hand before. Measured with the Filter reading of Abundance: exact match 16230 to
+16233, no reviewed card wrong.
