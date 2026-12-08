@@ -1137,4 +1137,45 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
+
+    [Theory]
+    // Read 2026-12-06: an enchantment that calls itself 'this permanent' and
+    // animates itself (the Hidden, Opal and Veiled cycles, 17 of 17 by hand;
+    // Veiled Sentry with no printed size); one trigger on 'enters or dies' makes
+    // its bodies twice (Goblin Marshal, two plus two). Ruled 2026-12-08: every
+    // enchantment or artifact made a creature (Opalescence by hand, Titania's Song
+    // handed back).
+    [InlineData("Hidden Ancients", "Enchantment",
+        "When an opponent casts an enchantment spell, if this permanent is an enchantment, it becomes a 5/5 "
+        + "Treefolk creature.")]
+    [InlineData("Veiled Sentry", "Enchantment",
+        "When an opponent casts a spell, if this permanent is an enchantment, it becomes an Illusion creature "
+        + "with power and toughness each equal to that spell's mana value.")]
+    [InlineData("Goblin Marshal", "Creature — Goblin Warrior",
+        "Echo {4}{R}{R} (At the beginning of your upkeep, if this came under your control since the beginning "
+        + "of your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters or dies, "
+        + "create two 1/1 red Goblin creature tokens.")]
+    [InlineData("Opalescence", "Enchantment",
+        "Each other non-Aura enchantment is a creature in addition to its other types and has base power and "
+        + "base toughness each equal to its mana value.")]
+    [InlineData("Titania's Song", "Enchantment",
+        "Each noncreature artifact loses all abilities and becomes an artifact creature with power and "
+        + "toughness each equal to its mana value. If this enchantment leaves the battlefield, this effect "
+        + "continues until end of turn.")]
+    public void Classify_TheDecember6Readings_IsTokens(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
+    }
+
+    [Theory]
+    // 2026-12-06: 'enters or dies, create a' token is two bodies, still under
+    // three (Mogg War Marshal; 5 of 5 reviewed untagged).
+    [InlineData("Mogg War Marshal", "Creature — Goblin Warrior",
+        "Echo {1}{R} (At the beginning of your upkeep, if this came under your control since the beginning of "
+        + "your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters or dies, "
+        + "create a 1/1 red Goblin creature token.")]
+    public void Classify_TheDecember6Readings_OneBodyOnEntersOrDies_IsNotTokens(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
+    }
 }

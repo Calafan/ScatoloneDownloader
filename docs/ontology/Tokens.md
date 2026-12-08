@@ -259,3 +259,18 @@ Left as a disagreement on purpose, 2026-11-28 ("Disaccordo noto"): Captive Audie
 opponent's control and makes its five Zombies for "each opponent" of that player, which is you and
 your partner; it is Tokens, Discard and Burn by hand, read from the side that receives it, and no
 rule reads it, being one card.
+
+Read 2026-12-06, two wordings under older rulings. An enchantment that calls itself "this
+permanent" animates ITSELF as the 2026-10-15 enchantments do: "if this permanent is an enchantment,
+it becomes a 5/5 Treefolk creature" (the Hidden, Opal and Veiled cycles and Veil of Birds, 17 of 17
+tagged by hand; Veiled Sentry's body has no printed size). The broad "this permanent becomes a …
+creature" is not the reading: it adds Flywheel Racer and Triton Wavebreaker, reviewed untagged.
+And ONE trigger on "enters or dies" makes its bodies twice, the 2026-11-12 count of one life: Goblin
+Marshal's two Goblins as it enters and two as it dies are four (Tokens by hand), while "create a"
+is two and stays out (Mogg War Marshal; 5 of 5 reviewed untagged).
+
+Ruled 2026-12-08 ("anche artefatti"): EVERY enchantment or artifact made a creature is a body, as a
+target one is since 2026-10-15. Opalescence's "Each other non-Aura enchantment is a creature" was
+tagged by hand on 2026-12-06 ("come gli artefatti"); the same global form on artifacts follows:
+Titania's Song, reviewed untagged on 2026-09-04 before the artifact ruling, is handed back with the
+tag, and March of the Machines and Starfield of Nyx are reached unreviewed.

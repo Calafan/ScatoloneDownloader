@@ -811,7 +811,16 @@ namespace ScatoloneDownloader.Cube
             // counters on this land. Then you may have IT become a 0/0 Elemental
             // creature until end of turn". Counted broad, "on this land/artifact.
             // Then you may have it become": 1 reviewed, tagged, no unreviewed.
-            + @"|\bon this (?:land|artifact)\. then you may have it become an? [^.\n]{0,40}\d+/\d+[^.\n]{0,60}creature");
+            + @"|\bon this (?:land|artifact)\. then you may have it become an? [^.\n]{0,40}\d+/\d+[^.\n]{0,60}creature"
+            // The enchantment that calls itself "this PERMANENT", read 2026-12-06
+            // under the 2026-10-15 enchantment ruling: "if this permanent is an
+            // enchantment, it becomes a 5/5 Treefolk creature" (the Hidden, Opal
+            // and Veiled cycles and Veil of Birds, 17 of 17 reviewed tagged by
+            // hand; Hidden Gibbons, Lurking Jackals, Lurking Skirge and Opal
+            // Champion reached). Veiled Sentry's body has no printed size. The
+            // broad "this permanent becomes/is a … creature" is NOT here: it adds
+            // Flywheel Racer and Triton Wavebreaker, reviewed untagged.
+            + @"|\bif this permanent is an enchantment, it becomes an? [^.\n]{0,60}\bcreature\b");
 
         // An ARTIFACT animated by the card is a body like the land, ruled
         // 2026-10-15 ("Tokens, come le terre"): the hand tags were split 6 to
@@ -827,7 +836,15 @@ namespace ScatoloneDownloader.Cube
         // same artifact, read 2026-11-10 (The Blackstaff of Waterdeep, tagged).
         private static readonly Regex AnimatesAnArtifact = Rx(
             @"\b(?:target|enchanted) (?:non(?:creature|token) )?(?:artifacts?(?: token| or creature)?|(?:(?!creature\b)\w+ )?tokens?)"
-            + @"(?: you control)? (?:becomes?|is|are) (?!a copy\b)(?:an? )?[\w ,/]{0,40}?\bcreatures?\b");
+            + @"(?: you control)? (?:becomes?|is|are) (?!a copy\b)(?:an? )?[\w ,/]{0,40}?\bcreatures?\b"
+            // EVERY enchantment or artifact made a creature, ruled 2026-12-08 ("anche
+            // artefatti"), after Opalescence's "Each other non-Aura enchantment is a
+            // creature" was tagged by hand on 2026-12-06 ("come gli artefatti"). The
+            // global form, counted broad: Opalescence tagged and Titania's Song
+            // untagged (reviewed 09-04, before the 10-15 artifact ruling, handed back
+            // with the tag); March of the Machines and Starfield of Nyx reached.
+            + @"|\b(?:each|all) (?:other )?(?:non-?[\w-]+ )?(?:artifacts?|enchantments?)(?: you control)? "
+            + @"(?:is|are|(?:loses all abilities and )?becomes?) (?:an? )?(?:artifact |enchantment )?creatures?\b");
 
         // STORM on a creature card puts its copies on the board as tokens,
         // one for each spell cast before it (Stormscale Scion, tagged,
@@ -1197,6 +1214,7 @@ namespace ScatoloneDownloader.Cube
                 {
                     case "enters": entering += yours; break;
                     case "dies": dying += yours; break;
+                    case "enters or dies": entering += yours; dying += yours; break;
                 }
             }
 
@@ -1318,7 +1336,14 @@ namespace ScatoloneDownloader.Cube
 
         // An ability word may come first: "Phalanx Commander — When this
         // creature enters" (Royal Warden).
-        private static readonly Regex EntersOrDies = Rx(@"^(?:[^—\n]{1,40}— )?when [^,\n]{1,60}\b(?<event>enters|dies)\b");
+        // ONE trigger on both events makes its bodies twice, read 2026-12-06 under
+        // the 2026-11-12 reading: Goblin Marshal's "When this creature enters or
+        // dies, create two 1/1 red Goblin creature tokens" is four (Tokens by
+        // hand, 1 of 1 reviewed). "Create a" stays two and out (Mogg War Marshal,
+        // and 5 of 5 reviewed untagged: Aerid Konstrari, Patron of the Arts,
+        // Sanguine Evangelist, Vinereap Mentor, Cynette). The gap is lazy so the
+        // first event is the one read, with "or dies" after it.
+        private static readonly Regex EntersOrDies = Rx(@"^(?:[^—\n]{1,40}— )?when [^,\n]{1,60}?\b(?<event>enters or dies|enters|dies)\b");
 
         // Diabolic Edict and Flare of Malice make the OTHER player sacrifice,
         // which empties their board rather than giving you a place to put yours.
