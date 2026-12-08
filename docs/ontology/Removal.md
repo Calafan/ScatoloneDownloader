@@ -288,3 +288,7 @@ controller chooses and sacrifices one of them" is Retribution's). Ruled the same
 restituita"): an edict on a TRIBE's death the card sets off by itself is the same edict, Rampage
 of the Valkyries ("Whenever an Angel you control dies", reviewed 11-05 before the definition) is
 handed back with this tag.
+
+Read 2026-12-08 in the Burn session ("+Burn e +Removal"): "deal damage equal to its power to YOU
+AND any target", the damage to you its price (Ian the Reckless, reviewed 09-12 without tags before
+the 09-15 "any target" ruling, handed back with Removal and Burn; a family of one).

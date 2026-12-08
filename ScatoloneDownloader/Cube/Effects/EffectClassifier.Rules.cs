@@ -2045,7 +2045,14 @@ namespace ScatoloneDownloader.Cube
                     // is no face (Lothlórien Blade's "to target creature
                     // defending player controls", untagged by the human on
                     // 2026-09-29), hence the lookahead.
-                    Rx(@"deals damage equal to [\w' ,+/]{0,70}to [\w ,'-]{0,40}" + BurnTarget + @"\b(?! controls?\b)"),
+                    // The verb may be the bare infinitive a card HANDS to a
+                    // creature, read 2026-12-08 (R15 of the 12-06 sitting):
+                    // Pandemonium's "that creature's controller may have it DEAL
+                    // damage equal to its power to any target", Removal and Burn
+                    // by hand on 12-06. Family: 1 reviewed card, tagged; Goblin
+                    // Razerunners ("to target player or planeswalker"),
+                    // unreviewed, gains the tag.
+                    Rx(@"deals? damage equal to [\w' ,+/]{0,70}to [\w ,'-]{0,40}" + BurnTarget + @"\b(?! controls?\b)"),
                     // Life paid to keep something from happening is life lost.
                     // Ruled 2026-09-20 with the rest of Burn: Breathstealer's Crypt,
                     // Sirocco and Cleansing all charge a player life to stop the
@@ -2064,7 +2071,21 @@ namespace ScatoloneDownloader.Cube
                     // life") is Parnesse, the Subtle Brush, tagged Protection only
                     // (2026-10-23).
                     Rx(@"(?<!counter (?:it|that spell(?: or ability)?) )unless (?:that player|they|any player|its controller) pays? (?:[2-9]|\d\d+|x) life"
-                        + @"|for each[^\n.]{0,70}unless (?:that player|they|any player|its controller) pays? [\dX]+ life"),
+                        + @"|for each[^\n.]{0,70}unless (?:that player|they|any player|its controller) pays? [\dX]+ life"
+                        // The same charge written as a choice, "MAY PAY N life. IF
+                        // THEY DON'T", ruled 2026-12-08 ("Burn, = unless", R15 of
+                        // the 12-06 sitting): Umbilicus' "that player may pay 2
+                        // life. If they don't, they return a permanent", Burn by
+                        // hand on 12-06, named; Meathook Massacre II (09-23, Wipe),
+                        // reviewed without Burn before the 2026-11-06 definition,
+                        // handed back with it. 3 reviewed cards say it; the third,
+                        // Tempest Efreet, is an ANTE card and keeps no tag (the
+                        // veto at the top of Classify, confirmed the same day).
+                        // Not the "If they DO … Otherwise" form: Zur's Weirding pays
+                        // to mill somebody else's draw, a price, and Bronze Tablet
+                        // and Dash Hopes were not asked.
+                        + @"|\b(?:that player|they|each opponent|target (?:opponent|player)|any player|its controller|each player) may pay (?:[2-9]|\d\d+|x) life\. "
+                        + @"if (?:they|that player) (?:don't|doesn't)\b"),
                     // …and the same charge handed in quotes to the creature an
                     // Aura is on, whose controller is the "you" who pays every
                     // upkeep (Morgul-Knife Wound, 2026-10-14). The plain upkeep

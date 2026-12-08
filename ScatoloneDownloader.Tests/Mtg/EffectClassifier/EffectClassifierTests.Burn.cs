@@ -1037,4 +1037,41 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
     }
+
+    [Theory]
+    // Read 2026-12-08 (R15 of the 12-06 sitting), each card Burn by hand on 12-06
+    // and none proposed before: the bare infinitive a card hands to a creature,
+    // 'have it deal damage equal to its power to any target' (Pandemonium; Goblin
+    // Razerunners, unreviewed, follows), the one point that comes every upkeep at
+    // 'the second player' (Oath of Mages), and life paid to stop the card written
+    // as 'may pay 2 life. If they don't', the 'unless' of 2026-11-06 ('Burn, =
+    // unless': Umbilicus, named; Meathook Massacre II handed back with it). Ian
+    // the Reckless's 'to you and any target' is reached by the same infinitive and
+    // handed back with Removal too.
+    [InlineData("Pandemonium", "Enchantment",
+        "Whenever a creature enters, that creature's controller may have it deal damage equal to its power to "
+        + "any target of their choice.")]
+    [InlineData("Goblin Razerunners", "Creature — Goblin Warrior",
+        "{1}{R}, Sacrifice a land: Put a +1/+1 counter on this creature.\nAt the beginning of your end step, "
+        + "you may have this creature deal damage equal to the number of +1/+1 counters on it to target player "
+        + "or planeswalker.")]
+    [InlineData("Oath of Mages", "Enchantment",
+        "At the beginning of each player's upkeep, that player chooses target player who has more life than "
+        + "they do and is their opponent. The first player may have this enchantment deal 1 damage to the "
+        + "second player.")]
+    [InlineData("Umbilicus", "Artifact",
+        "At the beginning of each player's upkeep, that player may pay 2 life. If they don't, they return a "
+        + "permanent they control to its owner's hand.")]
+    [InlineData("Meathook Massacre II", "Legendary Enchantment",
+        "When Meathook Massacre II enters, each player sacrifices X creatures of their choice.\nWhenever a "
+        + "creature you control dies, you may pay 3 life. If you do, return that card under your control with a "
+        + "finality counter on it.\nWhenever a creature an opponent controls dies, they may pay 3 life. If they "
+        + "don't, return that card under your control with a finality counter on it.")]
+    [InlineData("Ian the Reckless", "Legendary Creature — Human Warrior",
+        "Whenever Ian the Reckless attacks, if it's modified, you may have it deal damage equal to its power "
+        + "to you and any target. (Equipment, Auras you control, and counters are modifications.)")]
+    public void Classify_TheDecember8Readings_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
 }

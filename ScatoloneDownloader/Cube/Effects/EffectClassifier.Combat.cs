@@ -626,8 +626,12 @@ namespace ScatoloneDownloader.Cube
         // end of turn, whenever a creature you control attacks and isn't
         // blocked, you may choose to have it deal damage equal to its power
         // to a target creature"), ruled Removal under R4.
+        // Read 2026-12-08 in the Burn session ("+Burn e +Removal"): "to YOU AND
+        // any target" (Ian the Reckless, reviewed 09-12 without tags, before
+        // the 09-15 "any target" ruling, handed back with both). The damage to
+        // you is the price. Family of one.
         private static readonly Regex DamageEqualTo = Rx(
-            @"deals? damage equal to [\w' ,\-]{0,110}to (?:any (?:other )?target|itself"
+            @"deals? damage equal to [\w' ,\-]{0,110}to (?:(?:you and )?any (?:other )?target|itself"
             + @"|(?:each of )?(?:two |three |X )?(?:any |another |other |a |up to \w+ )*target[\w ,'-]{0,30}creature"
             + @"|that creature(?!'s)"
             // Read 2026-10-16: "choose target creature you control and target

@@ -82,7 +82,13 @@ namespace ScatoloneDownloader.Cube
             // on 11-06 and a family of one: "UP TO ONE target player" on a loyalty
             // ability that comes again (Chandra, Dressed to Kill's +1), and "an
             // opponent CHOSEN AT RANDOM" (Zaffai, Thunder Conductor's 10 damage).
-            + @"|up to one target (?:player|opponent)|an opponent chosen at random)";
+            + @"|up to one target (?:player|opponent)|an opponent chosen at random"
+            // 2026-12-08 (R15 of the 12-06 sitting): Oath of Mages' "The first
+            // player may have this enchantment deal 1 damage to THE SECOND
+            // PLAYER", every upkeep, Burn by hand on 12-06 (a point that comes
+            // again). Family of one: Cruel Entertainment names "the second
+            // player" and deals no damage.
+            + @"|the second player)";
 
         /// <summary>The players a life-loss clause can name, with room for the
         /// relative clause the modern templating puts between the subject and

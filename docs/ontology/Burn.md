@@ -363,3 +363,19 @@ the tag. Shahrazad ("each player who doesn't win the subgame") and Personal Inca
 Left as a known disagreement on 2026-11-28 (Q15, "Disaccordo noto"): Captive Audience, Tokens,
 Discard and Burn by hand, read from the opponent who receives it; its "your life total becomes 4"
 is that player's own and no rule reads it as Burn. Blim, Yurlok and Deadpool stay as above.
+
+Read 2026-12-08 (R15 of the 12-06 sitting), each Burn by hand on 12-06 and none proposed before:
+the bare infinitive a card hands to a creature, "may have it DEAL damage equal to its power to any
+target" (Pandemonium, Removal and Burn; Goblin Razerunners, unreviewed, follows), and the one
+point every upkeep at "THE SECOND PLAYER" (Oath of Mages, a family of one).
+
+Ruled 2026-12-08 ("Burn, = unless", asked on Umbilicus against Meathook Massacre II): life paid to
+stop the card written as a choice, "that player MAY PAY 2 life. IF THEY DON'T, ...", is the
+"unless they pay" of Q5b. Umbilicus is named; Meathook Massacre II (09-23, Wipe, reviewed before
+the 11-06 definition) is handed back with the tag. Tempest Efreet says it too and stays untagged:
+an ante card carries no tag at all (2026-09-21, "Veto ante resta"). Not read: the "if they DO ...
+otherwise" form, where Zur's Weirding pays to mill another player's draw, a price.
+
+Ruled the same day ("+Burn e +Removal"): the infinitive also reaches Ian the Reckless, "deal
+damage equal to its power to YOU AND any target", reviewed 09-12 without tags before the 09-15
+"any target" ruling. The damage to you is the price; Ian is handed back with Burn and Removal.

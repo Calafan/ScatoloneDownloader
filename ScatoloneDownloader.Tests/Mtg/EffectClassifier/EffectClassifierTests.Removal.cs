@@ -1156,6 +1156,12 @@ public sealed partial class EffectClassifierTests
     [InlineData("Barrin's Spite", "Sorcery",
         "Choose two target creatures controlled by the same player. Their controller chooses and sacrifices "
         + "one of them. Return the other to its owner's hand.")]
+    // 'Deal damage equal to its power to YOU AND any target', the damage to you
+    // its price, read 2026-12-08 in the Burn session ('+Burn e +Removal'; Ian the
+    // Reckless, reviewed 09-12 without tags, handed back with both).
+    [InlineData("Ian the Reckless", "Legendary Creature — Human Warrior",
+        "Whenever Ian the Reckless attacks, if it's modified, you may have it deal damage equal to its power "
+        + "to you and any target. (Equipment, Auras you control, and counters are modifications.)")]
     public void Classify_TheDecember8Readings_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
