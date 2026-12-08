@@ -98,3 +98,8 @@ Ruled 2026-11-24 (Subtlety): "choose up to one target creature spell or planeswa
 puts it on their choice of the top or bottom of their library" aims only at SPELLS and is Counter,
 not Bounce (Counter.md). Aether Gust, "spell or permanent that's red or green", can be a permanent
 and stays both.
+
+Read 2026-12-08 with Wipe's Q8 of 2026-12-06: the hand may come before the permanents it takes
+back, "return to its owner's hand each creature that player controls with power greater than …"
+(Noetic Scales, Bounce and Wipe by hand). The other two so worded, Engulf the Shore and Profaner of
+the Dead ("return to their owners' hands all creatures …"), are unreviewed.

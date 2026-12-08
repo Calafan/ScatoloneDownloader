@@ -193,3 +193,13 @@ by hand).
 
 Read 2026-11-29: a board put under the libraries is a board exiled, "Put all creatures on the
 bottom of their owners' libraries" (Terminus, Hallowed Burial; no reviewed card, never proposed).
+
+RULED 2026-12-06 (Q8, "= Evacuation", named): the hand may come before the board it sweeps. Noetic
+Scales, "At the beginning of each player's upkeep, return to its owner's hand each creature that
+player controls with power greater than the number of cards in their hand", was Bounce alone by
+hand (+Wipe, stays reviewed). Read with it 2026-12-08, unreviewed and now proposed Wipe and Bounce:
+Engulf the Shore and Profaner of the Dead, "return to their owners' hands all creatures …".
+
+Read 2026-12-08: your OWN creatures returned to hand are no board swept. Denizen of the Deep, "When
+this creature enters, return each other creature you control to its owner's hand", is untagged by
+hand, the only reviewed card so worded; Bounce left it out already.

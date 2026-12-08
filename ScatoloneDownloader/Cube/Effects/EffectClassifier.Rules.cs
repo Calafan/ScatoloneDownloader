@@ -190,7 +190,17 @@ namespace ScatoloneDownloader.Cube
                     // "+1/+1" may stand between the creature and the hand (Wave
                     // Goodbye's "each creature without a +1/+1 counter on it",
                     // 2026-10-14).
-                    Rx(@"return (?:all|each)(?![\w ,-]{0,30}attached to)[\w ,-]{0,30}(?:permanent|creature)s?[\w ,'+/-]{0,40}to (?:their owners'|its owner's) hands?"),
+                    // Your OWN creatures returned are no board swept, read
+                    // 2026-12-08: Denizen of the Deep's "return each other
+                    // creature you control to its owner's hand" (untagged by hand,
+                    // 1 of 1 with "you control" there; Bounce already left it out).
+                    // The hand may come FIRST, ruled 2026-12-06 (Q8, "= Evacuation"):
+                    // Noetic Scales' "return to its owner's hand each creature that
+                    // player controls with power greater than …" (Wipe and Bounce by
+                    // hand, 1 of 1; Engulf the Shore and Profaner of the Dead, the
+                    // other two so worded, unreviewed).
+                    Rx(@"return (?:all|each)(?![\w ,-]{0,30}attached to)[\w ,-]{0,30}(?:permanent|creature)(?!s? you control\b)s?[\w ,'+/-]{0,40}to (?:their owners'|its owner's) hands?"
+                        + @"|return to (?:its owner's|their owners') hands? (?:each|all)(?: [\w-]+){0,2} (?:creature|permanent)s?\b"),
                     // Two more ways to empty the board, read 2026-10-14: every
                     // permanent of a player SHUFFLED into the library (Teferi,
                     // Temporal Pilgrim's -12), and all but the creatures chosen
@@ -1058,7 +1068,10 @@ namespace ScatoloneDownloader.Cube
                     // ruled 2026-11-24 (Split the Party, Bounce by hand).
                     Rx(@"return (?:each|all|every|half(?: of)?)(?! (?:lands|islands|plains|swamps|mountains|forests)\b)[\w ,'+/-]*to (?:its|their) owner(?:'s|s'|s)? hands?"
                         // Hurkyl's Recall names the owner as the TARGET instead.
-                        + @"|return all [\w ]{0,30}target player owns to their hand"),
+                        + @"|return all [\w ]{0,30}target player owns to their hand"
+                        // The hand may come first (Noetic Scales, Engulf the Shore,
+                        // Profaner of the Dead), read 2026-12-08 with Wipe's Q8.
+                        + @"|return to (?:its owner's|their owners') hands? (?:each|all)(?: [\w-]+){0,2} (?:creature|permanent)s?\b"),
                     // The owner's choice of TOP OR BOTTOM of the library is the
                     // same tempo answer as a return to hand: 9 of 9 reviewed
                     // cards that say it are tagged Bounce (Trip Up, Ice Magic,

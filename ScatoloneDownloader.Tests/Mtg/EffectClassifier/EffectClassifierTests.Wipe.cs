@@ -662,4 +662,38 @@ public sealed partial class EffectClassifierTests
         Assert.True(result.HasFlag(CardEffect.Wipe));
         Assert.False(result.HasFlag(CardEffect.Bounce));
     }
+
+    [Theory]
+    // Q8 of 2026-12-06, "= Evacuation": the hand may come before the board it
+    // sweeps.
+    [InlineData("Noetic Scales", "Artifact",
+        "At the beginning of each player's upkeep, return to its owner's hand each creature that player "
+        + "controls with power greater than the number of cards in their hand.")]
+    [InlineData("Engulf the Shore", "Instant",
+        "Return to their owners' hands all creatures with toughness less than or equal to the number of "
+        + "Islands you control.")]
+    [InlineData("Profaner of the Dead", "Creature — Snake Wizard",
+        "Exploit (When this creature enters, you may sacrifice a creature.)\nWhen this creature exploits a "
+        + "creature, return to their owners' hands all creatures your opponents control with toughness less "
+        + "than the exploited creature's toughness.")]
+    public void Classify_TheDecember6Ruling_TheHandNamedFirst_IsWipeAndBounce(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Wipe));
+        Assert.True(result.HasFlag(CardEffect.Bounce));
+    }
+
+    [Theory]
+    // Read 2026-12-08: your own creatures returned to hand sweep no board
+    // (untagged by hand).
+    [InlineData("Denizen of the Deep", "Creature — Serpent",
+        "When this creature enters, return each other creature you control to its owner's hand.")]
+    public void Classify_TheDecember8Reading_YourOwnCreaturesReturned_AreNotWipe(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.False(result.HasFlag(CardEffect.Wipe));
+        Assert.False(result.HasFlag(CardEffect.Bounce));
+    }
 }
