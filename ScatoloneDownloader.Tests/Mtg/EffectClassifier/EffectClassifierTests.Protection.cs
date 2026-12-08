@@ -1130,4 +1130,72 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
+
+    [Theory]
+    // R8-R11 of the 2026-12-06 sitting, read 2026-12-08 (Protection.md): all
+    // creatures given a shield statically (Absolute Grace, Absolute Law, the area
+    // of everybody like Dense Foliage); a prevention with no recipient, the source
+    // first or a target spell's damage, behind a card put on top as an activation
+    // cost (Penance, Hidden Retreat); your own unsummoned at instant speed, any
+    // number of them, this creature with one, or each player's (Scapegoat, Wizard
+    // Mentor, Curfew); every creature returned to its owner from death (Lifeline);
+    // damage to your creature dealt to another target creature (Kor Chant). Snow
+    // Hound, reviewed 09-05 before the 09-29 unsummon ruling, is reached and
+    // handed back.
+    [InlineData("Absolute Grace", "Enchantment",
+        "All creatures have protection from black.")]
+    [InlineData("Absolute Law", "Enchantment",
+        "All creatures have protection from red.")]
+    [InlineData("Penance", "Enchantment",
+        "Put a card from your hand on top of your library: The next time a black or red source of your choice "
+        + "would deal damage this turn, prevent that damage.")]
+    [InlineData("Hidden Retreat", "Enchantment",
+        "Put a card from your hand on top of your library: Prevent all damage that would be dealt by target "
+        + "instant or sorcery spell this turn.")]
+    [InlineData("Scapegoat", "Instant",
+        "As an additional cost to cast this spell, sacrifice a creature.\nReturn any number of target "
+        + "creatures you control to their owner's hand.")]
+    [InlineData("Wizard Mentor", "Creature — Human Wizard",
+        "{T}: Return this creature and target creature you control to their owner's hand.")]
+    [InlineData("Curfew", "Instant",
+        "Each player returns a creature they control to its owner's hand.")]
+    [InlineData("Lifeline", "Artifact",
+        "Whenever a creature dies, if another creature is on the battlefield, return the first card to the "
+        + "battlefield under its owner's control at the beginning of the next end step.")]
+    [InlineData("Kor Chant", "Instant",
+        "All damage that would be dealt this turn to target creature you control by a source of your choice "
+        + "is dealt to another target creature instead.")]
+    [InlineData("Snow Hound", "Creature — Dog",
+        "{1}, {T}: Return this creature and target green or blue creature you control to their owner's hand.")]
+    // Unreviewed, reached by the Kor Chant reading: anybody's target creature
+    // (Carom), and the damage dealt to you instead (Sivvi's Valor), Blood of the
+    // Martyr's save of 2026-09-28 in the other word order.
+    [InlineData("Carom", "Instant",
+        "The next 1 damage that would be dealt to target creature this turn is dealt to another target "
+        + "creature instead.\nDraw a card.")]
+    [InlineData("Sivvi's Valor", "Instant",
+        "If you control a Plains, you may tap an untapped creature you control rather than pay this spell's "
+        + "mana cost.\nAll damage that would be dealt to target creature this turn is dealt to you instead.")]
+    public void Classify_TheDecember6Readings_AreProtection(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
+    }
+
+    [Theory]
+    // The edges of the 2026-12-08 readings: a source of your OWN whose damage is
+    // prevented is a drawback, not a shield (Desperate Gambit's 'the next time it
+    // would deal damage this turn, prevent that damage'), and damage to THIS
+    // creature redirected to one of yours is a self-shield (Spirit en-Kor, 0 of 5
+    // en-Kor reviewed tagged).
+    [InlineData("Desperate Gambit", "Instant",
+        "Choose a source you control and flip a coin. If you win the flip, the next time that source would "
+        + "deal damage this turn, it deals double that damage instead. If you lose the flip, the next time it "
+        + "would deal damage this turn, prevent that damage.")]
+    [InlineData("Spirit en-Kor", "Creature — Kor Spirit",
+        "Flying\n{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target "
+        + "creature you control instead.")]
+    public void Classify_TheDecember6Readings_AreNotProtection(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
+    }
 }

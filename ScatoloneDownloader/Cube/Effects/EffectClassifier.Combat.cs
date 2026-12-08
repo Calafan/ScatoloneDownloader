@@ -1262,7 +1262,22 @@ namespace ScatoloneDownloader.Cube
             // The passive must name a CREATURE that is not the card: "if damage
             // would be dealt to YOU, prevent that damage" is player-only (Immortal
             // Coil) and "to THIS creature" a self-shield (Phantom Nantuko).
-            + @"|damage would be dealt to (?:that|target) creature[\w ,/]{0,25}prevent (?:that|all)");
+            + @"|damage would be dealt to (?:that|target) creature[\w ,/]{0,25}prevent (?:that|all)"
+            // …and with NO recipient at all, so to anything, yours included,
+            // read 2026-12-08 (R9 of the 2026-12-06 sitting): Penance's "The
+            // next time a black or red source of your choice would deal damage
+            // this turn, prevent that damage" (Protection alone by hand, 1 of
+            // 1; the player alone with "to you" is Pacify, 12-06 Q1). Desperate
+            // Gambit's "the next time IT would deal damage", a source of your
+            // own, is no shield and does not fit. Pilgrim of Justice and
+            // Pilgrim of Virtue, unreviewed, follow.
+            + @"|\bthe next time an? [\w ]{0,20}source of your choice would deal damage this turn, prevent that damage"
+            // …and the damage of a target SPELL, read the same day: Hidden
+            // Retreat's "Prevent all damage that would be dealt by target
+            // instant or sorcery spell this turn" saves whatever the burn was
+            // aimed at (Protection alone by hand, the one card written so).
+            // PreventDealtBy, the creature that deals it, lets it through.
+            + @"|\bprevent all damage that would be dealt by target instant or sorcery spell\b");
 
         // Three exclusions, each drawn from how the user already tags:
         //   - a shield the card puts on ITSELF is a stat line, as with Buff.
@@ -1378,7 +1393,18 @@ namespace ScatoloneDownloader.Cube
             // artifact is tagged on 6 of 6 reviewed cards). The pair may be two
             // colours too, Fleetfoot Panther's flash "return a green or white
             // creature you control" (unreviewed), the shape of Whitemane Lion's.
-            + @"|(?<!additional cost to cast this spell, )\breturn (?:up to one |another |an? )?(?:other )?(?:target )?(?:\w+ (?:or|and/or) (?:\w+ )?)?(?:nonland )?(?:permanent|creature)s? you control to (?:its|their) owner'?s? hands?(?!:)"
+            // ANY NUMBER of them, and this creature WITH one, read 2026-12-08
+            // (R10 of the 2026-12-06 sitting, Protection alone by hand, 1 of 1
+            // each, no unreviewed card): Scapegoat's instant "Return any number
+            // of target creatures you control to their owner's hand" and Wizard
+            // Mentor's "{T}: Return this creature and target creature you
+            // control to their owner's hand".
+            + @"|(?<!additional cost to cast this spell, )\breturn (?:up to one |another |an? |any number of |this creature and )?(?:other )?(?:target )?(?:\w+ (?:or|and/or) (?:\w+ )?)?(?:nonland )?(?:permanent|creature)s? you control to (?:its|their) owner'?s? hands?(?!:)"
+            // …and EACH PLAYER returning one, yours chosen by you, read the same
+            // day: Curfew's instant "Each player returns a creature they control
+            // to its owner's hand" (Bounce and Protection by hand, 1 of 1). A
+            // PERMANENT so is not read (Words of Wind, unreviewed, on a draw).
+            + @"|\beach player returns a creature they control to its owner's hand"
             // …and an exile its CONTROLLER may accept, marked with a counter and
             // brought back by a second activation, the way Safe Haven's is
             // (Livio, Oathsworn Sentinel's aegis counters, 2026-10-24, 1 of 1
@@ -1417,7 +1443,18 @@ namespace ScatoloneDownloader.Cube
             + @"|damage would be dealt to (?:any|target|each) creature[^.\n]{0,40}dealt to you instead"
             + @"|that damage is dealt to (?:that source's|that spell's) controller instead"
             + @"|is dealt to that spell's controller instead"
-            + @"|damage that would be dealt to target creature[^.\n]{0,60}is dealt to this creature instead");
+            + @"|damage that would be dealt to target creature[^.\n]{0,60}is dealt to this creature instead"
+            // …and to ANOTHER TARGET creature, or to you, said "damage THAT would
+            // be dealt", read 2026-12-08 (R11 of the 2026-12-06 sitting): Kor
+            // Chant's "All damage that would be dealt this turn to target
+            // creature you control by a source of your choice is dealt to another
+            // target creature instead" (Removal and Protection by hand, 1 of 1).
+            // Unreviewed, reached: Kor Dirge, Razia, Boros Archangel, Carom, and
+            // Sivvi's Valor's "is dealt to you instead", Blood of the Martyr's
+            // save in the other word order. Not the en-Kor's "dealt to THIS
+            // creature … is dealt to target creature you control", a self-shield
+            // (0 of 5 reviewed tagged), which says "this creature" first.
+            + @"|damage that would be dealt (?:this turn )?to target creature(?: you control)?[^.\n]{0,40}is dealt to (?:you|another target creature) instead");
 
         // UMBRA ARMOR (and its older name) on an Aura cast in response is a
         // shield for the enchanted creature: Dog Umbra has flash and is tagged,
@@ -1526,6 +1563,14 @@ namespace ScatoloneDownloader.Cube
             + @"(?:creatures|permanents|artifacts|lands|enchantments|planeswalkers) you control (?:have|has)\b[^.\n]{0,60}"
             + @"\b(?:hexproof|shroud|indestructible|protection from|ward)"
             + @"|^each (?:other )?creature you control has\b[^.\n]{0,40}\b(?:hexproof|shroud|indestructible|protection from|ward)"
+            // …and ALL creatures, yours among them, read 2026-12-08 (R8 of the
+            // 2026-12-06 sitting): Absolute Grace's "All creatures have
+            // protection from black" and Absolute Law's red, Protection alone
+            // by hand, the area of everybody that Dense Foliage's targeting ban
+            // already is. 4 of 4 reviewed cards that hand all creatures a
+            // shield are tagged (Smoke Bomb and Everybody Lives!, held up, were
+            // already read); no unreviewed card says it.
+            + @"|^(?:all )?creatures (?:have|has)\b[^.\n]{0,60}\b(?:hexproof|shroud|indestructible|protection from|ward)"
             + @"|^(?:creatures|permanents) can'?t be the targets? of"
             + @"|^prevent all (?:noncombat |combat )?damage that would be dealt to (?:other )?(?:creatures|permanents)\b"
             + @"|damage that would be dealt to you and other permanents you control is dealt to this creature instead"
@@ -1567,7 +1612,17 @@ namespace ScatoloneDownloader.Cube
         // creature (Yedora's "face down … It's a Forest land", Missy's 2/2).
         private static readonly Regex AreaReturnsFromDeath = Rx(
             @"^whenever (?:[^,.\n]{1,40} or )?(?:a|another) (?:(?:nontoken|non-[\w']+),? )*creature you control (?:without \w+ )?dies, (?:you may )?return (?:it|that card) to the battlefield(?! face down)"
-            + @"|^(?:each )?(?:other )?(?:(?:nontoken|non-[\w']+) )*creatures? you control (?:get [^.\n]{1,20} and )?(?:have|has) (?:persist|undying)\b",
+            + @"|^(?:each )?(?:other )?(?:(?:nontoken|non-[\w']+) )*creatures? you control (?:get [^.\n]{1,20} and )?(?:have|has) (?:persist|undying)\b"
+            // …and EVERY creature returned to its OWNER, yours among them, read
+            // 2026-12-08 (R11 of the 2026-12-06 sitting): Lifeline's "Whenever a
+            // creature dies, if another creature is on the battlefield, return
+            // the first card to the battlefield under its owner's control at the
+            // beginning of the next end step" (Protection alone by hand, 1 of
+            // 1; no unreviewed card), the area of everybody read for Absolute
+            // Grace the same day. Its board check is the card's one condition
+            // and is read by name. Not Missy's, which takes anybody's under YOUR
+            // control and face down (2026-11-10), nor Dawn Evangel's Regrowth.
+            + @"|^whenever a creature dies, (?:if another creature is on the battlefield, )?return (?:it|that card|the first card) to the battlefield under its owner's control",
             RegexOptions.Multiline);
 
         // …and a creature TYPE in front of "creatures" is a tribe, not an area
@@ -1768,8 +1823,10 @@ namespace ScatoloneDownloader.Cube
             + @"|\bwhen(?:ever)? you cycle\b"
             + @"|\bwhenever you cast (?:or copy )?(?:a|an|your first|your second) (?:noncreature|instant)\b[^,\n]{0,40}spell");
 
+        // Not a target instant or sorcery SPELL, which is no creature being
+        // neutralised (Hidden Retreat, read 2026-12-08; see PreventFromChosenSource).
         private static readonly Regex PreventDealtBy = Rx(
-            @"damage that would be dealt (?:to and dealt )?by");
+            @"damage that would be dealt (?:to and dealt )?by(?! target instant or sorcery spell\b)");
 
         // The source-first wording has the same trap read the other way round:
         // Mercenaries' "the next time THIS CREATURE would deal damage to you,

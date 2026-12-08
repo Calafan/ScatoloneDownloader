@@ -382,8 +382,13 @@ namespace ScatoloneDownloader.Cube
         //   you just drew (Jandor's Ring), a discard unless something else is
         //   paid ("then discard N cards unless"), and a discard split across two
         //   sentences (Green Goblin, Alpharael). Added 2026-09-16.
+        //   Not the card put on top as the COST of an activation, read
+        //   2026-12-08 (R9 of the 2026-12-06 sitting): Hidden Retreat's and
+        //   Penance's "Put a card from your hand on top of your library:" pay
+        //   for a prevention and select nothing (Protection alone by hand, 2 of
+        //   2; Leashling, unreviewed, loses the Filter it had from it).
         private static readonly Regex DrawPaidForWithACard = Rx(
-            @"put \w+ cards? from your hand[^\n]{0,30}on top"
+            @"put \w+ cards? from your hand[^\n]{0,30}on top(?! of your library:)"
             + @"|shuffle (?:a|\w+) cards? from your hand into your library\. if you do, draw"
             + @"|discard the last card you drew"
             + @"|then discard \w+ cards? unless"

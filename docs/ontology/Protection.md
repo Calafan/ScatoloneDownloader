@@ -302,3 +302,29 @@ shape. The code no longer proposes it here: Circle of Solace, Haazda Shield Mate
 Story Circle move to Pacify among the unreviewed, Deflecting Palm and Intervention Pact lose the
 tag. A prevention for "you and/or creatures you control" (Shadowbane) or for a creature (Samite
 Blessing) stays.
+
+Read 2026-12-08, the readings of the 2026-12-06 sitting (R8-R11), each Protection by hand that day
+and never proposed. ALL creatures given a shield with no condition are the area of 2026-09-29 with
+yours among them, as Dense Foliage's targeting ban is: Absolute Grace's "All creatures have
+protection from black" and Absolute Law's red (4 of 4 reviewed cards that shield all creatures are
+tagged, with Smoke Bomb and Everybody Lives!). A prevention that names NO recipient covers yours too:
+Penance's "The next time a black or red source of your choice would deal damage this turn, prevent
+that damage" (to you alone it is Pacify, Q1 above; Desperate Gambit's source of your own, a
+drawback, stays out), and Hidden Retreat's "Prevent all damage that would be dealt by target
+instant or sorcery spell this turn", a spell being no creature neutralised. Both are held up behind
+"Put a card from your hand on top of your library:", an activation cost that selects nothing, so no
+Filter (Leashling, unreviewed, loses it). Your own unsummoned at instant speed (the 09-29 evening
+ruling) may be ANY NUMBER of them (Scapegoat), this creature WITH one (Wizard Mentor's "{T}: Return
+this creature and target creature you control to their owner's hand"), or the one EACH PLAYER
+returns (Curfew); Snow Hound, the same activation as Wizard Mentor's, untagged on 2026-09-05 before
+that ruling, is reached and handed back. A PERMANENT each player returns is not read (Words of
+Wind, unreviewed). Every creature returned to its OWNER from death is the area of everybody again
+(Lifeline, whose "if another creature is on the battlefield" is read by name); Missy takes
+anybody's under YOUR control and face down, and stays out. Damage to your creature dealt to ANOTHER
+TARGET creature is the redirection of 2026-09-28 (Kor Chant). Unreviewed, they reach Pilgrim of
+Justice and Pilgrim of Virtue, Kor Dirge, Razia, Boros Archangel, Carom (anybody's creature) and
+Sivvi's Valor ("is dealt to you instead", Blood of the Martyr's save in the other word order); not
+the en-Kor's "dealt to this creature", a self-shield (0 of 5 reviewed tagged). Curfew's Bounce and
+Kor Chant's Removal, by hand the same day, wait for the sessions of their tags. Measured: Protection
+369 of 378 found with none wrong, to 378 of 378 with one false positive, Snow Hound, before the
+hand-back; exact matches 16224 to 16230.

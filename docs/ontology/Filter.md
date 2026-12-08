@@ -459,3 +459,9 @@ discard your hand. Draw X cards, where X is the number of cards discarded this w
 2026-11-06 written with an X, on a trigger that comes back: Filter by hand and no card (2 of 2 with
 Change of Fortune). A count tied to anything else stays a card: Narset, Jeskai Waymaster,
 Smellerbee, Rebel Fighter, Jackdaw (9 of 9 reviewed CardAdvantage).
+
+Read 2026-12-08 (R9 of the 2026-12-06 sitting): a card from your hand put on top of your library
+as the COST of an activation selects nothing. Hidden Retreat's and Penance's "Put a card from your
+hand on top of your library:" pay for a prevention (Protection alone by hand, 2 of 2), and the
+put-back of Brainstorm and Dream Cache, which pays for a draw, is the only one read. Leashling,
+unreviewed, loses the Filter it had from it.

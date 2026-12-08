@@ -1253,7 +1253,13 @@ namespace ScatoloneDownloader.Cube
             // an indestructible counter from Arwen:" is 45 characters past the
             // brace.
             Rx(@"\{[^}\n]+\}[^:\n]{0,60}:"),
-            Rx(@"^(?:sacrifice|discard|pay|exile|tap|untap|remove|return|reveal)\b[^:\n]{0,50}:",
+            // "put" joined 2026-12-08 (R9 of the 2026-12-06 sitting): Hidden
+            // Retreat's and Penance's "Put a card from your hand on top of your
+            // library:" is held up like any cost (Protection by hand, 2 of 2).
+            // Every line of the store that opens with it before a colon is a
+            // cost: the five others put a -1/-1 counter (Wall of Roots, Devoted
+            // Druid) or the card on top (Leashling).
+            Rx(@"^(?:sacrifice|discard|pay|exile|tap|untap|remove|return|reveal|put)\b[^:\n]{0,50}:",
                 RegexOptions.Multiline),
         ];
     }

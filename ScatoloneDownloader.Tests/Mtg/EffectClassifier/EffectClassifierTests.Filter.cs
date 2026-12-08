@@ -1694,4 +1694,22 @@ public sealed partial class EffectClassifierTests
         Assert.True(result.HasFlag(CardEffect.Filter));
         Assert.False(result.HasFlag(CardEffect.CardAdvantage));
     }
+
+    [Theory]
+    // R9 of the 2026-12-06 sitting, read 2026-12-08: a card from your hand put on
+    // top of your library as the COST of an activation pays for the ability and
+    // selects nothing (Hidden Retreat and Penance, Protection alone by hand;
+    // Leashling, unreviewed).
+    [InlineData("Hidden Retreat", "Enchantment",
+        "Put a card from your hand on top of your library: Prevent all damage that would be dealt by target "
+        + "instant or sorcery spell this turn.")]
+    [InlineData("Penance", "Enchantment",
+        "Put a card from your hand on top of your library: The next time a black or red source of your choice "
+        + "would deal damage this turn, prevent that damage.")]
+    [InlineData("Leashling", "Artifact Creature — Dog",
+        "Put a card from your hand on top of your library: Return this creature to its owner's hand.")]
+    public void Classify_TheDecember6Filter_ACardPutOnTopAsACost_IsNotFilter(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
+    }
 }
