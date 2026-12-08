@@ -37,6 +37,38 @@ namespace ScatoloneDownloader.Cube
             + @"|^[^\n:]*\{t\}: add x mana of any one colou?r",
             RegexOptions.Multiline);
 
+        // A land that COUNTS the board for its mana is the amount counted of
+        // Three Tree City and Nykthos above, written "for each": read 2026-12-08
+        // (R4 of the 2026-12-06 sitting) off Gaea's Cradle, Serra's Sanctum and
+        // Tolarian Academy, Ramp by hand and never proposed; 10 of 11 reviewed
+        // "{T}: Add {G} for each" lines are Ramp. Paid as well ("{2}, {T}: Add
+        // {B} for each Swamp you control"), as the station lands Evendo and
+        // Uthros are by hand: Cabal Coffers, Cabal Stronghold and Crypt of
+        // Agadeem follow among the unreviewed. Not behind an ability word: Urza's
+        // Workshop's "Metalcraft — {T}: Add {C} for each Urza's land" is untagged
+        // by hand (10-16). Asked of lands only and not of a land FACE, which
+        // WithoutALandFace reads with LandTapsForMoreThanOne: Jurassic Park's
+        // "{T}: Add {G} for each Dinosaur you control" is untagged by hand
+        // (10-26), the one reviewed line of the family without Ramp.
+        private static readonly Regex LandCountsTheBoard = Rx(
+            @"^(?:\{\d+\}, )?\{t\}: add \{[wubrgc]\} for each", RegexOptions.Multiline);
+
+        // A STORAGE land is Ramp, ruled 2026-12-06 (Q2, "Ramp a tutte le
+        // storage"): the burst of mana it saves up is the card's point, though it
+        // does not make more than it costs EVERY turn as the 2026-09-15 land does.
+        // The four Masques ones (Mercadian Bazaar, Rushwood Grove, Saprazzan Cove,
+        // Subterranean Hangar) are Ramp by hand; the five Fallen Empires ones
+        // (Bottomless Vault, Dwarven Hold, Hollow Trees, Icatian Store, Sand
+        // Silos) and City of Shadows, untagged on 09-04, took it and went back for
+        // review on 12-07. The Time Spiral ones (Calciform Pools …), Mage-Ring
+        // Network and Fountain of Cho follow among the unreviewed, and so does
+        // Crucible of the Spirit Dragon, whose mana only Dragons may spend: mana
+        // for a tribe is not a tribe's discount (2026-10-24), and 9 of 9 reviewed
+        // non-lands whose mana only a tribe may spend are Ramp. City of Shadows's
+        // "{T}: Add {C} for each storage counter" is LandCountsTheBoard.
+        private static readonly Regex StorageLand = Rx(
+            @"^[^\n:]*\bremove (?:any number of|x) storage counters from this land: add ", RegexOptions.Multiline);
+
         // A transformed LAND FACE that taps for more than one is kept, as
         // well as one the rule above reads: Gold-Forge Garrison's "two mana
         // of any one color". Not asked of lands themselves — Lotus Vale gives
@@ -2721,11 +2753,25 @@ namespace ScatoloneDownloader.Cube
         // trigger "untap target creature or land" is untagged by hand, and so
         // is every reviewed "creature or land" (read 2026-10-30, 0 of 8 with
         // "target permanent"). A bare "untap target land" stays, 6 of 9.
+        // "Untap TWO target lands" is the same, read 2026-12-08 (R5 of the
+        // 2026-12-06 sitting): Argothian Elder, Ramp by hand and never proposed,
+        // the one reviewed card so worded; Garruk Wildspeaker's +1 and Ley
+        // Weaver follow among the unreviewed. And so is Turnabout's "untap all
+        // tapped permanents of that type" when land is one of the types to
+        // choose (Ramp and Pacify by hand, the one card in the store).
         private static readonly Regex UntapsLands = Rx(
-            @"untap (?:target|all|x target|up to \w+ target)(?! (?:creature or land|land or creature)\b)[\w ]{0,20}(?<!non)"
+            @"untap (?:target|all|x target|up to \w+ target|(?:two|three|four|five) target)"
+            + @"(?! (?:creature or land|land or creature)\b)[\w ]{0,20}(?<!non)"
             + @"(?:lands?|forests?|islands?|swamps?|mountains?|plains)\b(?![\w ]{0,15}\. it becomes)"
             + @"(?![^\n]{0,40}\byou can't cast spells\b)"
-            + @"|untaps all basic lands");
+            + @"|untaps all basic lands"
+            + @"|\bchoose [^.\n]{0,30}\bland\.[^\n]{0,120}\buntap all tapped permanents of (?:that|the chosen) type");
+
+        // THEIR lands tapped for your mana is a burst of mana that is the
+        // card's point (the 2026-11-09 definition), read 2026-12-08 (R7 of the
+        // 2026-12-06 sitting): Piracy, Ramp by hand and never proposed, the one
+        // card in the store worded so.
+        private static readonly Regex TheirLandsTappedForYou = Rx(@"\byou may tap lands you don't control for mana");
 
         // A land out of an OPPONENT'S HAND is not Ramp, read 2026-11-10 (the
         // second sitting): Rona, Tolarian Obliterator's "that source's
@@ -2782,8 +2828,12 @@ namespace ScatoloneDownloader.Cube
             // the exception on 2026-10-13: a card that FILLS the graveyard
             // first is Ramp — see LandsBackAfterFillingTheGraveyard.
             // "Until you EXILE a land card" too (Venture Forth, Ramp by hand,
-            // read 2026-10-24).
-            + @"|until you (?:reveal|exile) a land card\. put that card onto the battlefield"
+            // read 2026-10-24). And the put behind "If you do", read 2026-12-08
+            // (R6 of the 2026-12-06 sitting): Avenging Druid's land on damage to
+            // an opponent stays, as 9 of 9 reviewed lands put onto the
+            // battlefield on a hit are Ramp (the 2026-11-12 ruling); it was the
+            // one never proposed.
+            + @"|until you (?:reveal|exile) a land card\. (?:if you do, )?put that card onto the battlefield"
             // Lands searched, the opponent's pick binned, and "the REST onto the
             // battlefield tapped" (Elemental Teachings, +Ramp ruled 2026-11-10 on
             // the 11-09 definition: two lands in play; family of one).
@@ -2985,10 +3035,16 @@ namespace ScatoloneDownloader.Cube
         // Two for {2} is not more: Guild Globe's "{2}, {T}, Sacrifice this
         // artifact: Add two mana of different colors" is ManaFixing alone by
         // hand (read 2026-10-30, the only reviewed card paying {2} for two).
+        // "{B} for each" is X written another way, read 2026-12-08 with
+        // LandCountsTheBoard: Cabal Coffers and Magus of the Coffers, whose one
+        // mana ability is "{2}, {T}: Add {B} for each Swamp you control"
+        // (unreviewed); the paid station lines of Evendo and Uthros are Ramp by
+        // hand.
         private static readonly Regex PaidManaAbility = Rx(
             @"^[^\n:]*\{[\dwubrgx]\}[^\n:]*: add ", RegexOptions.Multiline);
         private static readonly Regex PaidManaGivesBackMore = Rx(
-            @"^(?![^\n:]*\{2\}[^\n:]*: add two )[^\n:]*\{[\dwubrg]\}[^\n:]*: add (?:two|three|four|five|x|\d+) ",
+            @"^(?![^\n:]*\{2\}[^\n:]*: add two )[^\n:]*\{[\dwubrg]\}[^\n:]*: add "
+            + @"(?:(?:two|three|four|five|x|\d+) |\{[wubrgc]\} for each )",
             RegexOptions.Multiline);
 
         // The symbols a paid ability adds, set against what it costs: more symbols

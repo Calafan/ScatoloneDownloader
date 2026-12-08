@@ -288,3 +288,27 @@ it is made. Kwia Vigorbloom's "Whenever you gain life, create a colorless artifa
 with "{T}, Sacrifice this token: Add three mana of any one color."" (once each turn) is Ramp by
 hand: the one Treasure per trigger of 09-29 is one mana that fixes, and Black Lotus is Ramp.
 Arzakon's −3 Black Lotus token follows, unreviewed.
+
+Ruled 2026-12-06 (Q2, "Ramp a tutte le storage"): a STORAGE land is this tag. The burst of mana it
+saves up is the card's point, though it does not make more than it costs every turn as the
+2026-09-15 land does. The four Masques ones (Mercadian Bazaar, Rushwood Grove, Saprazzan Cove,
+Subterranean Hangar) were Ramp by hand; the five Fallen Empires ones (Bottomless Vault, Dwarven
+Hold, Hollow Trees, Icatian Store, Sand Silos) and City of Shadows, untagged on 09-04, took it and
+went back for review on 12-07. Coded 2026-12-08: the Time Spiral ones (Calciform Pools, Dreadship
+Reef, Fungal Reaches, Molten Slagheap, Saltcrusted Steppe), Mage-Ring Network and Fountain of Cho
+follow among the unreviewed, and so does Crucible of the Spirit Dragon, whose mana only Dragons may
+spend: mana for a tribe is not a tribe's discount (2026-10-24), and 9 of 9 reviewed non-lands whose
+mana only a tribe may spend are Ramp.
+
+Read 2026-12-08, from the cards the human tagged in the 2026-12-06 sitting (Ramp 1090 reviewed: FP 0
+and FN 11 before, 0 and 0 after). This tag: a land that COUNTS the board for its mana, the amount
+counted of Three Tree City written "for each" (Gaea's Cradle, Serra's Sanctum, Tolarian Academy; 10
+of 11 reviewed "{T}: Add {G} for each" lines), paid as well, "{B} for each" being X written another
+way (Cabal Coffers, Cabal Stronghold, Crypt of Agadeem, Cloudpost and Magus of the Coffers follow,
+unreviewed); "untap two target lands" (Argothian Elder; Garruk Wildspeaker and Ley Weaver follow)
+and Turnabout's untap of the chosen type when land is one of the types; a land revealed and put onto
+the battlefield behind "If you do" on damage to an opponent (Avenging Druid: a land stays, the
+2026-11-12 ruling); their lands tapped for your mana (Piracy, a burst that is the card's point). Not
+this tag: the count behind an ability word and a condition (Urza's Workshop's "Metalcraft — {T}: Add
+{C} for each Urza's land", untagged 10-16), and a transformed land FACE counting a tribe (Jurassic
+Park's "{T}: Add {G} for each Dinosaur you control", untagged 10-26), which is not asked.

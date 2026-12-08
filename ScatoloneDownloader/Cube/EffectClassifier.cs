@@ -353,7 +353,10 @@ namespace ScatoloneDownloader.Cube
                 // caught since 2026-09-29 by its PHASING instead, and the
                 // Karoos since 2026-10-13 by the land they hand back — see
                 // LandThatDoesNotGainEveryTurn.
-                if (LandTapsForMoreThanOne.IsMatch(text) && !LandThatDoesNotGainEveryTurn.IsMatch(text))
+                // …or counts the board for it, or saves it up (LandCountsTheBoard,
+                // StorageLand, 2026-12-08).
+                if ((LandTapsForMoreThanOne.IsMatch(text) || LandCountsTheBoard.IsMatch(text) || StorageLand.IsMatch(text))
+                    && !LandThatDoesNotGainEveryTurn.IsMatch(text))
                 {
                     result |= CardEffect.Ramp;
                 }
@@ -410,6 +413,7 @@ namespace ScatoloneDownloader.Cube
                 || (card.MacroType != MacroType.Spell && ModeAddsManaOnATrigger.IsMatch(text))
                 || LandFromHandToPlay.IsMatch(ownLandDrops)
                 || UntapsLands.IsMatch(AttackTriggerWithItsModes.Replace(text, " "))
+                || TheirLandsTappedForYou.IsMatch(text)
                 || (card.MacroType != MacroType.Land
                     && LandOntoTheBattlefield.IsMatch(ownLandDrops)
                     && !LandForSomebodyElse.IsMatch(text) && !PaysALandForTheLand.IsMatch(text)

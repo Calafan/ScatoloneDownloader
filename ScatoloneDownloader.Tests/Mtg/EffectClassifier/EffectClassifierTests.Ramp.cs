@@ -1187,4 +1187,73 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
+
+    [Theory]
+    // Read 2026-12-08 from the 2026-12-06 sitting, each a reviewed card tagged
+    // Ramp and never proposed. R4: a land that counts the board for its mana
+    // (Gaea's Cradle, Serra's Sanctum, Tolarian Academy), paid as well, where {B}
+    // for each is X written another way (Cabal Coffers, Magus of the Coffers).
+    [InlineData("Gaea's Cradle", "Legendary Land",
+        "{T}: Add {G} for each creature you control.")]
+    [InlineData("Serra's Sanctum", "Legendary Land",
+        "{T}: Add {W} for each enchantment you control.")]
+    [InlineData("Tolarian Academy", "Legendary Land",
+        "{T}: Add {U} for each artifact you control.")]
+    [InlineData("Cabal Coffers", "Land",
+        "{2}, {T}: Add {B} for each Swamp you control.")]
+    [InlineData("Magus of the Coffers", "Creature — Human Wizard",
+        "{2}, {T}: Add {B} for each Swamp you control.")]
+    // Q2, ruled 2026-12-06 (Ramp a tutte le storage): a storage land, its counters
+    // removed any number at a time or X at a time, a tribe's mana included.
+    [InlineData("Mercadian Bazaar", "Land",
+        "This land enters tapped.\n{T}: Put a storage counter on this land.\n{T}, Remove any number of storage "
+        + "counters from this land: Add {R} for each storage counter removed this way.")]
+    [InlineData("Calciform Pools", "Land",
+        "{T}: Add {C}.\n{1}, {T}: Put a storage counter on this land.\n{1}, Remove X storage counters from this "
+        + "land: Add X mana in any combination of {W} and/or {U}.")]
+    [InlineData("Crucible of the Spirit Dragon", "Land",
+        "{T}: Add {C}.\n{1}, {T}: Put a storage counter on this land.\n{T}, Remove X storage counters from this "
+        + "land: Add X mana in any combination of colors. Spend this mana only to cast Dragon spells or "
+        + "activate abilities of Dragons.")]
+    // R5: two target lands untapped, and Turnabout's untap of the chosen type when
+    // land is one of the types.
+    [InlineData("Argothian Elder", "Creature — Elf Druid",
+        "{T}: Untap two target lands.")]
+    [InlineData("Turnabout", "Instant",
+        "Choose artifact, creature, or land. Tap all untapped permanents of the chosen type target player "
+        + "controls, or untap all tapped permanents of that type that player controls.")]
+    // R6: a land revealed and put onto the battlefield behind If you do, on damage
+    // to an opponent. R7: their lands tapped for your mana.
+    [InlineData("Avenging Druid", "Creature — Human Druid",
+        "Whenever this creature deals damage to an opponent, you may reveal cards from the top of your "
+        + "library until you reveal a land card. If you do, put that card onto the battlefield and put all "
+        + "other cards revealed this way into your graveyard.")]
+    [InlineData("Piracy", "Sorcery",
+        "Until end of turn, you may tap lands you don't control for mana. Spend this mana only to cast "
+        + "spells.")]
+    public void Classify_TheDecember6Sitting_IsRamp(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
+    }
+
+    [Theory]
+    // The two reviewed lines of R4's family without Ramp by hand: the count behind
+    // an ability word and a condition (Urza's Workshop, 10-16), and a transformed
+    // land face counting a tribe (Jurassic Park, 10-26), which is not asked.
+    [InlineData("Urza's Workshop", "Land — Urza's",
+        "{T}: Add {C}.\nMetalcraft — {T}: Add {C} for each Urza's land you control. Activate only if you "
+        + "control three or more artifacts.")]
+    [InlineData("Welcome to . . . // Jurassic Park", "Enchantment — Saga // Legendary Land",
+        "(As this Saga enters and after your draw step, add a lore counter.)\nI — For each opponent, up to one "
+        + "target noncreature artifact they control becomes a 0/4 Wall artifact creature with defender for as "
+        + "long as you control this Saga.\nII — Create a 3/3 green Dinosaur creature token with trample. It "
+        + "gains haste until end of turn.\nIII — Destroy all Walls. Exile this Saga, then return it to the "
+        + "battlefield transformed under your control.\n(Transforms from Welcome to ....)\nEach Dinosaur card in "
+        + "your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other "
+        + "cards from your graveyard. (You may cast cards from your graveyard for their escape cost.)\n{T}: Add "
+        + "{G} for each Dinosaur you control.")]
+    public void Classify_TheDecember6Sitting_IsNotRamp(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
+    }
 }
