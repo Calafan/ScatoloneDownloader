@@ -756,7 +756,31 @@ namespace ScatoloneDownloader.Cube
                         // damage": the broad "that player sacrifices a creature"
                         // also reaches the upkeep edicts that are Wipe's (Ruthless
                         // Winnower) and 12 unreviewed cards nobody asked about.
-                        + @"|deals combat damage to (?:a player|an opponent), that player sacrifices (?:a|an|one) [\w -]{0,25}(?<!non)(?<!non-)creature"),
+                        + @"|deals combat damage to (?:a player|an opponent), that player sacrifices (?:a|an|one) [\w -]{0,25}(?<!non)(?<!non-)creature"
+                        // Three more edicts, read 2026-12-12 (R4 of the sitting of
+                        // 12-09), each Removal by hand and the one reviewed card
+                        // written so, each by the definition (ONE creature per
+                        // player taken by a rule):
+                        // the coin that picks WHO sacrifices, Goblin Assassin's
+                        // "each player flips a coin. Each player whose coin comes
+                        // up tails sacrifices a creature of their choice", the
+                        // edict of Mogg Assassin's flip (2026-12-08);
+                        + @"|each player whose coin comes up tails sacrifices (?:a|an|one) [\w -]{0,25}(?<!non)(?<!non-)creature"
+                        // BLIGHT, which is a -1/-1 counter on a creature the player
+                        // controls (High Perfect Morcant's "each opponent blights
+                        // 1"): the opponent's own shrink, 1 of 1. Only EACH
+                        // opponent's: the 11 other reviewed blight cards make YOU
+                        // blight, a cost or a rider, none of them tagged, and
+                        // "TARGET opponent blights 2" (Champion of the Weird's
+                        // sorcery-speed ability, paid with life and a blight of
+                        // its own, untagged 12-09) was measured and rejected:
+                        // Removal on 1 reviewed card of 1, against the hand;
+                        + @"|each opponent blights [\dX]+"
+                        // and the Aura that makes its creature's controller
+                        // sacrifice it at the end step (Lingering Death, no price:
+                        // Slow Motion's "unless they pay {2}" and its return to
+                        // hand, untagged by hand 12-06, stays out).
+                        + @"|enchanted creature's controller, that player sacrifices that creature\."),
                     // A creature that ends up in a LIBRARY is as answered as one that
                     // is destroyed, and the Auras are the only place this wording
                     // appears: The Spot's Portal puts it on the bottom, Dramatic

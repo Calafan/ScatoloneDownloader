@@ -530,7 +530,9 @@ namespace ScatoloneDownloader.Cube
             || GivesARole.IsMatch(Quoted.Replace(text, " "))
             || GrantsAQuotedPump.IsMatch(Parenthetical.Replace(text, " "))
             || DoubleStrikeForAnother.IsMatch(text)
-            || PlusMinusOnYours.IsMatch(text);
+            || PlusMinusOnYours.IsMatch(text)
+            || PlusMinusEitherWayOnTheEnchanted.IsMatch(text)
+            || CounterMakesABigBase.IsMatch(text);
 
         /// <summary>True when the card's only pump goes to the creatures that
         /// share ITS NAME — its own copies, which is the card pumping itself.

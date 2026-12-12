@@ -292,3 +292,23 @@ handed back with this tag.
 Read 2026-12-08 in the Burn session ("+Burn e +Removal"): "deal damage equal to its power to YOU
 AND any target", the damage to you its price (Ian the Reckless, reviewed 09-12 without tags before
 the 09-15 "any target" ruling, handed back with Removal and Burn; a family of one).
+
+Read 2026-12-12 (R4 of the sitting of 12-09, four cards Removal by hand and never proposed, one
+family each, each by the definition): the multikicker bite "deals damage equal to his power to each
+of up to X targets", a bite at any target (Batroc the Leaper, Removal and Burn; no other card is
+written so, Firestorm's and Crackle with Power's amount-first "each of X targets" is another rule
+and stays as it was); the coin that picks who sacrifices, "each player flips a coin. Each player
+whose coin comes up tails sacrifices a creature of their choice", ONE creature per player taken by a
+rule like Mogg Assassin's flip (Goblin Assassin); "each opponent BLIGHTS 1", the -1/-1 counter on a
+creature of theirs (High Perfect Morcant, 1 of 12 reviewed blight cards: the 11 others make YOU
+blight, a cost or a rider, none tagged); and the Aura that makes its creature's controller
+"sacrifice that creature" at the end step with no price (Lingering Death, beside Mana Chains and
+Inevitable End). Measured and not read: "TARGET opponent blights 2" (Champion of the Weird, a
+sorcery-speed ability paid with life and a blight of its own, untagged by hand 12-09, 0 of 1), and
+Slow Motion's Aura "sacrifices that creature unless they pay {2}" and comes back to the hand
+(untagged 12-06; its full stop is what Lingering Death needs). Storm, Queen of Wakanda's "Whenever a
+creature with flying attacks you, Storm deals damage equal to her power to that creature", Removal
+proposed and taken off by hand 12-09, is NOT read as a veto: the same wording is Palazzo Archers
+(Removal by hand 09-23, 1 of 2 reviewed) and Sarkhan the Masterless's attack trigger is tagged too,
+so no wording tells Storm from them (a question, see the report of that day). Measured: 1816
+reviewed Removal, missed 4 to 0, proposed wrongly 1 (Storm), no unreviewed card moved.

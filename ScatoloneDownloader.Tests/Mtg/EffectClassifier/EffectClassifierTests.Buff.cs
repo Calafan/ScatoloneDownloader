@@ -1353,4 +1353,104 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
+
+    [Theory]
+    // R3 of the sitting of 12-09 (Buff and Removal by hand, 1 of 1): Double Jump's
+    // 'Put a flying counter on target creature you control. Until end of turn, it
+    // has base power and toughness 5/5.' is Scale Up's form (Buff.md, 2026-10-27);
+    // the fused half Flying Kick is the bite, so the Removal stays beside it
+    // (Buff.md, 2026-12-12).
+    [InlineData("Double Jump // Flying Kick", "Instant // Instant",
+        "Put a flying counter on target creature you control. Until end of turn, it has base power and "
+        + "toughness 5/5.\nFuse (You may cast one or both halves of this card from your hand.)\nTarget creature "
+        + "you control deals damage equal to its power to target creature an opponent controls.\nFuse (You may "
+        + "cast one or both halves of this card from your hand.)")]
+    public void Classify_TheDecember12R3_AFusedHalfThatSetsABaseOnOneOfYours_IsBuff(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Buff));
+        Assert.True(result.HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // R3 of the sitting of 12-09: 'base power and toughness 5/5' is 4 tagged / 5
+    // untagged and is NOT a broad rule. These five (self-animations, the Elves, a
+    // tiered Aura state and a transformation) are untagged by hand and stay so
+    // (Buff.md, 2026-12-12).
+    [InlineData("Allosaurus Shepherd", "Creature — Elf Shaman",
+        "This spell can't be countered.\nGreen spells you control can't be countered.\n{4}{G}{G}: Until end of "
+        + "turn, each Elf creature you control has base power and toughness 5/5 and becomes a Dinosaur in "
+        + "addition to its other creature types.")]
+    [InlineData("Brokers Initiate", "Creature — Cat Citizen",
+        "{4}{G/U}: This creature has base power and toughness 5/5 until end of turn.")]
+    [InlineData("Risen Riptide", "Creature — Elemental",
+        "Whenever you cast a kicked spell, this creature has base power and toughness 5/5 until end of turn.")]
+    [InlineData("Timber Paladin", "Artifact Creature — Knight",
+        "As long as this creature is enchanted by exactly one Aura, it has base power and toughness 3/3.\nAs "
+        + "long as this creature is enchanted by exactly two Auras, it has base power and toughness 5/5 and "
+        + "vigilance.\nAs long as this creature is enchanted by three or more Auras, it has base power and "
+        + "toughness 10/10, vigilance, and trample.")]
+    public void Classify_TheDecember12R3_OtherBasesOfFiveFive_AreNotBuff(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
+    }
+
+    [Theory]
+    // R3 of the sitting of 12-09 (Buff and Removal by hand, 1 of 1): Pemmin's
+    // Aura's '{1}: Enchanted creature gets +1/-1 or -1/+1 until end of turn' is
+    // repeated and picked by the Aura's controller, Buff beside the shrink
+    // (Buff.md, 2026-12-12).
+    [InlineData("Pemmin's Aura", "Enchantment — Aura",
+        "Enchant creature\n{U}: Untap enchanted creature.\n{U}: Enchanted creature gains flying until end of "
+        + "turn.\n{U}: Enchanted creature gains shroud until end of turn. (It can't be the target of spells or "
+        + "abilities.)\n{1}: Enchanted creature gets +1/-1 or -1/+1 until end of turn.")]
+    public void Classify_TheDecember12R3_AnAuraThatPumpsEitherWay_IsBuff(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Buff));
+        Assert.True(result.HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // R3 of the sitting of 12-09: Endling's own '{1}: This creature gets +1/-1 or
+    // -1/+1 until end of turn' pumps itself, untagged by hand; the Aura reading
+    // names the ENCHANTED creature only (Buff.md, 2026-12-12).
+    [InlineData("Endling", "Creature — Zombie Shapeshifter",
+        "{B}: This creature gains menace until end of turn.\n{B}: This creature gains deathtouch until end of "
+        + "turn.\n{B}: This creature gains undying until end of turn. (When this creature dies, if it had no "
+        + "+1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on "
+        + "it.)\n{1}: This creature gets +1/-1 or -1/+1 until end of turn.")]
+    public void Classify_TheDecember12R3_ACreaturePumpingItselfEitherWay_IsNotBuff(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
+    }
+
+    [Theory]
+    // R3 of the sitting of 12-09 (Buff by hand, 1 of 1): Sauron, Dino Devotee's
+    // 'Put a saurian counter on another target creature. It's a green Dinosaur
+    // with base power and toughness 5/5 for as long as it has a saurian counter on
+    // it', on enters and attacks, is the big base of 2026-11-05 written as a
+    // counter (Buff.md, 2026-12-12).
+    [InlineData("Sauron, Dino Devotee", "Legendary Creature — Dinosaur Vampire Villain",
+        "Flying\nWhenever Sauron enters or attacks, choose one —\n• Cure Cancer — You gain 3 life.\n• Turn "
+        + "People into Dinosaurs — Put a saurian counter on another target creature. It's a green Dinosaur with "
+        + "base power and toughness 5/5 for as long as it has a saurian counter on it.")]
+    public void Classify_TheDecember12R3_ACounterThatMakesABigBase_IsBuff(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
+    }
+
+    [Theory]
+    // R3 of the sitting of 12-09 (veto, untagged by hand after a Buff proposal, 0
+    // of 1): Erithizon's 'put a +1/+1 counter on target creature of defending
+    // player's choice' goes where the defender picks, not to a creature of yours
+    // (Buff.md, 2026-12-12).
+    [InlineData("Erithizon", "Creature — Beast",
+        "Whenever this creature attacks, put a +1/+1 counter on target creature of defending player's choice.")]
+    public void Classify_TheDecember12R3_TheCounterOfTheDefendersChoice_IsNotBuff(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
+    }
 }

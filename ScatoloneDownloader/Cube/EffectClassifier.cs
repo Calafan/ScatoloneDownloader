@@ -1584,9 +1584,13 @@ namespace ScatoloneDownloader.Cube
             // (tagged 2026-10-20) is the card, Secret Identity's 3/4 Hero is one
             // mode of a Protection spell (untagged). Read 2026-10-27, and for ANY
             // target creature when the base power is three or more, 2026-11-05.
+            // A FUSED card is two cards in one, so Double Jump's pump keeps the Buff
+            // beside the bite of its other half, read 2026-12-12; see
+            // BaseItHasForOneOfYours.
             if (!result.HasFlag(CardEffect.Buff)
-                && (BaseForOneOfYours.IsMatch(text) || BigBaseForAnyCreature.IsMatch(text))
-                && (result & ~CardEffect.Filter) == CardEffect.None)
+                && (((BaseForOneOfYours.IsMatch(text) || BigBaseForAnyCreature.IsMatch(text))
+                        && (result & ~CardEffect.Filter) == CardEffect.None)
+                    || (BaseItHasForOneOfYours.IsMatch(text) && FusedCard.IsMatch(text))))
             {
                 result |= CardEffect.Buff;
             }

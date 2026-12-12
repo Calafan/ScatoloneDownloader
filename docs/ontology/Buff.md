@@ -326,3 +326,21 @@ creature (Abigale, Poet Laureate's "Whenever you cast a creature spell, Abigale 
 with Heroic Stanza's one counter, Buff by hand). Prepared once as it enters, the same counter stays
 a creature's small rider: Adventurous Eater, Emergency Phytomedic and Vigorbloom Vanguard (3 of 3
 untagged, 11-28/29).
+
+Read 2026-12-12 (R3 of the sitting of 12-09, four cards by the hand tags), each under a ruling
+above. Double Jump's "Put a flying counter on target creature you control. Until end of turn, it has
+base power and toughness 5/5" is Scale Up's form of 2026-10-27 spelled "it has", Buff beside the
+bite of its fused half (Flying Kick, Removal): a fused card is two cards, so the whole-card question
+of that reading is asked of the card only when it is not fused. It is NOT a broad rule on "base
+power and toughness 5/5", which is 4 tagged / 5 untagged: Allosaurus Shepherd, Brokers Initiate,
+Risen Riptide, Timber Paladin and Tenth District Hero stay as they are (self-animations, the Elves,
+a tiered state). Pemmin's Aura's "{1}: Enchanted creature gets +1/-1 or -1/+1 until end of turn" is
+Buff beside its shrink (the Aura's controller picks the direction every time, repeated; 1 of 1),
+unlike the Aura's bare +N/-M of 2026-10-16 (Grave Servitude), which can only kill; Endling's own
+"This creature gets +1/-1 or -1/+1" pumps itself and stays untagged. Sauron, Dino Devotee's "Put a
+saurian counter on another target creature. It's a green Dinosaur with base power and toughness 5/5
+for as long as it has a saurian counter on it" (enters or attacks) is the big base of 2026-11-05
+written as a counter (1 of 1). Erithizon's "put a +1/+1 counter on target creature of defending
+player's choice" goes where the defender picks, a creature of theirs, and loses the proposal (0 of
+1; the veto joins the counters for an opponent). Measured: 1943 reviewed Buff, missed 3 to 0,
+proposed wrongly 1 to 0, no unreviewed card moved.

@@ -1166,4 +1166,86 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
+
+    [Theory]
+    // R4 of the sitting of 12-09 (Removal by hand, 1 of 1): Batroc the Leaper's
+    // multikicker bite 'deals damage equal to his power to each of up to X
+    // targets' is a bite at any target, like 'to any target' (Removal.md,
+    // 2026-12-12).
+    [InlineData("Batroc the Leaper", "Legendary Creature — Human Villain",
+        "Multikicker {2} (You may pay an additional {2} any number of times as you cast this spell.)\nBatroc "
+        + "enters with a +1/+1 counter on him for each time he was kicked.\nWhen Batroc enters, he deals damage "
+        + "equal to his power to each of up to X targets, where X is the number of times he was kicked.")]
+    public void Classify_TheDecember12R4_DamageEqualToEachOfUpToXTargets_IsRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // R4 of the sitting of 12-09 (Removal by hand, 1 of 1): Goblin Assassin's
+    // 'each player whose coin comes up tails sacrifices a creature of their
+    // choice' is ONE creature per player taken by a rule, the edict of Mogg
+    // Assassin's flip (Removal.md, 2026-12-12).
+    [InlineData("Goblin Assassin", "Creature — Goblin Assassin",
+        "Whenever this creature or another Goblin enters, each player flips a coin. Each player whose coin "
+        + "comes up tails sacrifices a creature of their choice.")]
+    public void Classify_TheDecember12R4_TheCoinThatPicksWhoSacrifices_IsRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // R4 of the sitting of 12-09 (Removal by hand, 1 of 1): High Perfect Morcant's
+    // 'each opponent blights 1' puts a -1/-1 counter on a creature the opponent
+    // controls, the shrink of 2026-09-15 aimed by a rule (Removal.md, 2026-12-12).
+    [InlineData("High Perfect Morcant", "Legendary Creature — Elf Noble",
+        "Whenever High Perfect Morcant or another Elf you control enters, each opponent blights 1. (They each "
+        + "put a -1/-1 counter on a creature they control.)\nTap three untapped Elves you control: Proliferate. "
+        + "Activate only as a sorcery. (Choose any number of permanents and/or players, then give each another "
+        + "counter of each kind already there.)")]
+    public void Classify_TheDecember12R4_EachOpponentBlights_IsRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // R4 of the sitting of 12-09, measured and rejected: Champion of the Weird's
+    // sorcery-speed 'Target opponent blights 2', paid with life and a blight of
+    // its own, is untagged by hand (12-09). Only EACH opponent's blight is read
+    // (Removal.md, 2026-12-12).
+    [InlineData("Champion of the Weird", "Creature — Goblin Berserker",
+        "As an additional cost to cast this spell, behold a Goblin and exile it. (Exile a Goblin you control "
+        + "or a Goblin card from your hand.)\nPay 1 life, Blight 2: Target opponent blights 2. Activate only as "
+        + "a sorcery.\nWhen this creature leaves the battlefield, return the exiled card to its owner's hand.")]
+    public void Classify_TheDecember12R4_TargetOpponentBlightsAtSorcerySpeed_IsNotRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // R4 of the sitting of 12-09 (Removal by hand, 1 of 1): Lingering Death's 'At
+    // the beginning of the end step of enchanted creature's controller, that
+    // player sacrifices that creature.' is Mana Chains' and Inevitable End's Aura
+    // of 2026-10-16 and 11-29 with no price (Removal.md, 2026-12-12).
+    [InlineData("Lingering Death", "Enchantment — Aura",
+        "Enchant creature\nAt the beginning of the end step of enchanted creature's controller, that player "
+        + "sacrifices that creature.")]
+    public void Classify_TheDecember12R4_AnAuraThatSacrificesItsCreatureAtTheEndStep_IsRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // R4 of the sitting of 12-09: Slow Motion's Aura sacrifices its creature
+    // 'unless they pay {2}' and comes back to the hand, untagged by hand (12-06),
+    // so the full stop after 'that creature' is what Lingering Death's reading
+    // needs (Removal.md, 2026-12-12).
+    [InlineData("Slow Motion", "Enchantment — Aura",
+        "Enchant creature\nAt the beginning of the upkeep of enchanted creature's controller, that player "
+        + "sacrifices that creature unless they pay {2}.\nWhen this Aura is put into a graveyard from the "
+        + "battlefield, return it to its owner's hand.")]
+    public void Classify_TheDecember12R4_AnAuraSacrificeUnlessThePricePaid_IsNotRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
 }

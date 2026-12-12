@@ -630,9 +630,18 @@ namespace ScatoloneDownloader.Cube
         // any target" (Ian the Reckless, reviewed 09-12 without tags, before
         // the 09-15 "any target" ruling, handed back with both). The damage to
         // you is the price. Family of one.
+        // Read 2026-12-12 (R4 of the sitting of 12-09): "to EACH OF UP TO X
+        // targets", the destination of a multikicker bite (Batroc the Leaper,
+        // "he deals damage equal to his power to each of up to X targets",
+        // Removal and Burn by hand, 1 of 1). Counted broad, "deals damage equal
+        // to … to each of up to X targets": no other card is written so; the
+        // other family of "each of up to X targets", an AMOUNT then the targets
+        // (Firestorm, tagged, Crackle with Power, untagged), is a different
+        // rule and not touched.
         private static readonly Regex DamageEqualTo = Rx(
             @"deals? damage equal to [\w' ,\-]{0,110}to (?:(?:you and )?any (?:other )?target|itself"
             + @"|(?:each of )?(?:two |three |X )?(?:any |another |other |a |up to \w+ )*target[\w ,'-]{0,30}creature"
+            + @"|each of up to [\dX]+ targets"
             + @"|that creature(?!'s)"
             // Read 2026-10-16: "choose target creature you control and target
             // creature an opponent controls … The creature you control deals
@@ -855,6 +864,22 @@ namespace ScatoloneDownloader.Cube
         // the whole card.
         private static readonly Regex BaseForOneOfYours = Rx(
             @"target creature you control becomes [^.\n]{0,60}with base power and toughness \d+/\d+");
+
+        // Scale Up's form again, spelled "it has": Double Jump's "Put a flying
+        // counter on target creature you control. Until end of turn, it has base
+        // power and toughness 5/5." (Buff and Removal by hand, 2026-12-12, R3 of
+        // the sitting of 12-09). Not a broad rule on "base power and toughness
+        // 5/5": the family is 4 tagged / 5 untagged (Allosaurus Shepherd,
+        // Brokers Initiate, Risen Riptide, Timber Paladin, Tenth District Hero are
+        // self-animations or the Elves, none of them "target creature you
+        // control … until end of turn"). Double Jump is a FUSED card, whose other
+        // half is a bite (Flying Kick, Removal), so the whole-card question of
+        // BaseForOneOfYours is asked of the half and not of the card: see
+        // FusedCard. Counted: this form is written by 1 reviewed card, tagged.
+        private static readonly Regex BaseItHasForOneOfYours = Rx(
+            @"target creature you control[^.\n]{0,60}\. until end of turn, it has base power and toughness \d+/\d+");
+
+        private static readonly Regex FusedCard = Rx(@"^fuse\b", RegexOptions.Multiline);
 
         // …and the same for ANY target creature when the new base is BIG: a base
         // POWER of three or more is a pump for whoever it lands on, ruled
@@ -1080,8 +1105,33 @@ namespace ScatoloneDownloader.Cube
 
         // Same question Buff always asks, in the one place this wording can point
         // the wrong way: a counter on THEIR creatures helps them, not you.
+        // Read 2026-12-12 (R3 of the sitting of 12-09): the creature the
+        // DEFENDING PLAYER chooses is theirs, not yours (Erithizon's "put a +1/+1
+        // counter on target creature of defending player's choice", untagged by
+        // hand after a Buff proposal, 0 of 1; the only card written so).
         private static readonly Regex CounterForAnOpponent = Rx(
-            @"\+1/\+1 counters? on [\w ]{0,30}(?:each |an |target )?opponent");
+            @"\+1/\+1 counters? on [\w ]{0,30}(?:each |an |target )?opponent"
+            + @"|\+1/\+1 counters? on target creature of defending player's choice");
+
+        // The Aura that pumps its creature either way, read 2026-12-12 (R3):
+        // Pemmin's Aura's "{1}: Enchanted creature gets +1/-1 or -1/+1 until end of
+        // turn" (Buff and Removal by hand, the one card written so). The Aura's
+        // +N/-M alone stays out (Grave Servitude, Removal alone, 2026-10-16): it
+        // can only kill; this one's controller picks the direction every time,
+        // like the Equipment's +1/-1 of 2026-11-13. Endling's own "{1}: This
+        // creature gets +1/-1 or -1/+1" is a self-pump, untagged, and is not read
+        // here (the subject is the enchanted creature).
+        private static readonly Regex PlusMinusEitherWayOnTheEnchanted = Rx(
+            @"enchanted creature gets \+[1-9]\d*/-[1-9]\d* or -[1-9]\d*/\+[1-9]\d*");
+
+        // A counter that MAKES another creature a big base, read 2026-12-12 (R3):
+        // Sauron, Dino Devotee's "Put a saurian counter on another target
+        // creature. It's a green Dinosaur with base power and toughness 5/5 for as
+        // long as it has a saurian counter on it" (Buff by hand, the one card
+        // written so, on enters and attacks). A base of three or more is the
+        // 2026-11-05 ruling's, here written as the counter's.
+        private static readonly Regex CounterMakesABigBase = Rx(
+            @"put an? [\w-]+ counter on (?:another )?target creature\. it's an? [^.\n]{0,60}with base power and toughness (?:[3-9]|\d{2,})/\d+");
 
         // A pump restricted to one creature TYPE is not Buff, ruled 2026-09-15:
         // "Minotaur creatures get +1/+0" helps a Minotaur deck, and this cube has
