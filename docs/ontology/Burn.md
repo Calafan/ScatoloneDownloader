@@ -379,3 +379,35 @@ otherwise" form, where Zur's Weirding pays to mill another player's draw, a pric
 Ruled the same day ("+Burn e +Removal"): the infinitive also reaches Ian the Reckless, "deal
 damage equal to its power to YOU AND any target", reviewed 09-12 without tags before the 09-15
 "any target" ruling. The damage to you is the price; Ian is handed back with Burn and Removal.
+
+Ruled 2026-12-12 (Q11, "Burn a tutte e tre", asked on Kindle the Inner Flame against
+Electroduplicate and Chandra, Flameshaper, the same text tagged both ways): a TOKEN that is a copy
+of a creature, with haste and a QUOTED sacrifice or exile at the end step, is the shot with legs of
+2026-10-23. Kindle (12-09, Burn), Electroduplicate (09-23) and Chandra, Flameshaper's +1 (09-25) are
+Burn by hand now, the last two handed back to the tagger; Mirage Phalanx, whose token-maker is
+granted whole in quotes and "Exile it at end of combat.", is reached by the same answer. The code
+could not read the form, because the quoted text was blanked: the rule reads it raw and is narrow,
+"haste and 'At the beginning of the end step, sacrifice this token.'" or the exile at end of combat
+inside the quote. Measured: 4 of 4 reviewed read, the broad family (a token copy with haste, gone at
+the end of the turn) was 20 tagged against 5 untagged before the ruling. March from Velis Vel (lands
+become copies, no token) and Esper Terra (a copy of an enchantment) stay out. Unreviewed, gaining
+the tag: Heat Shimmer.
+
+Read 2026-12-12 (R2 of the 12-09 sitting), each Burn by hand and none proposed before, a family of
+one by wording: Biorhythm's "each player's life total becomes THE NUMBER OF creatures they control"
+(12-10, "come Captive Audience", which stays a known disagreement); Shaman of Forgotten Ways,
+unreviewed, says it too and gains the tag. The wider "each player's life total becomes" (Worldfire,
+Repay in Kind, Sway of the Stars, Arbiter of Knollridge) is not read: it is a total set to a number
+nobody has reviewed. New Way Forward's "deals that much damage to THAT SOURCE'S CONTROLLER" (12-09),
+the face the old punishers name as "that permanent's controller"; Deflecting Palm, unreviewed,
+follows. Eye for an Eye, reviewed 09-02 without tags and before the 2026-11-06 definition, says it
+word for word and is proposed as a hand-tag change. And Olinda the Oblivious' "Each of those
+creatures HAS 'At the beginning of your upkeep, you lose 2 life'" (12-09): the family "has 'at the
+beginning of your upkeep, you lose N life'" is 4 reviewed cards, all tagged (Olinda, Clawing
+Torment, Relic Bane, Withercrown), and it takes the place of the "you lose N life" half of the
+enchanted-creature rule, which no card needed any more.
+
+Left open 2026-12-12: Doom Reigns Supreme (12-09, Burn by hand), "Whenever A VILLAIN you control
+enters, each opponent loses 1 life", is the drain on a tribe of Q7 and is still not proposed. The
+same shape in the store: Elderfang Venom ("an Elf", 11-05) and Knights' Charge ("a Knight", 11-28),
+untagged, against this one tagged: 1 of 3. A question for the human, not a reading.

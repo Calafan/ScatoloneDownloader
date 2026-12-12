@@ -1074,4 +1074,80 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
     }
+
+    [Theory]
+    // Ruled 2026-12-12 (Q11, Burn a tutte e tre): a token that is a copy of a
+    // creature, with haste and a QUOTED sacrifice or exile at the end step or end
+    // of combat, is the shot with legs. Kindle, Electroduplicate and Chandra,
+    // Flameshaper give the quote after the haste; Mirage Phalanx is a token-maker
+    // granted whole in quotes.
+    [InlineData("Kindle the Inner Flame", "Kindred Sorcery — Elemental",
+        "Create a token that's a copy of target creature you control, except it has haste and \"At the "
+        + "beginning of the end step, sacrifice this token.\"\nFlashback—{1}{R}, Behold three Elementals. (You "
+        + "may cast this card from your graveyard for its flashback cost. Then exile it. To behold an "
+        + "Elemental, choose an Elemental you control or reveal an Elemental card from your hand.)")]
+    [InlineData("Electroduplicate", "Sorcery",
+        "Create a token that's a copy of target creature you control, except it has haste and \"At the "
+        + "beginning of the end step, sacrifice this token.\"\nFlashback {2}{R}{R} (You may cast this card from "
+        + "your graveyard for its flashback cost. Then exile it.)")]
+    [InlineData("Chandra, Flameshaper", "Legendary Planeswalker — Chandra",
+        "+2: Add {R}{R}{R}. Exile the top three cards of your library. Choose one. You may play that card "
+        + "this turn.\n+1: Create a token that's a copy of target creature you control, except it has haste and "
+        + "\"At the beginning of the end step, sacrifice this token.\"\n−4: Chandra deals 8 damage divided as you "
+        + "choose among any number of target creatures and/or planeswalkers.")]
+    [InlineData("Mirage Phalanx", "Creature — Human Soldier",
+        "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain "
+        + "paired for as long as you control both of them.)\nAs long as Mirage Phalanx is paired with another "
+        + "creature, each of those creatures has \"At the beginning of combat on your turn, create a token "
+        + "that's a copy of this creature, except it has haste and loses soulbond. Exile it at end of combat.\"")]
+    public void Classify_TheQ11TokenCopyGoneInTheQuotes_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // Q11 stays narrow: March from Velis Vel turns lands into copies (no token)
+    // and is Tokens alone by hand.
+    [InlineData("March from Velis Vel", "Sorcery",
+        "Choose a nonbasic land type. Each land you control of that type becomes a copy of target creature "
+        + "you control until end of turn and gains haste until end of turn.\nFlashback {4}{U} (You may cast this "
+        + "card from your graveyard for its flashback cost. Then exile it.)")]
+    public void Classify_TheQ11CopiesThatAreNoToken_IsNotBurn(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // Read 2026-12-12 (R2): Biorhythm, Burn by hand, like Captive Audience.
+    [InlineData("Biorhythm", "Sorcery",
+        "Each player's life total becomes the number of creatures they control.")]
+    public void Classify_TheDecember12Readings_ALifeTotalSetToACount_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // Read 2026-12-12 (R2): New Way Forward, Burn by hand; the face is the
+    // controller of the source.
+    [InlineData("New Way Forward", "Instant",
+        "The next time a source of your choice would deal damage to you this turn, prevent that damage. When "
+        + "damage is prevented this way, New Way Forward deals that much damage to that source's controller and "
+        + "you draw that many cards.")]
+    public void Classify_TheDecember12Readings_DamageSentBackToTheSourcesController_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // Read 2026-12-12 (R2): Olinda the Oblivious hands an odor-counter creature
+    // the upkeep drain, Burn by hand.
+    [InlineData("Olinda the Oblivious", "Legendary Creature — Skunk Rogue",
+        "Whenever Olinda enters or attacks, for each opponent, put an odor counter on up to one target "
+        + "creature that player controls without an odor counter on it. Each of those creatures has \"At the "
+        + "beginning of your upkeep, you lose 2 life\" for as long as it has an odor counter on it. (They "
+        + "continue to smell after Olinda has left the battlefield.)")]
+    public void Classify_TheDecember12Readings_AnUpkeepDrainGrantedToCreatures_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
 }

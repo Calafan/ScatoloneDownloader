@@ -2110,9 +2110,20 @@ namespace ScatoloneDownloader.Cube
                     // drain handed over the same way is the repeated point of
                     // 2026-09-29: Clawing Torment's enchanted PERMANENT has "At the
                     // beginning of your upkeep, you lose 1 life" (tagged 2026-10-23;
-                    // Relic Bane gives it to an artifact).
+                    // Relic Bane gives it to an artifact), read by the next rule.
                     Rx(@"enchanted (?:creature|permanent|artifact|land)\b[^""\n]{0,40}\bhas ""[^""\n]*"
-                        + @"\b(?:unless you pay (?:[2-9]|\d\d+|x) life|you lose [\dX]+ life)"),
+                        + @"\b(?:unless you pay (?:[2-9]|\d\d+|x) life)"),
+                    // …and the same upkeep drain handed to creatures that are not
+                    // enchanted, read 2026-12-12 (R2 of the 12-09 sitting): Olinda
+                    // the Oblivious' "Each of those creatures has 'At the beginning
+                    // of your upkeep, you lose 2 life'", Burn by hand. The family
+                    // "has/have 'at the beginning of your upkeep, you lose N life'"
+                    // is 4 reviewed cards, all tagged (Olinda, Clawing Torment, Relic
+                    // Bane, Withercrown), and 1 unreviewed that is proposed already
+                    // (Pillory of the Sleepless). It SUPERSEDES the "you lose N life"
+                    // half of the enchanted rule above, taken out the same day:
+                    // measured, no card moved without it.
+                    Rx(@"\b(?:has|have) ""at the beginning of your upkeep, you lose [\dX]+ life\b"),
                     // An EMBLEM handed to an opponent burns them on every upkeep
                     // (Chandra, Awakened Inferno, tagged 2026-10-20). One that YOU
                     // get is your own (Ajani Steadfast's prevention).
@@ -2229,6 +2240,39 @@ namespace ScatoloneDownloader.Cube
                     // spell: Choreographed Sparks' second mode, Burn by hand (read
                     // 2026-11-28, 1 of 1).
                     Rx(@"\bcopy target creature spell\b[^\n]{0,60}\bhaste\b[^\n]{0,80}\bsacrifice this token\b"),
+                    // …and the token copy whose going-away sits INSIDE the quotes
+                    // it is given, ruled 2026-12-12 (Q11, "Burn a tutte e tre",
+                    // asked on Kindle the Inner Flame against Electroduplicate and
+                    // Chandra, Flameshaper): "a token that's a copy of target
+                    // creature you control, except it has haste and 'At the
+                    // beginning of the end step, sacrifice this token.'" Mirage
+                    // Phalanx, the whole token-maker in the quotes a soulbond
+                    // grants, "Exile it at end of combat.", is reached by the same
+                    // answer. 4 of 4 reviewed are Burn by hand. The broad family
+                    // (a token copy with haste, gone at the end of the turn) was 20
+                    // tagged against 5 untagged before the ruling; March from Velis
+                    // Vel (lands become copies, no token) and Esper Terra (a copy of
+                    // an enchantment) stay out and are not asked for.
+                    Rx(@"\btoken that's a copy of [^\n""]{0,100}?\bhaste and ""at the beginning of (?:the|your) end step, "
+                        + @"(?:sacrifice|exile) (?:this|that) token\.""|\btoken that's a copy of [^\n]{0,100}?\bhaste\b[^\n""]{0,40}"
+                        + @"\. exile it at end of combat\."""),
+                    // …a LIFE TOTAL set to a count of creatures, ruled 2026-12-12
+                    // (Biorhythm, Burn by hand 12-10, "come Captive Audience"): the
+                    // wording "becomes the number of" is measured at 1 of 1. The
+                    // wider "each player's life total becomes" (Worldfire, Repay in
+                    // Kind, Sway of the Stars, Arbiter of Knollridge, unreviewed)
+                    // is NOT read: it sets a total to a number nobody counted in the
+                    // review, and Captive Audience's own "your life total becomes 4"
+                    // stays a known disagreement (Burn.md, 2026-11-28).
+                    Rx(@"\beach player's life total becomes the number of\b"),
+                    // …and the damage a source "would deal to you" sent back at its
+                    // CONTROLLER, ruled 2026-12-12 (New Way Forward, Burn by hand
+                    // 12-09): "deals that much damage to that source's controller",
+                    // the face the old punishers name as "that permanent's
+                    // controller" (DamageToTheirController). Eye for an Eye, 09-02,
+                    // untagged by hand, says it word for word and predates the
+                    // 2026-11-06 definition: proposed as a hand-tag change.
+                    Rx(@"\bdeals? that much damage to that source's controller\b"),
                     // …and the keyword that does it, handed to OTHER cards: unearth
                     // in the graveyard (Dregscape Sliver, Sedris, Ghost Ark), blitz
                     // on the creature spells you cast (Henzie). The cards that have
