@@ -496,7 +496,8 @@ namespace ScatoloneDownloader.Cube
             // somebody else's doing too (2026-10-27, BlankTribalBodyTriggers).
             // A token copy of the card ITSELF, when the card is no creature, is no
             // body either (WithoutASelfCopyOfANoncreature, 2026-11-24).
-            string ownBodies = WithoutASelfCopyOfANoncreature(card, BlankTribalBodyTriggers(card, text));
+            string ownBodies = WithoutASelfCopyOfANoncreature(
+                card, EveryPlayersOwnCreation.Replace(BlankTribalBodyTriggers(card, text), "each player"));
             if (result.HasFlag(CardEffect.Tokens)
                 && !MakesACreatureBody(WhatSomebodyElseCreates.Replace(ownBodies, " ")))
             {

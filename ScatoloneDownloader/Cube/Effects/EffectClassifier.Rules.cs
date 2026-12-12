@@ -2421,7 +2421,13 @@ namespace ScatoloneDownloader.Cube
                     //
                     // {C} is deliberately not an output colour — colourless fixes
                     // nothing.
-                    Rx(@"^[^\n:]*\{\d+\}[^\n:]*: add [\w ]{0,20}\{[wubrg]\}", RegexOptions.Multiline),
+                    //
+                    // …but not the colour a paid ability hands back "FOR EACH": that is
+                    // more mana, not the same mana in another colour. Cabal Coffers's
+                    // "{2}, {T}: Add {B} for each Swamp you control" is Ramp alone by
+                    // hand (12-10), ruled 2026-12-12; Magus of the Coffers, Cabal
+                    // Stronghold and Crypt of Agadeem, unreviewed, say the same.
+                    Rx(@"^[^\n:]*\{\d+\}[^\n:]*: add [\w ]{0,20}\{[wubrg]\}(?! for each)", RegexOptions.Multiline),
                     Rx(@"^[^\n:]*\{([wubrg])\}[^\n:]*: add [\w ]{0,20}\{(?!\1)[wubrg]\}", RegexOptions.Multiline),
                     // A Treasure is one mana of whatever colour you were short of.
                     // It fixes however many you get; whether it also RAMPS is the

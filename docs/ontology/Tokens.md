@@ -274,3 +274,23 @@ target one is since 2026-10-15. Opalescence's "Each other non-Aura enchantment i
 tagged by hand on 2026-12-06 ("come gli artefatti"); the same global form on artifacts follows:
 Titania's Song, reviewed untagged on 2026-09-04 before the artifact ruling, is handed back with the
 tag, and March of the Machines and Starfield of Nyx are reached unreviewed.
+
+Read 2026-12-12 (R8 of the 2026-12-09 sitting), two wordings under older rulings; the tag went from
+4 missed to 1 on the reviewed cards (1808 of 1809), the one left being Captive Audience, the
+disagreement kept on purpose on 2026-11-28. An enchantment that animates ITSELF with no printed
+size, its power and toughness set by a characteristic, is a body like the sized ones of 2026-10-15:
+Beorn's Hospitality, "This enchantment becomes a Bear creature in addition to its other types and
+gains 'This creature's power and toughness are each equal to the number of lands you control'",
+Tokens and Buff by hand on 12-09. Counted broad, "this enchantment becomes a ... creature" of any
+size: 5 of 5 reviewed tagged, none untagged (Beorn's Hospitality, Cacophony Unleashed, Lurking Evil,
+Reverberating Summons, Ride the Shoopuf); Myth Realized, unreviewed, is reached.
+
+Read the same day under "each player includes you" (2026-10-15): a trigger on EVERY player's upkeep
+or spell that hands its bodies to "that player" or "they" makes them for you too. Infernal Genesis
+("At the beginning of each player's upkeep, that player mills a card. Then they create X 1/1 Minion
+creature tokens") and Nantuko Shrine ("Whenever a player casts a spell, that player creates X 1/1
+Squirrel creature tokens") are Tokens by hand on 12-10, 2 of 2, none untagged among the creature
+tokens (Gonti and Pain Distributor make a Treasure, no body). Only after "at the beginning of each
+player's ..." or "whenever a player ...": "that player" after a TARGET stays the target's (Relic
+Robber, Mogg Infestation, 0 of 2 tagged). Pure Reflection, Dovescape and Rite of the Raging Storm,
+unreviewed, gain the tag.

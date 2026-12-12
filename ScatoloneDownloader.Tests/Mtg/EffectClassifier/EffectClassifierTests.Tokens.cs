@@ -1178,4 +1178,37 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
+
+    [Theory]
+    // Read 2026-12-12 (R8): an enchantment that animates itself with no printed
+    // size (Beorn's Hospitality, under the 2026-10-15 enchantment ruling, 5 of 5
+    // reviewed tagged), and a trigger on every player's turn or spell that hands
+    // its bodies to 'that player' or 'they', who is you as well (Infernal Genesis,
+    // Nantuko Shrine, under the 2026-10-15 'each player includes you').
+    [InlineData("Beorn's Hospitality", "Enchantment",
+        "Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature you "
+        + "control.\n{5}{G}{G}: This enchantment becomes a Bear creature in addition to its other types and "
+        + "gains \"This creature's power and toughness are each equal to the number of lands you control.\" (This "
+        + "effect doesn't end.)")]
+    [InlineData("Infernal Genesis", "Enchantment",
+        "At the beginning of each player's upkeep, that player mills a card. Then they create X 1/1 black "
+        + "Minion creature tokens, where X is the milled card's mana value.")]
+    [InlineData("Nantuko Shrine", "Enchantment",
+        "Whenever a player casts a spell, that player creates X 1/1 green Squirrel creature tokens, where X "
+        + "is the number of cards in all graveyards with the same name as that spell.")]
+    public void Classify_TheDecember12Readings_IsTokens(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
+    }
+
+    [Theory]
+    // The 2026-12-12 reading of 'that player creates' stays on a trigger of EVERY
+    // player: after a target (Mogg Infestation) the bodies are the target's.
+    [InlineData("Mogg Infestation", "Sorcery",
+        "Destroy all creatures target player controls. For each creature that died this way, that player "
+        + "creates two 1/1 red Goblin creature tokens.")]
+    public void Classify_TheDecember12Readings_ThatPlayerAfterATarget_IsNotTokens(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
+    }
 }

@@ -150,3 +150,25 @@ repeating "put a land card milled this way into your hand" (CardAdvantage too) w
 went back for review with the tag. A basic type counts, as it does in the land search to hand
 (Merfolk Wayfinder's "Island cards"); "all creature and land cards" stays out, a tutor like
 Archdruid's Charm (Lair Delve).
+
+Read 2026-12-12 (R7 of the 2026-12-09 sitting), three wordings under older rulings; the tag went
+from FP 2, FN 5 to none on the reviewed cards (1134 of 1134). A STORAGE land that pays X mana "in
+any combination of {W} and/or {U}" fixes the two colours it names, as the lands of "any combination
+of colors" do: Calciform Pools, Dreadship Reef, Fungal Reaches, Molten Slagheap and Saltcrusted
+Steppe, ManaFixing and Ramp by hand on 12-09 (5 of 5, none untagged); Crucible of the Spirit Dragon
+was proposed already. Only the storage line is read: the wording alone, off a storage land, adds
+Burnt Offering (a sacrifice) and Vivi Ornitier ({0}), Ramp by hand without it (measured and
+rejected, 0 of 2 tagged).
+
+Ruled 2026-12-12 (the Cabal Coffers veto, "-ManaFixing" 0 of 1): the colour a paid ability hands
+back "FOR EACH" thing is more mana and not the same mana in another colour, so the generic-in,
+colour-out filter does not read it. Cabal Coffers's "{2}, {T}: Add {B} for each Swamp you control"
+is Ramp alone by hand (12-10). Magus of the Coffers, Cabal Stronghold and Crypt of Agadeem,
+unreviewed and proposed with the tag until now, lose it and keep Ramp.
+
+Ruled 2026-12-12 (the Vraska veto, 1 to 1 against Pain Distributor): a sentence of its own, "They
+create a Treasure token", after an effect aimed at an opponent hands the Treasure to that opponent,
+like "its controller creates" (Vraska, the Cutting Glare, RemovePermanent alone by hand on 12-09).
+Pain Distributor's ", they create" in "whenever a player casts their first spell each turn" is the
+player who cast it, each player's, and stays ManaFixing and Burn by hand (10-09). The veto is only
+on the sentence that opens with "They create".

@@ -787,6 +787,22 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex WhatSomebodyElseCreates = Rx(
             @"[^.\n]*(?:" + SomebodyElseCreatesWording + @")[^.\n]*");
 
+        // A trigger on EVERY player's turn or spell hands its body to "that player",
+        // who is you as well: "At the beginning of each player's upkeep, that player
+        // mills a card. Then they create X 1/1 Minion creature tokens" (Infernal
+        // Genesis) and "Whenever a player casts a spell, that player creates X 1/1
+        // Squirrel creature tokens" (Nantuko Shrine), tagged by hand on 12-10 and
+        // read 2026-12-12 under the 2026-10-15 ruling that EACH PLAYER includes you.
+        // Rewritten to "each player" before the somebody-else blanking is asked.
+        // Counted: 2 of 2 reviewed tagged, none untagged among the creature tokens
+        // (Gonti and Pain Distributor make a Treasure, no body). Not "that player" after
+        // a TARGET (Relic Robber, Mogg Infestation, 0 of 2 tagged), nor after a plain
+        // "whenever an opponent". Pure Reflection, Dovescape and Rite of the Raging
+        // Storm, unreviewed, are reached.
+        private static readonly Regex EveryPlayersOwnCreation = Rx(
+            @"(?<=^(?:at the beginning of each player's|whenever a player)\b[^\n]*?)\b(?:that player|they)\b(?= creates?\b)",
+            RegexOptions.Multiline);
+
         // Declared before BuffPatterns, which holds it, and also read by
         // EveryPumpIsBesideThePoint below.
         private static readonly Regex PumpDoubles = Rx(
@@ -3093,7 +3109,15 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex TreasureForSomebodyElse = Rx(
             @"(?:\bits controller|\beach opponent [^.,\n]{0,50}?) creates? [^.\n]{0,20}\btreasure tokens?\.(?: \([^)\n]*\))?"
             + @"|\b(?:target|an) opponent creates [^.\n]{0,20}\btreasure tokens?\b[^.\n]*\.(?: \([^)\n]*\))?"
-            + @"|\bgift an? treasure\b(?: \([^)\n]*\))?");
+            + @"|\bgift an? treasure\b(?: \([^)\n]*\))?"
+            // A sentence that opens "They create a Treasure token" hands it to the
+            // opponent the sentence before it named (Vraska, the Cutting Glare:
+            // "destroy target permanent an opponent controls. They create a
+            // Treasure token.", RemovePermanent alone by hand 12-09, ruled
+            // 2026-12-12). Only a sentence of its own: Pain Distributor's ", they
+            // create" is the player who cast the spell, each player's, and is
+            // ManaFixing by hand.
+            + @"|(?<=\. )they create [^.\n]{0,20}\btreasure tokens?\b[^.\n]*\.(?: \([^)\n]*\))?");
 
         // A Treasure in a quoted ability a creature has UNTIL END OF TURN is
         // the borrowed creature's, for one attack: Furnace Reins steals a
@@ -3288,7 +3312,16 @@ namespace ScatoloneDownloader.Cube
         // already have and the colour is the only thing it gives you.
         private static readonly Regex FixesColourOnThisLine = Rx(
             @"mana of any (?:one )?color|add \{[wubrg]\} or \{[wubrg]\}|add \{[wubrg]\}, \{[wubrg]\}"
-            + @"|mana in any combination of colou?rs");
+            + @"|mana in any combination of colou?rs"
+            // …and of TWO named colours from a STORAGE land, read 2026-12-12 off the
+            // Time Spiral ones ("Remove X storage counters from this land: Add X
+            // mana in any combination of {W} and/or {U}"): Calciform Pools,
+            // Dreadship Reef, Fungal Reaches, Molten Slagheap and Saltcrusted Steppe,
+            // ManaFixing and Ramp by hand on 12-09 (5 of 5, none untagged). The
+            // wording alone, off a storage land, was measured and rejected: it
+            // gave ManaFixing to Burnt Offering (a sacrifice) and Vivi Ornitier
+            // ({0}), Ramp by hand without it (0 of 2 tagged).
+            + @"|storage counters from this land: add x mana in any combination of \{[wubrg]\} and/or \{[wubrg]\}");
 
         // Mana a TRIGGER adds for nothing is a source too, ruled 2026-10-13
         // ("free any colour = source"): Nissa, Resurgent Animist's landfall

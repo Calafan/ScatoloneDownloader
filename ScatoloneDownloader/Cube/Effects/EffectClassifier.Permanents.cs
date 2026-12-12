@@ -832,7 +832,18 @@ namespace ScatoloneDownloader.Cube
             // Champion reached). Veiled Sentry's body has no printed size. The
             // broad "this permanent becomes/is a … creature" is NOT here: it adds
             // Flywheel Racer and Triton Wavebreaker, reviewed untagged.
-            + @"|\bif this permanent is an enchantment, it becomes an? [^.\n]{0,60}\bcreature\b");
+            + @"|\bif this permanent is an enchantment, it becomes an? [^.\n]{0,60}\bcreature\b"
+            // The enchantment that animates itself with NO printed size, its power and
+            // toughness set by a characteristic ("This enchantment becomes a Bear
+            // creature in addition to its other types and gains 'This creature's power
+            // and toughness are each equal to the number of lands you control'"):
+            // Beorn's Hospitality, Tokens and Buff by hand on 12-09, read 2026-12-12
+            // under the 2026-10-15 enchantment ruling. Counted broad, "this
+            // enchantment becomes a … creature" of any size: 5 of 5 reviewed tagged
+            // (Beorn's Hospitality, Cacophony Unleashed, Lurking Evil, Reverberating
+            // Summons, Ride the Shoopuf), 0 untagged; Myth Realized, unreviewed, is
+            // reached.
+            + @"|\bthis enchantment becomes an? [^.\n]{0,60}\bcreature\b");
 
         // An ARTIFACT animated by the card is a body like the land, ruled
         // 2026-10-15 ("Tokens, come le terre"): the hand tags were split 6 to

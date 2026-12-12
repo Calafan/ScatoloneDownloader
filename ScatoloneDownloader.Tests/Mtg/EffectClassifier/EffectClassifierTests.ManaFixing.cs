@@ -563,4 +563,62 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
+
+    [Theory]
+    // Read 2026-12-12 (R7): the Time Spiral storage lands pay for X mana in any
+    // combination of TWO named colours, which is the colour a land fixes:
+    // ManaFixing and Ramp by hand on 12-09, 5 of 5 reviewed. The same wording off
+    // a storage land was measured and rejected (Burnt Offering, Vivi Ornitier:
+    // Ramp by hand).
+    [InlineData("Calciform Pools", "Land",
+        "{T}: Add {C}.\n{1}, {T}: Put a storage counter on this land.\n{1}, Remove X storage counters from this "
+        + "land: Add X mana in any combination of {W} and/or {U}.")]
+    [InlineData("Molten Slagheap", "Land",
+        "{T}: Add {C}.\n{1}, {T}: Put a storage counter on this land.\n{1}, Remove X storage counters from this "
+        + "land: Add X mana in any combination of {B} and/or {R}.")]
+    public void Classify_TheDecember12Readings_AStorageLandOfTwoColours_IsManaFixing(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
+    }
+
+    [Theory]
+    // Ruled 2026-12-12 (the Cabal Coffers veto): a paid ability that adds a colour
+    // FOR EACH thing you control is more mana, not the same mana in another
+    // colour. Cabal Coffers is Ramp alone by hand (12-10); Magus of the Coffers
+    // says the same.
+    [InlineData("Cabal Coffers", "Land",
+        "{2}, {T}: Add {B} for each Swamp you control.")]
+    [InlineData("Magus of the Coffers", "Creature — Human Wizard",
+        "{2}, {T}: Add {B} for each Swamp you control.")]
+    public void Classify_TheDecember12Readings_ManaHandedBackForEach_IsNotManaFixing(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
+    }
+
+    [Theory]
+    // Ruled 2026-12-12 (the Vraska veto): a sentence of its own, 'They create a
+    // Treasure token', after an effect aimed at an opponent hands the Treasure to
+    // that opponent. Vraska, the Cutting Glare is RemovePermanent alone by hand
+    // (12-09).
+    [InlineData("Vraska, the Cutting Glare", "Legendary Creature — Gorgon Assassin",
+        "Deathtouch\nWhen Vraska enters, if you control six or more lands, destroy target permanent an "
+        + "opponent controls. They create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: "
+        + "Add one mana of any color.\")")]
+    public void Classify_TheDecember12Readings_ATreasureTheyCreateAfterADestroy_IsNotManaFixing(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
+    }
+
+    [Theory]
+    // The Vraska veto stays on the sentence 'They create': Pain Distributor's ',
+    // they create' is the player who cast the spell, each player's, and is
+    // ManaFixing by hand (10-09).
+    [InlineData("Pain Distributor", "Creature — Devil Citizen",
+        "Menace\nWhenever a player casts their first spell each turn, they create a Treasure token.\nWhenever "
+        + "an artifact an opponent controls is put into a graveyard from the battlefield, this creature deals 1 "
+        + "damage to that player.")]
+    public void Classify_TheDecember12Readings_ATreasureForEachPlayer_IsManaFixing(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
+    }
 }
