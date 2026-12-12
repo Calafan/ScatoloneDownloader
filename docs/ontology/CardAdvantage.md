@@ -390,8 +390,10 @@ comes round again stays this tag: printed more than once (Apex Devastator), besi
 the card (Into the Time Vortex, Bloodbraid Challenger), handed to your spells (Abaddon the
 Despoiler, Flamekin Herald, Bigger on the Inside), or the same exile-until on every legendary spell
 (Jodah, the Unifier); "this spell has cascade as long as" is once (Bloodbraid Marauder). Diviner's
-Lockbox, which names a card and draws three when the top one matches, is not this tag: it is
-difficulty, like the other guessed draws ("No CA, è difficoltà"). Forging the Anchor, kept as
+Lockbox, which names a card and draws three when the top one matches, was ruled here not this tag:
+difficulty, like the other guessed draws ("No CA, è difficoltà") — OVERTURNED 2026-12-12 ("Mettiamo
+CA ad entrambe", asked with Scrying Glass, Q1 of the 12-09/10 sitting): a guessed draw IS this
+tag, see the end. Forging the Anchor, kept as
 CardAdvantage and Filter, is CardAdvantage alone by the ruling of 2026-09-27 ("Solo CA").
 
 Read the same day — this tag: a self-sacrifice for X cards or for "you draw two" (All-Fates Scroll,
@@ -795,3 +797,65 @@ onto the battlefield by the player whose upkeep it is comes back every upkeep, a
 top that repeats (Atla Palani, Bag of Tricks); in an Oath deck the condition almost always holds.
 Named, Filter by hand before. Measured with the Filter reading of Abundance: exact match 16230 to
 16233, no reviewed card wrong.
+
+Ruled 2026-12-12 (Q1 of the 12-09/10 sitting, "Mettiamo CA ad entrambe", against the
+recommendation): a GUESSED DRAW is this tag. Scrying Glass ("Choose a number greater than 0 and a
+color. Target opponent reveals their hand. If that opponent reveals exactly the chosen number of
+cards of the chosen color, you draw a card", every activation) keeps it, and Diviner's Lockbox
+("Choose a card name, then reveal the top card of your library. If that card has the chosen name,
+sacrifice this artifact and draw three cards") gains it, overturning the 2026-10-23 sentence above
+("No CA, è difficoltà"): the card is counted, the chance is not. Only the two wordings are read: the
+broad "choose a card name" is 2 tagged to 14 untagged among the reviewed (Diviner's Lockbox and
+Medomai's Prophecy against The Clone Saga, Demonic Consultation, Cursed Scroll, Divining Witch …),
+so The Clone Saga's creature that has to connect stays out (the 2026-09-22 reading). The family of
+guessed draws already read (Gollum, Scheming Guide, The Toymaker's Trap, The Celestial Toymaker,
+The Seventh Doctor: 4 of 4) is this tag by the same ruling. Reached and not read, unreviewed:
+Conundrum Sphinx, Liar's Pendulum (a guess by the opponent), Iterative Analysis (already proposed).
+
+Ruled 2026-12-12 (Q6, Q7 and Q9, "CA a entrambe", "CA invece di Filter", "Ramp + CA senza Filter"):
+Foster ("you may pay {1}. If you do, reveal cards … until you reveal a creature card. Put that card
+into your hand and the rest into your graveyard") and Part in Friendship ("reveal … a creature card.
+If its mana value is less than or equal to the number of lands you control, put it onto the
+battlefield. Otherwise, put it into your hand") are this tag and not Filter, like Spinner of Souls
+and Atla Palani (4 of 4 reviewed, A3 of 2026-11-24); Vulcan Mind-Meld ("you look at the top two
+cards of their library, then exile them face down … may play it") is this tag and not Filter, the
+family of an opponent's top exiled and playable (8 of 8 reviewed); Gate to the Aether ("that player
+reveals the top card of their library. If it's an artifact, creature, enchantment, or land card,
+the player may put it onto the battlefield") is Ramp and this tag, without Filter, like Deep Space 9
+(the permanents off the top on every upkeep). The code proposed no Filter on any of the four. Filter.md
+needs no paragraph: it says nothing that these contradict.
+
+Read 2026-12-12 (the CardAdvantage readings of the 12-09/10 sitting and Keeper of the Mind, R16 of
+2026-12-06), each card tagged by hand and never proposed, 25 reviewed, each wording the one reviewed
+card that says it (1 of 1) under a ruling above, none a broad rule. On an ability that repeats at
+no card ("a draw you can go back to"): Keeper of the Mind's "Choose target opponent who has at
+least two more cards in hand than you do as you activate this ability. Draw a card." (the draw sat
+past the 100 window); Jhoira, Weatherlight Corsair, a historic permanent off their top onto the
+battlefield on enters and attacks (2026-11-03); Deep Space 9; Eye of Yawgmoth's "reveal a number of
+cards … equal to the sacrificed creature's power. Put one into your hand and exile the rest"
+(sacrificing another permanent to draw, 10 of 10); Itazura, Lingering Wick's exile of three every
+upkeep, one cast by the opponent and one put into your hand; Planeswalker's Mischief's card at
+random from their hand cast free (their card cast on an ability that repeats, 2026-10-16); Black
+Widow, Super Spy's exile until a nonland card, cast if no counter is put on her; the land searched
+out into the hand again, Weathered Wayfarer's tap ability and Hunting Cheetah's damage to an
+opponent (Land Tax's reading for one card; Tempest Hawk, which fetches its own name, stays Tutor
+alone, and the land searches that sacrifice the permanent run once). Said once or as a standing
+line: Mathemagics' "draws 2ˣ cards" (the superscript was no number the draw knew); Memory Jar's
+"exiles all cards from their hand face down and draws seven cards", which keeps no Discard (the
+end-step discard is the hand it takes back; Magus of the Jar follows, unreviewed); Guided Passage's
+three chosen cards (the bare "put the chosen cards into your hand" stays unread, 2026-11-13); Trade
+Secrets' "Target opponent draws two cards, then you draw up to four" (only your part counts);
+Synapse Sliver's "its controller may draw a card" (the controller is you); Sprouting Vines' basic
+land with storm; Yawgmoth's Agenda's "You may play lands and cast spells from your graveyard", the
+standing line (4 of 6 reviewed that cast from your graveyard are tagged; Wrenn and Realmbreaker's
+emblem and Walk-In Closet say permanent spells and lands, so the line is anchored to its start);
+Killian's Confidence's cantrip that returns to the hand (the wider "return this card from your
+graveyard to your hand" is 4 of 50 reviewed, NOT a rule), which also keeps its Buff by hand;
+Extract Power's top of every library and Shaman's Trance's window on their graveyards (the window
+of 2026-11-07). Measured: CardAdvantage on the reviewed cards 2044 right, 25 missed before, 2069 and
+0 after; exact match 18478 to 18502; Discard loses one wrong proposal (Memory Jar). Moved among the
+unreviewed: Magus of the Jar (+CardAdvantage, -Discard) and Realm Seekers (+CardAdvantage: its
+"Remove a +1/+1 counter: Search your library for a land card" is Weathered Wayfarer's repeated land,
+Tutor and ManaFixing by the proposal). Left as a question: Gloryheath Lynx's "Whenever this
+creature attacks while saddled, search … a basic Plains card … into your hand" (ManaFixing alone
+on 2026-09-11) says what Hunting Cheetah does and is not read.

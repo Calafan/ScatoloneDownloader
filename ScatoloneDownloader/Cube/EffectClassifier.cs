@@ -1251,7 +1251,9 @@ namespace ScatoloneDownloader.Cube
                 || ExiledPileIntoTheHandEachTurn.IsMatch(text)
                 || (MilledCreaturesBackToHand.IsMatch(text) && !SacrificedAtTheEndStep.IsMatch(text))
                 || FaceDownCardDiesAndIsCast.IsMatch(text)
-                || DrawBeforeEachConnive.IsMatch(text))
+                || DrawBeforeEachConnive.IsMatch(text)
+                // The readings of 2026-12-12 — see ReadsOfTheDecember12Sitting.
+                || ReadsOfTheDecember12Sitting(text))
             {
                 result |= CardEffect.CardAdvantage;
             }
@@ -1561,7 +1563,14 @@ namespace ScatoloneDownloader.Cube
             // Late, because B2 asks whether the card does anything else:
             // a small pump at instant speed is Buff only when it IS the card.
             // Ruled 2026-09-25; see EveryPumpIsBesideThePoint.
-            if (result.HasFlag(CardEffect.Buff) && EveryPumpIsBesideThePoint(card, result & ~CardEffect.Buff))
+            // The CardAdvantage of a cantrip that comes back to the hand is no
+            // "something else" that makes the pump a rider: Killian's Confidence
+            // is Buff and CardAdvantage by hand (2026-12-09), and the reading of
+            // 2026-12-12 that gave it the second tag took the first (see
+            // CantripThatReturnsToTheHand; 1 of 1).
+            CardEffect besideThePump = result & ~CardEffect.Buff
+                & ~(CantripThatReturnsToTheHand.IsMatch(text) ? CardEffect.CardAdvantage : CardEffect.None);
+            if (result.HasFlag(CardEffect.Buff) && EveryPumpIsBesideThePoint(card, besideThePump))
             {
                 result &= ~CardEffect.Buff;
             }

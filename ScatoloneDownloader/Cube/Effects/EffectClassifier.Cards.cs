@@ -137,7 +137,10 @@ namespace ScatoloneDownloader.Cube
             // (2026-09-22): The Clone Saga draws only if a creature with the
             // name you picked connects, that same turn. Diviner's Lockbox
             // guesses the top card by name for three ("No CA, è difficoltà",
-            // 2026-10-23); its self-sacrifice already keeps it out. BENDING
+            // 2026-10-23), OVERTURNED 2026-12-12 (Q1, "Mettiamo CA ad entrambe"):
+            // it is read by DivinersLockboxGuess, and this alternative never
+            // matched it ("choose a card name," has a comma, no full stop;
+            // measured: it keeps only The Clone Saga out). BENDING
             // left this list on 2026-11-07, see above.
             + @"|choose a card name\.[^\n]{0,120}with the chosen name"
             // An opponent attacking ANOTHER opponent, which the cube's 2vs2
@@ -469,7 +472,11 @@ namespace ScatoloneDownloader.Cube
         // card cast from the graveyard this turn stays Regrowth alone, which is
         // why "spells" is plural and "target card" is not read.
         private static readonly Regex GraveyardWindowForOneTurn = Rx(
-            @"until end of turn, you may (?:play lands and )?cast (?:[\w ]{0,40} )?spells from (?:your|any) graveyards?"
+            // …and the window on THEIR graveyards, read 2026-12-12: Shaman's
+            // Trance's "You may play lands and cast spells from other players'
+            // graveyards this turn" (1 of 1, tagged by hand).
+            @"you may play lands and cast spells from other players' graveyards this turn"
+            + @"|until end of turn, you may (?:play lands and )?cast (?:[\w ]{0,40} )?spells from (?:your|any) graveyards?"
             + @"|\beach [\w ]{0,40}cards? in your graveyard gains? flashback until end of turn"
             + @"|exile target card [^\n]{0,40}from your graveyard\. for each card exiled this way, copy it, "
             + @"and you may cast the copy[^\n]*\noverload\b");
@@ -1440,6 +1447,11 @@ namespace ScatoloneDownloader.Cube
             + @"|whenever (?:an opponent|a player|one or more (?:of your )?opponents?) discards? [^,\n]*,"
             + @"|its controller may discard[^.\n]*"
             + @"|each player may discard[^.\n]*"
+            // The hand each player EXILED to draw seven comes back at the end
+            // step and the seven are discarded, Memory Jar's whole cost: CardAdvantage
+            // alone by hand, 2026-12-10 (1 of 1; the Discard it drew was the
+            // wheel of Wheel of Fortune read onto a card that attacks no hand).
+            + @"|at the beginning of the next end step, each player discards their hand and returns to their hand each card they exiled this way"
             // "Each player discards ANY NUMBER of cards, then draws that many" is
             // the same choice, ruled 2026-11-10 (Flux -Discard by name; Steal the
             // Show, Fervent Mastery the same words): a loot given away, Filter.
@@ -3208,6 +3220,15 @@ namespace ScatoloneDownloader.Cube
             // The top of EACH of the opponents a trigger names (Breeches, Brazen
             // Plunderer, read 2026-10-23).
             + @"|\bexile the top card of each of (?:those|your) opponents'? libraries\.[^\n]{0,40}\byou may play those cards"
+            // …and the one that digs until they exile a nonland card and gives
+            // you the choice of a counter or the cast, on every hit: Black Widow,
+            // Super Spy's "You may put a +1/+1 counter on Black Widow. If you
+            // don't, you may cast the exiled nonland card", read 2026-12-12 (the
+            // "If you don't" in the middle put the cast past the 80 above; 1 of 1
+            // reviewed, tagged; the family of 8 reviewed that exile until a card
+            // and may cast it is all tagged).
+            + @"|\bexiles cards from the top of their library until they exile a nonland card\. "
+            + @"you may put a \+1/\+1 counter on [^.\n]{0,30}\. if you don't, you may cast the exiled nonland card"
             // The top card PLAYED where it lies, for a turn (Xanathar, Guild
             // Kingpin's upkeep, +CardAdvantage by hand 2026-11-06).
             + @"|\byou may play the top card of (?:their|that player's) library"
@@ -3232,7 +3253,17 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex SeveralOffTheirTop = Rx(
             @"look at the top (?:\w+ )?cards of (?:that|target|each) (?:player|opponent)'?s library"
             + @"[^\n]{0,60}\bexile (?:those cards|them|(?:two|three|four|five|x|\d+) of them)\b"
-            + @"[^\n]{0,200}\byou may (?:play|cast) (?:those|them|the exiled) cards");
+            + @"[^\n]{0,200}\byou may (?:play|cast) (?:those|them|the exiled) cards"
+            // Read 2026-12-12, each tagged by hand (1 of 1): Extract Power's "Look
+            // at the top card of EACH player's library, then exile those cards
+            // face down. You may play them" (Lidless Gaze and Mezzio Mugger, the
+            // same top of every library, are tagged: 3 of 3), and Vulcan Mind-Meld
+            // (Q7, "CA invece di Filter": you look at the top two of THEIR
+            // library and exile them, and each may be played; the family of an
+            // opponent's top exiled and playable is 8 reviewed, 8 tagged).
+            + @"|look at the top card of each player's library, then exile those cards face down\. you may play them"
+            + @"|\byou look at the top (?:two|three|four|five|x|\d+) cards of their library, then exile them face down\."
+            + @"[^\n]{0,160}\bmay play it for as long as it remains exiled");
 
         // A card out of an opponent's GRAVEYARD that you may then cast, under an
         // ability that repeats, ruled 2026-10-16 (C2). Saruman of Many Colors
@@ -3556,5 +3587,173 @@ namespace ScatoloneDownloader.Cube
         // connive's loot reminder had withdrawn the draw.
         private static readonly Regex DrawBeforeEachConnive = Rx(
             @"\bwould connive, instead you draw a card, then that creature connives");
+
+        // The readings of 2026-12-12: the CardAdvantage cards tagged by hand in
+        // the 2026-12-09/10 sitting (and Keeper of the Mind, R16 of 2026-12-06)
+        // that no rule read, and the answers of 2026-12-12 (Q1, Q6, Q7, Q9). Each
+        // is the wording of the one reviewed card that says it (1 of 1, no
+        // reviewed card untagged), under a ruling this record already holds, so
+        // each is a narrow wording and none is a broad rule. The ones that can
+        // come back are asked of the ABILITY with RepeatsWithoutPayingACard.
+        //
+        // Read on an ability that REPEATS ("a draw you can go back to"):
+        //  - Keeper of the Mind's "{U}, {T}: Choose target opponent who has at
+        //    least two more cards in hand than you do as you activate this
+        //    ability. Draw a card." The draw sat past the 100 window;
+        //  - Scrying Glass (Q1, "CA a entrambe": a guessed draw IS this tag):
+        //    "Choose a number greater than 0 and a color. Target opponent reveals
+        //    their hand. If that opponent reveals exactly the chosen number of
+        //    cards of the chosen color, you draw a card." Past the 100 window too;
+        //  - Jhoira, Weatherlight Corsair's "target opponent reveals cards …
+        //    until they reveal a historic permanent card. You put that card onto
+        //    the battlefield under your control" on enters and attacks, a
+        //    permanent off their top by an ability that repeats (2026-11-03);
+        //  - Deep Space 9 ("exile the top four cards … Put all permanent cards
+        //    exiled this way onto the battlefield" every upkeep) and Gate to the
+        //    Aether (Q9, "Ramp + CardAdvantage, like Deep Space 9": each player's
+        //    top card onto the battlefield when it is a permanent, every upkeep);
+        //  - Eye of Yawgmoth's "Reveal a number of cards … equal to the
+        //    sacrificed creature's power. Put one into your hand and exile the
+        //    rest" (the sacrificed creature is ANOTHER permanent, 10 of 10 tagged);
+        //  - Itazura, Lingering Wick's upkeep exile of the top three, one of them
+        //    cast by the opponent and one "that wasn't cast this way" put into
+        //    your hand;
+        //  - Planeswalker's Mischief's card at random from their hand cast free,
+        //    for {3}{U} every time (the ruling of 2026-10-16: theirs, cast, on an
+        //    ability that repeats);
+        //  - the land searched out and put into your hand again: Weathered
+        //    Wayfarer's tap ability and Hunting Cheetah's damage to an opponent,
+        //    the Land Tax reading of 2026-09-21 for ONE card. Not the land
+        //    searched out by a sacrifice (World Map, Braidwood Sextant, Keys to
+        //    the House, Ominous Parcel: the gate keeps them out), and not Tempest
+        //    Hawk, which fetches a card of its own name (Tutor alone, 09-10).
+        //    Gloryheath Lynx's "attacks while saddled" (ManaFixing alone, 09-11)
+        //    is not read, and is a question: it says the same words as the Cheetah;
+        //  - the dig that puts a creature in your hand or onto the battlefield
+        //    when a creature of yours dies (Q6, "CA a entrambe": Foster, Part in
+        //    Friendship), the family of Spinner of Souls and Atla Palani, 4 of 4
+        //    reviewed CardAdvantage.
+        private static readonly Regex DrawBehindAHandCount = Rx(
+            @"choose target opponent who has at least \w+ more cards in hand than you do as you activate this ability\. "
+            + @"draw (?:a|one) card\b");
+
+        private static readonly Regex GuessedDrawOfTheOpponentsHand = Rx(
+            @"choose a number greater than 0 and a color\. target opponent reveals their hand\. "
+            + @"if that opponent reveals exactly the chosen number of cards of the chosen color, you draw (?:a|one) card");
+
+        private static readonly Regex OpponentsTopUntilAHistoricOne = Rx(
+            @"\btarget opponent reveals cards from the top of their library until they reveal an? [\w ]{0,30}card\. "
+            + @"you put that card onto the battlefield under your control");
+
+        private static readonly Regex PermanentsOffTheTopEveryUpkeep = Rx(
+            @"\bexile the top \w+ cards of your library\. put all permanent cards exiled this way onto the battlefield"
+            + @"|^at the beginning of each player's upkeep, that player reveals the top card of their library\. "
+            + @"if it's an artifact, creature, enchantment, or land card, the player may put it onto the battlefield",
+            RegexOptions.Multiline);
+
+        private static readonly Regex RevealsAsManyAsThePowerForOne = Rx(
+            @"\breveal a number of cards from the top of your library equal to [^.\n]{0,60}\. put one into your hand and exile the rest");
+
+        private static readonly Regex UpkeepExileThreeAndKeepOne = Rx(
+            @"^at the beginning of your upkeep, exile the top \w+ cards of your library\.[^\n]{0,300}"
+            + @"\byou put a card from among them that wasn't cast this way into your hand",
+            RegexOptions.Multiline);
+
+        private static readonly Regex TheirCardAtRandomCastFree = Rx(
+            @"\btarget opponent reveals a card at random from their hand\. if it's an? [\w ]{0,40}card, exile it\. "
+            + @"you may cast it without paying its mana cost");
+
+        private static readonly Regex LandSearchedIntoTheHandAgain = Rx(
+            @"^whenever [^\n,]{1,40} deals (?:combat )?damage to (?:a player|an opponent), you may search your library for "
+            + @"an? (?:basic )?(?:land|forest|plains|island|swamp|mountain) card, reveal (?:it|that card), put it into your hand"
+            + @"|^[^\n:]{1,70}:\s*search your library for a land card, reveal it, put it into your hand",
+            RegexOptions.Multiline);
+
+        private static readonly Regex DigWhenYourCreatureDies = Rx(
+            @"^whenever (?:another |a )?(?:nontoken )?creature you control dies, (?:you may pay \{1\}\. if you do, )?"
+            + @"reveal cards from the top of your library until you reveal a creature card\. "
+            + @"(?:put that card into your hand and the rest into your graveyard"
+            + @"|if its mana value is less than or equal to the number of lands you control, put it onto the battlefield\. "
+            + @"otherwise, put it into your hand)",
+            RegexOptions.Multiline);
+
+        // Read 2026-12-12, once (a spell, a cost or a standing line), or on a
+        // trigger the card cannot lose:
+        //  - Diviner's Lockbox (Q1, "CA a entrambe", OVERTURNING "No CA, è
+        //    difficoltà" of 2026-10-23): "Choose a card name, then reveal the top
+        //    card … If that card has the chosen name, sacrifice this artifact and
+        //    draw three cards" is a draw that counts, minus the card itself. The
+        //    broad "choose a card name" is NOT this tag: 2 tagged to 14 untagged
+        //    among the reviewed (The Clone Saga's creature that has to connect
+        //    stays out through ADrawYouCannotCount), so only the Lockbox's wording
+        //    is read;
+        //  - Mathemagics' "Target player draws 2ˣ cards": the superscript X was
+        //    not a number the draw patterns knew (1 of 1);
+        //  - Memory Jar's "each player exiles all cards from their hand face down
+        //    and draws seven cards" (1 of 1), its end-step discard being the
+        //    hand it takes back (see NotAnAttackOnAHand: no Discard);
+        //  - Guided Passage's "Reveal the cards in your library. An opponent
+        //    chooses from among them a creature card, a land card, and a
+        //    noncreature, nonland card. You put the chosen cards into your hand"
+        //    (three cards for one; the bare "put the chosen cards into your hand"
+        //    stays unread, rejected 2026-11-13);
+        //  - Trade Secrets' "Target opponent draws two cards, then you draw up to
+        //    four cards": only YOUR part counts (2026-11-07), and "up to four"
+        //    is not a number YouDraw reads;
+        //  - Synapse Sliver's "Whenever a Sliver deals combat damage to a player,
+        //    its controller may draw a card": the Sliver's controller is you,
+        //    not the opponent TheirDraw takes "its controller" for;
+        //  - Sprouting Vines' basic land searched out with storm, one for every
+        //    spell cast before it (the storm of Galvanic Relay, 2026-11-07);
+        //  - Yawgmoth's Agenda's static "You may play lands and cast spells from
+        //    your graveyard" (the stream out of the graveyard of 2026-11-07), where
+        //    Wrenn and Realmbreaker's emblem and Walk-In Closet's lands only say
+        //    "permanent spells" and "lands": the line is anchored to its start;
+        //  - Killian's Confidence: a spell that draws and comes back to the hand
+        //    from the graveyard by itself, a cantrip every time. The wider
+        //    "return this card from your graveyard to your hand" is NOT a rule: 4
+        //    of 50 reviewed cards that say it are tagged.
+        private static readonly Regex DivinersLockboxGuess = Rx(
+            @"choose a card name, then reveal the top card of your library\. "
+            + @"if that card has the chosen name, sacrifice this artifact and draw three cards");
+
+        private static readonly Regex DrawsTwoToTheX = Rx(@"\bdraws 2ˣ cards");
+
+        private static readonly Regex ExilesTheHandAndDrawsSeven = Rx(
+            @"\bexiles all cards from their hand face down and draws seven cards");
+
+        private static readonly Regex RevealsTheLibraryAnOpponentChooses = Rx(
+            @"\breveal the cards in your library\. an opponent chooses from among them a creature card, a land card, "
+            + @"and a noncreature, nonland card\. you put the chosen cards into your hand");
+
+        private static readonly Regex TheyDrawTwoYouDrawUpToFour = Rx(
+            @"\btarget opponent draws two cards, then you draw up to four cards");
+
+        private static readonly Regex SliverDamageDraw = Rx(
+            @"^whenever a sliver deals combat damage to a player, its controller may draw a card",
+            RegexOptions.Multiline);
+
+        private static readonly Regex StormSearchesALandIntoTheHand = Rx(
+            @"\bsearch your library for a basic land card, reveal (?:it|that card), put it into your hand, then shuffle\.\nstorm\b");
+
+        private static readonly Regex PlayLandsAndCastSpellsFromTheGraveyard = Rx(
+            @"^you may play lands and cast spells from your graveyard\.", RegexOptions.Multiline);
+
+        private static readonly Regex CantripThatReturnsToTheHand = Rx(
+            @"\. draw (?:a|one) card\.\n[^\n]*return this card from your graveyard to your hand");
+
+        private static bool ReadsOfTheDecember12Sitting(string text) =>
+            Abilities(text).Any(a =>
+                (DrawBehindAHandCount.IsMatch(a) || GuessedDrawOfTheOpponentsHand.IsMatch(a)
+                    || OpponentsTopUntilAHistoricOne.IsMatch(a) || PermanentsOffTheTopEveryUpkeep.IsMatch(a)
+                    || RevealsAsManyAsThePowerForOne.IsMatch(a) || UpkeepExileThreeAndKeepOne.IsMatch(a)
+                    || TheirCardAtRandomCastFree.IsMatch(a) || LandSearchedIntoTheHandAgain.IsMatch(a)
+                    || DigWhenYourCreatureDies.IsMatch(a))
+                && RepeatsWithoutPayingACard(a))
+            || DivinersLockboxGuess.IsMatch(text) || DrawsTwoToTheX.IsMatch(text)
+            || ExilesTheHandAndDrawsSeven.IsMatch(text) || RevealsTheLibraryAnOpponentChooses.IsMatch(text)
+            || TheyDrawTwoYouDrawUpToFour.IsMatch(text) || SliverDamageDraw.IsMatch(text)
+            || StormSearchesALandIntoTheHand.IsMatch(text) || PlayLandsAndCastSpellsFromTheGraveyard.IsMatch(text)
+            || CantripThatReturnsToTheHand.IsMatch(text);
     }
 }

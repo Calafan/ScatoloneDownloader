@@ -2232,8 +2232,10 @@ public sealed partial class EffectClassifierTests
     [Theory]
     // Ruled 2026-10-23: one cascade is one card, once, like a discover (Forceful
     // Denial, Sakashima's Protege, Heralds of Tzeentch; Bloodbraid Marauder's
-    // 'this spell has cascade' is its own), and Diviner's Lockbox guessing the top
-    // card by name is difficulty, not a card. Read with them: a curse watching the
+    // 'this spell has cascade' is its own). Diviner's Lockbox guessing the top
+    // card by name was pinned here as difficulty, not a card, and was OVERTURNED
+    // 2026-12-12 (Q1, "CA a entrambe"): it moved to the December 12 theory. Read
+    // with the cascades: a curse watching the
     // enchanted player draw (Curse of Fool's Wisdom), a tutor into exile cast from
     // there (Evolving Door), any target spell exiled and cast (Gale's
     // Redirection), a draw an opponent buys to free their creature (Hold for
@@ -2258,9 +2260,6 @@ public sealed partial class EffectClassifierTests
         + "types among cards in your graveyard. (When you cast this spell, exile cards from the top of your "
         + "library until you exile a nonland card that costs less. You may cast it without paying its mana "
         + "cost. Put the exiled cards on the bottom in a random order.)")]
-    [InlineData("Diviner's Lockbox", "Artifact",
-        "{1}, {T}: Choose a card name, then reveal the top card of your library. If that card has the chosen "
-        + "name, sacrifice this artifact and draw three cards. Activate only as a sorcery.")]
     [InlineData("Curse of Fool's Wisdom", "Enchantment — Aura Curse",
         "Enchant player\nWhenever enchanted player draws a card, they lose 2 life and you gain 2 life.\nMadness "
         + "{3}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost "
@@ -3546,5 +3545,235 @@ public sealed partial class EffectClassifierTests
 
         Assert.True(result.HasFlag(CardEffect.CardAdvantage));
         Assert.True(result.HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // Read 2026-12-12 (the CardAdvantage readings of the 12-09/10 sitting, Keeper
+    // of the Mind of 12-06 and the answers of 12-12), each card CardAdvantage by
+    // hand and never proposed, each on an ability that repeats at no card: a draw
+    // behind a hand-count condition (Keeper of the Mind), a guessed draw (Scrying
+    // Glass, Q1: a guessed draw IS this tag), a historic permanent off their top
+    // onto the battlefield (Jhoira), the permanents off the top every upkeep (Deep
+    // Space 9, and Gate to the Aether by Q9), the reveal as many as the power (Eye
+    // of Yawgmoth), the upkeep exile of three of which one comes into your hand
+    // (Itazura), a card at random from their hand cast free (Planeswalker's
+    // Mischief), the land searched out into the hand again (Weathered Wayfarer,
+    // Hunting Cheetah), the dig when a creature of yours dies (Foster, Part in
+    // Friendship: Q6, like Spinner of Souls and Atla Palani), and the exile until
+    // a nonland card that may be cast instead of a counter (Black Widow, Super
+    // Spy).
+    [InlineData("Keeper of the Mind", "Creature — Human Wizard",
+        "{U}, {T}: Choose target opponent who has at least two more cards in hand than you do as you activate "
+        + "this ability. Draw a card.")]
+    [InlineData("Scrying Glass", "Artifact",
+        "{3}, {T}: Choose a number greater than 0 and a color. Target opponent reveals their hand. If that "
+        + "opponent reveals exactly the chosen number of cards of the chosen color, you draw a card.")]
+    [InlineData("Jhoira, Weatherlight Corsair", "Legendary Creature — Human Pirate",
+        "Whenever Jhoira enters or attacks, target opponent reveals cards from the top of their library until "
+        + "they reveal a historic permanent card. You put that card onto the battlefield under your control and "
+        + "lose life equal to that permanent's mana value. That player puts the rest of the revealed cards on "
+        + "the bottom of their library in a random order. (Artifacts, legendaries, and Sagas are historic.)")]
+    [InlineData("Deep Space 9", "Legendary Artifact — Spacecraft",
+        "When Deep Space 9 enters and at the beginning of your upkeep, exile the top four cards of your "
+        + "library. Put all permanent cards exiled this way onto the battlefield.\nStation (Tap another creature "
+        + "you control: Put charge counters equal to its power on this Spacecraft. Station only as a "
+        + "sorcery.)\n9+ | Creatures you control get +3/+3.")]
+    [InlineData("Gate to the Aether", "Artifact",
+        "At the beginning of each player's upkeep, that player reveals the top card of their library. If it's "
+        + "an artifact, creature, enchantment, or land card, the player may put it onto the battlefield.")]
+    [InlineData("Eye of Yawgmoth", "Artifact",
+        "{3}, {T}, Sacrifice a creature: Reveal a number of cards from the top of your library equal to the "
+        + "sacrificed creature's power. Put one into your hand and exile the rest.")]
+    [InlineData("Itazura, Lingering Wick", "Legendary Creature — Spirit",
+        "At the beginning of your upkeep, exile the top three cards of your library. Each opponent secretly "
+        + "chooses a number 0 or greater. Then those numbers are revealed. Choose an opponent with the highest "
+        + "number. Itazura deals that much damage to them, then they may cast a spell from among those cards "
+        + "without paying its mana cost. You put a card from among them that wasn't cast this way into your "
+        + "hand.")]
+    [InlineData("Planeswalker's Mischief", "Enchantment",
+        "{3}{U}: Target opponent reveals a card at random from their hand. If it's an instant or sorcery "
+        + "card, exile it. You may cast it without paying its mana cost for as long as it remains exiled. At "
+        + "the beginning of the next end step, if you haven't cast it, return it to its owner's hand. Activate "
+        + "only as a sorcery.")]
+    [InlineData("Weathered Wayfarer", "Creature — Human Nomad Cleric",
+        "{W}, {T}: Search your library for a land card, reveal it, put it into your hand, then shuffle. "
+        + "Activate only if an opponent controls more lands than you.")]
+    [InlineData("Hunting Cheetah", "Creature — Cat",
+        "Whenever this creature deals damage to an opponent, you may search your library for a Forest card, "
+        + "reveal that card, put it into your hand, then shuffle.")]
+    [InlineData("Foster", "Enchantment",
+        "Whenever a creature you control dies, you may pay {1}. If you do, reveal cards from the top of your "
+        + "library until you reveal a creature card. Put that card into your hand and the rest into your "
+        + "graveyard.")]
+    [InlineData("Part in Friendship", "Enchantment",
+        "Whenever a nontoken creature you control dies, reveal cards from the top of your library until you "
+        + "reveal a creature card. If its mana value is less than or equal to the number of lands you control, "
+        + "put it onto the battlefield. Otherwise, put it into your hand. Put the rest on the bottom of your "
+        + "library in a random order. This ability triggers only once each turn.")]
+    [InlineData("Black Widow, Super Spy", "Legendary Creature — Human Spy Hero",
+        "Menace\nWhenever Black Widow deals combat damage to a player, that player exiles cards from the top "
+        + "of their library until they exile a nonland card. You may put a +1/+1 counter on Black Widow. If you "
+        + "don't, you may cast the exiled nonland card until end of turn and mana of any type can be spent to "
+        + "cast that spell.")]
+    public void Classify_TheDecember12Readings_ARepeatingDraw_IsCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // Read 2026-12-12, each CardAdvantage by hand and never proposed, said once or
+    // as a standing line: Diviner's Lockbox (Q1, OVERTURNING the 2026-10-23 pin
+    // that a guessed draw is difficulty, not a card), Mathemagics' 2 to the X,
+    // Memory Jar's seven cards, Guided Passage's three chosen cards, Trade
+    // Secrets' four for your part, Synapse Sliver's controller drawing, Sprouting
+    // Vines' storm, Yawgmoth's Agenda's play lands and cast spells from your
+    // graveyard, Killian's Confidence coming back to the hand, Extract Power's top
+    // of every library, Vulcan Mind-Meld (Q7: the top of THEIR library exiled and
+    // playable) and Shaman's Trance's window on their graveyards.
+    [InlineData("Diviner's Lockbox", "Artifact",
+        "{1}, {T}: Choose a card name, then reveal the top card of your library. If that card has the chosen "
+        + "name, sacrifice this artifact and draw three cards. Activate only as a sorcery.")]
+    [InlineData("Mathemagics", "Sorcery",
+        "Target player draws 2ˣ cards. (2⁰ = 1, 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16, 2⁵ = 32, and so on.)")]
+    [InlineData("Memory Jar", "Artifact",
+        "{T}, Sacrifice this artifact: Each player exiles all cards from their hand face down and draws seven "
+        + "cards. At the beginning of the next end step, each player discards their hand and returns to their "
+        + "hand each card they exiled this way.")]
+    [InlineData("Guided Passage", "Sorcery",
+        "Reveal the cards in your library. An opponent chooses from among them a creature card, a land card, "
+        + "and a noncreature, nonland card. You put the chosen cards into your hand. Then shuffle.")]
+    [InlineData("Trade Secrets", "Sorcery",
+        "Target opponent draws two cards, then you draw up to four cards. That opponent may repeat this "
+        + "process as many times as they choose.")]
+    [InlineData("Synapse Sliver", "Creature — Sliver",
+        "Whenever a Sliver deals combat damage to a player, its controller may draw a card.")]
+    [InlineData("Sprouting Vines", "Instant",
+        "Search your library for a basic land card, reveal that card, put it into your hand, then "
+        + "shuffle.\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)")]
+    [InlineData("Yawgmoth's Agenda", "Enchantment",
+        "You can't cast more than one spell each turn.\nYou may play lands and cast spells from your "
+        + "graveyard.\nIf a card would be put into your graveyard from anywhere, exile it instead.")]
+    [InlineData("Killian's Confidence", "Sorcery",
+        "Target creature gets +1/+1 until end of turn. Draw a card.\nWhenever one or more creatures you "
+        + "control deal combat damage to a player, you may pay {W/B}. If you do, return this card from your "
+        + "graveyard to your hand.")]
+    [InlineData("Extract Power", "Sorcery",
+        "Look at the top card of each player's library, then exile those cards face down. You may play them "
+        + "without paying their mana costs for as long as they remain exiled.")]
+    [InlineData("Vulcan Mind-Meld", "Sorcery",
+        "Target opponent looks at the top card of your library, then exiles it face down. You look at the top "
+        + "two cards of their library, then exile them face down. For each card exiled this way, the player who "
+        + "exiled it may play it for as long as it remains exiled. Mana of any type can be spent to cast spells "
+        + "this way.")]
+    [InlineData("Shaman's Trance", "Instant",
+        "Other players can't play lands or cast spells from their graveyards this turn. You may play lands "
+        + "and cast spells from other players' graveyards this turn as though those cards were in your "
+        + "graveyard.")]
+    public void Classify_TheDecember12Readings_AOneShotOrAStandingLine_IsCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // Q6, Q7 and Q9 of 2026-12-12: Foster and Part in Friendship (the dig when a
+    // creature of yours dies), Vulcan Mind-Meld (their top exiled and playable)
+    // and Gate to the Aether (the top permanent every upkeep, Ramp as well) are
+    // CardAdvantage and NOT Filter, which the hand tags had before the answers.
+    // The code never proposed Filter on them.
+    [InlineData("Foster", "Enchantment",
+        "Whenever a creature you control dies, you may pay {1}. If you do, reveal cards from the top of your "
+        + "library until you reveal a creature card. Put that card into your hand and the rest into your "
+        + "graveyard.")]
+    [InlineData("Part in Friendship", "Enchantment",
+        "Whenever a nontoken creature you control dies, reveal cards from the top of your library until you "
+        + "reveal a creature card. If its mana value is less than or equal to the number of lands you control, "
+        + "put it onto the battlefield. Otherwise, put it into your hand. Put the rest on the bottom of your "
+        + "library in a random order. This ability triggers only once each turn.")]
+    [InlineData("Vulcan Mind-Meld", "Sorcery",
+        "Target opponent looks at the top card of your library, then exiles it face down. You look at the top "
+        + "two cards of their library, then exile them face down. For each card exiled this way, the player who "
+        + "exiled it may play it for as long as it remains exiled. Mana of any type can be spent to cast spells "
+        + "this way.")]
+    [InlineData("Gate to the Aether", "Artifact",
+        "At the beginning of each player's upkeep, that player reveals the top card of their library. If it's "
+        + "an artifact, creature, enchantment, or land card, the player may put it onto the battlefield.")]
+    public void Classify_TheDecember12Readings_AGuessOrADigThatIsCardAdvantage_IsNotFilter(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.CardAdvantage));
+        Assert.False(result.HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // Memory Jar is CardAdvantage alone by hand (2026-12-10): the hand each player
+    // exiled comes back at the end step, so its discard attacks no hand.
+    [InlineData("Memory Jar", "Artifact",
+        "{T}, Sacrifice this artifact: Each player exiles all cards from their hand face down and draws seven "
+        + "cards. At the beginning of the next end step, each player discards their hand and returns to their "
+        + "hand each card they exiled this way.")]
+    public void Classify_TheDecember12Readings_MemoryJar_IsCardAdvantageWithoutDiscard(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.CardAdvantage));
+        Assert.False(result.HasFlag(CardEffect.Discard));
+    }
+
+    [Theory]
+    // Killian's Confidence is Buff and CardAdvantage by hand (2026-12-09): the
+    // CardAdvantage of a cantrip that comes back to the hand does not make its
+    // pump a rider of something else, so the second tag does not take the first.
+    [InlineData("Killian's Confidence", "Sorcery",
+        "Target creature gets +1/+1 until end of turn. Draw a card.\nWhenever one or more creatures you "
+        + "control deal combat damage to a player, you may pay {W/B}. If you do, return this card from your "
+        + "graveyard to your hand.")]
+    public void Classify_TheDecember12Readings_KilliansConfidence_KeepsItsBuff(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.CardAdvantage));
+        Assert.True(result.HasFlag(CardEffect.Buff));
+    }
+
+    [Theory]
+    // The edges of the readings of 2026-12-12, each untagged by hand: Tempest Hawk
+    // fetches a card of its own name (Tutor alone, 09-10), Gloryheath Lynx's
+    // saddled attack searches a Plains (ManaFixing alone, 09-11: a question, not
+    // read), the sacrificed land searches of World Map and Keys to the House run
+    // once, Wrenn and Realmbreaker's emblem and Walk-In Closet say permanent
+    // spells and lands rather than spells (Yawgmoth's Agenda is anchored to its
+    // own line), and The Clone Saga's chosen name stays a difficulty.
+    [InlineData("Tempest Hawk", "Creature — Bird",
+        "Flying\nWhenever this creature deals combat damage to a player, you may search your library for a "
+        + "card named Tempest Hawk, reveal it, put it into your hand, then shuffle.\nA deck can have any number "
+        + "of cards named Tempest Hawk.")]
+    [InlineData("Gloryheath Lynx", "Creature — Cat Mount",
+        "Lifelink\nWhenever this creature attacks while saddled, search your library for a basic Plains card, "
+        + "reveal it, put it into your hand, then shuffle.\nSaddle 2 (Tap any number of other creatures you "
+        + "control with total power 2 or more: This Mount becomes saddled until end of turn. Saddle only as a "
+        + "sorcery.)")]
+    [InlineData("World Map", "Artifact",
+        "{1}, {T}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into "
+        + "your hand, then shuffle.\n{3}, {T}, Sacrifice this artifact: Search your library for a land card, "
+        + "reveal it, put it into your hand, then shuffle.")]
+    [InlineData("Keys to the House", "Artifact",
+        "{1}, {T}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into "
+        + "your hand, then shuffle.\n{3}, {T}, Sacrifice this artifact: Lock or unlock a door of target Room you "
+        + "control. Activate only as a sorcery.")]
+    [InlineData("The Clone Saga", "Enchantment — Saga",
+        "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Surveil "
+        + "3.\nII — When you next cast a creature spell this turn, copy it, except the copy isn't legendary.\nIII "
+        + "— Choose a card name. Whenever a creature with the chosen name deals combat damage to a player this "
+        + "turn, draw a card.")]
+    [InlineData("Walk-In Closet // Forgotten Cellar", "Enchantment — Room // Enchantment — Room",
+        "You may play lands from your graveyard.\n(You may cast either half. That door unlocks on the "
+        + "battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)\nWhen you unlock "
+        + "this door, you may cast spells from your graveyard this turn, and if a card would be put into your "
+        + "graveyard from anywhere this turn, exile it instead.\n(You may cast either half. That door unlocks on "
+        + "the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)")]
+    public void Classify_TheDecember12Readings_TheNarrowEdges_AreNotCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
     }
 }
