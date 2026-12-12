@@ -396,3 +396,29 @@ Stars from an activation); and a mass tap of all PERMANENTS (Turnabout's chosen 
 TWO on the card's own attack (Cho-Arrim Bruiser); "this creature can't attack or block IF …", the
 card's own price like "unless" (Wirecat, 0 of 5 reviewed); and damage prevented from a target
 instant or sorcery SPELL, which is no creature (Hidden Retreat, Protection alone).
+
+Read 2026-12-12, the readings of the 12-09/10 sitting, one card each unless counted, Pacify by hand
+and never proposed. Invulnerability's BUYBACK makes the prevention to you of 2026-12-06 one that
+repeats, so it is no Fog: the Fog guard skips a spell with a Buyback line (the only buyback spell in
+the store that prevents damage to you; Constant Mists prevents everybody's combat damage and
+Anoint's is aimed at a creature). Web of Inertia's "If the player doesn't, creatures they control
+can't attack you this turn", asked every opponent's turn by a permanent, is a lock that lasts like
+Propaganda's tax and not Festival's one-shot mass form. Whipgrass Entangler's "target creature gains
+'This creature can't attack or block unless its controller pays {1} for each Cleric'" names the
+victim in its quote, so the "this creature" is not the card's own price (Cowed by Wisdom and
+Oppressive Rays are Auras and say "enchanted creature").
+
+Vetoes of the same day, untagged by hand and proposed until then. Elite Interceptor's "You may tap
+or untap target creature" is the text of its prepared SORCERY half, a stop at sorcery speed: the
+tap-or-untap family is 5 tagged of 6 reviewed (Puppet Strings, Chain Stasis, Granite Witness, Tidal
+Bore, Tolarian Kraken) and the sixth is this card, read only for a card whose back is a Sorcery and
+that says "prepared" (a plain sorcery's twiddle, Hidden Strings, unreviewed, is not asked). Angel's
+Trumpet's "At the beginning of each player's end step, tap all untapped creatures that player
+controls that didn't attack this turn" (Burn alone; Pacify removed on 2026-12-09) taps at the end
+step, which stops nobody, and charges a price for not attacking: the mass tap does not read it.
+Measured: Pacify 541 reviewed tagged, found 538 to 541, false positives 2 to none, misses 3 to none;
+no unreviewed card moved.
+
+Answered 2026-12-12 (Q2): Orim's Chant, kicked "creatures can't attack this turn", is NO Pacify,
+consistent with Festival and with the paragraph of 2026-12-06 above (only a TARGET creature that
+can't attack this turn is read). Both are untagged by hand and the code does not propose either.

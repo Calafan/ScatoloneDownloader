@@ -668,7 +668,7 @@ namespace ScatoloneDownloader.Cube
 
             // Nor a Fog for you, cast once. See PreventsDamageToYouOnce.
             if (result.HasFlag(CardEffect.Pacify) && card.MacroType == MacroType.Spell
-                && PreventsDamageToYouOnce.IsMatch(text)
+                && PreventsDamageToYouOnce.IsMatch(text) && !BuybackSpell.IsMatch(text)
                 && !PacifyPatterns.Any(p => p.IsMatch(PreventsDamageToYouOnce.Replace(text, " "))))
             {
                 result &= ~CardEffect.Pacify;

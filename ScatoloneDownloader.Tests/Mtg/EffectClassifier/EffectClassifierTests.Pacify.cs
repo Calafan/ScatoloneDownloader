@@ -1149,19 +1149,74 @@ public sealed partial class EffectClassifierTests
 
     [Theory]
     // The same ruling: cast once from a spell it is a Fog with no tag, and Reverse
-    // Damage and Invulnerability lose their Protection.
+    // Damage loses its Protection. Invulnerability was pinned here too until
+    // 2026-12-12, when its Buyback made it a prevention that repeats and the human
+    // tagged it Pacify (moved to Classify_TheDecember12Readings_ARepeatingLock_IsPacify).
     [InlineData("Reverse Damage", "Instant",
         "The next time a source of your choice would deal damage to you this turn, prevent that damage. You "
         + "gain life equal to the damage prevented this way.")]
-    [InlineData("Invulnerability", "Instant",
-        "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into "
-        + "your hand as it resolves.)\nThe next time a source of your choice would deal damage to you this turn, "
-        + "prevent that damage.")]
     public void Classify_TheDecember6Ruling_ASourceFirstPreventionToYouCastOnce_IsNeither(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
         Assert.False(result.HasFlag(CardEffect.Pacify));
         Assert.False(result.HasFlag(CardEffect.Protection));
+    }
+
+    [Theory]
+    // Read 2026-12-12, each Pacify by hand (12-09/10) and never proposed:
+    // Invulnerability's Buyback makes its prevention to you a lock that repeats
+    // (the Fog of 2026-10-13 is cast once), Web of Inertia's per-turn "creatures
+    // they control can't attack you this turn", and Whipgrass Entangler's "target
+    // creature gains 'This creature can't attack or block unless its controller
+    // pays'", where the quoted this creature is the victim.
+    [InlineData("Invulnerability", "Instant",
+        "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into "
+        + "your hand as it resolves.)\nThe next time a source of your choice would deal damage to you this turn, "
+        + "prevent that damage.")]
+    [InlineData("Web of Inertia", "Enchantment",
+        "At the beginning of combat on each opponent's turn, that player may exile a card from their "
+        + "graveyard. If the player doesn't, creatures they control can't attack you this turn.")]
+    [InlineData("Whipgrass Entangler", "Creature — Human Cleric",
+        "{1}{W}: Until end of turn, target creature gains \"This creature can't attack or block unless its "
+        + "controller pays {1} for each Cleric on the battlefield.\"")]
+    public void Classify_TheDecember12Readings_ARepeatingLock_IsPacify(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Pacify));
+        Assert.False(result.HasFlag(CardEffect.Protection));
+    }
+
+    [Theory]
+    // Vetoes of 2026-12-12, each untagged by hand: Elite Interceptor's twiddle is
+    // the text of its prepared Sorcery half (a stop at sorcery speed; the tap-or-
+    // untap family is 5 tagged of 6 reviewed), and Angel's Trumpet taps at the end
+    // step the creatures that did not attack, a penalty and no lock (Burn alone;
+    // Pacify removed on 12-09).
+    [InlineData("Elite Interceptor // Rejoinder", "Creature — Human Wizard // Sorcery",
+        "This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so "
+        + "unprepares it.)\nYou may tap or untap target creature.\nDraw a card.")]
+    [InlineData("Angel's Trumpet", "Artifact",
+        "All creatures have vigilance.\nAt the beginning of each player's end step, tap all untapped creatures "
+        + "that player controls that didn't attack this turn. This artifact deals damage to the player equal to "
+        + "the number of creatures tapped this way.")]
+    public void Classify_TheDecember12Vetoes_ASorceryTwiddleAndAnEndStepTap_AreNotPacify(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
+    }
+
+    [Theory]
+    // Q2 of 2026-12-12: Orim's Chant's kicker (creatures can't attack this turn)
+    // is no Pacify, like Festival's one-shot mass form (Pacify.md, 2026-12-06).
+    // The code never proposed it.
+    [InlineData("Orim's Chant", "Instant",
+        "Kicker {W} (You may pay an additional {W} as you cast this spell.)\nTarget player can't cast spells "
+        + "this turn. If this spell was kicked, creatures can't attack this turn.")]
+    [InlineData("Festival", "Instant",
+        "Cast this spell only during an opponent's upkeep.\nCreatures can't attack this turn.")]
+    public void Classify_TheDecember12Answer_AKickedMassCantAttack_IsNotPacify(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 }

@@ -103,3 +103,9 @@ Read 2026-12-08 with Wipe's Q8 of 2026-12-06: the hand may come before the perma
 back, "return to its owner's hand each creature that player controls with power greater than …"
 (Noetic Scales, Bounce and Wipe by hand). The other two so worded, Engulf the Shore and Profaner of
 the Dead ("return to their owners' hands all creatures …"), are unreviewed.
+
+Read 2026-12-12: the same return on EVERY player, "Each player returns a creature they control to
+its owner's hand" (Curfew, Bounce and Protection by hand since 2026-12-06, 1 of 1 reviewed), is
+Bounce, which turns the question of 2026-11-24 above into a reading for this one wording. The edict
+on whoever's upkeep it is (Sunken Hope, Umbilicus) stays unproposed, and so does a PERMANENT each
+player returns (Words of Wind, unreviewed, on a draw). No unreviewed card moved.

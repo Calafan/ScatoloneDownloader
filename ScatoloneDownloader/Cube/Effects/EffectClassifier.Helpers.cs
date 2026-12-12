@@ -240,6 +240,11 @@ namespace ScatoloneDownloader.Cube
                 int lineStart = text.LastIndexOf('\n', Math.Max(match.Index - 1, 0)) + 1;
                 string before = text[lineStart..match.Index];
 
+                if (GrantsTheRestrictionToATarget.IsMatch(before))
+                {
+                    return false;
+                }
+
                 if (!SelfReference.IsMatch(before)
                     && (name.Length == 0 || !before.Contains(name, StringComparison.OrdinalIgnoreCase)))
                 {
@@ -308,8 +313,11 @@ namespace ScatoloneDownloader.Cube
         /// tried and moved no card (2026-10-27).</summary>
         private static bool OnlyATapAtSorcerySpeed(Card card)
         {
-            string text = Parenthetical.Replace(card.OracleText ?? string.Empty, " ");
-            if (!BareTap.IsMatch(text))
+            string original = card.OracleText ?? string.Empty;
+            string text = Parenthetical.Replace(original, " ");
+            bool preparedSorcery = (card.TypeLine ?? string.Empty).Contains("// Sorcery", StringComparison.Ordinal)
+                && PreparedCard.IsMatch(original);
+            if (!BareTap.IsMatch(text) && !(preparedSorcery && TapOrUntapTarget.IsMatch(text)))
             {
                 return false;
             }
@@ -331,7 +339,8 @@ namespace ScatoloneDownloader.Cube
                     opener = line.Trim();
                 }
 
-                if (BareTap.IsMatch(line) && !TapWithALock.IsMatch(line)
+                if ((BareTap.IsMatch(line) || (preparedSorcery && TapOrUntapTarget.IsMatch(line)))
+                    && !TapWithALock.IsMatch(line)
                     && AtSorcerySpeed(opener, sorcery, flash, name))
                 {
                     blanked = true;

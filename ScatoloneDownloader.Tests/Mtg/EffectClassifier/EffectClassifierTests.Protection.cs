@@ -1198,4 +1198,79 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
+
+    [Theory]
+    // Read 2026-12-12, each Protection by hand (12-09/10) and never proposed, each
+    // the one reviewed card that says it: the damage of the colour or the source
+    // you choose, said with the damage first (Prismatic Strands, Rith's Charm's
+    // mode), your own creatures chosen as targets and returned to your hand (The
+    // Eagles Are Coming!), each player's from their own graveyard what was put
+    // there from the battlefield this turn (Second Sunrise: the broad form is 9
+    // tagged and 6 untagged, so only 'each player returns' is read) and a creature
+    // that dies, back to the hand for mana (Sigil of the New Dawn). Curfew's
+    // Bounce is in the next theory.
+    [InlineData("Prismatic Strands", "Instant",
+        "Prevent all damage that sources of the color of your choice would deal this turn.\nFlashback—Tap an "
+        + "untapped white creature you control. (You may cast this card from your graveyard for its flashback "
+        + "cost. Then exile it.)")]
+    [InlineData("Rith's Charm", "Instant",
+        "Choose one —\n• Destroy target nonbasic land.\n• Create three 1/1 green Saproling creature tokens.\n• "
+        + "Prevent all damage a source of your choice would deal this turn.")]
+    [InlineData("The Eagles Are Coming!", "Instant",
+        "Kicker {2}{W}{W} (You may pay an additional {2}{W}{W} as you cast this spell.)\nChoose target "
+        + "creature you own. If this spell was kicked, instead choose any number of target creatures you own. "
+        + "Return each chosen creature to your hand. At the beginning of the next upkeep, create a 4/4 white "
+        + "Bird Soldier creature token with flying for each creature returned to your hand this way.")]
+    [InlineData("Second Sunrise", "Instant",
+        "Each player returns to the battlefield all artifact, creature, enchantment, and land cards in their "
+        + "graveyard that were put there from the battlefield this turn.")]
+    [InlineData("Sigil of the New Dawn", "Enchantment",
+        "Whenever a creature is put into your graveyard from the battlefield, you may pay {1}{W}. If you do, "
+        + "return that card to your hand.")]
+    public void Classify_TheDecember12Readings_AreProtection(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
+    }
+
+    [Theory]
+    // Read 2026-12-12: Curfew's 'each player returns a creature they control to
+    // its owner's hand' is Bounce as well as Protection, as the hand has tagged it
+    // since 2026-12-06 (Bounce.md left the form unproposed while no card was
+    // reviewed).
+    [InlineData("Curfew", "Instant",
+        "Each player returns a creature they control to its owner's hand.")]
+    public void Classify_TheDecember12Readings_ACurfew_IsBounceAndProtection(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Bounce));
+        Assert.True(result.HasFlag(CardEffect.Protection));
+    }
+
+    [Theory]
+    // Q5 of 2026-12-12 (Aure senza flash non sono Protection, solo Buff al
+    // massimo): Shade's Form, an Aura without flash that hands a +1/+1 activation
+    // and a return from death, is Buff and Reanimate, no Protection. It confirms
+    // Protection.md's definition (a recipient chosen at sorcery speed), and no
+    // rule changed.
+    [InlineData("Shade's Form", "Enchantment — Aura",
+        "Enchant creature\nEnchanted creature has \"{B}: This creature gets +1/+1 until end of turn.\"\nWhen "
+        + "enchanted creature dies, return that card to the battlefield under your control.")]
+    public void Classify_TheDecember12Answer_AnAuraWithoutFlashIsNotProtection(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
+    }
+
+    [Theory]
+    // Q5 of 2026-12-12: the same Aura with flash (Changing Loyalty, 'under your
+    // control') is Protection (Reanimate too by hand, which the code does not
+    // propose: Reanimate's own session), like Minion's Return of 2026-11-24.
+    [InlineData("Changing Loyalty", "Enchantment — Aura",
+        "Flash\nReplicate {2} (When you cast this spell, copy it for each time you paid its replicate cost. "
+        + "You may choose new targets for the copies. Copies become tokens.)\nEnchant creature\nWhen enchanted "
+        + "creature dies, return it to the battlefield under your control.")]
+    public void Classify_TheDecember12Answer_AnAuraWithFlashIsProtection(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
+    }
 }

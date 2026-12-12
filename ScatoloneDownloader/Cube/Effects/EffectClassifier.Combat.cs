@@ -1313,7 +1313,17 @@ namespace ScatoloneDownloader.Cube
             // instant or sorcery spell this turn" saves whatever the burn was
             // aimed at (Protection alone by hand, the one card written so).
             // PreventDealtBy, the creature that deals it, lets it through.
-            + @"|\bprevent all damage that would be dealt by target instant or sorcery spell\b");
+            + @"|\bprevent all damage that would be dealt by target instant or sorcery spell\b"
+            // …and the damage of a source or a COLOUR you choose, said with the
+            // damage first, read 2026-12-12 under the same ruling (Protection by
+            // hand, each the one reviewed card that says it): Prismatic Strands'
+            // "Prevent all damage that sources of the color of your choice would
+            // deal this turn" and Rith's Charm's mode "Prevent all damage a source
+            // of your choice would deal this turn". "To you" after the verb is
+            // the player alone and does not fit (Auriok Replica). Unreviewed, it
+            // reaches Pay No Heed and Prahv, Spires of Order, and not Burrenton
+            // Forge-Tender's "a red source", which names a colour.
+            + @"|\bprevent all damage (?:an? source of your choice|that sources of the color of your choice) would deal this turn");
 
         // Three exclusions, each drawn from how the user already tags:
         //   - a shield the card puts on ITSELF is a stat line, as with Buff.
@@ -1441,6 +1451,13 @@ namespace ScatoloneDownloader.Cube
             // to its owner's hand" (Bounce and Protection by hand, 1 of 1). A
             // PERMANENT so is not read (Words of Wind, unreviewed, on a draw).
             + @"|\beach player returns a creature they control to its owner's hand"
+            // …and the creatures you OWN chosen as targets and returned to your hand,
+            // read 2026-12-12 (The Eagles Are Coming!, an instant: "Choose target
+            // creature you own. If this spell was kicked, instead choose any number
+            // of target creatures you own. Return each chosen creature to your
+            // hand", Tokens and Protection by hand, 1 of 1; no other card words it
+            // so). The unsummon of your own at instant speed of 2026-09-29.
+            + @"|\btarget creatures? you own\.\s*return each chosen creature to your hand"
             // …and an exile its CONTROLLER may accept, marked with a counter and
             // brought back by a second activation, the way Safe Haven's is
             // (Livio, Oathsworn Sentinel's aegis counters, 2026-10-24, 1 of 1
@@ -1658,7 +1675,16 @@ namespace ScatoloneDownloader.Cube
             // Grace the same day. Its board check is the card's one condition
             // and is read by name. Not Missy's, which takes anybody's under YOUR
             // control and face down (2026-11-10), nor Dawn Evangel's Regrowth.
-            + @"|^whenever a creature dies, (?:if another creature is on the battlefield, )?return (?:it|that card|the first card) to the battlefield under its owner's control",
+            + @"|^whenever a creature dies, (?:if another creature is on the battlefield, )?return (?:it|that card|the first card) to the battlefield under its owner's control"
+            // …and a return to the HAND that costs mana, read 2026-12-12 (Sigil of the
+            // New Dawn, "Whenever a creature is put into your graveyard from the
+            // battlefield, you may pay {1}{W}. If you do, return that card to your
+            // hand", Protection by hand, 1 of 1). The payment is a price and no
+            // condition. Enduring Renewal says it with no payment and no tag
+            // (reviewed 2026-09-04, before the ruling above): not read here, a
+            // question. Decaying Soil's gives the line to the card only "as long as"
+            // seven cards are in the graveyard, a condition, and the ^ keeps it out.
+            + @"|^whenever a creature is put into your graveyard from the battlefield, you may pay (?:\{[^}]+\})+\. if you do, return that card to your hand",
             RegexOptions.Multiline);
 
         // …and a creature TYPE in front of "creatures" is a tribe, not an area
@@ -1779,7 +1805,17 @@ namespace ScatoloneDownloader.Cube
             @"\bin your graveyard that (?:was|were) put there from the battlefield this turn\b"
             + @"|\bcards? in graveyards that (?:was|were) put there from the battlefield this turn\b"
             + @"|\bpermanents? you control would be put into a graveyard from the battlefield this turn, exile it instead\b"
-            + @"|\bwhen (?:that|target) creature(?: other than this creature)? dies this turn, return (?:it|that card) to (?:the battlefield|its owner's hand)");
+            + @"|\bwhen (?:that|target) creature(?: other than this creature)? dies this turn, return (?:it|that card) to (?:the battlefield|its owner's hand)"
+            // …and EACH PLAYER's, from their own graveyard, read 2026-12-12 (Second
+            // Sunrise, an instant: "Each player returns to the battlefield all
+            // artifact, creature, enchantment, and land cards in their graveyard
+            // that were put there from the battlefield this turn", Protection by
+            // hand, 1 of 1). Only this form of "put there from the battlefield this
+            // turn": counted broad it is 9 tagged and 6 untagged reviewed, and the
+            // six are an exile, lands, or a Reanimate from death (Cry of the
+            // Carnarium, Lobelia Sackville-Baggins, Activated Sleeper, Moira,
+            // Gerrard, Wreck Hunter), none of which says "each player returns".
+            + @"|\beach player returns to the battlefield all [\w ,]{0,60}cards in their graveyard that (?:was|were) put there from the battlefield this turn\b");
 
         // RULED 2026-11-12 ("Solo Protection"): what died THIS TURN brought back
         // from your graveyard by a card you HOLD UP is a save after the fact and
@@ -2174,6 +2210,14 @@ namespace ScatoloneDownloader.Cube
             // can't attack this turn" is the drawing player's own choice), and so
             // does "can't BLOCK this turn", your own trick (1 of 59 tagged).
             Rx(@"target creature can'?t attack this turn"),
+            // The opponent's creatures kept from attacking YOU by a permanent that
+            // asks again every turn, read 2026-12-12 (Web of Inertia, "At the
+            // beginning of combat on each opponent's turn, that player may exile a
+            // card from their graveyard. If the player doesn't, creatures they
+            // control can't attack you this turn", Pacify by hand; the one card in
+            // the store written so). It is a lock that lasts like Propaganda's tax,
+            // not Festival's one-shot "Creatures can't attack this turn".
+            Rx(@"creatures they control can'?t attack you this turn"),
             // A TAP, in every shape the game prints it. Ruled 2026-09-22 after
             // the hand tags were found contradicting themselves on identical
             // wording — Twiddle against Twitch, Riptide against Blinding Light,
@@ -2211,7 +2255,15 @@ namespace ScatoloneDownloader.Cube
             // an instant, and Dovin, Architect of Law's −9: 2 of 2 reviewed).
             // Not in BareTap: tried there and no card moved, none taps all
             // permanents at sorcery speed.
-            Rx(@"\btaps? all [\w ,'-]{0,35}creatures|\btaps? all (?:untapped )?permanents\b"),
+            //
+            // …but not the tap of the creatures that DIDN'T ATTACK, read
+            // 2026-12-12 (veto: Angel's Trumpet's "At the beginning of each
+            // player's end step, tap all untapped creatures that player controls
+            // that didn't attack this turn", Burn alone by hand, Pacify removed on
+            // 2026-12-09; the one card in the store written so). It taps at the
+            // end step, which stops nobody, and charges a price for not attacking.
+            Rx(@"\btaps? all [\w ,'-]{0,35}creatures(?![^.\n]{0,50}\bdidn'?t attack this turn)"
+                + @"|\btaps? all (?:untapped )?permanents\b"),
             // The twiddle has to reach a creature too: Hyperion Blacksmith taps
             // or untaps an ARTIFACT an opponent controls and is untagged, while
             // Twiddle, Twitch, Jolt and Elder Druid all say "artifact,
@@ -2286,6 +2338,16 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex PreventsDamageToYouOnce = Rx(
             @"[^.\n]*" + PreventsDamageToYouText + @"[^.\n]*");
 
+        // …unless the spell BUYS ITSELF BACK, which makes it a prevention that
+        // repeats like the permanent's: Invulnerability's "Buyback {3}" and "the
+        // next time a source of your choice would deal damage to you this turn,
+        // prevent that damage", Pacify by hand on 2026-12-09 (1 of 1 reviewed;
+        // the only buyback spell that prevents damage to you in the store —
+        // Constant Mists prevents combat damage to everybody, Anoint's is aimed
+        // at a creature). Read 2026-12-12, one reading under the 2026-12-06 ruling
+        // that a Fog cast once is no tag.
+        private static readonly Regex BuybackSpell = Rx(@"^buyback\b", RegexOptions.Multiline);
+
         // Tapping a creature as an ATTACK TRIGGER is a combat trick, not a
         // lock: it pushes one blocker out of the way for the swing that is
         // already happening, and by the defender's next untap step it is gone.
@@ -2358,6 +2420,18 @@ namespace ScatoloneDownloader.Cube
         // "Can't attack or block", "can't be activated", "loses all abilities",
         // "phases out" and "remains tapped" were tried here too and removed: no
         // card has one on the line of a bare tap at sorcery speed (2026-10-27).
+        // The twiddle of a PREPARED card's sorcery half is the same stop at sorcery
+        // speed, read 2026-12-12 (Elite Interceptor // Rejoinder, "You may tap or
+        // untap target creature", untagged by hand on 2026-12-09, the one card in
+        // the store written so; the tap-or-untap family is 5 tagged of 6 reviewed,
+        // and all five are an instant, a permanent's ability or a trigger). Asked
+        // only of a card whose back is a Sorcery and that says "prepared": the
+        // sorcery speed of a plain Sorcery is not asked of every twiddle (Hidden
+        // Strings, unreviewed, is not reached).
+        private static readonly Regex PreparedCard = Rx(@"\bprepared\b");
+
+        private static readonly Regex TapOrUntapTarget = Rx(@"\btap or untap target[\w ,'-]{0,35}(?:creature|permanent)");
+
         private static readonly Regex TapWithALock = Rx(
             @"stun counters?|do(?:es)?(?:n'?t| not) untap|cursed role");
 
@@ -2420,6 +2494,15 @@ namespace ScatoloneDownloader.Cube
         // creature can't attack or block if an enchantment is on the
         // battlefield"; 0 of 5 reviewed cards written so are tagged).
         private static readonly Regex CantAttackOrBlockUnless = Rx(@"can'?t attack(?: or block)? (?:unless|if)\b");
+
+        // …but the quoted "this creature" is the VICTIM's when the card hands it to
+        // a target, read 2026-12-12 (Whipgrass Entangler's "target creature gains
+        // 'This creature can't attack or block unless its controller pays {1} for
+        // each Cleric on the battlefield'", Pacify by hand; the one card in the
+        // store that grants the restriction — Cowed by Wisdom and Oppressive Rays
+        // are Auras and say "enchanted creature"). CantAttackIsItsOwnPrice reads
+        // the line up to the restriction.
+        private static readonly Regex GrantsTheRestrictionToATarget = Rx(@"target creature gains ""[^""\n]*$");
 
         // Tapping a creature YOU control is a cost — Energy Tap and Arena buy
         // something with it. Same question as everywhere else: whose creature?

@@ -1118,10 +1118,15 @@ namespace ScatoloneDownloader.Cube
                     // Bounce by hand); and the creature a punisher gives back
                     // UNLESS its controller pays the price, "return that creature to
                     // its owner's hand unless its controller has you draw a card"
-                    // (Decoy Gambit, Bounce by hand). The edict-bounce on EVERY
-                    // player, or on whoever's upkeep it is, stays unproposed (Curfew,
-                    // Sunken Hope, Umbilicus: a question, 0 reviewed).
+                    // (Decoy Gambit, Bounce by hand). The edict-bounce on whoever's
+                    // upkeep it is stays unproposed (Sunken Hope, Umbilicus: a
+                    // question, 0 reviewed). On EVERY player it is Curfew's, read
+                    // 2026-12-12 now that the hand tags it (Bounce and Protection,
+                    // reviewed 2026-12-06, 1 of 1 in the store): "Each player returns
+                    // a creature they control to its owner's hand". A PERMANENT so is
+                    // not read (Words of Wind, unreviewed, on a draw).
                     Rx(@"return those (?:creatures|permanents) to their owners' hands"
+                        + @"|\beach player returns a creature they control to its owner's hand"
                         + @"|chooses an? [\w ]{0,20}(?:permanent|creature) they control and returns it to its owner's hand"
                         + @"|choose a player\. they return an? [\w ]{0,20}(?:permanent|creature) they control to its owner's hand"
                         + @"|return that (?:creature|permanent) to its owner's hand unless"),

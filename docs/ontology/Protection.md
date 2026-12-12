@@ -328,3 +328,38 @@ the en-Kor's "dealt to this creature", a self-shield (0 of 5 reviewed tagged). C
 Kor Chant's Removal, by hand the same day, wait for the sessions of their tags. Measured: Protection
 369 of 378 found with none wrong, to 378 of 378 with one false positive, Snow Hound, before the
 hand-back; exact matches 16224 to 16230.
+
+Read 2026-12-12, the readings of the 12-09/10 sitting, Protection by hand and never proposed, each
+the one reviewed card that says it. A prevention of the damage of a SOURCE or a COLOUR you choose,
+said with the damage first, names no recipient and covers yours (Prismatic Strands' "Prevent all
+damage that sources of the color of your choice would deal this turn", Rith's Charm's mode "Prevent
+all damage a source of your choice would deal this turn"; Penance's ruling of 2026-12-08), and not
+"to you" after the verb, which is the player alone. Unreviewed, it reaches Pay No Heed and Prahv,
+Spires of Order, both held up; not Burrenton Forge-Tender's "a red source". The creatures you OWN
+chosen as targets and returned to your hand, at instant speed, are the unsummon of your own of
+2026-09-29 (The Eagles Are Coming!, with its Tokens). What each player returns from their own
+graveyard that was put there from the battlefield this turn, on an instant, is the save after the
+fact of 2026-11-12 (Second Sunrise): the broad "put there from the battlefield this turn" is 9
+tagged and 6 untagged reviewed, the six an exile, lands or a Reanimate from death (Cry of the
+Carnarium, Lobelia Sackville-Baggins, Activated Sleeper, Moira, Gerrard, Wreck Hunter), so only
+"each player returns" is read. A creature that dies and comes back to the HAND for mana, "you may
+pay {1}{W}. If you do, return that card to your hand", is the return from death over an area with no
+condition of 2026-11-10 (Sigil of the New Dawn): the payment is a price and no condition. Enduring
+Renewal says it with no payment and no tag (reviewed 2026-09-04, before that ruling) and is not
+read; Decaying Soil's gives the line to the card only "as long as" seven cards are in the graveyard,
+a condition.
+
+Curfew, "Each player returns a creature they control to its owner's hand", is Bounce as well (Bounce
+and Protection by hand since 2026-12-06): Protection was already read, and the Bounce rule now reads
+this one wording (Bounce.md). Measured: Protection 434 reviewed tagged, found 429 to 434, misses 5
+to none, no false positive; exact tag-set matches 18502 to 18513 with the Pacify readings and the
+Bounce one.
+
+Answered 2026-12-12 (Q5, "Le aure che non sono flash non sono protection. Solo buff al massimo. La
+protection e' ad area o instant"): it confirms the definition above (a recipient chosen at SORCERY
+SPEED is out) and is not a new rule, so no code changed. Shade's Form (no flash: Buff and Reanimate
+by hand, no Protection) is not proposed Protection, and Changing Loyalty (flash: Protection and
+Reanimate by hand) is proposed Protection, as Minion's Return was on 2026-11-24. The Auras without
+flash that keep the tag do so by an ability they hand their creature, held up at instant speed
+(Samite Blessing and Floating Shield, 2026-09-29), or by a morph that lands like a flash Aura (Gift
+of Doom, 2026-10-24).
