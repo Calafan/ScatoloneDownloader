@@ -89,3 +89,11 @@ it" or "the exiled cards". Ghostly Flicker ("Exile two target artifacts, creatur
 you control, then return those cards to the battlefield under your control") was proposed
 Disenchant beside its Protection; it was the one card in the store with this wording and the tag,
 unreviewed, and loses it.
+
+Read 2026-12-12: ALL the cards of a kind in a graveyard are no permanent, as a target card is not
+(Grave Robbers, 2026-10-16). Saprazzan Bailiff's "exile all artifact and enchantment cards from all
+graveyards" (Regrowth by hand through its other line) was proposed Disenchant and loses it; counted
+broad, destroy or exile all … cards from a graveyard, 0 of 10 reviewed are tagged Disenchant (Cry of
+the Carnarium, Decree of Annihilation, Shadow of the Enemy, Kaya, Geist Hunter, Yggdrasil, Rebirth
+Engine …). A sweep of the battlefield and the graveyards in one line (Decree of Annihilation) is
+read as before. No unreviewed card moves.

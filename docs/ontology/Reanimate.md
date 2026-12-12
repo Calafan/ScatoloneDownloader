@@ -189,3 +189,24 @@ overturned on 11-03, Cheat.md); Gyruda, Doom of Depths, tagged Reanimate and Mil
 was the error and keeps Mill alone. No unreviewed card says it. The 11-08 readings keep their tag
 (Helm of Obedience, Colossal Grave-Reaver: a creature card PUT INTO a graveyard and then put onto
 the battlefield), the wording being a different one.
+
+RULED 2026-12-12, Q5, "Reanimate a tutta la famiglia" (asked on Shade's Form and Changing Loyalty):
+every Aura that says "when enchanted creature dies, return that card / it to the battlefield under
+your control" is Reanimate. 7 reviewed, all tagged by hand: False Demise, Minion's Return, Necrogen
+Communion, Unhallowed Pact, Unholy Indenture, and now Shade's Form (Buff and Reanimate) and Changing
+Loyalty (Protection and Reanimate). Changing Loyalty, with flash and replicate, writes "return it",
+the one wording the pattern did not read. Abduction and Fungal Fortitude, which give the creature
+back to its owner, stay out. The Protection side of the same answer is in Protection.md. No
+unreviewed card moves.
+
+Read 2026-12-12 (R16 of the sitting of 12-06): two creature cards chosen in your graveyard, a
+creature sacrificed, "return the chosen cards to the battlefield tapped" (Victimize, Reanimate by
+hand, 1 of 1; no other card says "the chosen cards").
+
+Not this, 2026-12-12, each 0 of 1 reviewed: Aether Rift's random discard returned "unless any player
+pays 5 life" (Burn alone by hand: any player can buy the creature off); Traveling Plague, an Aura
+that returns ITSELF from its owner's graveyard (Removal alone; a card bringing itself back is never
+this tag, 2026-10-13), and with it Necrotic Plague, unreviewed, which loses the proposal; and
+Enslaved Horror (R17 of 12-06), whose creature goes to the OTHER players, "each other player may
+return a creature card from their graveyard to the battlefield" (your control, above). "Each player"
+puts one back for you as well and stays (Exhume, All Hallow's Eve, tagged).

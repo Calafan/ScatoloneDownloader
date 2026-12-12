@@ -128,9 +128,21 @@ namespace ScatoloneDownloader.Cube
         /// Robbers), "exile target enchantment, instant, or sorcery card … from
         /// an opponent's graveyard" (Saruman of Many Colors). 0 of 31 reviewed
         /// cards that say it are tagged for it (2026-10-16). Blanked on the line
-        /// before the patterns are asked.</summary>
+        /// before the patterns are asked.
+        /// <para>
+        /// ALL the cards of a kind are the same, read 2026-12-12 on Saprazzan
+        /// Bailiff ("exile all artifact and enchantment cards from all
+        /// graveyards", Regrowth by hand through its other line): a card in a
+        /// graveyard is not a permanent. Counted broad, "destroy or exile all …
+        /// cards from a graveyard": 0 of 10 reviewed tagged Disenchant (Cry of
+        /// the Carnarium, Decree of Annihilation, Shadow of the Enemy, Kaya,
+        /// Geist Hunter, Yggdrasil, Rebirth Engine …). The words in front of
+        /// "cards" may not say "from": a sweep of the battlefield and the
+        /// graveyards in one line (Decree of Annihilation) is read as before.
+        /// </para></summary>
         private static readonly Regex TargetCardInAGraveyard = Rx(
-            @"target [^.\n]{0,60}?\bcards?\b[^.\n]{0,60}?from (?:a|an opponent's|your|that player's|their|target player's) graveyard");
+            @"target [^.\n]{0,60}?\bcards?\b[^.\n]{0,60}?from (?:a|an opponent's|your|that player's|their|target player's) graveyard"
+            + @"|\b(?:destroy|exile) (?:all|each) (?:(?!\bfrom\b)[\w ,'\-]){0,60}?\bcards?\b[^.\n]{0,20}?from (?:all|each|a|an opponent's|your|that player's|their) graveyards?");
 
         /// <summary>A sweeper that happens to name artifacts is Wipe: Jokulhaups,
         /// Nevinyrral's Disk, Ultima and Death Begets Life all take the creatures

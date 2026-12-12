@@ -859,7 +859,11 @@ namespace ScatoloneDownloader.Cube
                 // up, which is Protection alone (WithoutHeldUpUndo, 2026-11-12).
                 if (!ReanimatePatterns.Any(p => p.IsMatch(WithoutTribalRecursion(ReanimatedForSomebodyElse.Replace(WithoutHeldUpUndo(ownRecursion), " "))))) { result &= ~CardEffect.Reanimate; }
 
-                if (!RegrowthPatterns.Any(p => p.IsMatch(WithoutTribalRegrowth(ownRecursion)))) { result &= ~CardEffect.Regrowth; }
+                // …and, for Regrowth, an opponent's card handed back to THEM
+                // (OpponentsCardsBackToTheirHand, 2026-12-12).
+                string yourOwnCards = OpponentsCardsBackToTheirHand.Replace(ownRecursion, " ");
+
+                if (!RegrowthPatterns.Any(p => p.IsMatch(WithoutTribalRegrowth(yourOwnCards)))) { result &= ~CardEffect.Regrowth; }
             }
 
             // A mill made ONCE has to take three cards or more, ruled 2026-11-12;

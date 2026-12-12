@@ -698,7 +698,12 @@ namespace ScatoloneDownloader.Cube
             // this turn, Protection alone (11-12, WithoutHeldUpUndo).
             Rx(@"\b" + APermanentCardType + @"\b[\w ,']{0,30}?cards? in [\w ']{0,30}graveyard(?: that [\w ']{0,60})?\. "
                 + @"(?:put (?:those cards|that card|them|it) onto the battlefield|(?:you )?return (?:those cards|that card|them|it) to the battlefield(?! if\b))"
-                + @"|creature cards? (?:in|from) your graveyard[^\n]{0,160}\breturn (?:each card chosen this way|the other) to the battlefield"),
+                // …"the chosen cards" read 2026-12-12 on Victimize ("Choose two
+                // target creature cards in your graveyard. Sacrifice a creature.
+                // If you do, return the chosen cards to the battlefield tapped",
+                // Reanimate by hand 12-06, R16, 1 of 1; counted broad, "return
+                // the chosen cards to the battlefield": the same one card).
+                + @"|creature cards? (?:in|from) your graveyard[^\n]{0,160}\breturn (?:each card chosen this way|the other|the chosen cards) to the battlefield"),
             // A creature card PUT INTO a graveyard and then put onto the
             // battlefield, the same ruling: Helm of Obedience mills until one
             // turns up, Lorcan, Warlock Collector takes each that reaches an
@@ -714,7 +719,18 @@ namespace ScatoloneDownloader.Cube
             // Communion, False Demise), or any creature of yours, the enchantment
             // sacrificed for it (Angelic Renewal). Read 2026-10-16. Under YOUR
             // control: Abduction hands the stolen creature back to its owner.
-            Rx(@"when(?:ever)? enchanted creature dies, return that card to the battlefield under your control"
+            // "return IT" read 2026-12-12 (Q5, "Reanimate a tutta la famiglia"):
+            // Changing Loyalty (flash, replicate: "When enchanted creature dies,
+            // return it to the battlefield under your control", Reanimate and
+            // Protection by hand) was the one Aura of the family the pattern did
+            // not read; Shade's Form ("return that card") was already proposed.
+            // The family counted broad, "when enchanted creature dies, return
+            // that card or it to the battlefield": 7 reviewed tagged Reanimate
+            // (False Demise, Minion's Return, Necrogen Communion, Unhallowed
+            // Pact, Unholy Indenture, Shade's Form, Changing Loyalty) and 2
+            // untagged that stay out through "under your control" (Abduction,
+            // Fungal Fortitude: back to its owner).
+            Rx(@"when(?:ever)? enchanted creature dies, return (?:that card|it) to the battlefield under your control"
                 + @"|whenever a creature is put into your graveyard from the battlefield[^\n]{0,80}return that card to the battlefield"),
             // A FREE cast out of your graveyard of a card that may be a creature
             // or another permanent — Counterpoint's "creature, instant, sorcery,
@@ -779,7 +795,13 @@ namespace ScatoloneDownloader.Cube
             // ("up to one target artifact card, … and up to one target
             // planeswalker card from your graveyard to your hand", Regrowth by
             // hand; Rise from the Wreck's four were the longest before).
-            Rx(@"(?<!unless you )return[\w ,'\-/]{0,180}from[\w ,'\-/]{0,30}graveyard(?: or [\w ]{0,40})? to[\w ',]{0,20}hand"),
+            // "graveyards" plural since 2026-12-12 (Q8, Saprazzan Bailiff's
+            // "return all artifact and enchantment cards from all graveyards to
+            // their owners' hands", Regrowth by hand, confirmed: any graveyard
+            // counts, yours being among them). Counted broad: 1 reviewed
+            // tagged, none unreviewed. Infernal Caretaker's "all Zombie cards"
+            // stays out through the tribal guard (WithoutTribalRegrowth).
+            Rx(@"(?<!unless you )return[\w ,'\-/]{0,180}from[\w ,'\-/]{0,30}graveyards?(?: or [\w ]{0,40})? to[\w ',]{0,20}hand"),
             // Cards exiled out of a GRAVEYARD and later returned to their owners'
             // HANDS (Aurelia's Vindicator, The Spot — ruled Regrowth and Bounce
             // on 2026-09-29). Read 2026-10-13 for one card returned: "the
@@ -1099,7 +1121,11 @@ namespace ScatoloneDownloader.Cube
         // 6 the hand had left untagged (Abzan Devotee, Whiteout, Curious
         // Cadaver …).
         private static readonly Regex SelfRecursionWording = Rx(
-            @"[^.\n]*return (?:this card|this creature|this permanent|SELFNAME) from your graveyard to "
+            // "returns this Aura from its owner's graveyard" since 2026-12-12
+            // (Traveling Plague, Removal alone by hand 12-10: "that creature's
+            // controller returns this Aura from its owner's graveyard to the
+            // battlefield"), the card bringing itself back.
+            @"[^.\n]*returns? (?:this card|this creature|this permanent|this Aura|SELFNAME) from (?:your|its owner's) graveyard to "
             + @"(?:the battlefield|your hand|its owner's hand)[^.\n]*"
             + @"|^(?:unearth|escape|sarcophagus|embalm|eternalize)\b[^\n]*"
             + @"|[^.\n]*you may cast (?:this card|SELFNAME) from your graveyard[^.\n]*"
@@ -1111,9 +1137,19 @@ namespace ScatoloneDownloader.Cube
         // battlefield under their control", Reincarnation "from its owner's
         // graveyard … under the control of that creature's owner", both
         // untagged (read 2026-10-13). Blanked with the self-recursion.
+        // The other players' own creatures too, read 2026-12-12 on Enslaved
+        // Horror ("When this creature enters, each other player may return a
+        // creature card from their graveyard to the battlefield", untagged by
+        // hand 12-06, R17): the creature goes to THEM. "Each other player"
+        // only: "each player" puts one back for you as well (Exhume, All
+        // Hallow's Eve, tagged), counted broad 1 untagged of 1 reviewed.
+        // Aether Rift's random discard, returned "unless any player pays 5
+        // life", is Burn alone by hand: any player can buy the creature off.
         private static readonly Regex ReanimatedForSomebodyElse = Rx(
             @"[^.\n]*(?:an opponent's|its owner's|that player's) graveyard to the battlefield under "
-            + @"(?:their|its owner's|the control of)[^.\n]*");
+            + @"(?:their|its owner's|the control of)[^.\n]*"
+            + @"|[^.\n]*\beach other player (?:may )?returns?[^.\n]{0,60}graveyard to the battlefield[^.\n]*"
+            + @"|[^.\n]*\breturn it from your graveyard to the battlefield unless any player pays[^.\n]*");
 
         /// <summary>The text without the card's ways of bringing ITSELF back,
         /// its old wording naming itself (ShortName: Akuta, Born of Ash writes
@@ -1285,6 +1321,22 @@ namespace ScatoloneDownloader.Cube
             OneSentence.Replace(text, sentence =>
                 IntoYourHandOrAGraveyard.IsMatch(sentence.Value) && TribalCardForRegrowth.IsMatch(sentence.Value)
                     && !APlainTypeBesidesTheTribe.IsMatch(TribalCardForRegrowth.Replace(sentence.Value, " ")) ? " " : sentence.Value);
+
+        // A card taken out of an OPPONENT'S graveyard and put into THEIR hand is
+        // not Regrowth: nothing is bought back, the opponent is handed their
+        // answers again (Regrowth.md, "an opponent's graveyard alone" is out,
+        // and "any graveyard counts" only when yours is among them). Read
+        // 2026-12-12 on the three Advocates of the sitting of 12-10 (Q10,
+        // Shieldmage Advocate "Togliere Regrowth"): Forcemage Advocate (Buff),
+        // Pulsemage Advocate (Reanimate through its other sentence, which
+        // keeps it) and Shieldmage Advocate (Protection) were proposed
+        // Regrowth, 0 of 3 reviewed tagged. Blanked, and the patterns asked
+        // again, so a card with another Regrowth on it keeps the tag. Counted
+        // broad ("from an opponent's graveyard to their hand"): the same 3
+        // reviewed, and 2 unreviewed that lose the proposal with them (Nullmage
+        // Advocate, Spurnmage Advocate).
+        private static readonly Regex OpponentsCardsBackToTheirHand = Rx(
+            @"\breturn [\w ,'\-/]{0,60}from an opponent's graveyard to their hands?\b");
 
         // The LINE that puts a creature onto the battlefield and gives it back
         // to the hand at the next end step or at end of combat, ruled

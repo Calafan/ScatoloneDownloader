@@ -237,4 +237,19 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Disenchant));
     }
+
+    [Theory]
+    // Read 2026-12-12 on Saprazzan Bailiff ('exile all artifact and enchantment
+    // cards from all graveyards', Regrowth by hand): a card in a graveyard is not
+    // a permanent, as 'target artifact card from a graveyard' is not (Grave
+    // Robbers). Counted broad, destroy or exile all ... cards from a graveyard: 0
+    // of 10 reviewed tagged Disenchant.
+    [InlineData("Saprazzan Bailiff", "Creature — Merfolk",
+        "When this creature enters, exile all artifact and enchantment cards from all graveyards.\nWhen this "
+        + "creature leaves the battlefield, return all artifact and enchantment cards from all graveyards to "
+        + "their owners' hands.")]
+    public void Classify_TheDecember12Reading_AllTheCardsInAllGraveyards_IsNotDisenchant(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Disenchant));
+    }
 }

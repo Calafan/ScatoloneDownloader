@@ -723,4 +723,60 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
     }
+
+    [Theory]
+    // Q5 of 2026-12-12 ('Reanimate a tutta la famiglia'): every Aura with 'when
+    // enchanted creature dies, return that card / it to the battlefield under your
+    // control' is Reanimate (7 reviewed: False Demise, Minion's Return, Necrogen
+    // Communion, Unhallowed Pact, Unholy Indenture, Shade's Form, Changing
+    // Loyalty). Changing Loyalty, a flash Aura written 'return it', was the one
+    // the pattern did not read; Shade's Form was already proposed.
+    [InlineData("Changing Loyalty", "Enchantment — Aura",
+        "Flash\nReplicate {2} (When you cast this spell, copy it for each time you paid its replicate cost. "
+        + "You may choose new targets for the copies. Copies become tokens.)\nEnchant creature\nWhen enchanted "
+        + "creature dies, return it to the battlefield under your control.")]
+    [InlineData("Shade's Form", "Enchantment — Aura",
+        "Enchant creature\nEnchanted creature has \"{B}: This creature gets +1/+1 until end of turn.\"\nWhen "
+        + "enchanted creature dies, return that card to the battlefield under your control.")]
+    public void Classify_TheDecember12Q5_EnchantedCreatureDiesReturnedUnderYourControl_IsReanimate(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
+    }
+
+    [Theory]
+    // Read 2026-12-12 (R16 of the sitting of 12-06): two creature cards chosen in
+    // your graveyard, a creature sacrificed, and 'return the chosen cards to the
+    // battlefield tapped' (Victimize, Reanimate by hand, 1 of 1).
+    [InlineData("Victimize", "Sorcery",
+        "Choose two target creature cards in your graveyard. Sacrifice a creature. If you do, return the "
+        + "chosen cards to the battlefield tapped.")]
+    public void Classify_TheDecember12Reading_VictimizeTheChosenCardsReturned_IsReanimate(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
+    }
+
+    [Theory]
+    // Vetoes of 2026-12-12, each 0 of 1 reviewed: Aether Rift's random discard
+    // returned 'unless any player pays 5 life' (Burn alone, any player can buy the
+    // creature off), Traveling Plague, an Aura that returns ITSELF from its
+    // owner's graveyard (Removal alone; a card bringing itself back is never
+    // Reanimate, ruled 2026-10-13), and Enslaved Horror, whose creature goes to
+    // the OTHER players ('each other player may return a creature card from their
+    // graveyard to the battlefield', R17 of 12-06, untagged; 'each player' as in
+    // Exhume and All Hallow's Eve stays Reanimate).
+    [InlineData("Aether Rift", "Enchantment",
+        "At the beginning of your upkeep, discard a card at random. If you discard a creature card this way, "
+        + "return it from your graveyard to the battlefield unless any player pays 5 life.")]
+    [InlineData("Traveling Plague", "Enchantment — Aura",
+        "Enchant creature\nAt the beginning of each upkeep, put a plague counter on this Aura.\nEnchanted "
+        + "creature gets -1/-1 for each plague counter on this Aura.\nWhen enchanted creature leaves the "
+        + "battlefield, that creature's controller returns this Aura from its owner's graveyard to the "
+        + "battlefield.")]
+    [InlineData("Enslaved Horror", "Creature — Horror",
+        "When this creature enters, each other player may return a creature card from their graveyard to the "
+        + "battlefield.")]
+    public void Classify_TheDecember12Vetoes_AReturnThatIsNotYoursToKeep_IsNotReanimate(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
+    }
 }

@@ -139,3 +139,17 @@ your library is Regrowth, the top of the library being in the definition of 11-0
 library", Regrowth by hand on 12-06, 1 of 1) was never proposed. The card that puts only itself back
 ("When this creature dies, put it on top of its owner's library": Undying Beast, untagged on 09-08;
 Dark Revenant) is the card itself and stays out. No unreviewed card moves.
+
+READ 2026-12-12, from the sitting of 12-10 and its questions Q8 and Q10. Q8 (confirmed): Saprazzan
+Bailiff's "return all artifact and enchantment cards from all graveyards to their owners' hands" is
+Regrowth, the definition of 2026-11-08 (any graveyard counts, yours being among them); the plural
+"graveyards" was the whole miss (Regrowth by hand, 1 of 1, no unreviewed card moves). Infernal
+Caretaker's "return all Zombie cards from all graveyards to their owners' hands" is a creature type
+only and stays out, untagged by hand, as every tribal return since 2026-11-06.
+
+Q10 ("Togliere Regrowth" on Shieldmage Advocate): "return target card from an opponent's graveyard
+to their hand" hands the opponent their cards back, and an opponent's graveyard alone is out of the
+definition. Shieldmage Advocate (Protection), Forcemage Advocate (Buff) and Pulsemage Advocate
+(Reanimate through its other sentence) were proposed the tag, 0 of 3 reviewed tagged. Only that
+sentence is read away, so Pulsemage keeps its Reanimate and Shieldmage its Protection; Nullmage
+Advocate and Spurnmage Advocate, unreviewed, lose the proposal with them.
