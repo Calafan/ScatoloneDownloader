@@ -1256,4 +1256,17 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
+
+    [Theory]
+    // 2026-12-12: '{T}, Mill a card: For each colored mana symbol in the milled
+    // card's mana cost, add one mana of that color' (Charmed Pendant, Ramp by hand
+    // 12-10) is an activated mana ability like Millikin's.
+    [InlineData("Charmed Pendant", "Artifact",
+        "{T}, Mill a card: For each colored mana symbol in the milled card's mana cost, add one mana of that "
+        + "color. (Activate only as an instant. For example, if the card's mana cost is {3}{U}{U}{B}, you add "
+        + "{U}{U}{B}.)")]
+    public void Classify_TheDecember12Reading_ManaCountedOffAMilledCard_IsRamp(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
+    }
 }

@@ -115,3 +115,7 @@ with no tag (Opposition Agent, Zara, Renegade Recruiter and nine more). The rule
 of theirs (TakesSomebodyElsesCard and its ten regexes) were deleted. The CardAdvantage rulings that
 sent such a card here ("is Steal and not this") keep their outcome, no CardAdvantage. Steal on the
 reviewed cards went from FP 3 FN 2 on 234 to 0 and 0 on 123.
+
+Read 2026-12-12 (veto): "Gain control of this creature ... Only your opponents may activate this
+ability" hands the card to the opponents, like the donation guard (Oft-Nabbed Goat, CardAdvantage
+alone by hand 2026-12-09; 0 of 1 reviewed tagged).

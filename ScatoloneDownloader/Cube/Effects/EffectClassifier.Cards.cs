@@ -1218,6 +1218,16 @@ namespace ScatoloneDownloader.Cube
             + @"|\bcreature cards? that shares? a creature type\b",
             RegexOptions.CultureInvariant);
 
+        // "A noncreature OR Robot spell" names a tribe beside every noncreature
+        // spell there is, which no tribal deck is needed to use: Vision, Spectral
+        // Synthezoid's "you may cast a noncreature or Robot spell from your hand
+        // without paying its mana cost" is Cheat by hand (2026-12-09, 1 of 1
+        // reviewed with the Cheat wording; Firespitter Whelp and Harnesser of
+        // Storms say it without a cast from the hand and carry other tags). The
+        // tribal guard for Cheat is asked without it.
+        private static readonly Regex NoncreatureOrATribe = new(
+            @"\bnoncreature or [A-Z][\w'-]+ (?:creature )?spells?\b", RegexOptions.CultureInvariant);
+
         // A DRAW ON CASTING A TRIBE's SPELL is not CardAdvantage, ruled
         // 2026-11-12 (C3, "Tribale mai CA"): Tyvar Kell's emblem "Whenever you
         // cast an Elf spell, … you draw two cards", untagged by hand, and
@@ -1495,7 +1505,15 @@ namespace ScatoloneDownloader.Cube
         // attacks a hand elsewhere keeps the tag.
         private static readonly Regex NotAnAttackOnAHand = Rx(
             @"[^.\n]*causes? you to discard this card[^.\n]*"
+            // …with the sentence that WATCHES the loot's discard, "If that player
+            // discards an artifact card this way, untap this creature" (Lumengrid
+            // Augur, Filter alone by hand 2026-12-10, a veto: the loot and its
+            // rider are one ability; Reckless Scholar, the loot alone, was already
+            // blank). Counted: "loot, then if that player discards" 0 of 1 reviewed
+            // tagged Discard; the same words after a discard that attacks (Tainted
+            // Specter) keep the tag through that discard, which is not blanked.
             + @"|(?:target player|defending player|each player|that player)[^.\n]{0,30}draws? [^.\n]{0,20}cards?,? then discards? (?:a|two) cards?"
+            + @"(?:\. if that player discards [^.\n]*)?"
             + @"|whenever (?:an opponent|a player|one or more (?:of your )?opponents?) discards? [^,\n]*,"
             + @"|its controller may discard[^.\n]*"
             + @"|each player may discard[^.\n]*"

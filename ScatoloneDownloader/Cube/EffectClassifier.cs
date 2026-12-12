@@ -877,7 +877,8 @@ namespace ScatoloneDownloader.Cube
 
             // The same tribal guard for Cheat, ruled the same day: a type card
             // or a cost only that type pays (TribalCard, TribalCost).
-            if (result.HasFlag(CardEffect.Cheat) && (TribalCard.IsMatch(text) || TribalCost.IsMatch(text))
+            if (result.HasFlag(CardEffect.Cheat)
+                && (TribalCard.IsMatch(NoncreatureOrATribe.Replace(text, " ")) || TribalCost.IsMatch(text))
                 && !CheatPatterns.Any(p => p.IsMatch(WithoutTribalRecursion(text))))
             {
                 result &= ~CardEffect.Cheat;

@@ -312,3 +312,13 @@ the battlefield behind "If you do" on damage to an opponent (Avenging Druid: a l
 this tag: the count behind an ability word and a condition (Urza's Workshop's "Metalcraft — {T}: Add
 {C} for each Urza's land", untagged 10-16), and a transformed land FACE counting a tribe (Jurassic
 Park's "{T}: Add {G} for each Dinosaur you control", untagged 10-26), which is not asked.
+
+Read 2026-12-12: mana counted off a MILLED card, "{T}, Mill a card: For each colored mana symbol in
+the milled card's mana cost, add one mana of that color" (Charmed Pendant, Ramp by hand, 1 of 1
+reviewed): an activated mana ability on a nonland like Millikin's and The Warring Triad's "{T}, Mill
+a card: Add" (2 of 2 tagged).
+
+Left open, 2026-12-12: Gleaming Splendor's "Whenever an opponent draws their second card each turn,
+you create a Treasure token" is Ramp by hand (2026-12-09) against "one Treasure per trigger is never
+this tag" above (0 of 28 reviewed). It is a question for the human, not a reading, and the card
+stays the one miss of the tag.

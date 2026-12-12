@@ -117,7 +117,9 @@ public sealed partial class EffectClassifierTests
     // noncreature cards', Destroy the Evidence's 'its controller', Dakra Mystic's
     // 'their owners' graveyards'); Q1 'Mill', a top looked at and the card for the
     // graveyard chosen by you (Wand of Denial, Thief of Sanity); 'each player'
-    // exiling (Timesifter); Q2 'Conta, come Burn', a token's quoted ability
+    // exiling (Timesifter, OVERTURNED 2026-12-12 by Q3 'lasciare senza Mill': it
+    // moved to Classify_TheDecember12Ruling_AnExileOfTheTopThatOnlyFeedsAComparison_IsNotMill);
+    // Q2 'Conta, come Burn', a token's quoted ability
     // (Ashiok, Nightmare Muse). Cruel Fate and Eye Spy, one card once, were here
     // until the 2026-11-12 threshold moved them to
     // Classify_TheNovember12Ruling_OneOrTwoCardsMilledOnce_IsNotMill.
@@ -141,10 +143,6 @@ public sealed partial class EffectClassifierTests
         "Flying\nWhenever this creature deals combat damage to a player, look at the top three cards of that "
         + "player's library, exile one of them face down, then put the rest into their graveyard. You may cast "
         + "that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.")]
-    [InlineData("Timesifter", "Artifact",
-        "At the beginning of each upkeep, each player exiles the top card of their library. The player who "
-        + "exiled the card with the greatest mana value takes an extra turn after this one. If two or more "
-        + "players' cards are tied for greatest, the tied players repeat this process until the tie is broken.")]
     [InlineData("Ashiok, Nightmare Muse", "Legendary Planeswalker — Ashiok",
         "+1: Create a 2/3 blue and black Nightmare creature token with \"Whenever this token attacks or "
         + "blocks, each opponent exiles the top two cards of their library.\"\n−3: Return target nonland "
@@ -360,6 +358,29 @@ public sealed partial class EffectClassifierTests
         + "library.\nWhenever a player casts a spell from their hand, that player exiles it. If the player does, "
         + "they may cast a spell from among other cards exiled with this artifact without paying its mana cost.")]
     public void Classify_TheNovember28Ruling_FewerThanThreeOrNotLostOrTheirOwn_IsNotMill(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
+    }
+
+    [Theory]
+    // 2026-12-12: 'Whenever a permanent becomes untapped, that permanent's
+    // controller mills a card' (Mesmeric Orb, Mill by hand 12-10).
+    [InlineData("Mesmeric Orb", "Artifact",
+        "Whenever a permanent becomes untapped, that permanent's controller mills a card.")]
+    public void Classify_TheDecember12Reading_AnUntapMillsItsController_IsMill(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
+    }
+
+    [Theory]
+    // 2026-12-12 (Q3, lasciare senza Mill): 'each player exiles the top card of
+    // their library' that only feeds the extra-turn comparison is not Mill
+    // (Timesifter, untagged by hand 12-10).
+    [InlineData("Timesifter", "Artifact",
+        "At the beginning of each upkeep, each player exiles the top card of their library. The player who "
+        + "exiled the card with the greatest mana value takes an extra turn after this one. If two or more "
+        + "players' cards are tied for greatest, the tied players repeat this process until the tie is broken.")]
+    public void Classify_TheDecember12Ruling_AnExileOfTheTopThatOnlyFeedsAComparison_IsNotMill(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }

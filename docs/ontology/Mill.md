@@ -14,8 +14,9 @@ below is consistent with it; the two exceptions it keeps are a top the player ke
 the top exiled to be played. Read with it the same day: "puts all cards revealed this way into their
 graveyard" (Mind Funeral, Mind Grind), "all noncreature cards revealed this way" (Telemin
 Performance), "then puts those cards into their graveyard" (Balustrade Spy, Mirko Vosk, Undercity
-Informer, Trepanation Blade, Destroy the Evidence's "its controller"), and "each player exiles the
-top" with nothing played (Timesifter) — all unreviewed, none read before.
+Informer, Trepanation Blade, Destroy the Evidence's "its controller") — all unreviewed, none read
+before; the last wording listed here, "each player exiles the top" with nothing played
+(Timesifter), was overturned 2026-12-12, see the end.
 
 put cards from a library into a graveyard (Glimpse the Unthinkable, Millstone, Altar of Dementia).
 Only when it is aimed at SOMEBODY ELSE. A bare "mill three cards" fills your own graveyard, which is
@@ -106,3 +107,15 @@ Supreme, Jeleva, Ensign Pavel Chekov, Lord of the Void, Oblivion Sower, Ashiok, 
 read: the verb in front with no play (Grimoire Thief, Mindreaver, Jester's Scepter, unreviewed; 0
 reviewed say it), and Dream Harvest's "until they have exiled cards with total mana value 5 or
 greater", which plays several but finds them by a sum.
+
+OVERTURNED 2026-12-12 (Q3, "lasciare senza Mill"; against the recommendation to keep it): "each
+player exiles the top card of their library" with nothing played, which the definition above listed
+as Mill, is NOT Mill when the exile only feeds another effect. Timesifter exiles the top card of
+each library only to compare mana values for an extra turn, and is untagged by hand (the wording
+family: 0 of 4 reviewed tagged, the other three play the cards). The rule: an exile of the top that
+only serves another effect, a comparison, is not Mill. Coded as a veto on "the player who exiled the
+card with the greatest mana value".
+
+Read 2026-12-12: "Whenever a permanent becomes untapped, that permanent's controller mills a card"
+(Mesmeric Orb, Mill by hand, 1 of 1 reviewed): the trigger repeats and reaches every player's
+permanents, "each player" included.

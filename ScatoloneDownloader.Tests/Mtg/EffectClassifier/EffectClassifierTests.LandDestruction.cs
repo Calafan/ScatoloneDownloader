@@ -290,4 +290,15 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
     }
+
+    [Theory]
+    // 2026-12-12: 'Whenever a player taps a land for mana, if it's not that
+    // player's turn, destroy that land' (Price of Glory, LandDestruction by hand
+    // 12-10).
+    [InlineData("Price of Glory", "Enchantment",
+        "Whenever a player taps a land for mana, if it's not that player's turn, destroy that land.")]
+    public void Classify_TheDecember12Reading_ALandTappedOutOfTurnIsDestroyed_IsLandDestruction(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
+    }
 }

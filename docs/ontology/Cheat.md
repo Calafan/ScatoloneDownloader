@@ -246,3 +246,18 @@ and its cost skipped as Natural Order's. Inevitable Betrayal named (Steal alone 
 Bribery unreviewed. The same limits hold as for your own library: nothing off the top (Fishing Gear,
 Curse of Unbinding), a creature card, no cap. Read the same day under Gríma, 2026-11-03, above: the
 top of an opponent's library played free keeps CardAdvantage and this tag, but no longer Steal.
+
+Read 2026-12-12: "a noncreature or Robot spell from your hand without paying its mana cost" is no
+tribe's cheat, since every noncreature spell is in it (Vision, Spectral Synthezoid, Cheat by hand
+2026-12-09, 1 of 1 reviewed). The tribal guard is asked without "noncreature or <Type> spell".
+
+Read 2026-12-12 (veto): "each other player may put a creature card from their hand onto the
+battlefield" is the opponents' free permanent, as "opponent may" and "that player may" already were
+(Hunted Wumpus, untagged by hand 2026-12-10; Charmed Griffin, "artifact or enchantment", untagged
+too: 0 of 2 reviewed).
+
+Read 2026-12-12 (R16 of 2026-12-06): a search for an ARTIFACT put onto the battlefield, as the
+search for a creature already is (Tinker, Tutor and Cheat by hand: Natural Order for artifacts).
+Only when the spell's own line is the search: the same words after a cost (Vexing Puzzlebox, Dyfed,
+Templar Knight, Transmutation Font) are 4 of 4 reviewed Tutor alone, so the rule is anchored at the
+start of the line.

@@ -315,4 +315,35 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
     }
+
+    [Theory]
+    // 2026-12-12: 'Each player exiles two cards from their hand' (Mind Swords) and
+    // a card revealed at random from their hand and exiled (Planeswalker's
+    // Mischief), both Discard by hand 12-10.
+    [InlineData("Mind Swords", "Sorcery",
+        "If you control a Swamp, you may sacrifice a creature rather than pay this spell's mana cost.\nEach "
+        + "player exiles two cards from their hand.")]
+    [InlineData("Planeswalker's Mischief", "Enchantment",
+        "{3}{U}: Target opponent reveals a card at random from their hand. If it's an instant or sorcery "
+        + "card, exile it. You may cast it without paying its mana cost for as long as it remains exiled. At "
+        + "the beginning of the next end step, if you haven't cast it, return it to its owner's hand. Activate "
+        + "only as a sorcery.")]
+    public void Classify_TheDecember12Readings_EachPlayerExilesFromHandOrARandomCardExiled_IsDiscard(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
+    }
+
+    [Theory]
+    // 2026-12-12: the loot handed to a player and the 'if that player discards ...
+    // this way' rider are one Filter ability (Lumengrid Augur, Filter alone by
+    // hand 12-10); Reckless Scholar is the loot alone.
+    [InlineData("Lumengrid Augur", "Creature — Vedalken Wizard",
+        "{1}, {T}: Target player draws a card, then discards a card. If that player discards an artifact card "
+        + "this way, untap this creature.")]
+    [InlineData("Reckless Scholar", "Creature — Human Wizard",
+        "{T}: Target player draws a card, then discards a card.")]
+    public void Classify_TheDecember12Veto_ALootAndTheSentenceThatWatchesItsDiscard_IsNotDiscard(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
+    }
 }

@@ -240,6 +240,15 @@ namespace ScatoloneDownloader.Cube
             // rummage, and it fetches only a Lesson, a pool the cube has only
             // if somebody drafted it on purpose.
             Rx(@"(?<!\blesson )card you own from outside the game"),
+            // A TARGET player's library searched and the cards put into THEIR
+            // graveyard, "Search target player's library for up to three cards with
+            // flashback and put them into that player's graveyard" (Quiet
+            // Speculation, Tutor by hand 2026-12-10, read 2026-12-12): the target
+            // is yourself, as Tutor.md counts "a player you target" (Varragoth). Not
+            // any "search target player's library": counted broad, 1 reviewed tagged
+            // and 7 untagged (Jester's Cap, Haunting Echoes, Grinning Totem and the
+            // like search an OPPONENT's, which the definition leaves out).
+            Rx(@"search target player's library for up to three cards with flashback and put them into that player's graveyard"),
         ];
 
         /// <summary>A land search is Ramp or ManaFixing — the ruling this tag was
@@ -368,6 +377,12 @@ namespace ScatoloneDownloader.Cube
             // so no "enchant land you control" guard stands beside it.
             Rx(@"\bdestroy enchanted land\b|\benchanted land becomes tapped, destroy it\b"
                 + @"|\benchanted land's controller, destroy that land\b"),
+            // The land tapped OUT OF TURN, destroyed: Price of Glory's "Whenever a
+            // player taps a land for mana, if it's not that player's turn, destroy
+            // that land" is a Blight on every land, LandDestruction by hand
+            // 2026-12-10 (read 2026-12-12, 1 of 1 reviewed with this wording, as
+            // 3 of 3 reviewed "destroy that land" are tagged: Cleansing, Erosion).
+            Rx(@"\bwhenever a player taps a land for mana\b[^.\n]{0,60}, destroy that land\b"),
             // A land edict, with the clause that picks the victim in between:
             // "each player WHO TAPPED A LAND FOR MANA THIS TURN sacrifices a land
             // of their choice" (Desolation). Nature's Wrath names a basic type
@@ -494,7 +509,15 @@ namespace ScatoloneDownloader.Cube
             @"(?:target opponent|an opponent(?: of your choice)?|each opponent|that opponent|another player|target player"
             + @"|that player|other players|they|the player with the most life"
             + @"|that permanent's controller|the attacking player|the player to your right)"
-            + @" (?:may |can't )?gains? control");
+            + @" (?:may |can't )?gains? control"
+            // The ability that only the OPPONENTS may activate hands the card to
+            // them, "{1}: Draw a card. Gain control of this creature and put a -1/-1
+            // counter on it. Only your opponents may activate this ability"
+            // (Oft-Nabbed Goat, CardAdvantage alone by hand 2026-12-09, a veto:
+            // 0 of 1 reviewed tagged; the other two cards that say "gain control of
+            // this creature", Emberwilde Djinn and Pumpkin Bombs, are untagged and
+            // already read by the donation above).
+            + @"|\bgain control of this (?:creature|permanent|artifact)\b[^\n]{0,80}\bonly your opponents may activate");
 
         /// <summary>A token that steals is the token's, not the card's: Wake the
         /// Dragon makes a Dragon whose combat damage takes an artifact, and was
@@ -536,6 +559,12 @@ namespace ScatoloneDownloader.Cube
             // unreviewed one; the 25 reviewed cards that say "you mill" at all carry
             // no Mill.
             Rx(OtherPlayer + @"(?:(?!\byou\b)[\w ,]){0,40}mills?\b"),
+            // EVERY player's permanent untapping mills its controller, ruled by
+            // hand 2026-12-10 (Mesmeric Orb, Mill, read 2026-12-12; 1 of 1
+            // reviewed, the one card worded so): the trigger fires for the
+            // opponents' permanents as for yours, and is repeated, so the
+            // "once" blanking below leaves it alone.
+            Rx(@"\bwhenever a permanent becomes untapped, that permanent's controller mills a card"),
             // The BOTTOM of their library is the same attack as the top, ruled
             // 2026-11-10 ("Cellar Door è in effetti macina": "Target player puts
             // the bottom card of their library into their graveyard", the one
@@ -568,7 +597,15 @@ namespace ScatoloneDownloader.Cube
             // quotes are no longer skipped.
             // Nor when the players keep part of what they exiled, Q3 below
             // (Pyxis of Pandemonium's permanents, unreviewed).
+            // Nor when the exile only FEEDS another effect, ruled 2026-12-12 (Q3,
+            // "lasciare senza Mill", overturning "each player exiles the top" as
+            // Mill): Timesifter's "each player exiles the top card of their
+            // library. The player who exiled the card with the greatest mana value
+            // takes an extra turn" is a comparison, not an attack on a library
+            // (untagged by hand, 0 of 1 reviewed; "each player exiles the top card"
+            // 0 of 3 reviewed tagged, the other two play the cards).
             Rx(@"^(?![^\n]*(?:\n[^\n]*)?(?:\b(?:(?:may|can) (?:cast|play)(?! this card\b)|(?:cast|play)s? (?:it|them|that card|those cards)|under your control)\b|"
+                + @"\bthe player who exiled the card with the greatest mana value\b|"
                 + KeepsPartOfTheReveal + @"))"
                 + @"[^\n]*?\b(?:target (?:player|opponent)|each opponent|an opponent|that player|defending player|each player|its controller)"
                 // "Exiles CARDS FROM the top of their library until they exile a

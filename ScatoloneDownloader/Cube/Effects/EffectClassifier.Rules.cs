@@ -943,7 +943,14 @@ namespace ScatoloneDownloader.Cube
                 // rather than keep a rule that could not tell them apart. What stays
                 // is the aimed copy — "copy TARGET instant or sorcery spell" — which
                 // is Fork, Reverberate and Twincast.
-                (CardEffect.Redirect, [Rx(@"change the targets? of"),
+                // Not when only what targets the CARD ITSELF can be changed, ruled
+                // 2026-12-06 (R17, "solo la carta stessa", Silver Wyvern: "Change the
+                // target of target spell or ability that targets only this creature.
+                // The new target must be a creature", untagged by hand, a veto: 0 of
+                // 1 reviewed with this wording): the card protects itself, which is
+                // the self rule of Redirect.md (Q3, "Fuori, regola di sé"). The one
+                // card worded so; coded 2026-12-12.
+                (CardEffect.Redirect, [Rx(@"change the targets? of(?! target spell or ability that targets only this \w+)"),
                     Rx(@"change (?:that|target) spell's targets?"),
                     // "Copy ANY NUMBER OF target instant AND/OR sorcery spells"
                     // (Display of Power), read 2026-10-15. A copy of an ABILITY of
@@ -1149,7 +1156,13 @@ namespace ScatoloneDownloader.Cube
                     // reviewed 2026-12-06, 1 of 1 in the store): "Each player returns
                     // a creature they control to its owner's hand". A PERMANENT so is
                     // not read (Words of Wind, unreviewed, on a draw).
+                    // Read 2026-12-12: the edict that spares the OTHER of two targets,
+                    // "Their controller chooses and sacrifices one of them. Return the
+                    // other to its owner's hand" (Barrin's Spite, Removal and Bounce by
+                    // hand, 1 of 1 reviewed, the one card worded so): the one that is
+                    // returned is a target of the card, and the owner plays it again.
                     Rx(@"return those (?:creatures|permanents) to their owners' hands"
+                        + @"|\bsacrifices one of them\. return the other to its owner's hand"
                         + @"|\beach player returns a creature they control to its owner's hand"
                         + @"|chooses an? [\w ]{0,20}(?:permanent|creature) they control and returns it to its owner's hand"
                         + @"|choose a player\. they return an? [\w ]{0,20}(?:permanent|creature) they control to its owner's hand"
@@ -1311,6 +1324,21 @@ namespace ScatoloneDownloader.Cube
                         // "may play" above is the one that stays out.
                         + @"|(?<!\bthey |\bplayer |\bopponent )\bexile (?:all |each |up to \w+ |a |an |one |two |three |x )?[^.\n]{0,50}?\bcards? "
                         + @"from (?:that player's|target (?:player|opponent)'s|their|each opponent's|an opponent's|defending player's) hands?\b"),
+                    // Read 2026-12-12 under "also every player at once (Wheel of
+                    // Fortune)" and "a card EXILED from their hand IS": "Each player
+                    // exiles two cards from their hand" (Mind Swords, Discard by hand,
+                    // 1 of 1 reviewed; "each player exiles N cards from their hand" 1
+                    // of 1). Not "exiles ALL cards from their hand face down", Memory
+                    // Jar's own hand drawn back (CardAdvantage alone by hand).
+                    Rx(@"\beach player exiles (?:a|two|three|\d+) cards? from their hand(?![^\n]{0,60}\bmay play)"),
+                    // …and a card revealed AT RANDOM from their hand and exiled when it
+                    // is an instant or sorcery, which YOU may cast and which goes
+                    // back to its owner's hand if you do not (Planeswalker's
+                    // Mischief, Discard and CardAdvantage by hand 2026-12-10): a card
+                    // taken at random is Crabomination's, and one that goes back or
+                    // that you play is Painful Memories' and Elder Brain's. Counted: 1
+                    // of 1 reviewed with this wording.
+                    Rx(@"target opponent reveals a card at random from their hand\. if it's an? [\w ]{0,30}card, exile it"),
                     Rx(@"look at target (?:player|opponent)'s hand and choose [^.\n]{0,40}\. put (?:them|it|that card) on (?:top|the bottom)"
                         + @"|look at target (?:player|opponent)'s hand and exile"
                         // The same exile as a second sentence, "look at target
@@ -1899,6 +1927,20 @@ namespace ScatoloneDownloader.Cube
                     // to thin the library (Foresight, Mana Severance), and Scroll
                     // Rack trading cards from hand with the top.
                     Rx(@"shuffles? (?:the cards from )?(?:their|your) hand into (?:their|your) library, then draws? that many cards"),
+                    // …and the same exchange with a CHOICE of how many cards go back:
+                    // Credit Voucher's "Shuffle any number of cards from your hand into
+                    // your library, then draw that many cards" (Filter by hand,
+                    // 2026-12-10; the paid, sacrificed card itself, as the wheel above:
+                    // 1 of 1 reviewed with this wording).
+                    Rx(@"shuffle any number of cards from your hand into your library, then draw that many cards"),
+                    // A top REVEALED, one card chosen out of it and put onto the
+                    // battlefield and the rest into the graveyard: Animal Magnetism,
+                    // Filter by hand 2026-12-10, 1 of 1 reviewed for "reveal the top N
+                    // ... An opponent chooses". The chooser is the OPPONENT here; it is
+                    // the one card worded so, and Guided Passage's "an opponent chooses
+                    // ... from among them" (CardAdvantage alone) is not read.
+                    Rx(@"reveal the top \w+ cards of your library\. an opponent chooses an? [\w ]{0,30}card from among them\. "
+                        + @"put that card onto the battlefield and the rest into your graveyard"),
                     // The same wheel through the graveyard: Decaying Time Loop
                     // discards your hand and draws that many, Path of the
                     // Pyromancer that many plus one (both Filter by hand,
@@ -2491,7 +2533,14 @@ namespace ScatoloneDownloader.Cube
                     // "X or less", reached), the counters (Aether Vial's "equal
                     // to"), as well as the lesser cap (Arni Metalbrow, Kodama of the
                     // East Tree's "equal or lesser").
-                    Rx(@"(?<!opponent may |\. that player may )put (?:an?|any number of|up to \w+|one or more) "
+                    // Nor EVERY OTHER player, "each other player may put a creature
+                    // card from their hand onto the battlefield" (Hunted Wumpus,
+                    // untagged by hand 2026-12-10, a veto: 0 of 1 reviewed with the
+                    // creature, 0 of 2 with Charmed Griffin's "artifact or
+                    // enchantment"): the opponents' free permanents are no Cheat of
+                    // yours, as the opponent's (Wumpus Aberration) and "that player"
+                    // (Divine Gambit) above.
+                    Rx(@"(?<!opponent may |\. that player may |\beach other player may )put (?:an?|any number of|up to \w+|one or more) "
                         + @"(?![^.\n]{0,80}\b(?:lesser\b|less than\b|mana value (?:equal to\b|\w+ or less\b)))"
                         + @"(?![\w ]{0,25}(?<!(?:creature|artifact|enchantment|planeswalker|permanent),? or )(?:land|forest|island|swamp|mountain|plains) cards? from)"
                         + @"[\w ,/-]{0,60}cards?[\w ,/'-]{0,80} from (?:your|their) hand(?: or graveyard)? onto the battlefield"),
@@ -2518,6 +2567,17 @@ namespace ScatoloneDownloader.Cube
                         + @"(?![^.\n]{0,60}?\b(?:mana value (?:\d+|x) or less\b|lesser mana value\b))"
                         + @"[\w ]{0,30}creature cards?(?! with the same name)"
                         + @"[\w ,']{0,40}put (?:it|that card|them|those cards) onto the battlefield"),
+                    // The same search for an ARTIFACT, read 2026-12-12 from Cheat.md's
+                    // "SEARCHED out of your library ... onto the battlefield" (Tinker,
+                    // Tutor and Cheat by hand 12-06: Natural Order for artifacts). Only
+                    // when the SPELL's own line is the search, anchored at the start of
+                    // the line. Counted broad, "search your library for an artifact
+                    // card ... put it onto the battlefield" anywhere: 1 reviewed card
+                    // tagged and 4 untagged, and all four are the same search as a COST
+                    // of something else (Vexing Puzzlebox's 100 charge counters, Dyfed's
+                    // ultimate, Templar Knight's five attackers, Transmutation Font's
+                    // three tokens): Tutor alone, so the anchor is what keeps them out.
+                    Rx(@"^search your library for an artifact card, put that card onto the battlefield", RegexOptions.Multiline),
                     // GONE 2026-11-03, with the human's "2. NO" and "Fuori" on a look
                     // and a choice: every card put onto the battlefield from among
                     // the cards LOOKED AT, REVEALED or MILLED (the 2026-10-13 ruling:

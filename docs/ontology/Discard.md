@@ -104,3 +104,22 @@ Happened and Psychic Intrusion, the same words unreviewed, gain the proposal.
 Left as a disagreement on purpose, 2026-11-28 (Q15, "Disaccordo noto"): Captive Audience enters
 under an opponent's control, and its "discard your hand" is that player's; it is Tokens, Discard and
 Burn by hand, read from the side that receives it, and no rule reads it, being one card.
+
+Read 2026-12-12: "Each player exiles two cards from their hand" is the exile from a hand of the
+definition, for every player at once (Mind Swords, Discard by hand, 1 of 1 reviewed). Not "exiles
+ALL cards from their hand face down", which is Memory Jar's own hand drawn back (CardAdvantage
+alone).
+
+Read 2026-12-12: a card revealed AT RANDOM from their hand and exiled when it is an instant or
+sorcery, which you may cast and which goes back to its owner's hand if you do not (Planeswalker's
+Mischief, Discard and CardAdvantage by hand, 1 of 1 reviewed): a card taken at random is
+Crabomination's, and one that goes back or that you play changes nothing, as Painful Memories and
+Elder Brain.
+
+Read 2026-12-12 (veto): a loot handed to a player and the sentence that watches its discard, "If
+that player discards an artifact card this way, untap this creature", are one Filter ability
+(Lumengrid Augur, Filter alone by hand 2026-12-10; Reckless Scholar, the loot alone, was already
+blank). Blanked with the loot, so a discard that attacks keeps the tag through its own words
+(Tainted Specter).
+
+Left as it is: Captive Audience (see above) is the one miss of the tag after these readings.

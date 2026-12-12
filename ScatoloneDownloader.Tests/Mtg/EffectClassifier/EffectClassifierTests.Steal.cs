@@ -329,4 +329,17 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
     }
+
+    [Theory]
+    // 2026-12-12: 'Gain control of this creature ... Only your opponents may
+    // activate this ability' gives the card away (Oft-Nabbed Goat, CardAdvantage
+    // alone by hand 12-09).
+    [InlineData("Oft-Nabbed Goat", "Creature — Goat",
+        "{1}: Draw a card. Gain control of this creature and put a -1/-1 counter on it. Only your opponents "
+        + "may activate this ability and only as a sorcery.\nWhen this creature dies, if it had one or more "
+        + "-1/-1 counters on it, its owner draws that many cards and each other player loses that much life.")]
+    public void Classify_TheDecember12Veto_AnAbilityOnlyTheOpponentsMayActivateHandsTheCardOver_IsNotSteal(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
+    }
 }

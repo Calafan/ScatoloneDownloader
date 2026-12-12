@@ -829,13 +829,11 @@ public sealed partial class EffectClassifierTests
 
     [Theory]
     // ...but a clause that carries you too stays Cheat: Braids, Conjurer Adept at
-    // each player's upkeep, Hunted Wumpus.
+    // each player's upkeep (Hunted Wumpus was here until 2026-12-12: the human
+    // left it untagged, see the December 12 veto theory below).
     [InlineData("Braids, Conjurer Adept", "Legendary Creature — Human Wizard",
         "At the beginning of each player's upkeep, that player may put an artifact, creature, or land card "
         + "from their hand onto the battlefield.")]
-    [InlineData("Hunted Wumpus", "Creature — Beast",
-        "When this creature enters, each other player may put a creature card from their hand onto the "
-        + "battlefield.")]
     public void Classify_TheNovember5Ruling_EachPlayersUpkeepStaysCheat(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
@@ -859,5 +857,51 @@ public sealed partial class EffectClassifierTests
 
         Assert.True(result.HasFlag(CardEffect.Cheat));
         Assert.False(result.HasFlag(CardEffect.Steal));
+    }
+
+    [Theory]
+    // 2026-12-12: 'a noncreature or Robot spell from your hand without paying its
+    // mana cost' is no tribe's cheat (Vision, Cheat by hand 12-09); Tinker is the
+    // search for an artifact on the spell's own line (Cheat by hand 12-06).
+    [InlineData("Vision, Spectral Synthezoid", "Legendary Artifact Creature — Robot Hero",
+        "Flying\nOnce during each of your turns, you may cast a noncreature or Robot spell from your hand "
+        + "without paying its mana cost.")]
+    [InlineData("Tinker", "Sorcery",
+        "As an additional cost to cast this spell, sacrifice an artifact.\nSearch your library for an artifact "
+        + "card, put that card onto the battlefield, then shuffle.")]
+    public void Classify_TheDecember12Reading_ANoncreatureOrTribeSpellFromTheHand_IsCheat(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
+    }
+
+    [Theory]
+    // 2026-12-12: the opponents putting from their own hand are no Cheat of yours
+    // (Hunted Wumpus, untagged 12-10); the search for an artifact paid as the cost
+    // of something else stays Tutor alone (Vexing Puzzlebox, Dyfed, Templar
+    // Knight, Transmutation Font), which is why the Tinker rule is anchored.
+    [InlineData("Hunted Wumpus", "Creature — Beast",
+        "When this creature enters, each other player may put a creature card from their hand onto the "
+        + "battlefield.")]
+    [InlineData("Vexing Puzzlebox", "Artifact",
+        "Whenever you roll one or more dice, put a number of charge counters on this artifact equal to the "
+        + "result.\n{T}: Add one mana of any color. Roll a d20.\n{T}, Remove 100 charge counters from this "
+        + "artifact: Search your library for an artifact card, put that card onto the battlefield, then "
+        + "shuffle.")]
+    [InlineData("Dyfed, the Guiding Hand", "Legendary Planeswalker — Dyfed",
+        "+1: Create two tapped Powerstone tokens. (They're artifacts with \"{T}: Add {C}. This mana can't be "
+        + "spent to cast a nonartifact spell.\")\n−X: Untap X target artifacts.\n−6: Search your library for an "
+        + "artifact card, put it onto the battlefield, then shuffle.\nDyfed, the Guiding Hand can be your "
+        + "commander.")]
+    [InlineData("Templar Knight", "Creature — Human Knight",
+        "Vigilance\n{W}, Tap five untapped attacking creatures you control named Templar Knight: Search your "
+        + "library for a legendary artifact card, put it onto the battlefield, then shuffle.\nA deck can have "
+        + "any number of cards named Templar Knight.")]
+    [InlineData("Transmutation Font", "Artifact",
+        "{T}: Create your choice of a Blood token, a Clue token, or a Food token.\n{3}, {T}, Sacrifice three "
+        + "artifact tokens with different names: Search your library for an artifact card, put it onto the "
+        + "battlefield, then shuffle. Activate only as a sorcery.")]
+    public void Classify_TheDecember12Veto_EachOtherPlayerPutsFromTheirHandOrAnArtifactSearchBehindACost_IsNotCheat(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 }

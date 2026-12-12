@@ -93,3 +93,7 @@ name Adventure, Jeong Jeong a Lesson), so the tribal half needs no guard in the 
 
 Read 2026-11-12, out: a spell of yours that "targets only this creature", copied, is your own trick
 doubled (Reflective Golem, untagged by hand).
+
+Read 2026-12-12 (veto, R17 of 2026-12-06, "solo la carta stessa"): "Change the target of target
+spell or ability that targets only this creature" protects the card itself, the self rule of Q3
+(Silver Wyvern, untagged by hand; the one card worded so).

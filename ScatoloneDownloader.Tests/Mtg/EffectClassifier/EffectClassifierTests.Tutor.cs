@@ -276,4 +276,21 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tutor));
     }
+
+    [Theory]
+    // 2026-12-12: Quiet Speculation searches 'target player's library' (yourself)
+    // for flashback cards (Tutor by hand 12-10); Q4: Manipulate Fate is Filter and
+    // Tutor like Foresight (Tutor.md).
+    [InlineData("Quiet Speculation", "Sorcery",
+        "Search target player's library for up to three cards with flashback and put them into that player's "
+        + "graveyard. Then the player shuffles.")]
+    [InlineData("Manipulate Fate", "Sorcery",
+        "Search your library for three cards, exile them, then shuffle.\nDraw a card.")]
+    [InlineData("Foresight", "Sorcery",
+        "Search your library for three cards, exile them, then shuffle.\nDraw a card at the beginning of the "
+        + "next turn's upkeep.")]
+    public void Classify_TheDecember12Readings_AFlashbackSearchOfTargetPlayersLibraryAndAThreeCardExile_IsTutor(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tutor));
+    }
 }

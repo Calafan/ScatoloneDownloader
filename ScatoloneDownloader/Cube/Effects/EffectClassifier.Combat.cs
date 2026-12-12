@@ -2721,7 +2721,13 @@ namespace ScatoloneDownloader.Cube
             // "For each color among permanents you control, add one mana of that
             // color" (Faeburrow Elder, Ramp and ManaFixing by hand, read
             // 2026-11-12; Bloom Tender says the same).
-            + @"(?:choose a colou?r\. |for each colou?r among [\w ]{0,40}, )?(?:target player adds|each player adds|add) "
+            // Read 2026-12-12: the mana counted off a MILLED card, "{T}, Mill a
+            // card: For each colored mana symbol in the milled card's mana cost,
+            // add one mana of that color" (Charmed Pendant, Ramp by hand; 1 of 1
+            // reviewed with this wording, as Millikin and The Warring Triad, whose
+            // "{T}, Mill a card: Add" are 2 of 2 tagged and already read).
+            + @"(?:choose a colou?r\. |for each colou?r among [\w ]{0,40}, |for each colou?red mana symbol in the milled card's mana cost, )?"
+            + @"(?:target player adds|each player adds|add) "
             + @"(?:[\w ]{0,20}\{|(?:one|two|three|four|five|six|seven|eight|nine|ten|x|\d+|an amount of) mana\b)"
             // …and the mana at the END of the ability, "{T}: Goad target
             // creature … That player draws a card. YOU ADD {R}" (Red Death,

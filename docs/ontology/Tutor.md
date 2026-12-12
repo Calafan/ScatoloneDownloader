@@ -123,3 +123,11 @@ Read 2026-11-25: what the search asks for is read after "library … for", not a
 condition that counts "instant and/or sorcery cards in your graveyard" is no second thing searched
 for: Nissa's Pilgrimage fetches basic Forests alone and stays Ramp and ManaFixing (unreviewed, the
 one card the reading moved).
+
+Read 2026-12-12: "Search target player's library for up to three cards with flashback and put them
+into that player's graveyard" (Quiet Speculation, Tutor by hand, 1 of 1 reviewed): the target is
+yourself, as a player you target counts above. Not any search of a target player's library: Jester's
+Cap and Haunting Echoes search an opponent's and are untagged.
+
+Q4, 2026-12-12 ("rimettere Tutor"): Manipulate Fate is Filter and Tutor like Foresight (the same
+words, the draw now instead of at the next upkeep); the code already proposed both.

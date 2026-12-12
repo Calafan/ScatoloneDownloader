@@ -364,4 +364,16 @@ public sealed partial class EffectClassifierTests
         Assert.True(result.HasFlag(CardEffect.Bounce));
         Assert.False(result.HasFlag(CardEffect.Removal));
     }
+
+    [Theory]
+    // 2026-12-12: 'Their controller chooses and sacrifices one of them. Return the
+    // other to its owner's hand' returns a target of the card (Barrin's Spite,
+    // Bounce by hand, 1 of 1 reviewed).
+    [InlineData("Barrin's Spite", "Sorcery",
+        "Choose two target creatures controlled by the same player. Their controller chooses and sacrifices "
+        + "one of them. Return the other to its owner's hand.")]
+    public void Classify_TheDecember12Reading_AnEdictThatReturnsTheOtherTarget_IsBounce(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Bounce));
+    }
 }

@@ -217,4 +217,16 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Redirect));
     }
+
+    [Theory]
+    // 2026-12-12 (R17 of 2026-12-06, solo la carta stessa): 'Change the target of
+    // target spell or ability that targets only this creature' protects the card
+    // itself (Silver Wyvern, untagged by hand).
+    [InlineData("Silver Wyvern", "Creature — Drake",
+        "Flying\n{U}: Change the target of target spell or ability that targets only this creature. The new "
+        + "target must be a creature.")]
+    public void Classify_TheDecember12Veto_ChangingOnlyWhatTargetsTheCardItself_IsNotRedirect(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Redirect));
+    }
 }

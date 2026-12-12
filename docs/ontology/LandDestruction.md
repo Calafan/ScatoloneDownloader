@@ -80,3 +80,7 @@ land"), or unless its controller pays every upkeep (Erosion, as Cleansing's "unl
 1 life" already was). Blight, Kudzu and Erosion, untagged on 09-04, are corrected by name; Spreading
 Algae, Steam Vines, Uncontrolled Infestation and Pooling Venom, unreviewed, follow. It is not the
 Aura of Savaen Elves and Pyramids: there the Aura on a land is what gets destroyed.
+
+Read 2026-12-12: "Whenever a player taps a land for mana, if it's not that player's turn, destroy
+that land" (Price of Glory, LandDestruction by hand, 1 of 1 reviewed): a Blight on every land. 3 of
+3 reviewed cards that say "destroy that land" are tagged (Cleansing, Erosion).

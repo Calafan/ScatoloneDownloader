@@ -483,3 +483,13 @@ instead choose land or nonland and reveal … until you reveal a card of the cho
 card into your hand and put all other cards revealed this way on the bottom" is Abundant Harvest's
 dig (2026-11-24) in place of every draw, Filter by hand (1 of 1); the rest may be "all other cards
 revealed this way". Pavel Chekov, First Posting, unreviewed, says the same and is proposed with it.
+
+Read 2026-12-12: the exchange with a CHOICE of how many cards go back, "Shuffle any number of cards
+from your hand into your library, then draw that many cards" (Credit Voucher, Filter by hand, 1 of 1
+reviewed; the card pays itself, as the wheel of Winds of Change and Whirlpool Drake already read).
+
+Read 2026-12-12: "Reveal the top five cards of your library. An opponent chooses a creature card
+from among them. Put that card onto the battlefield and the rest into your graveyard" (Animal
+Magnetism, Filter by hand, 1 of 1 reviewed). The chooser is the opponent, which the definition does
+not say; the card is read as the human tagged it, and Guided Passage's "an opponent chooses ... from
+among them" (CardAdvantage alone) is not read.
