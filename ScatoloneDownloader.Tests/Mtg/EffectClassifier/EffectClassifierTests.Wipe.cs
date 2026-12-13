@@ -250,10 +250,10 @@ public sealed partial class EffectClassifierTests
     [Theory]
     // The other side of that ruling and the three that came with it, all
     // 2026-09-27: TWO or more each (Barter in Blood, Foreboding Steamboat); the
-    // same edict EVERY TURN for every player (Dystopia, The Abyss, Nature's
-    // Wrath); everything printed in one EXPANSION (Golgothian Sylex, City in a
-    // Bottle); and a NON-type sweeper beside a tribal one (Genesis of the
-    // Daleks, Crux of Fate), which keeps its Wrath.
+    // same edict EVERY TURN for every player (Dystopia, The Abyss; Nature's
+    // Wrath until 2026-10-17, below); everything printed in one EXPANSION
+    // (Golgothian Sylex, City in a Bottle); and a NON-type sweeper beside a
+    // tribal one (Genesis of the Daleks, Crux of Fate), which keeps its Wrath.
     [InlineData("Barter in Blood", "Sorcery",
         "Each player sacrifices two creatures of their choice.")]
     [InlineData("Dystopia", "Enchantment",

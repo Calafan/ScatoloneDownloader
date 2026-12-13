@@ -564,6 +564,10 @@ public sealed partial class EffectClassifierTests
     // an opponent's is Reanimate alone; Breach the Multiverse, Captain N'ghathrod,
     // Helm of Obedience and Lorcan gained the tag, named, and Colossal Grave-
     // Reaver (your own mill, reached) with them.
+    // NB: RULED 2026-12-13 and not read by the code yet: a card MILLED and put
+    // onto the battlefield, at once or later in the turn, is not Reanimate
+    // (Reanimate.md, From the dead). Captain N'ghathrod, Helm of Obedience and
+    // Colossal Grave-Reaver move out of this theory in the tag's next session.
     [InlineData("Ashen Powder", "Sorcery",
         "Put target creature card from an opponent's graveyard onto the battlefield under your control.")]
     [InlineData("Geth's Summons", "Sorcery",

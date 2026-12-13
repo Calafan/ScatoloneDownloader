@@ -688,6 +688,11 @@ namespace ScatoloneDownloader.Cube
             // "artifact or creature card in an opponent's graveyard THAT WAS PUT
             // THERE from their library this turn", both named. Counted broad: 3
             // reviewed, Afterlife from the Loam already tagged; 4 unreviewed.
+            // NB: RULED 2026-12-13 and not read here yet: a card MILLED and then
+            // put onto the battlefield, at once or later in the turn, never died
+            // and is not Reanimate (Reanimate.md, From the dead). Captain
+            // N'ghathrod, which takes only cards put there from the library this
+            // turn, is to lose the tag; Breach the Multiverse keeps it.
             // RETURNED instead of put, read 2026-11-29 on Drana, the Last
             // Bloodchief ("defending player chooses a nonlegendary creature card
             // in your graveyard. You return that card to the battlefield",
@@ -711,6 +716,11 @@ namespace ScatoloneDownloader.Cube
             // route, tagged. Counted broad: 3 reviewed, none tagged — the third,
             // Colossal Grave-Reaver, mills YOUR library and was reviewed untagged
             // on 2026-09-10, reached by the ruling and handed back.
+            // NB: RULED 2026-12-13 and not read here yet: a card MILLED and put
+            // onto the battlefield never died and is not Reanimate, as Gyruda's
+            // "from among the milled cards" (Reanimate.md, From the dead). Helm
+            // of Obedience and Colossal Grave-Reaver are to lose the tag; Lorcan,
+            // whose card reaches the graveyard "from anywhere", keeps it.
             Rx(@"creature cards? (?:is|are|were) put into [\w ']{0,30}graveyard[^\n]{0,120}?\bput (?:it|one of them|that card) onto the battlefield"),
             Rx(@"search your library and/or graveyard for[^.\n]{0,60}creature card[^.\n]{0,80}put it onto the battlefield"),
             Rx(@"whenever (?:a|another) [^.\n]{0,40}creature you control dies, return that card to the battlefield"),
