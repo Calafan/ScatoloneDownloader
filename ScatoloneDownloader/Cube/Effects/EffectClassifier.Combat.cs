@@ -332,8 +332,8 @@ namespace ScatoloneDownloader.Cube
         // A blink that puts the target back TAPPED is a tap, Pacify, ruled
         // 2026-11-12 (P2, "Torna tappato = Pacify"): Disorder in the Court and
         // Eldrazi Confluence, 2 of 2 reviewed, Pacify by hand. A flicker that
-        // returns it untapped stays out (Parting Gust, Phelia), and so does
-        // your own (Golden Argosy's crew, Gandalf's lands). Read as a tap,
+        // returns it untapped is FlickerOfAnyCreature below, and your own stays
+        // out (Golden Argosy's crew, Gandalf's lands). Read as a tap,
         // with the tap's speed (BareTap, 2026-10-27): asked only of a card
         // deployed at instant speed (Morningtide's Light, a sorcery, and The
         // Mighty Thor, Jane Foster's attack trigger stay out, unreviewed). A
@@ -1591,11 +1591,12 @@ namespace ScatoloneDownloader.Cube
         // "Target permanent phases out"); 2 of 2 reviewed cards tagged each. It
         // also reads the plural targets YOU CONTROL (Clever Concealment,
         // Guardian of Faith), which PhasesYourPermanentsOut used to.
-        // Kept out of PhasesSomethingOut, which Pacify also reads: Unite the
-        // Coalition and Gallifrey Falls are not hand-tagged Pacify, and the
-        // whole plural folded in took Pacify from 6 wrong to 10 (2026-10-24).
-        // March, ruled Pacify on 2026-10-25, is read there by a narrower
-        // alternative of its own. A permanent that "can't phase
+        // Kept out of PhasesSomethingOut, which Pacify also reads: Gallifrey
+        // Falls' plural YOU CONTROL is not Pacify, and the whole plural folded
+        // in took Pacify from 6 wrong to 10 (2026-10-24). March, ruled Pacify
+        // on 2026-10-25, is read there by a narrower alternative of its own,
+        // and Unite the Coalition's target permanent, Pacify since 2026-11-24,
+        // by one in the Pacify table. A permanent that "can't phase
         // in" for as long as something holds it is the O-ring shape the
         // "until" guard keeps out (The Pandorica, The Phasing of Zhalfir — 0
         // of 2 tagged Protection).
@@ -2032,12 +2033,14 @@ namespace ScatoloneDownloader.Cube
         // 4 of 4 reviewed) or an ACTIVATED one you can aim every turn (Jace,
         // the Perfected Mind's +1, Pradesh Gypsies; not one that sacrifices
         // itself, Cabal Trainee, which is once) — while a one-shot until
-        // end of turn is not (Desperate Parry, Deceive the Messenger, Sea Hag
-        // untagged; Shrink, Unagi's Spray never were), and nor is one on a
-        // repeating TRIGGER (0 of 6: Fear of Falling, Spring Splasher). An
-        // Aura on a creature that becomes YOURS shrinks your own (Animate
-        // Dead, Duskmourn's Domination). The one-shot came back in part on
-        // 2026-11-12 — see BigShrinkOnAnInstant.
+        // end of turn is not (Desperate Parry, Deceive the Messenger, Sea Hag,
+        // Unagi's Spray), and nor is one on a repeating TRIGGER (Spring
+        // Splasher; 0 of 6 on 2026-10-13). An Aura on a creature that becomes
+        // YOURS shrinks your own (Animate Dead, Duskmourn's Domination). The
+        // one-shot came back in part: an instant's -5 or more on 2026-11-12
+        // (Shrink, see BigShrinkOnAnInstant) and a variable -X with flash on
+        // 2026-11-24 (VariableShrinkAtFlashSpeed). A shrink until YOUR NEXT
+        // TURN lasts whatever fires it (Fear of Falling, 2026-10-27).
         //
         // Read 2026-10-16: a base 0 set on a creature YOU cast or control is
         // a trick of yours (Cycle of Life, untagged; 0 of 8 reviewed say it).
@@ -2158,8 +2161,8 @@ namespace ScatoloneDownloader.Cube
         // PREVENTING DAMAGE TO THE PLAYER ALONE is this tag and not Protection,
         // ruled 2026-09-22: "le prevenzioni al solo giocatore mettiamole come
         // solo Pacify" — nothing of yours is being saved, the attack simply
-        // stops mattering. A prevention that also covers permanents keeps
-        // Protection as well (Ultimate Magic: Holy).
+        // stops mattering. A prevention that also covers your creatures or
+        // permanents is not the player alone (PreventsDamageToThePlayerAlone).
         // The words are shared with PreventsDamageToYouOnce and
         // PreventsDamageToThePlayerAlone.
         // The SOURCE-FIRST wording to you alone is the same, ruled 2026-12-06
@@ -2428,7 +2431,8 @@ namespace ScatoloneDownloader.Cube
         // already happening, and by the defender's next untap step it is gone.
         // Six reviewed cards do exactly this — Seasoned Marshal, Sidar
         // Jabari, Conformer Shuriken, Thunder Lasso, Web-Shooters, Vengeful
-        // Villagers — and not one of them is tagged. (Wayspeaker Bodyguard was
+        // Villagers — and none is tagged for the tap (Vengeful Villagers is
+        // Pacify by its stun, below). (Wayspeaker Bodyguard was
         // listed here as a seventh; its tap is a Flurry CAST trigger, which is
         // Pacify like Grappling Kraken's landfall, and it was handed back
         // +Pacify on 2026-10-16.)

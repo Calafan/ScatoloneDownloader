@@ -553,8 +553,10 @@ namespace ScatoloneDownloader.Cube
                     // 'Cumulative upkeep {1}.'" (the one card written so). Paid in
                     // LIFE it is the same Aura, ruled the same day ("Removal, no
                     // Pacify"): Decomposition's "Cumulative upkeep—Pay 1 life"
-                    // was Burn and Pacify by hand and is now Burn and Removal —
-                    // a tax the controller can pay is not a lock (2026-09-16).
+                    // was Burn and Pacify by hand and is now Burn and Removal:
+                    // the upkeep does not stop the creature attacking or
+                    // blocking, it only makes it cost until its controller lets
+                    // it go (reason restated 2026-12-13).
                     // …and the one that hands it an EDICT every upkeep, read
                     // 2026-11-29: Inevitable End's "Enchanted creature has 'At the
                     // beginning of your upkeep, sacrifice a creature.'" (Removal

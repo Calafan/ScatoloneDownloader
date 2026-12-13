@@ -427,8 +427,9 @@ public sealed partial class EffectClassifierTests
     // creature you cast (Cycle of Life); a tap that makes the creature deal damage
     // (Deadshot); other creatures can't attack (Oracle en-Vec); a permanent
     // Treasure is Removal alone (Vraska); damage sent to the controller is Burn
-    // (Backfire); and a flicker to the next end step is never Pacify, ruled the
-    // same day (Phelia).
+    // (Backfire); and a flicker on the card's own attack clears a blocker for the
+    // swing (Phelia: ruled "never Pacify" for every flicker that day, narrowed on
+    // 2026-11-24 to the card's own attack).
     [InlineData("T-45 Power Armor", "Artifact — Equipment",
         "When this Equipment enters, you get {E}{E} (two energy counters).\nEquipped creature gets +3/+3 and "
         + "doesn't untap during its controller's untap step.\nAt the beginning of your upkeep, you may pay {E}. "
