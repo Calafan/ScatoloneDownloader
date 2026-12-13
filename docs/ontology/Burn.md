@@ -411,3 +411,13 @@ Left open 2026-12-12: Doom Reigns Supreme (12-09, Burn by hand), "Whenever A VIL
 enters, each opponent loses 1 life", is the drain on a tribe of Q7 and is still not proposed. The
 same shape in the store: Elderfang Venom ("an Elf", 11-05) and Knights' Charge ("a Knight", 11-28),
 untagged, against this one tagged: 1 of 3. A question for the human, not a reading.
+
+Ruled 2026-12-13 (Q7, "Villain = tribù"): a Villain is a tribe like an Elf or a Knight. Doom Reigns
+Supreme loses Burn by name, and the drain on a tribe is 3 of 3 untagged. The code already read the
+capitalised word as the tribe, so a test pins it. Criminal Enterprise makes its own Villain and
+keeps Burn; no card drains on a Hero. The DAMAGE form on a tribe is not this rule: Aether Charge,
+Invasion of Tarkir and Criminal Enterprise are tagged (3 of 3 reviewed), and Crossbones,
+unreviewed, keeps its proposal.
+
+Ruled 2026-12-13 (Q6): Eye for an Eye is Burn, as New Way Forward, and is handed back to the tagger
+for the human to confirm.

@@ -1133,6 +1133,12 @@ public sealed partial class EffectClassifierTests
         "The next time a source of your choice would deal damage to you this turn, prevent that damage. When "
         + "damage is prevented this way, New Way Forward deals that much damage to that source's controller and "
         + "you draw that many cards.")]
+    // Q6 of 2026-12-13: Eye for an Eye says it word for word (untagged 09-02,
+    // before the Burn definition of 2026-11-06), Burn by the answer and handed
+    // back to the tagger.
+    [InlineData("Eye for an Eye", "Instant",
+        "The next time a source of your choice would deal damage to you this turn, instead that source deals "
+        + "that much damage to you and Eye for an Eye deals that much damage to that source's controller.")]
     public void Classify_TheDecember12Readings_DamageSentBackToTheSourcesController_IsBurn(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
@@ -1149,5 +1155,20 @@ public sealed partial class EffectClassifierTests
     public void Classify_TheDecember12Readings_AnUpkeepDrainGrantedToCreatures_IsBurn(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // Q7 of 2026-12-13 ('Villain = tribu'): Doom Reigns Supreme's 'Whenever a
+    // Villain you control enters, each opponent loses 1 life' is the drain on a
+    // tribe of 2026-10-13, like Elderfang Venom's Elf and Knights' Charge's Knight
+    // (Burn by hand 12-09, taken off by the answer).
+    [InlineData("Doom Reigns Supreme", "Enchantment — Plan",
+        "Whenever a Villain you control enters, each opponent loses 1 life and you gain 1 life. Put a plan "
+        + "counter on this enchantment.\nWhen the fifth plan counter is put on this enchantment, sacrifice it. "
+        + "When you do, target opponent exiles the top five cards of their library. You may cast up to two "
+        + "spells from among the exiled cards without paying their mana costs.")]
+    public void Classify_TheDecember13Answer_ADrainWhenAVillainEnters_IsNotBurn(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
     }
 }

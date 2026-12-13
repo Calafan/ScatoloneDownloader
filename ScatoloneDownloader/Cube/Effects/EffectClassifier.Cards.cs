@@ -3697,8 +3697,12 @@ namespace ScatoloneDownloader.Cube
         //    searched out by a sacrifice (World Map, Braidwood Sextant, Keys to
         //    the House, Ominous Parcel: the gate keeps them out), and not Tempest
         //    Hawk, which fetches a card of its own name (Tutor alone, 09-10).
-        //    Gloryheath Lynx's "attacks while saddled" (ManaFixing alone, 09-11)
-        //    is not read, and is a question: it says the same words as the Cheetah;
+        //    The ATTACK is the same trigger as the damage, ruled 2026-12-13 (Q1,
+        //    "Lynx +CA"): Gloryheath Lynx's "Whenever this creature attacks while
+        //    saddled, search your library for a basic Plains card … into your
+        //    hand" (ManaFixing alone 09-11, CardAdvantage by the answer). The
+        //    triggered form is then 2 of 2 reviewed (Cheetah, Lynx); Trail of
+        //    Mystery's face-down creature ENTERING (unreviewed) is not read;
         //  - the dig that puts a creature in your hand or onto the battlefield
         //    when a creature of yours dies (Q6, "CA a entrambe": Foster, Part in
         //    Friendship), the family of Spinner of Souls and Atla Palani, 4 of 4
@@ -3734,7 +3738,8 @@ namespace ScatoloneDownloader.Cube
             + @"you may cast it without paying its mana cost");
 
         private static readonly Regex LandSearchedIntoTheHandAgain = Rx(
-            @"^whenever [^\n,]{1,40} deals (?:combat )?damage to (?:a player|an opponent), you may search your library for "
+            @"^whenever [^\n,]{1,40} (?:deals (?:combat )?damage to (?:a player|an opponent)|attacks(?: while saddled)?), "
+            + @"(?:you may )?search your library for "
             + @"an? (?:basic )?(?:land|forest|plains|island|swamp|mountain) card, reveal (?:it|that card), put it into your hand"
             + @"|^[^\n:]{1,70}:\s*search your library for a land card, reveal it, put it into your hand",
             RegexOptions.Multiline);
@@ -3782,7 +3787,8 @@ namespace ScatoloneDownloader.Cube
         //  - Killian's Confidence: a spell that draws and comes back to the hand
         //    from the graveyard by itself, a cantrip every time. The wider
         //    "return this card from your graveyard to your hand" is NOT a rule: 4
-        //    of 50 reviewed cards that say it are tagged.
+        //    of 50 reviewed cards that say it are tagged. Its pump is B2's rider
+        //    (ruled 2026-12-13): CardAdvantage alone.
         private static readonly Regex DivinersLockboxGuess = Rx(
             @"choose a card name, then reveal the top card of your library\. "
             + @"if that card has the chosen name, sacrifice this artifact and draw three cards");

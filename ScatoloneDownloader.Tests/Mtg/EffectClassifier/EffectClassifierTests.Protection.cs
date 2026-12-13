@@ -1273,4 +1273,24 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
+
+    [Theory]
+    // Q4 of 2026-12-13 ('Enduring Renewal +Protection'): the return of a creature
+    // that dies to your hand is Sigil of the New Dawn's shield without the payment
+    // (untagged 09-04, before the area ruling of 2026-11-10).
+    [InlineData("Enduring Renewal", "Enchantment",
+        "Play with your hand revealed.\nIf you would draw a card, reveal the top card of your library instead. "
+        + "If it's a creature card, put it into your graveyard. Otherwise, draw a card.\nWhenever a creature is "
+        + "put into your graveyard from the battlefield, return it to your hand.")]
+    // The same day, asked as its pair ('Si, +Protection'): Liesa, Forgotten
+    // Archangel returns your nontoken creature to the hand at the end step
+    // (untagged 11-13).
+    [InlineData("Liesa, Forgotten Archangel", "Legendary Creature — Angel",
+        "Flying, lifelink\nWhenever another nontoken creature you control dies, return that card to its "
+        + "owner's hand at the beginning of the next end step.\nIf a creature an opponent controls would die, "
+        + "exile it instead.")]
+    public void Classify_TheDecember13Answer_AReturnToTheHandFromDeathWithoutAPayment_IsProtection(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
+    }
 }

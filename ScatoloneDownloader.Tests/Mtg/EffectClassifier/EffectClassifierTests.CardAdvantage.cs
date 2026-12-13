@@ -3721,38 +3721,32 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Killian's Confidence is Buff and CardAdvantage by hand (2026-12-09): the
-    // CardAdvantage of a cantrip that comes back to the hand does not make its
-    // pump a rider of something else, so the second tag does not take the first.
+    // Killian's Confidence's pump is B2's rider of its CardAdvantage, ruled
+    // 2026-12-13 (Q2, "perde Buff, B2 vale"). This theory pinned the opposite
+    // (KeepsItsBuff, the exemption of 2026-12-12 for its Buff by hand of 12-09)
+    // until the answer overturned it.
     [InlineData("Killian's Confidence", "Sorcery",
         "Target creature gets +1/+1 until end of turn. Draw a card.\nWhenever one or more creatures you "
         + "control deal combat damage to a player, you may pay {W/B}. If you do, return this card from your "
         + "graveyard to your hand.")]
-    public void Classify_TheDecember12Readings_KilliansConfidence_KeepsItsBuff(string name, string typeLine, string oracle)
+    public void Classify_TheDecember13Answer_KilliansConfidence_LosesItsBuff(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
         Assert.True(result.HasFlag(CardEffect.CardAdvantage));
-        Assert.True(result.HasFlag(CardEffect.Buff));
+        Assert.False(result.HasFlag(CardEffect.Buff));
     }
 
     [Theory]
     // The edges of the readings of 2026-12-12, each untagged by hand: Tempest Hawk
-    // fetches a card of its own name (Tutor alone, 09-10), Gloryheath Lynx's
-    // saddled attack searches a Plains (ManaFixing alone, 09-11: a question, not
-    // read), the sacrificed land searches of World Map and Keys to the House run
-    // once, Wrenn and Realmbreaker's emblem and Walk-In Closet say permanent
+    // fetches a card of its own name (Tutor alone, 09-10), the sacrificed land
+    // searches of World Map and Keys to the House run once, Wrenn and Realmbreaker's emblem and Walk-In Closet say permanent
     // spells and lands rather than spells (Yawgmoth's Agenda is anchored to its
     // own line), and The Clone Saga's chosen name stays a difficulty.
     [InlineData("Tempest Hawk", "Creature — Bird",
         "Flying\nWhenever this creature deals combat damage to a player, you may search your library for a "
         + "card named Tempest Hawk, reveal it, put it into your hand, then shuffle.\nA deck can have any number "
         + "of cards named Tempest Hawk.")]
-    [InlineData("Gloryheath Lynx", "Creature — Cat Mount",
-        "Lifelink\nWhenever this creature attacks while saddled, search your library for a basic Plains card, "
-        + "reveal it, put it into your hand, then shuffle.\nSaddle 2 (Tap any number of other creatures you "
-        + "control with total power 2 or more: This Mount becomes saddled until end of turn. Saddle only as a "
-        + "sorcery.)")]
     [InlineData("World Map", "Artifact",
         "{1}, {T}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into "
         + "your hand, then shuffle.\n{3}, {T}, Sacrifice this artifact: Search your library for a land card, "
@@ -3775,5 +3769,21 @@ public sealed partial class EffectClassifierTests
     public void Classify_TheDecember12Readings_TheNarrowEdges_AreNotCardAdvantage(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // Q1 of 2026-12-13 ('Lynx +CA'): Gloryheath Lynx's 'Whenever this creature
+    // attacks while saddled, search your library for a basic Plains card ... put
+    // it into your hand' is Hunting Cheetah's land searched out into the hand
+    // again, on an attack instead of the damage (ManaFixing alone 09-11,
+    // CardAdvantage by the answer).
+    [InlineData("Gloryheath Lynx", "Creature — Cat Mount",
+        "Lifelink\nWhenever this creature attacks while saddled, search your library for a basic Plains card, "
+        + "reveal it, put it into your hand, then shuffle.\nSaddle 2 (Tap any number of other creatures you "
+        + "control with total power 2 or more: This Mount becomes saddled until end of turn. Saddle only as a "
+        + "sorcery.)")]
+    public void Classify_TheDecember13Answer_ALandSearchedIntoTheHandOnEveryAttack_IsCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
     }
 }

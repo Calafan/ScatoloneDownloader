@@ -322,3 +322,6 @@ Left open, 2026-12-12: Gleaming Splendor's "Whenever an opponent draws their sec
 you create a Treasure token" is Ramp by hand (2026-12-09) against "one Treasure per trigger is never
 this tag" above (0 of 28 reviewed). It is a question for the human, not a reading, and the card
 stays the one miss of the tag.
+
+Ruled 2026-12-13 (Q9, "svista"): Gleaming Splendor's Ramp was a slip of the hand. The card loses
+the tag by name, and "one Treasure per trigger is never this tag" stands.

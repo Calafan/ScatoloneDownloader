@@ -344,3 +344,9 @@ written as a counter (1 of 1). Erithizon's "put a +1/+1 counter on target creatu
 player's choice" goes where the defender picks, a creature of theirs, and loses the proposal (0 of
 1; the veto joins the counters for an opponent). Measured: 1943 reviewed Buff, missed 3 to 0,
 proposed wrongly 1 to 0, no unreviewed card moved.
+
+Ruled 2026-12-13 (Q2, "perde Buff, B2 vale"): a cantrip that comes back to the hand from the
+graveyard is no exception to B2. Killian's Confidence's "Target creature gets +1/+1 until end of
+turn. Draw a card", returned to the hand on combat damage, is CardAdvantage alone, and its +1/+1 is
+the rider. It loses Buff by name, and the exemption written on 2026-12-12 for its Buff by hand
+(12-09) is taken out of the code.

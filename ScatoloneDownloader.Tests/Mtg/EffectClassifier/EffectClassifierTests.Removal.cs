@@ -1248,4 +1248,26 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
+
+    [Theory]
+    // Q8 of 2026-12-13 ('Palazzo Archers e Sarkhan perdono Removal'): damage dealt
+    // to the creature that attacks you answers only what came at you. Storm, Queen
+    // of Wakanda (untagged 12-09), Palazzo Archers (Removal 09-23) and Sarkhan the
+    // Masterless (Removal 11-28) lose it; a target ATTACKING creature (Femeref
+    // Archers, Divine Retribution) is aimed and stays.
+    [InlineData("Palazzo Archers", "Creature — Human Archer",
+        "Reach\nWhenever a creature with flying attacks you or a planeswalker you control, this creature deals "
+        + "damage equal to its power to that creature.")]
+    [InlineData("Storm, Queen of Wakanda", "Legendary Creature — Mutant Noble Hero",
+        "Flying\nWhenever Storm attacks, until end of turn, another target attacking creature gains flying and "
+        + "gets +X/+0, where X is Storm's power.\nWhenever a creature with flying attacks you, Storm deals "
+        + "damage equal to her power to that creature.")]
+    [InlineData("Sarkhan the Masterless", "Legendary Planeswalker — Sarkhan",
+        "Whenever a creature attacks you or a planeswalker you control, each Dragon you control deals 1 "
+        + "damage to that creature.\n+1: Until end of turn, each planeswalker you control becomes a 4/4 red "
+        + "Dragon creature and gains flying.\n−3: Create a 4/4 red Dragon creature token with flying.")]
+    public void Classify_TheDecember13Answer_DamageToTheCreatureThatAttacksYou_IsNotRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
 }

@@ -114,7 +114,7 @@ Read 2026-12-12: a card revealed AT RANDOM from their hand and exiled when it is
 sorcery, which you may cast and which goes back to its owner's hand if you do not (Planeswalker's
 Mischief, Discard and CardAdvantage by hand, 1 of 1 reviewed): a card taken at random is
 Crabomination's, and one that goes back or that you play changes nothing, as Painful Memories and
-Elder Brain.
+Elder Brain. Confirmed 2026-12-13 (Q11): the reading stays.
 
 Read 2026-12-12 (veto): a loot handed to a player and the sentence that watches its discard, "If
 that player discards an artifact card this way, untap this creature", are one Filter ability

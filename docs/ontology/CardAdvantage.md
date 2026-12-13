@@ -859,3 +859,11 @@ unreviewed: Magus of the Jar (+CardAdvantage, -Discard) and Realm Seekers (+Card
 Tutor and ManaFixing by the proposal). Left as a question: Gloryheath Lynx's "Whenever this
 creature attacks while saddled, search … a basic Plains card … into your hand" (ManaFixing alone
 on 2026-09-11) says what Hunting Cheetah does and is not read.
+
+Ruled 2026-12-13 (Q1, "Lynx +CA"): the land searched out into the hand on an ATTACK is the same
+repeated land as Hunting Cheetah's damage. Gloryheath Lynx is CardAdvantage and ManaFixing by name,
+and the code reads "attacks (while saddled)" beside the damage: the triggered form is 2 of 2
+reviewed. Trail of Mystery's face-down creature ENTERING (unreviewed) is not read. Killian's
+Confidence loses its Buff (Q2, see Buff.md), so its CardAdvantage no longer keeps the pump beside
+it. Realm Seekers' CardAdvantage, proposed by the reading of 2026-12-12, is confirmed (Q3): no
+code, the human confirms the card in the tagger.

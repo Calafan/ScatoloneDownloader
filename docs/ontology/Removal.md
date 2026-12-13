@@ -312,3 +312,10 @@ proposed and taken off by hand 12-09, is NOT read as a veto: the same wording is
 (Removal by hand 09-23, 1 of 2 reviewed) and Sarkhan the Masterless's attack trigger is tagged too,
 so no wording tells Storm from them (a question, see the report of that day). Measured: 1816
 reviewed Removal, missed 4 to 0, proposed wrongly 1 (Storm), no unreviewed card moved.
+
+Ruled 2026-12-13 (Q8, "Palazzo Archers e Sarkhan perdono Removal"): damage dealt to the creature
+that ATTACKS YOU answers only what chose to come at you, and is no Removal. Palazzo Archers and
+Sarkhan the Masterless lose the tag by name, and the code blanks the trigger and asks the card again
+(DamageToWhatAttacksYou): Storm, Palazzo Archers, Sarkhan and Barbed Foliage, 0 of 4 reviewed
+tagged. Unreviewed, Circle of Flame loses the proposal. A target attacking creature is aimed and
+stays (Femeref Archers, Divine Retribution, Desert).

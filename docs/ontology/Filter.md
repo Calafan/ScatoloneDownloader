@@ -493,3 +493,7 @@ from among them. Put that card onto the battlefield and the rest into your grave
 Magnetism, Filter by hand, 1 of 1 reviewed). The chooser is the opponent, which the definition does
 not say; the card is read as the human tagged it, and Guided Passage's "an opponent chooses ... from
 among them" (CardAdvantage alone) is not read.
+
+Overturned 2026-12-13 (Q10, "perde Filter"): the pick made by the OPPONENT selects nothing for you,
+as the definition says. Animal Magnetism loses Filter by name and the reading above is taken out of
+the code.

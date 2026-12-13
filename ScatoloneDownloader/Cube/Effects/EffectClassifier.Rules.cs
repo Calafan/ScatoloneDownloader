@@ -1933,14 +1933,12 @@ namespace ScatoloneDownloader.Cube
                     // 2026-12-10; the paid, sacrificed card itself, as the wheel above:
                     // 1 of 1 reviewed with this wording).
                     Rx(@"shuffle any number of cards from your hand into your library, then draw that many cards"),
-                    // A top REVEALED, one card chosen out of it and put onto the
-                    // battlefield and the rest into the graveyard: Animal Magnetism,
-                    // Filter by hand 2026-12-10, 1 of 1 reviewed for "reveal the top N
-                    // ... An opponent chooses". The chooser is the OPPONENT here; it is
-                    // the one card worded so, and Guided Passage's "an opponent chooses
-                    // ... from among them" (CardAdvantage alone) is not read.
-                    Rx(@"reveal the top \w+ cards of your library\. an opponent chooses an? [\w ]{0,30}card from among them\. "
-                        + @"put that card onto the battlefield and the rest into your graveyard"),
+                    // NOT a top revealed with the OPPONENT choosing the card that
+                    // goes onto the battlefield, ruled 2026-12-13 (Q10, "perde
+                    // Filter"): Animal Magnetism's "An opponent chooses a creature
+                    // card from among them" selects nothing for you, as the
+                    // definition says (you choose). Read 2026-12-12 on its hand tag
+                    // and taken out again with the tag.
                     // The same wheel through the graveyard: Decaying Time Loop
                     // discards your hand and draws that many, Path of the
                     // Pyromancer that many plus one (both Filter by hand,
@@ -2867,6 +2865,15 @@ namespace ScatoloneDownloader.Cube
         // the ruling (Aatchik's Insects, Boggart Mischief's Goblins), and so
         // does one that IS of the tribe and says "a", not "another" — it
         // fires on itself (Leeching Sliver, Sanctum Seeker).
+        // A VILLAIN is a tribe like any other, ruled 2026-12-13 (Q7, "Villain =
+        // tribù"): Doom Reigns Supreme's "Whenever a Villain you control enters,
+        // each opponent loses 1 life" is untagged by the answer, like Elderfang
+        // Venom's Elf and Knights' Charge's Knight (3 of 3 reviewed untagged).
+        // Criminal Enterprise makes its own Villain and keeps Burn. No card
+        // drains on a Hero. The DAMAGE form on a tribe is not this rule and is
+        // tagged by hand (Aether Charge, Invasion of Tarkir, Criminal Enterprise:
+        // 3 of 3 reviewed), so Crossbones' "He deals 2 damage to each opponent"
+        // (unreviewed) keeps its proposal.
         private static readonly Regex DrainOnATribe = Rx(
             @"^whenever (?<another>another|a|an|one or more(?: other)?) (?!creatures?\b|nontoken\b|tokens?\b)(?<tribe>(?-i:[A-Z])[a-z]+?)s? "
             + @"(?:creatures? )?you control (?:enters?|attacks?|dies|die)[^\n]*\bloses? [\dX]+ life[^\n]*",

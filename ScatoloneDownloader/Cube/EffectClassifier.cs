@@ -573,6 +573,14 @@ namespace ScatoloneDownloader.Cube
                 result &= ~CardEffect.Removal;
             }
 
+            // …nor damage to the creature that attacks you. See
+            // DamageToWhatAttacksYou; the card is asked again without it.
+            if (result.HasFlag(CardEffect.Removal) && DamageToWhatAttacksYou.IsMatch(text)
+                && !Classify(new OneAbility(card, DamageToWhatAttacksYou.Replace(text, " "))).HasFlag(CardEffect.Removal))
+            {
+                result &= ~CardEffect.Removal;
+            }
+
             // …and the same question asked of whose creature it is. Every aimed
             // clause on the card is read, and the tag only comes off when ALL of
             // them point at your own creature or at a graveyard — a card that
@@ -1569,13 +1577,11 @@ namespace ScatoloneDownloader.Cube
             // Late, because B2 asks whether the card does anything else:
             // a small pump at instant speed is Buff only when it IS the card.
             // Ruled 2026-09-25; see EveryPumpIsBesideThePoint.
-            // The CardAdvantage of a cantrip that comes back to the hand is no
-            // "something else" that makes the pump a rider: Killian's Confidence
-            // is Buff and CardAdvantage by hand (2026-12-09), and the reading of
-            // 2026-12-12 that gave it the second tag took the first (see
-            // CantripThatReturnsToTheHand; 1 of 1).
-            CardEffect besideThePump = result & ~CardEffect.Buff
-                & ~(CantripThatReturnsToTheHand.IsMatch(text) ? CardEffect.CardAdvantage : CardEffect.None);
+            // B2 holds for a cantrip that comes back to the hand too, ruled
+            // 2026-12-13 (Q2, "perde Buff, B2 vale"): Killian's Confidence's
+            // +1/+1 is a rider of its CardAdvantage, and the exemption of
+            // 2026-12-12 that kept its Buff is gone.
+            CardEffect besideThePump = result & ~CardEffect.Buff;
             if (result.HasFlag(CardEffect.Buff) && EveryPumpIsBesideThePoint(card, besideThePump))
             {
                 result &= ~CardEffect.Buff;

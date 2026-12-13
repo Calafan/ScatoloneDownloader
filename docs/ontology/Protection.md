@@ -363,3 +363,18 @@ Reanimate by hand) is proposed Protection, as Minion's Return was on 2026-11-24.
 flash that keep the tag do so by an ability they hand their creature, held up at instant speed
 (Samite Blessing and Floating Shield, 2026-09-29), or by a morph that lands like a flash Aura (Gift
 of Doom, 2026-10-24).
+
+Confirmed 2026-12-13 (Q5): protection held up at instant speed, by an ability the Aura hands out or
+by a morph, is "ad area o instant". Samite Blessing, Hot Springs and Gift of Doom keep the tag, and
+Floating Shield and Flowering Field (unreviewed) keep the proposal. No tag moved.
+
+Ruled 2026-12-13 (Q4, "Enduring Renewal +Protection"): a creature that dies and comes back to the
+hand is Sigil of the New Dawn's shield with or without the payment. Enduring Renewal's "Whenever a
+creature is put into your graveyard from the battlefield, return it to your hand" (untagged 09-04,
+before the area ruling of 2026-11-10) is Protection by name, and the code reads it beside the Sigil
+(2 of 2 reviewed). The same day, asked as its pair ("Sì, +Protection"): Liesa, Forgotten
+Archangel's "Whenever another nontoken creature you control dies, return that card to its owner's
+hand at the beginning of the next end step" (untagged 11-13) is the same shield returned at the end
+step, Protection by name and read; 3 of 3 reviewed, no unreviewed card says it. Koll's "if it was
+enchanted or equipped", Rienne's multicolored creature and Ares' attacking creature are conditions
+and stay out, as the ruling of 2026-11-10 says.

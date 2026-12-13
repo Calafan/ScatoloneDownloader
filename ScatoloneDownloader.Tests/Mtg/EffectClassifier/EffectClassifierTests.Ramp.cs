@@ -499,6 +499,12 @@ public sealed partial class EffectClassifierTests
     [InlineData("Avatar Roku, Firebender", "Legendary Creature — Human Avatar",
         "Whenever a player attacks, add six {R}. Until end of combat, you don't lose this mana as steps "
         + "end.\n{R}{R}{R}: Target creature gets +3/+0 until end of turn.")]
+    // Q9 of 2026-12-13 ('svista'): Gleaming Splendor's one Treasure when an
+    // opponent draws their second card was Ramp by hand 12-09; the rule that one
+    // Treasure per trigger never ramps stands.
+    [InlineData("Gleaming Splendor", "Enchantment",
+        "Whenever an opponent draws their second card each turn, you create a Treasure token.\n{2}{W}: Two "
+        + "target players each draw a card.")]
     public void Classify_TriggeredManaThatIsNotTheCards_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));

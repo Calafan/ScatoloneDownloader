@@ -1746,11 +1746,20 @@ namespace ScatoloneDownloader.Cube
             // New Dawn, "Whenever a creature is put into your graveyard from the
             // battlefield, you may pay {1}{W}. If you do, return that card to your
             // hand", Protection by hand, 1 of 1). The payment is a price and no
-            // condition. Enduring Renewal says it with no payment and no tag
-            // (reviewed 2026-09-04, before the ruling above): not read here, a
-            // question. Decaying Soil's gives the line to the card only "as long as"
+            // condition. Without the payment it is the same shield, ruled
+            // 2026-12-13 (Q4, "Enduring Renewal +Protection"): Enduring Renewal's
+            // "Whenever a creature is put into your graveyard from the battlefield,
+            // return it to your hand" (untagged 09-04, before the ruling above);
+            // and in other words the same day ("Sì, +Protection"): Liesa,
+            // Forgotten Archangel's "Whenever another nontoken creature you
+            // control dies, return that card to its owner's hand at the beginning
+            // of the next end step" (untagged 11-13). 3 of 3 reviewed; Koll's "if
+            // it was enchanted or equipped", Rienne's multicolored creature and
+            // Ares' attacking creature are conditions and do not fit.
+            // Decaying Soil's gives the line to the card only "as long as"
             // seven cards are in the graveyard, a condition, and the ^ keeps it out.
-            + @"|^whenever a creature is put into your graveyard from the battlefield, you may pay (?:\{[^}]+\})+\. if you do, return that card to your hand",
+            + @"|^whenever a creature is put into your graveyard from the battlefield, (?:you may pay (?:\{[^}]+\})+\. if you do, )?return (?:it|that card) to your hand"
+            + @"|^whenever (?:a|another) (?:nontoken )?creature you control dies, return (?:it|that card) to (?:your|its owner's) hand(?: at the beginning of the next end step)?",
             RegexOptions.Multiline);
 
         // …and a creature TYPE in front of "creatures" is a tribe, not an area
@@ -2615,6 +2624,21 @@ namespace ScatoloneDownloader.Cube
             @"blocking or blocked by|blocking (?:this creature|it)\b|blocked by (?:this creature|it)\b"
             + @"|it'?s blocking\b|this creature is blocking\b"
             + @"|whenever this creature blocks\b|whenever this creature becomes blocked\b");
+
+        // Removal's side of the same combat, the other way round: damage dealt to
+        // the creature that ATTACKS YOU answers only what chose to come at you,
+        // ruled 2026-12-13 (Q8, "Palazzo Archers e Sarkhan perdono Removal",
+        // after Storm, Queen of Wakanda's Removal came off by hand 12-09). Storm
+        // and Palazzo Archers say "deals damage equal to its power to that
+        // creature", Sarkhan the Masterless "each Dragon you control deals 1
+        // damage to that creature": 0 of 4 reviewed after the answer (Barbed
+        // Foliage's "deals 1 damage to it" too). Unreviewed, Circle of Flame
+        // follows; Raking Canopy was never proposed. A target ATTACKING creature
+        // (Femeref Archers, Divine Retribution, Desert) is aimed and stays.
+        // Blanked and the card asked again, so a kill elsewhere keeps the tag.
+        private static readonly Regex DamageToWhatAttacksYou = Rx(
+            @"^whenever an? [^\n,]{1,40} attacks you\b[^\n,]{0,40}, [^\n]*?\bdeals? [^\n.]{0,60}?damage[^\n.]{0,40}? to (?:that creature|it)\b[^\n]*",
+            RegexOptions.Multiline);
 
         // Wipe's side of the same question, read a SENTENCE at a time because
         // the sweeper names the combat in words OnlyWhatIsInCombatWithIt does not

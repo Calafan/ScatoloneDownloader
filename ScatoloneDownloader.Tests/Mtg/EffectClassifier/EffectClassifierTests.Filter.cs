@@ -1721,17 +1721,25 @@ public sealed partial class EffectClassifierTests
 
     [Theory]
     // 2026-12-12: 'Shuffle any number of cards from your hand into your library,
-    // then draw that many' (Credit Voucher) and a top revealed with the opponent's
-    // pick put onto the battlefield and the rest into the graveyard (Animal
-    // Magnetism), Filter by hand 12-10.
+    // then draw that many' (Credit Voucher), Filter by hand 12-10. Animal
+    // Magnetism was here too until the answer of 2026-12-13 took its Filter off.
     [InlineData("Credit Voucher", "Artifact",
         "{2}, {T}, Sacrifice this artifact: Shuffle any number of cards from your hand into your library, "
         + "then draw that many cards.")]
+    public void Classify_TheDecember12Readings_AShuffleOfYourChoice_IsFilter(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // Q10 of 2026-12-13 ('perde Filter'): Animal Magnetism's top revealed with the
+    // OPPONENT choosing the creature that goes onto the battlefield selects
+    // nothing for you (Filter by hand 12-10, read 12-12, taken off by the answer).
     [InlineData("Animal Magnetism", "Sorcery",
         "Reveal the top five cards of your library. An opponent chooses a creature card from among them. Put "
         + "that card onto the battlefield and the rest into your graveyard.")]
-    public void Classify_TheDecember12Readings_AShuffleOfYourChoiceOrAnOpponentsPickOutOfTheTop_IsFilter(string name, string typeLine, string oracle)
+    public void Classify_TheDecember13Answer_AnOpponentsPickOutOfTheTop_IsNotFilter(string name, string typeLine, string oracle)
     {
-        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
     }
 }
