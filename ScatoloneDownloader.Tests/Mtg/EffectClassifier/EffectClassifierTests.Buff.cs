@@ -1218,6 +1218,9 @@ public sealed partial class EffectClassifierTests
     [InlineData("Mordenkainen's Polymorph", "Instant",
         "Until end of turn, target creature becomes a Dragon with base power and toughness 4/4 and gains "
         + "flying. (It loses all other creature types.)")]
+    // NB ruled OUT 2026-12-13, not in the code yet: a base a creature hands
+    // another every turn until end of turn is an extra of the body (see Bases
+    // and Open in Buff.md). This case moves to the not-Buff side with the code.
     [InlineData("Omnibian", "Creature — Frog",
         "{T}: Target creature becomes a Frog with base power and toughness 3/3 until end of turn.")]
     public void Classify_TheNovember5ABigBaseForAnyCreature_IsBuff(string name, string typeLine, string oracle)

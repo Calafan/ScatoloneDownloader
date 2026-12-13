@@ -921,17 +921,11 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex CountersOnWhatItAnimated = Rx(
             @"becomes? an? 0/0 [\w ]{0,30}creature[^\n]{0,80}?\bput \w+ \+1/\+1 counters? on (?:each [\w ]{0,30}that became a creature this way|it|that \w+)");
 
-        // A +1/+1 COUNTER is Buff, ruled 2026-09-15. It is the second vocabulary
-        // for raising power and toughness, and the tag asks only where the stats
-        // land, not how long they last: one counter on one creature counts, the
-        // same as Giant Growth does.
-        //
-        // The user made this ruling against the measurement rather than with it.
-        // Of the 161 reviewed cards that put a counter on somebody else, 46 were
-        // hand-tagged Buff and the two halves are not told apart by any wording —
-        // so the number gets worse before it gets better, and the 115 reviewed
-        // entries on the wrong side of the new line were realigned by hand the
-        // same day. Judged against the realigned tags, this is the rule.
+        // A +1/+1 COUNTER is Buff, ruled 2026-09-15: it is the second vocabulary
+        // for raising power and toughness. What ONE counter is worth is the size
+        // question of 2026-09-25 (see PumpCounts): a single counter as a one-shot
+        // counts only on a spell that is only the pump (Honor), while one put
+        // again and again on another creature is an engine (Galadriel).
         // See OnlyPumpsInsideQuotes.
         private static readonly Regex Quoted = Rx("\"[^\"\\n]*\"");
         private static readonly Regex PumpInsideQuotes = Rx("\"[^\"\\n]{0,120}gets? \\+[\\dXx]");
@@ -1162,6 +1156,12 @@ namespace ScatoloneDownloader.Cube
         // stand there. Scored against a version built from every creature subtype
         // in the Scryfall bulk: this one agrees everywhere and does better on the
         // irregular plurals the type list cannot form (Elves, Allies).
+        // NB a CARD TYPE opening the clause is capitalised too, so "Artifact
+        // creatures you control get +2/+2" (Urza, Prince of Kroog, Tempered
+        // Steel) and "Land creatures you control" (Blossoming Tortoise) read as
+        // a tribe, while "Other artifact creatures you control get" (7 of 7
+        // reviewed tagged) does not. Ruled 2026-12-13 that a card type is no
+        // tribe, and not read here yet: see Open in Buff.md.
         // A STATE may stand in front of the tribe without making it any less
         // one: Gornog's "Attacking Warriors you control get +X/+0" pumps
         // Warriors. Ruled not Buff 2026-09-25. The state alone is still not a
@@ -3468,8 +3468,10 @@ namespace ScatoloneDownloader.Cube
         // every attack) and Fae Flight (+1/+0, permanent). Three rulings then
         // settled what "small" covers, all of them asking what the card is FOR:
         //
-        //   B1  a one-shot at sorcery speed, +1/+1 or one counter, is never Buff.
-        //       "La carta non ha quello scopo" — most are creatures entering.
+        //   B1  a one-shot at sorcery speed, +1/+1 or one counter, is not Buff
+        //       when the card does anything else. "La carta non ha quello
+        //       scopo" — most are creatures entering. A spell that is only the
+        //       pump keeps it (Honor; see the end of PumpCounts).
         //   B2  at instant speed it is Buff only when the pump IS the card:
         //       Gift of the Viper and Guided Strike, but not Magic Damper or
         //       Lightfoot Technique, which are Protection with a rider. Read as
