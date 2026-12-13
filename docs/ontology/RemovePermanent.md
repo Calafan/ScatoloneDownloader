@@ -1,76 +1,99 @@
 # RemovePermanent
 
-Canonical record of the rulings for `CardEffect.RemovePermanent`. The one-line tooltip shown in the
-tagger is in [`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg/EffectGlossary.cs).
+The rulings for `CardEffect.RemovePermanent` as they stand today. The one-line tooltip shown in the
+tagger is in [`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg/EffectGlossary.cs). Each rule
+carries the date of the decision that holds it; how it got there is in the git history of this file.
 
-**Definition, 2026-11-08: somebody else's permanent of ANY type, chosen by YOU, taken off the
-battlefield for good — destroyed, exiled, shuffled into its owner's library, or turned into a
-Treasure. Vindicate is the card.** "Any type" means the card says "permanent", narrowed or not:
-nonland, noncreature, legendary, a colour, a mana value, a token. "Chosen by you" is a target, or a
-pool you name (Chaos Defiler's one per opponent picked at random, Fatal Grudge's card type, The
-Legend of Yangchen's permanents chosen among your opponents'). Out: a LIST of types ("target
-artifact, creature, or enchantment", Removal and Disenchant on all 21 reviewed cards); a return to
-hand or to the library near the top (Bounce); a permanent you own or control; a blink; an edict,
-where THEY choose; and an exile its owner may play (Bounce). The answers of that day are at the end.
+## Definition
 
-Every ruling below is coherent with the definition; none keeps a card by name.
+Somebody else's permanent of ANY type, chosen by YOU, taken off the battlefield for good: destroyed,
+exiled (also until the card that exiled it leaves), shuffled into its owner's library, phased out
+for as long as you keep the card, or turned into a Treasure (2026-11-08). Vindicate is the card. Any
+type means the card says "permanent", narrowed or not; chosen by you means a target, or a pool you
+name. Out, each with its why below: a LIST of types; a permanent you own or control; a blink; an
+edict, where they choose; an exile its owner may play, a return to hand or near the top of a library
+(Bounce); a permanent card in a graveyard.
 
-Vindicate / remove any permanent.
+## Any type
 
-A COLOUR-restricted kill is this tag too, ruled 2026-09-20: "destroy target red permanent" (Active
-Volcano, Flash Flood, both Paladins, the Elemental Blasts) answers whatever is in the way, and that
-breadth is the point even when you would usually point it at a creature.
+- "Target permanent" and "target NONLAND permanent", in any count: "destroy up to three OTHER target
+  nonland permanents" (Soul of Emancipation; 2026-10-15).
+- Narrowed by what it is NOT, or as LEGENDARY: "target noncreature, nonland permanent" (Thief of
+  Existence), "noncreature permanent" (Extinguisher Battleship), "target legendary permanent"
+  (Commander Sofia Daguerre) (2026-10-15).
+- A TOKEN, "destroy target token" (Kraul Whipcracker; 2026-10-15).
+- A COLOUR: "destroy target red permanent" answers whatever is in the way, and that breadth is the
+  point even when you would usually aim it at a creature (Active Volcano, Flash Flood, Northern
+  Paladin, Southern Paladin, the Elemental Blasts; 2026-09-20). A colour COUNT is the same, "exile
+  target monocolored permanent" (Vanishing Verse; 2026-11-12); multicolored and colorless were tried
+  beside it and moved no card.
+- A MANA VALUE that names the victim, "an amount of {E} equal to target nonland permanent's mana
+  value. When you do, destroy that permanent" (Behemoth of Vault 0; 2026-11-08).
 
-NB a "non\w+" alternation written to catch "nonblack permanent" also catches "NONLAND permanent",
-which the first rule already reads.
+## Chosen by you
 
-Read 2026-10-15: a permanent narrowed by what it is NOT or as legendary ("target noncreature,
-nonland permanent" — Thief of Existence; Commander Sofia Daguerre) and a TOKEN are this tag; a
-permanent YOU own or control, a permanent CARD in a graveyard, a blink whose return follows straight
-on, and an exile handed back to the owners' hands (The Spot) are not.
+- A pool you name is your choice as a target is: one nonland permanent per opponent chosen by you
+  and one of them destroyed at random (Chaos Defiler; 2026-11-05); the victim's card type set by a
+  permanent you chose, "chooses a permanent they control that shares a card type", then sacrificed
+  (Fatal Grudge; 2026-10-15); permanents chosen among your opponents' (The Legend of Yangchen;
+  2026-11-08).
+- Not an EDICT, where THEY choose: "each opponent sacrifices a nonland permanent of their choice"
+  (Shard of the Void Dragon, Throne of the Grim Captain), "sacrifices half the nonland permanents
+  they control of their choice" (Lord Xander), an opponent who MAY sacrifice, a punisher (Braids,
+  Arisen Nightmare), and annihilator (2026-11-08).
 
-Ruled 2026-10-27: a permanent SHUFFLED into its owner's library ("the owner of target
-nonenchantment permanent shuffles it into their library") is this tag alone ("Solo
-RemovePermanent": Audacious Swap, Removal by hand, corrected by name), as a creature shuffled away
-is Removal's; Chaos Warp and Oblation follow. Annihilator's sacrifice of a permanent of their choice
-stays out, like the plain edict of 2026-10-15.
+## For good
 
-Read 2026-10-30: one target per player, the owners named after the targets ("Those permanents'
-owners shuffle them into their libraries", Guff Rewrites History), under the 2026-10-27 shuffle
-rule.
+- Exiled until the card that exiled it leaves the battlefield, the O-ring family, when what it names
+  is a nonland permanent (Web Up, Seam Rip, Banishing Light; 2026-09-19). The card's own name in
+  "until this creature leaves" is not the creature it answers (Deputy of Detention, Angel of
+  Sanctions, Sundering Archaic; 2026-11-29).
+- SHUFFLED into its owner's library, "the owner of target nonenchantment permanent shuffles it into
+  their library" (Audacious Swap, Chaos Warp, Oblation), this tag alone, as a creature shuffled away
+  is Removal's (2026-10-27). One target per player with the owners named after the targets, "Those
+  permanents' owners shuffle them into their libraries", is the same (Guff Rewrites History;
+  2026-10-30).
+- PHASED OUT for as long as you control the card, "Another target nonland permanent phases out. It
+  can't phase in for as long as you control this Saga" (The Phasing of Zhalfir; 2026-11-08): an
+  O-ring on any permanent, though it phases back in once the Saga leaves. The creature phased out so
+  is Removal (Oubliette).
+- Turned into a TREASURE by an Aura for any nonland permanent, "Enchant nonland permanent …
+  Enchanted permanent is a Treasure artifact … and it loses all other abilities" (Minimus
+  Containment): this tag and Pacify, without Removal (2026-11-24). The Auras that enchant a
+  creature, a planeswalker or a Clue (In Too Deep) or a creature or a Food (Sugar Coat) are Removal
+  and Pacify, not this tag.
 
-RULED 2026-11-05, corrected 2026-11-06: Minimus Containment is named RemovePermanent ALONE, not
-Removal and not Pacify (11-05 had Removal too; the human on 11-06: "è sia removal che remove
-permanent ma basta solo questo secondo me per l'ontologia attuale"; 99 of the 101 reviewed cards
-tagged RemovePermanent by hand carry no Removal). An Aura with "Enchant nonland permanent" whose
-permanent becomes a Treasure artifact that loses all other abilities is the breadth of Vindicate;
-the Auras that enchant a creature, planeswalker or Clue (In Too Deep, Removal) or a creature or Food
-(Sugar Coat, Removal and Pacify) stay without this tag.
+## Not for good
 
-Read 2026-11-05: YOU choose a nonland permanent among each opponent's and a die picks which one is
-destroyed, "for each opponent, choose a nonland permanent that player controls. Destroy one of them
-chosen at random" (Chaos Defiler, 1 of 1), not the plain edict of 2026-10-15 where they choose.
+- An exile its OWNER MAY PLAY or cast for as long as it stays exiled is a bounce with a tax, like
+  airbend and Prowl, and Bounce (Soul Partition, Aerial Extortionist, Release to the Wind;
+  2026-11-08).
+- An exile handed back to the owners' hands is Bounce (The Spot, Living Portal; 2026-10-15).
+- A BLINK whose return follows straight on, ", then return it" or ". Return that card" (Eldrazi
+  Confluence, Mistmeadow Vanisher; 2026-10-15).
 
-DEFINED 2026-11-08, the definition at the top ("Sì, così"), from Vindicate. Three answers the same
-day:
+## Whose permanent
 
-RULED 2026-11-08, Q1: an EDICT stays out, the permanent is chosen by you ("Edict fuori"). Shard of
-the Void Dragon ("each opponent sacrifices a nonland permanent of their choice"), Lord Xander
-("sacrifices half the nonland permanents they control of their choice") and Braids, Arisen
-Nightmare (an opponent who MAY sacrifice, a punisher) were tagged by hand after the edict reading
-of 2026-10-15 and are corrected by name; Throne of the Grim Captain, with Shard's own sentence,
-Kefka and the 8 reviewed annihilators were untagged already.
+- Not a permanent YOU own or control (Despotic Scepter, Staff of Compleation, Telim'Tor's Edict, the
+  blinks of Felidar Guardian and Displacer Kitten; 2026-10-15). Destroying or exiling your own at
+  will is a Sacrifice outlet.
 
-RULED 2026-11-08, Q2: an exile its OWNER MAY PLAY or cast for as long as it stays exiled is Bounce,
-a bounce with a tax like airbend and Prowl ("Bounce"): Soul Partition, RemovePermanent by hand, is
-corrected by name to Bounce; Aerial Extortionist was Bounce by hand and stops being proposed this
-tag. The Bounce rule reads the nonland permanent too, and Release to the Wind (unreviewed) moves
-with it.
+## Other borders
 
-RULED 2026-11-08, Q3: a nonland permanent PHASED OUT for as long as you control the card is an
-O-ring on any permanent ("RemovePermanent"), although it phases back in once the Saga leaves: The
-Phasing of Zhalfir, Removal and Wipe by hand, is corrected by name to RemovePermanent and Wipe. The
-creature phased out so (Oubliette) stays Removal.
+- A LIST of types, "target artifact, creature, or enchantment", is Removal and Disenchant: all 21
+  reviewed cards so written carry no RemovePermanent (2026-11-08).
+- Of the 101 reviewed cards tagged RemovePermanent by hand, 99 carry no Removal; the two that do,
+  Molten Collapse and Witherbloom Command, have a separate creature mode (2026-11-06).
+- "Target permanent", which can be a land, is not LandDestruction (Generous Gift, Vindicate;
+  2026-11-24).
+- Not a permanent CARD in a graveyard (Savvy Trader, Split the Spoils; 2026-10-15).
 
-Read 2026-11-12: a colour count qualifies the permanent like "legendary" (Vanishing Verse's "exile
-target monocolored permanent"; multicolored and colorless were tried beside it and moved no card).
+## Open
+
+- Ruled, not read by the code yet: a VOTE is your choice when your vote always ends at least tied
+  for most, "each player votes for a nonland permanent you don't control. Exile each permanent with
+  the most votes or tied for most votes" (Council's Judgment, unreviewed, untagged and not proposed;
+  2026-12-13).
+- Two Sagas that hold a permanent for as long as they stay are read two ways: an O-ring on a Saga is
+  Pacify alone (Summon: Ixion, Trial of a Time Lord), while The Phasing of Zhalfir's phase-out is
+  this tag without Pacify (2026-12-13).
