@@ -1342,13 +1342,14 @@ namespace ScatoloneDownloader.Cube
         ];
 
         // Damage prevention is the OTHER half of Protection, ruled 2026-09-15: a
-        // Circle of Protection and Mother of Runes do the same job — you hold
+        // Healing Salve and Mother of Runes do the same job — you hold
         // them up and something survives — and the user's own tagging splits
         // almost evenly between the two vocabularies (47 keyword, 44 prevention
         // out of 115). Two wordings: the effect first ("prevent the next 3
         // damage that would be dealt to target creature") and the source first
-        // ("the next time a source of your choice would deal damage to you this
-        // turn, prevent that damage").
+        // ("the next time a source of your choice would deal damage to target
+        // creature this turn, prevent that damage"); to you alone it is Pacify
+        // or a Fog since 2026-12-06.
         // Widened 2026-09-28 for the word order "dealt THIS TURN to" (Remedy,
         // Samite Alchemist), which puts the clock before the recipient.
         private static readonly Regex PreventDamageTo = Rx(
@@ -1387,8 +1388,9 @@ namespace ScatoloneDownloader.Cube
             // deal this turn" and Rith's Charm's mode "Prevent all damage a source
             // of your choice would deal this turn". "To you" after the verb is
             // the player alone and does not fit (Auriok Replica). Unreviewed, it
-            // reaches Pay No Heed and Prahv, Spires of Order, and not Burrenton
-            // Forge-Tender's "a red source", which names a colour.
+            // reaches Pay No Heed and Prahv, Spires of Order. Burrenton
+            // Forge-Tender's "a red source of your choice" was ruled the same
+            // shield on 2026-12-13 and is not read yet (Protection.md, Open).
             + @"|\bprevent all damage (?:an? source of your choice|that sources of the color of your choice) would deal this turn");
 
         // Three exclusions, each drawn from how the user already tags:
@@ -1712,8 +1714,8 @@ namespace ScatoloneDownloader.Cube
             RegexOptions.Multiline);
 
         // A RETURN FROM DEATH over an area of your creatures is the static shield
-        // above, RULED 2026-11-10 (Protection.md, Q2: "ci sta e così rimuoviamo
-        // eccezioni alla regola"), overturning 2026-10-25's "a death trigger that
+        // above, RULED 2026-11-10 (Protection.md, Returns from death; "ci sta e così
+        // rimuoviamo eccezioni alla regola"), overturning 2026-10-25's "a death trigger that
         // returns your creature is no save": Valkyrie's Call's "Whenever a
         // nontoken, non-Angel creature you control dies, return that card to the
         // battlefield", named; and persist or undying handed to the same area
@@ -1724,8 +1726,8 @@ namespace ScatoloneDownloader.Cube
         // counter on the creature (Marchesa), a budget the card spends
         // (Magnanimous Magistrate's "if its mana value was 1 or greater, you may
         // remove that many reprieve counters"), one TRIBE (Thunderbolts
-        // Conspiracy's Villains), a creature you do not own (Edea), anybody's
-        // (Missy), or the one an Equipment is on (Resurrection Orb).
+        // Conspiracy's Villains), a creature you do not own (Edea), or the one an
+        // Equipment is on (Resurrection Orb).
         // RULED the same evening ("Yarus non è protection. Yedora, Grave Gardener
         // neanche"): only FACE-DOWN creatures is a condition (Yarus, named, out
         // again), and a return FACE DOWN brings back something else, not the
@@ -1847,9 +1849,10 @@ namespace ScatoloneDownloader.Cube
         // enchanted creature dies, return that card to the battlefield under
         // your control"). The same Aura at sorcery speed is Reanimate alone
         // (False Demise, Necrogen Communion, Unholy Indenture): WithoutAWornShield
-        // blanks it unless the card has flash. Asked "under YOUR control": a
-        // return under its owner's (Fungal Fortitude, Ferocity of the Hunt)
-        // is the creature's own, a Buff.
+        // blanks it unless the card has flash. A return under its OWNER's
+        // control is the same shield, ruled 2026-12-13 (Fungal Fortitude,
+        // Ferocity of the Hunt), and not read yet: the pattern still asks
+        // "under your control" (Protection.md, Open).
         private static readonly Regex EnchantedCreatureComesBack = Rx(
             @"when enchanted creature dies, return (?:that card|it) to the battlefield under your control");
 
@@ -1858,13 +1861,13 @@ namespace ScatoloneDownloader.Cube
         // flash, Gerrard's Hourglass Pendant's activation; 2026-10-14). Moira,
         // Urborg Haunt does it on entering at sorcery speed, and Lobelia from an
         // opponent's graveyard; neither is tagged.
-        // A death TRIGGER that returns your creature is NOT here, ruled
-        // 2026-10-25: Magnanimous Magistrate's "whenever another nontoken
-        // creature you control dies, … return that card to the battlefield"
-        // lost Protection by hand, like Valkyrie's Call and Yarus (0 of 3
-        // reviewed since). The broad "dies … return it to the battlefield" is
-        // tagged on 5 of 22, mostly a creature's own return (Bogardan Phoenix,
-        // Nine-Lives Familiar) and an Aura's reanimation (2026-10-24).
+        // A death TRIGGER that returns your creature is NOT here: over an area
+        // with no condition it is AreaReturnsFromDeath (2026-11-10, Valkyrie's
+        // Call), and with a condition it is out (Magnanimous Magistrate's
+        // reprieve counters, Yarus's face-down creatures). The broad "dies …
+        // return it to the battlefield" is tagged on 5 of 22, mostly a
+        // creature's own return (Bogardan Phoenix, Nine-Lives Familiar) and an
+        // Aura's reanimation (2026-10-24).
         // A return HELD UP for one creature that dies this turn is, ruled the
         // same day on Cryptek's "{1}{B}, {T}: Choose another target artifact
         // creature you control. When that creature dies this turn, return it
@@ -2171,7 +2174,8 @@ namespace ScatoloneDownloader.Cube
         // alone (Rune of Protection x7 and Cho-Arrim Alchemist named; the
         // Circles of Protection, Seasoned Tactician and the rest reached, and
         // Forcefield's "unblocked creature of your choice"), and from a spell a
-        // Fog with no tag (Reverse Damage, Invulnerability). "This creature"
+        // Fog with no tag (Reverse Damage; Invulnerability's buyback repeats it
+        // and is Pacify, 2026-12-12). "This creature"
         // is Mercenaries' own damage, and Nine Lives' "If a source would" was
         // ruled out by name on 2026-12-07.
         private const string PreventsDamageToYouText =
@@ -2183,7 +2187,9 @@ namespace ScatoloneDownloader.Cube
         // …but a prevention for "you AND CREATURES you control" is not a lock on
         // anybody, ruled 2026-11-24 (Blessed Sanctuary, Tokens alone by hand:
         // "Prevent all noncombat damage that would be dealt to you and creatures
-        // you control"), and being static it is not Protection either. So the
+        // you control"). Being static over your creatures it is the area of
+        // Protection, ruled 2026-12-13 (with The Wanderer), and not read yet
+        // (Protection.md, Open). So the
         // Pacify table reads this narrower pattern; Protection keeps the one
         // above, which is what holds a Fog spell for you and yours out of it
         // (Eerie Interference, untagged). The Wanderer and Gideon's

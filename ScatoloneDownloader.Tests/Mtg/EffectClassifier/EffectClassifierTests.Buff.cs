@@ -473,7 +473,7 @@ public sealed partial class EffectClassifierTests
 
     [Fact]
     // Several targets and a shield: Buff and Protection, ruled 2026-09-25. Moved
-    // 2026-11-10 (Protection.md, Q1): the shield's recipient is chosen at sorcery
+    // 2026-11-10 (Protection.md, Held up): the shield's recipient is chosen at sorcery
     // speed, so it answers nothing and the card is Buff alone.
     public void Classify_EnduranceBobblehead_IsBuffNotProtection()
     {

@@ -1243,7 +1243,7 @@ namespace ScatoloneDownloader.Cube
         // of the blink alone until 2026-11-10, because a shield that lasts the
         // turn was held to cover it at sorcery speed (Endurance Bobblehead's
         // indestructible "until end of turn", ruled by name on 2026-09-25).
-        // RULED 2026-11-10 under the definition (Protection.md, Q1): Bobblehead
+        // RULED 2026-11-10 under the definition (Protection.md, Held up): Bobblehead
         // loses the tag like Last Night Together, a sorcery whose indestructible
         // until end of turn is Buff alone, and so does every shield on such a
         // line (Burdened Stoneback, Daring Fiendbonder's indestructible counter).

@@ -562,11 +562,6 @@ public sealed partial class EffectClassifierTests
     // protects nobody but itself, and holds nothing up.
     [InlineData("Mother of Runes", "Creature — Human Cleric", "{T}: Target creature you control gains protection from the color of your choice until end of turn.", true)]
     [InlineData("Giant Growth", "Instant", "Target creature gets +3/+3 until end of turn. It gains hexproof until end of turn.", true)]
-    // NB: a Circle of Protection would pass this gate (its "{1}:" is an activated
-    // ability) but never reaches it — the rules' vocabulary has no word for
-    // PREVENTION yet, only protection/hexproof/shroud/indestructible. Whether
-    // prevention joins them is still open, and deciding it here by side effect
-    // would also silently rule on every fog.
     [InlineData("Slippery Bogle", "Creature — Beast", "", false)]
     [InlineData("Darksteel Colossus", "Artifact Creature — Golem", "Trample\nThis creature is indestructible.", false)]
     [InlineData("Asceticism-style aura", "Enchantment — Aura", "Enchanted creature has hexproof.", false)]
@@ -895,7 +890,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-10 (Protection.md, Q1): a shield whose recipient is chosen at
+    // Ruled 2026-11-10 (Protection.md, Held up): a shield whose recipient is chosen at
     // sorcery speed answers nothing, whatever it is - indestructible until end of
     // turn, an indestructible counter - as Lilysplash Mentor's blink already did
     // not (Endurance Bobblehead is pinned in the Buff file).
@@ -912,7 +907,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-10 (Protection.md, Q2), overturning 2026-10-25: a return from
+    // Ruled 2026-11-10 (Protection.md, Returns from death), overturning 2026-10-25: a return from
     // death over an area of your creatures with no condition is the static area
     // shield. Valkyrie's Call named; persist and undying handed to the same area
     // (Isilu, Mikaeus), Avacyn and Luminous Broodmoth reached. Yarus, named here
@@ -947,8 +942,8 @@ public sealed partial class EffectClassifierTests
 
     [Theory]
     // Under the same ruling, out: a counter the creature must have (Marchesa), one
-    // tribe (Thunderbolts Conspiracy), a creature you do not own (Edea), anybody's
-    // (Missy), and the one an Equipment is on (Resurrection Orb). Ruled the same
+    // tribe (Thunderbolts Conspiracy), a creature you do not own (Edea), and the
+    // one an Equipment is on (Resurrection Orb). Ruled the same
     // evening ("Yarus non è protection. Yedora, Grave Gardener neanche"): only
     // FACE-DOWN creatures is a condition (Yarus, moved here from the theory
     // above), and a return FACE DOWN is something else, not the creature (Yedora's
@@ -1093,8 +1088,7 @@ public sealed partial class EffectClassifierTests
     // Ruled 2026-11-24, untagged: a shield on the HOST of an Aura is fixed at the
     // attachment, not chosen in response (Bronzehide Lion's Aura, like every
     // Aura's creature); the same Aura without flash is Reanimate alone (False
-    // Demise, Necrogen Communion, Unholy Indenture) and a return under its owner's
-    // control is a Buff (Fungal Fortitude); and a tax on spells aimed at ONE
+    // Demise, Necrogen Communion, Unholy Indenture); and a tax on spells aimed at ONE
     // creature is a price (Charix, Boreal Elemental, Pursued Whale, Esior's
     // commanders).
     [InlineData("Bronzehide Lion", "Creature — Cat",
@@ -1111,6 +1105,9 @@ public sealed partial class EffectClassifierTests
     [InlineData("Unholy Indenture", "Enchantment — Aura",
         "Enchant creature\nWhen enchanted creature dies, return that card to the battlefield under your "
         + "control with a +1/+1 counter on it.")]
+    // Fungal Fortitude, a FLASH Aura whose creature comes back "under its owner's
+    // control", was ruled Protection on 2026-12-13 like Minion's Return; the code
+    // does not read it yet (Protection.md, Open), so this pins today's output.
     [InlineData("Fungal Fortitude", "Enchantment — Aura",
         "Flash\nEnchant creature\nEnchanted creature gets +2/+0.\nWhen enchanted creature dies, return it to the "
         + "battlefield tapped under its owner's control.")]
