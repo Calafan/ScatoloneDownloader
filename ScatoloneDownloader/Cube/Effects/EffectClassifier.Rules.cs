@@ -362,6 +362,10 @@ namespace ScatoloneDownloader.Cube
                     // permanent that player controls. Destroy one of them chosen at
                     // random" (RemovePermanent by hand, 1 of 1 reviewed). Not the
                     // plain edict of 2026-10-15, where THEY choose.
+                    // NB a VOTE is your choice too, ruled 2026-12-13 and not read
+                    // yet: Council's Judgment's "each player votes for a nonland
+                    // permanent you don't control. Exile each permanent with the
+                    // most votes or tied for most votes" (unreviewed, untagged).
                     Rx(@"for each opponent, choose an? nonland permanent that player controls\. destroy one of them chosen at random"),
                     // An Aura that turns ANY nonland permanent into a Treasure is
                     // the breadth of Vindicate: Minimus Containment ("Enchant
@@ -2395,6 +2399,12 @@ namespace ScatoloneDownloader.Cube
                 // cost (Dissection Tools), and destroying or exiling your OWN
                 // permanent at will, which the human ruled an outlet by another name
                 // (Despotic Scepter, Rats of Rath, City of Shadows).
+                //
+                // NB fuel limited to a creature TYPE is not this tag, ruled
+                // 2026-12-13 (Sacrifice.md, "Tribes"): a bare "Sacrifice a Goblin:"
+                // is never read, but "a Goblin creature" still is, through the word
+                // "creature" — Airdrop Condor, Starlit Sanctum and Blood-Chin
+                // Fanatic's "another Warrior creature" are proposed and wrong.
                 (CardEffect.Sacrifice, [
                     // An Aura "ATTACHED TO this creature" is not a creature
                     // sacrificed (Faunsbane Troll, 2026-10-15).

@@ -1461,8 +1461,9 @@ namespace ScatoloneDownloader.Cube
         // cast or enters — and their reminder text is all the classifier sees
         // of them, which is blanked. HANDED ON, the same keyword comes round
         // again: Colonel Autumn gives exploit to every other legendary creature,
-        // Anhelo gives casualty to the first spell of each turn, Dragon
-        // Broodmother's upkeep token arrives with devour.
+        // Anhelo gives casualty to the first spell of each turn. Dragon
+        // Broodmother's upkeep token arrives "with flying and devour 2", which
+        // this does not read (unreviewed, not proposed).
         private const string SacrificeKeywordGranted = @"\b(?:have|has|gains?|with) (?:exploit|casualty|devour|bargain)\b";
 
         // A hyphenated qualifier is one word, read 2026-11-12: Dreadfeast Demon's
