@@ -478,9 +478,11 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // …but not mana from an ATTACK or combat damage, ruled 2026-09-29 ("mai Ramp
-    // dall'attacco": Tesak), a SPELL's trigger that rides on what it does
-    // (Reckless Blaze), or ONE Eldrazi Spawn per trigger (Basking Broodscale) —
+    // …but not mana from an ATTACK or combat damage that is lost as the step
+    // ends (Tesak; mana that stays the turn is Ramp since 2026-11-12, see
+    // TheNovember12Ruling_AttackManaThatStays_IsRamp), a SPELL's trigger that
+    // rides on what it does (Reckless Blaze), or ONE Eldrazi Spawn per trigger
+    // (Basking Broodscale) —
     // read as the token's own mana until 2026-11-09, and since then as a
     // Treasure, which one per trigger never ramps.
     [InlineData("Tesak, Judith's Hellhound", "Legendary Creature — Elemental Dog",
@@ -1034,9 +1036,12 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-09: lands untapped by an attack or by combat damage are mana
-    // from the attack and never Ramp, only several Treasures last past the turn
-    // ('Solo i Treasure': Pip-Boy 3000's mode, Bumi, Unleashed handed back); the
+    // Ruled 2026-11-09: lands untapped by an attack or by combat damage are not
+    // Ramp (Pip-Boy 3000's mode, Bumi, Unleashed). NB: OVERTURNED 2026-12-13 and
+    // not read yet — they outlast the combat like the mana that stays the turn
+    // (TheNovember12Ruling_AttackManaThatStays_IsRamp) and are Ramp
+    // (docs/ontology/Ramp.md, Open); the two cases move to the IsRamp side in
+    // the tag's next ontology session. The
     // NEXT spell of a tribe costing less is the tribe's (Invasion of the Giants,
     // read); a creature typed Treasure cracking itself is one Treasure, colour
     // ('-Ramp +ManaFixing': Goldhound).

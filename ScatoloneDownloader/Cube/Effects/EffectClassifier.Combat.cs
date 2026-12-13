@@ -393,18 +393,17 @@ namespace ScatoloneDownloader.Cube
             RegexOptions.Multiline);
 
         // An ATTACK or combat-damage trigger with the modes under it, blanked
-        // before UntapsLands is asked: lands untapped by an attack are mana
-        // from the attack ("mai Ramp dall'attacco", 2026-09-29), read
-        // 2026-11-09 — Pip-Boy 3000's "Whenever equipped creature attacks,
-        // choose one — … • Check Map — Untap up to two target lands" (Filter
-        // alone by hand) and Bumi, Unleashed's "Whenever Bumi deals combat
-        // damage to a player, untap all lands you control" (handed back).
-        // Lost Jitte's "• Untap target land" is under the charge-counter
-        // activation, not under its combat trigger, and stays Ramp.
-        // Ruled 2026-11-09 ("Solo i Treasure"): from an attack only what lasts
-        // past the turn counts, so several Treasures from combat damage stay
-        // Ramp (Prosperous Bandit, 11 of 11 reviewed), and mana or lands
-        // untapped by the attack, spent in that turn, never are.
+        // before UntapsLands is asked, so that lands untapped by an attack are
+        // not read: Pip-Boy 3000's "Whenever equipped creature attacks, choose
+        // one — … • Check Map — Untap up to two target lands" and Bumi,
+        // Unleashed's "Whenever Bumi deals combat damage to a player, untap all
+        // lands you control". Lost Jitte's "• Untap target land" is under the
+        // charge-counter activation, not under its combat trigger, and stays
+        // Ramp. NB: OVERTURNED 2026-12-13 and not read yet: from an attack what
+        // outlasts the combat counts — several Treasures (Prosperous Bandit, 11
+        // of 11 reviewed), mana that stays the turn (AttackManaKeptTheTurn) —
+        // and lands untapped by it are Ramp too (docs/ontology/Ramp.md, Open).
+        // The code and the store follow in the tag's next ontology session.
         private static readonly Regex AttackTriggerWithItsModes = Rx(
             @"^[^\n]*" + AttackTriggerWords + @"[^\n]*(?:\n• [^\n]*)*",
             RegexOptions.Multiline);
@@ -2736,8 +2735,9 @@ namespace ScatoloneDownloader.Cube
         // The same ability GRANTED in quotes is read from the quote (Lotus
         // Ring's equipped creature "{T}, Sacrifice this creature: Add three
         // mana of any one color", Ramp by hand) — but not a TOKEN's own ("this
-        // token"), which is the token's: an Eldrazi Spawn, a Treasure's
-        // reminder (18 of 20 Spawn makers are untagged by hand) — nor what a
+        // token"), which is the token's: a Treasure's reminder, and an Eldrazi
+        // Spawn or Scion, read as a Treasure since 2026-11-09
+        // (SpawnOrScionToken) — nor what a
         // permanent turned into a Treasure keeps ("sacrifice this artifact":
         // Kitesail Larcenist, Minimus Containment and Vraska make the victim's
         // creature a Treasure, and the mana is its controller's).
@@ -2819,7 +2819,9 @@ namespace ScatoloneDownloader.Cube
         // Fangorn, Tree Shepherd and Ozai, the Phoenix King, untagged under
         // "mai Ramp dall'attacco", handed back; the attack veto that kept them
         // out is gone. Not the one turn a spell or a death keeps it ("until end
-        // of turn, you don't lose": The Last Agni Kai, Su-Chi Cave Guard).
+        // of turn, you don't lose"): The Last Agni Kai's mana rides on the fight,
+        // Su-Chi Cave Guard's comes once, as it dies. An attack's mana kept the
+        // turn is AttackManaKeptTheTurn.
         private static readonly Regex ManaKeptForGood = Rx(
             @"^(?:if you would lose unspent mana, that mana becomes \w+ instead"
             + @"|(?:you|players) don't lose unspent (?:\w+ )?mana as steps and phases end)",
