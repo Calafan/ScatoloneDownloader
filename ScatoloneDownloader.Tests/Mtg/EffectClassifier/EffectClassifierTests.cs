@@ -267,8 +267,9 @@ public sealed partial class EffectClassifierTests
         + "and has trample.)\n{1}, Sacrifice an Aura attached to this creature: This creature fights target "
         + "creature you don't control. If that creature would die this turn, exile it instead. Activate only as "
         + "a sorcery.")]
-    // The top of their library exiled and then played is Steal: cast on the
-    // same line, before the exile on a villainous choice, played as "those
+    // The top of their library exiled and then played, one card or two, is
+    // CardAdvantage at most and no Mill (it was Steal until 2026-11-08): cast on
+    // the same line, before the exile on a villainous choice, played as "those
     // cards", put under your control, cast on the next line.
     [InlineData("Crabomination", "Creature — Crab Demon", CardEffect.Mill,
         "Emerge from artifact {5}{B}{B} (You may cast this spell by sacrificing an artifact and paying the emerge "
@@ -289,7 +290,9 @@ public sealed partial class EffectClassifierTests
         + "their library.\nYou may play lands and cast spells from among cards exiled with this creature.")]
     // Ashiok, Nightmare Muse was here ("a token's quoted ability is the token's")
     // until 2026-11-10, when Mill's Q2 "Conta, come Burn" overturned it; it is in
-    // EffectClassifierTests.Mill.cs now, expected Mill.
+    // EffectClassifierTests.Mill.cs now, expected Mill. NB: ruled back 2026-12-13
+    // (Mill.md, Tokens: the token's, as for Burn and Steal), not in the code yet;
+    // it comes back here with the code.
     public void Classify_TheOctoberSmallGaps_DoNotCarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(effect));

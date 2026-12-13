@@ -253,7 +253,8 @@ public sealed partial class EffectClassifierTests
         + "looks at the top two cards of their library, then puts one onto the battlefield face down as a 2/2 "
         + "creature and the other into their graveyard. If it's a creature card, it can be turned face up any "
         + "time for its mana cost.)")]
-    // A pile you then PLAY from is Steal, however it was trimmed.
+    // A pile of THEIR cards you then PLAY from is not this, however it was
+    // trimmed: CardAdvantage at most (Steal until 2026-11-08).
     [InlineData("Black Cat, Cunning Thief", "Legendary Creature — Human Rogue Villain",
         "When Black Cat enters, look at the top nine cards of target opponent's library, exile two of them "
         + "face down, then put the rest on the bottom of their library in a random order. You may play the "

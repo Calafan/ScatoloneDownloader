@@ -1870,8 +1870,10 @@ namespace ScatoloneDownloader.Cube
                     // graveyard, one to the bottom, one exiled: Natural Selection
                     // and Elemental Augury print the same words and were tagged
                     // both ways. Only LOOKING is not this (Orcish Spy, Visions).
-                    // A card that then lets you CAST from that pile is Steal (Black
-                    // Cat, Laughing Jasper Flint). Not inside brackets: manifest
+                    // A card that then lets you CAST from that pile is not this
+                    // either: their cards played are CardAdvantage at most (Black
+                    // Cat, Laughing Jasper Flint; Steal until 2026-11-08, and three
+                    // or more are Mill too since 2026-11-28). Not inside brackets: manifest
                     // dread's reminder has the victim look at their own library.
                     // Only a top YOU could be the owner of, ruled 2026-11-06 ("Fuori:
                     // solo le tue carte"): Filter is choosing the cards you will have,

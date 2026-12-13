@@ -313,8 +313,9 @@ namespace ScatoloneDownloader.Cube
 
         // …unless the pile is THEIRS. The second wording above reads "you may
         // cast cards exiled with Azula", and Azula exiles a creature an
-        // opponent controls and a card from their graveyard — which is Steal
-        // and Removal, and is hand-tagged as exactly that. Crabomination is the
+        // opponent controls and a card from their graveyard — Removal alone by
+        // hand, no CardAdvantage (it was Steal too until 2026-11-08, when a card
+        // of theirs played stopped being a theft). Crabomination is the
         // same card with three zones. What separates them from Vaan and
         // Outrageous Robbery, which ARE tagged CardAdvantage, is that those two
         // take the top of an opponent's LIBRARY: cards nobody had yet.
@@ -328,8 +329,9 @@ namespace ScatoloneDownloader.Cube
             // wording of all: "exile up to one card from that player's
             // graveyard" and then a permission to cast it (Hama, the
             // Bloodbender). Six reviewed cards reach into a named opponent's
-            // graveyard and not one of them is CardAdvantage — they are
-            // Reanimate and Steal, because the card was already somebody's.
+            // graveyard and not one of them was CardAdvantage when read — they
+            // were Reanimate and Steal, because the card was already somebody's;
+            // the Steal went on 2026-11-08 (Steal.md: a card of theirs played).
             + @"|cards? from (?:that|target|an) (?:player|opponent)'?s graveyard"
             // …and their HAND, one card chosen from it: Null Summoner exiles
             // it as it enters and may cast it later, Discard alone by hand
@@ -338,9 +340,9 @@ namespace ScatoloneDownloader.Cube
             + @"|reveals their hand\. you choose an? [\w ]{0,20}card from it\. exile that card"
             // …and their SPELL, exiled off the stack and cast for free:
             // Smirking Spelljacker, the one reviewed card written this way,
-            // is Counter and Steal by hand and not CardAdvantage (read
-            // 2026-10-16, 0 of 1 tagged). Any target spell too: Gale's
-            // Redirection, Counter and Steal by hand (read 2026-10-23).
+            // is Counter by hand and not CardAdvantage (read 2026-10-16, 0 of 1
+            // tagged). Any target spell too: Gale's Redirection, Counter by hand
+            // (read 2026-10-23). Both were Steal as well until 2026-11-08.
             + @"|exile target spell\b");
 
         //   An ability that sacrifices the permanent runs once, so it is not the
@@ -1011,9 +1013,10 @@ namespace ScatoloneDownloader.Cube
                 + @"(?!(?:[\w ,'\-/]{0,40})?for each)[\w ,'\-/]{0,50}(?:spells?|cards?)\b[\w ,'\-/]{0,80}? "
                 + @"from (?:among )?(?:cards in )?(?:your|a|any) graveyard"),
             // A card cast out of an OPPONENT'S graveyard — "that player's", "their"
-            // — is Steal alone and never Regrowth, ruled 2026-10-16 ("solo
-            // Steal"): Tinybones, the Pickpocket by hand, Deluxe Dragster changed
-            // by name. The two possessives were in the list above until then.
+            // — is never Regrowth, ruled 2026-10-16 ("solo Steal"): Tinybones, the
+            // Pickpocket by hand, Deluxe Dragster changed by name. The two
+            // possessives were in the list above until then. No Steal either
+            // since 2026-11-08: a card of theirs played is CardAdvantage at most.
             //
             // A free cast of a card that can be a PERMANENT is Reanimate as well,
             // read 2026-10-16 from Counterpoint and Shiko, Paragon of the Way:

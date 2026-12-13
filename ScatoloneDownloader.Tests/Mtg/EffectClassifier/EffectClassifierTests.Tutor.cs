@@ -98,9 +98,11 @@ public sealed partial class EffectClassifierTests
 
     [Theory]
     // Ruled 2026-11-05 (learn is not Tutor): the Lesson card of learn's reminder
-    // text is revealed from outside the game, or a card is rummaged; it searches
-    // no library. Gnarled Professor was untagged by hand, Igneous Inspiration is
-    // handed back without the tag.
+    // text is revealed from outside the game, or a card is rummaged. Gnarled
+    // Professor was untagged by hand, Igneous Inspiration is handed back without
+    // the tag. The reason since 2026-11-08 (Q2, "learn fuori, eccezione"), the
+    // Wishes searching no library either: learn is a rider with a fallback, and a
+    // Lesson is a pool the cube has only if somebody drafted it on purpose.
     [InlineData("Gnarled Professor", "Creature — Treefolk Druid",
         "Trample\nWhen this creature enters, learn. (You may reveal a Lesson card you own from outside the "
         + "game and put it into your hand, or discard a card to draw a card.)")]

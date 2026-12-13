@@ -120,8 +120,9 @@ public sealed partial class EffectClassifierTests
     // exiling (Timesifter, OVERTURNED 2026-12-12 by Q3 'lasciare senza Mill': it
     // moved to Classify_TheDecember12Ruling_AnExileOfTheTopThatOnlyFeedsAComparison_IsNotMill);
     // Q2 'Conta, come Burn', a token's quoted ability
-    // (Ashiok, Nightmare Muse). Cruel Fate and Eye Spy, one card once, were here
-    // until the 2026-11-12 threshold moved them to
+    // (Ashiok, Nightmare Muse; NB: overturned 2026-12-13, Mill.md Tokens, not in
+    // the code yet: it leaves this theory with the code). Cruel Fate and Eye
+    // Spy, one card once, were here until the 2026-11-12 threshold moved them to
     // Classify_TheNovember12Ruling_OneOrTwoCardsMilledOnce_IsNotMill.
     [InlineData("Mind Funeral", "Sorcery",
         "Target opponent reveals cards from the top of their library until four land cards are revealed. That "

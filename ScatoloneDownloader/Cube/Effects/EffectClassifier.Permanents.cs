@@ -201,7 +201,8 @@ namespace ScatoloneDownloader.Cube
         // Redefined 2026-11-08 (Tutor.md): the player who searches CHOOSES one card
         // out of their whole library, or out of the sideboard, and takes it out to
         // wherever the card says. Demonic Tutor is the card. Not what turns up at
-        // random, not the top N, not a land.
+        // random, not the top N, not a basic land, a basic land type or a land
+        // subtype (a land that may be nonbasic is chosen, since 2026-11-10).
         private static readonly Regex[] TutorPatterns =
         [
             // The zones may be LISTED with commas — "search your library,
@@ -211,6 +212,10 @@ namespace ScatoloneDownloader.Cube
             // (read 2026-11-08: Scheming Symmetry's "each of them searches", and
             // Varragoth's "target player searches", 2 of 2 tagged by hand), as
             // Noble Benefactor's "each player may search" already was.
+            // NB: a search only the OTHER players make is a gift, ruled out
+            // 2026-12-13 (Tutor.md, Open) and not in the code yet: "each other
+            // player may search their library" (Hired Giant) and "each opponent
+            // may search their library" (Boldwyr Heavyweights) still read here.
             Rx(@"search(?:es)? (?:your|their) library[\w ,/]{0,40}for (?:up to \w+ |two |three |four |five |\d+ )?"
                 + @"[\w ,'\-/]{0,50}cards?\b"),
             // Demonic Consultation never searches: it names a card and then digs
@@ -592,9 +597,11 @@ namespace ScatoloneDownloader.Cube
             // five reviewed cards that say it (Memory Vessel, Triple Triad,
             // Rocco, Etali, Plargg and Nassari) all play the cards, so the veto
             // keeps them out, as it did when "each player" was left off for them.
-            // A TOKEN's quoted ability counts, ruled 2026-11-10 Q2 "Conta, come
-            // Burn" (Ashiok, Nightmare Muse, the one card, unreviewed): the
-            // quotes are no longer skipped.
+            // A TOKEN's quoted ability counted from 2026-11-10 (Q2 "Conta, come
+            // Burn", Ashiok, Nightmare Muse, the one card): the quotes are no
+            // longer skipped. NB: OVERTURNED 2026-12-13 (Mill.md, Tokens): what a
+            // token does is the token's, as for Burn and Steal, so Ashiok,
+            // Nightmare Muse loses Mill; not in the code yet.
             // Nor when the players keep part of what they exiled, Q3 below
             // (Pyxis of Pandemonium's permanents, unreviewed).
             // Nor when the exile only FEEDS another effect, ruled 2026-12-12 (Q3,
