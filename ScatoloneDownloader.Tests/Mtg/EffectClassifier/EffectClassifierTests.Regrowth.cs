@@ -261,8 +261,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-10-16 (G1): casting a card from an OPPONENT's graveyard is Steal
-    // only, never Regrowth ("Solo Steal", named on Deluxe Dragster).
+    // Ruled 2026-10-16 (G1): casting a card from an OPPONENT's graveyard is never
+    // Regrowth ("Solo Steal", named on Deluxe Dragster). The Steal went on
+    // 2026-11-08: a card in a graveyard is no permanent (Steal.md).
     [InlineData("Deluxe Dragster", "Artifact — Vehicle",
         "This Vehicle can't be blocked except by Vehicles.\nWhenever this Vehicle deals combat damage to a "
         + "player, you may cast target instant or sorcery card from that player's graveyard without paying its "

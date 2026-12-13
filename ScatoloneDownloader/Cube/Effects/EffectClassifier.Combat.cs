@@ -3300,7 +3300,9 @@ namespace ScatoloneDownloader.Cube
         // 2026-10-16 with "REVEAL THOSE CARDS" only: Tithe's two Plains to
         // hand fix like Gift of Estates' three, and Tithe was handed back with
         // it, while Analyze the Pollen's "creature or land card. Reveal THAT
-        // card" stays out.
+        // card" stays out. NB: ruled 2026-12-13 ManaFixing as well (its basic
+        // land to hand, like Stoic Farmer's other branch; ManaFixing.md, Open),
+        // not read here yet.
         private static readonly Regex LandSearchToHand = Rx(
             @"search your library for[\w ,'-]{0,60}(?:land|plains|island|swamp|mountain|forest)"
             + @"[\w ,'-]{0,40}card[\w ,'-]{0,40}put (?:it|that card|those cards|them) into your hand"

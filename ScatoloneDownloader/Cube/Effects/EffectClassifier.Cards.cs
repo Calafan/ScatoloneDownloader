@@ -937,7 +937,9 @@ namespace ScatoloneDownloader.Cube
             // "exile ... card from a graveyard. [...] copy it / that card":
             // 2 reviewed cards, both tagged, none unreviewed. Reenact the
             // Crime ("target nonland card IN a graveyard that was put there
-            // this turn", untagged 09-23) says "in", and is not moved.
+            // from anywhere this turn", untagged 09-23) stays out, ruled
+            // 2026-12-13: a copy of what was put there this turn is an answer
+            // of the moment, not a card bought back. Its "in" keeps it unread.
             Rx(@"exile[^.\n:]{0,80}\bcards?\b[^.\n]{0,80}from (?:your|each) graveyards?\b[\s\S]{0,200}?"
                 + @"(?:you may (?:cast|play) (?!this card)|cast the cop(?:y|ies))"
                 + @"|exile[^.\n]{0,80}\bcards?\b[^.\n]{0,80}from a graveyard\b(?:[^.\n]{0,10}|\.[\s\S]{0,120}?)(?:and )?copy (?:it|them|that card)\b"
