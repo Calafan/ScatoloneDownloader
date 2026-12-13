@@ -1,116 +1,114 @@
 # Bounce
 
-Canonical record of the rulings for `CardEffect.Bounce`. The one-line tooltip shown in the tagger is
-in [`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg/EffectGlossary.cs).
+The rulings for `CardEffect.Bounce` as they stand today. The one-line tooltip shown in the tagger is
+in [`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg/EffectGlossary.cs). Each rule carries the
+date of the decision that holds it; how it got there is in the git history of this file.
 
-**Definition, 2026-11-08: a NONLAND permanent that can be somebody else's (a target, all or each,
-or the one an opponent chooses) leaves the battlefield but stays its OWNER'S, who has to play it
-again: in hand, on or near the top of their library (their choice of top or bottom included), or
-in an exile they may play it from (airbend, Extraordinary Journey). Tempo, not removal. Unsummon is
-the card.** Out: the card itself as a cost or a drawback; your own permanents alone (Protection);
-lands (LandDestruction, or Wipe with the board); spells (Counter); CARDS in a graveyard or in exile
-(Bag of Holding); the bottom of the library or a shuffle, which is for good (RemovePermanent,
-Removal); phasing; a blink. Accepted as proposed ("Sì, così").
+## Definition
 
-Every ruling below is coherent with the definition; the answers of that day are at the end.
-Disempower and Leadership Vacuum are the two cards corrected by name.
+A NONLAND permanent that can be somebody else's leaves the battlefield but stays its OWNER'S, who
+has to play it again: back in hand, on or near the top of their library (their choice of top or
+bottom included), or in an exile they may play it from (2026-11-08). Tempo, not removal: Unsummon is
+the card. It can be somebody else's when the card aims it at a target, takes all or each of a kind,
+or lets an opponent choose it among creatures. Out, each with its why below: the card itself as a
+cost or a drawback; your own permanents alone; a permanent the victim picks, a land allowed; lands;
+spells; CARDS in a graveyard or in exile; the bottom of the library or a shuffle, which is for good
+(RemovePermanent, Removal); phasing; a blink; a commander sent to the command zone.
 
-Before 2026-11-08: unsummon / boomerang — a TARGETED return to hand (or a mass one). "Return this creature to its
-owner's hand" as an activation cost or an end-step drawback is a price the card pays, not an answer
-it offers.
+## Where it goes
 
-Narrowed 2026-09-15. Returning every LAND (or every Island) sets a mana base back and is not this
-tag: Omen of Fire is Wipe and LandDestruction, ruled 2026-09-28.
+- Back in its owner's hand, one target or all of a kind (Unsummon; 2026-11-08).
+- On TOP of its owner's library (Time Ebb, Ether Well; 2026-09-29), any nonland permanent and not a
+  creature alone: Disempower's "target artifact or enchantment", Set Adrift, Vanishment, Banishment
+  Decree, Metamorphose, Temporal Eddy's "creature or land", Dovin's Dismissal's "up to one"
+  (2026-11-08).
+- NEAR the top: second or third from the top (Deem Inferior, Lost Days, Riptide Gearhulk;
+  2026-09-29), an Aura's creature put third from the top (Shattered Ego; 2026-11-08), and just
+  beneath the top X cards (Underdark Rift, Quarry Colossus, Unexpectedly Absent; 2026-11-24). It is
+  a target of the card: not the card itself, as the God-Eternals put themselves back, nor a card
+  from a hand (Lost Hours; 2026-09-29).
+- The top or the bottom by the owner's choice, "the owner of target … puts it on their choice of the
+  top or bottom" (Riverwalk Technique, Sudden Setback; 2026-09-29). The bottom alone, or a shuffle,
+  is gone for good (2026-11-08).
+- An exile its owner may play from: "For as long as that card remains exiled, its owner may play
+  it", in either word order (Extraordinary Journey; Prowl, Stoic Strategist; 2026-10-27), and a
+  nonland permanent exiled while its owner may play or cast it, a bounce with a tax like airbend
+  (Soul Partition, Aerial Extortionist; 2026-11-08), even when they may only until the end of their
+  next turn, played again at once (Suspend Aggression; 2026-11-08).
+- An exile with time counters that gives the creature suspend, "exile target creature and put two
+  time counters on it" (Suspend), "exile up to one target creature and put three time counters on
+  it" (Sinister Concierge): its owner casts it again for free when the last counter comes off, so it
+  is Bounce and not Removal (2026-11-24).
+- A permanent exiled until the card leaves or dies and then returned to its owner's hand (Aurelia's
+  Vindicator, The Spot, Living Portal; 2026-09-29); the graveyard cards exiled with it are Regrowth.
+- AIRBEND where an opponent's permanent can be (Airbending Lesson, Aang, the Last Airbender,
+  Avatar's Wrath; 2026-09-29).
 
-Read 2026-09-29, each shape tagged on every reviewed card using it: a target put ON TOP of its
-owner's library (Time Ebb, Ether Well), SECOND or THIRD FROM THE TOP (Deem Inferior, Lost Days,
-Riptide Gearhulk — a target, not the card itself as the God-Eternals do, nor a card from a hand as
-Lost Hours does), "the OWNER OF TARGET … puts it on their choice of the top or bottom" (Riverwalk
-Technique, Sudden Setback), the owner as the target (Hurkyl's Recall), and creatures the opponents
-chose (Summon: Valefor). Not this, the same day: a permanent YOU CONTROL returned to hand (3 of 31
-reviewed cards tagged — Clement, Hallowed Ground, Snow Hound, taken to the human; saving one in
-response is Protection's), a single LAND (0 of 5 — Active Volcano, Flash Flood), the Auras on your
-own permanent (Scarab of the Unseen), and a card exiled WITH the card coming back (Nyla). A clause
-that names one of theirs beside yours still bounces theirs (Aether Tradewinds).
+## Whose permanent
 
-Ruled the same day: AIRBEND where an opponent's permanent can be is this tag (Airbending Lesson,
-Aang, the Last Airbender, Avatar's Wrath), airbending your OWN is Protection (Airbender's Reversal,
-Appa, Steadfast Guardian); the three reviewed cards returning your own permanent were slips
-(Clement, Hallowed Ground, Snow Hound); an Aura's creature returned is this tag however it is paid
-(Phantom Wings, Sun Clasp); a permanent exiled until the card leaves or dies and then returned to
-its owner's hand is this tag, and Regrowth for the graveyard cards exiled with it (Aurelia's
-Vindicator, The Spot); Fleeting Effigy's end-step return is Burn like the Viashinos, and Krile
-Baldesion's tag was a misclick for Regrowth.
+- A clause that names one of theirs beside yours still bounces theirs (Aether Tradewinds;
+  2026-09-29).
+- The OWNER as the target (Hurkyl's Recall; 2026-09-29), the owner of a longer target list (Endless
+  Detour) or of "up to one other target" (Plan for All Outcomes) (2026-11-08).
+- What the opponents CHOOSE: the creatures each opponent chooses (Summon: Valefor; 2026-09-29), the
+  creature a chosen player returns, "choose a player. They return a creature they control to its
+  owner's hand" (Multiple Choice; 2026-11-24), and the same return on every player, "Each player
+  returns a creature they control to its owner's hand" (Curfew; 2026-12-12).
+- HALF of a player's creatures, like "return all" (Split the Party; 2026-11-24).
+- A creature returned "unless its controller" pays the price, a punisher (Decoy Gambit: "unless its
+  controller has you draw a card"; 2026-11-24).
+- The edict that spares the OTHER of two targets, "Their controller chooses and sacrifices one of
+  them. Return the other to its owner's hand": the one returned is a target of the card and its
+  owner plays it again (Barrin's Spite; 2026-12-12).
+- The hand may come before the permanents it takes back, "return to its owner's hand each creature
+  that player controls with power greater than …" (Noetic Scales; 2026-12-08), and so may the
+  owners, "return to their owners' hands all creatures …" (Engulf the Shore, Profaner of the Dead).
+- Not the return each player makes at the beginning of their own upkeep (Sunken Hope, Umbilicus;
+  2026-12-12).
+- Not a PERMANENT the victim picks, a land allowed: they return a land and play it again, so no
+  nonland permanent is forced, as a land among the choices is the way out of an edict (Blizzard
+  Specter's "That player returns a permanent they control to its owner's hand", Blood Clock, Words
+  of Wind; 2026-12-13).
 
-Read 2026-10-27: the other word order of Extraordinary Journey, "For as long as that card remains
-exiled, its owner may play it", on "up to one other target tapped creature or Vehicle" (Prowl,
-Stoic Strategist).
+## What leaves
 
-Ruled 2026-11-08 with the RemovePermanent definition: a nonland PERMANENT exiled while its owner
-may play or CAST it is this tag, a bounce with a tax like airbend (Soul Partition, RemovePermanent
-by hand, corrected by name; Aerial Extortionist, Bounce by hand). See RemovePermanent.md, Q2.
+- Any nonland permanent, however the list names it: "and/or" and "non-Spirit" (Sea God's Scorn,
+  Baral's Expertise, Roaming Ghostlight), "non-Spacecraft creatures" (Specimen Freighter)
+  (2026-11-08).
+- An Aura's creature returned, however it is paid (Phantom Wings, Sun Clasp; 2026-09-29).
+- Not a LAND: one land (Active Volcano, Flash Flood; 2026-09-29), nor every land or every Island,
+  which sets a mana base back and is LandDestruction (Omen of Fire's "Return all Islands";
+  2026-09-15).
+- Not a SPELL, which is Counter: "choose up to one target creature spell or planeswalker spell. Its
+  owner puts it on their choice of the top or bottom of their library" (Subtlety; 2026-11-24). A
+  card whose target can be a spell or a permanent keeps both (Aether Gust's "spell or permanent
+  that's red or green").
+- Not a CARD: every card exiled WITH the card, "return all cards exiled with" (Bag of Holding,
+  Asmodeus the Archfiend, Northampton Farm; 2026-11-08), a card exiled with the card coming back
+  (Nyla, Shirshu Sleuth; 2026-09-29), and a card from a graveyard, which is Regrowth (Disturbing
+  Plot, Pulse of Murasa, Saprazzan Bailiff; 2026-11-08). "All creatures on the battlefield and all
+  creature cards in graveyards" still returns the board (Soulquake; 2026-11-08).
 
-Read 2026-11-08 under the definition, each a wording the rules missed: ANY nonland permanent put on
-top of its owner's library, not a creature alone (Disempower, "target artifact or enchantment",
-untagged by hand on 09-08 and corrected by name; Set Adrift, Vanishment, Banishment Decree,
-Metamorphose, Temporal Eddy's "creature or land", Dovin's Dismissal's "up to one"); the owner of a
-longer target list (Endless Detour, Bounce by hand) or of "up to one other target" (Plan for All
-Outcomes); "and/or" and "non-Spirit" in the list (Sea God's Scorn, Baral's Expertise, Roaming
-Ghostlight; Specimen Freighter's "non-Spacecraft creatures", untagged by hand on 09-10, handed
-back); an Aura's creature put third from the top (Shattered Ego, as Phantom Wings). And two that are
-not a permanent: every card exiled WITH the card ("return all cards exiled with" — Bag of Holding,
-untagged by hand; Asmodeus, Northampton Farm) and a CARD from a graveyard, which is Regrowth
-(Disturbing Plot, Pulse of Murasa, Saprazzan Bailiff; 10 proposed, none reviewed). "All creatures
-on the battlefield and all creature cards in graveyards" still returns the board (Soulquake).
+## The card itself and your own
 
-Q1, 2026-11-08: a commander returned to the command zone is NOT this tag. A cube game has no
-commander, as ruled for Lieutenant on 2026-10-15 ("mai conta, per nessun tag"): Leadership Vacuum,
-Bounce by hand, corrected by name to no tag.
+- The card's own return as an activation cost or an end-step drawback is a price the card pays, not
+  an answer it offers ("Return this creature to its owner's hand"; Fleeting Effigy; 2026-11-08).
+- A permanent YOU CONTROL returned is not this: saving it in response is Protection's (Clement, the
+  Worrywort, Hallowed Ground, Snow Hound; 2026-09-29). Airbending your own is Protection
+  (Airbender's Reversal, Appa, Steadfast Guardian; 2026-09-29).
+- Not the Auras on your own permanent (Scarab of the Unseen; 2026-09-29).
 
-Q2, 2026-11-08: an exile its owner may play only UNTIL THE END OF THEIR NEXT TURN is this tag,
-played again at once like Soul Partition (Suspend Aggression, proposed RemovePermanent before).
+## Other borders
 
-Q3, 2026-11-08, for every tag: a CLEAVE card is read with the words in square brackets and without
-them, and keeps what either reading earns ("cleave pagato, ogni tag"). Alchemist's Retrieval's
-"Return target nonland permanent [you control]" is Protection printed and Bounce cleaved; Lunar
-Rejection's "[Wolf or Werewolf] creature" is an Unsummon. Wash Away, the one reviewed cleave card
-with a tag, was already Counter by hand for its cleaved reading. It moves other tags too: Fierce
-Retribution and Parasitic Grasp +Removal, Dig Up +Tutor (and ManaFixing printed).
+- A commander returned to the command zone is not this, nor any tag: a cube game has no commander
+  (Leadership Vacuum; 2026-11-08).
+- A CLEAVE card is read with the words in square brackets and without them, and keeps what either
+  reading earns, for every tag (2026-11-08): Alchemist's Retrieval's "Return target nonland
+  permanent [you control]" is Protection printed and Bounce cleaved, Lunar Rejection's "[Wolf or
+  Werewolf] creature" is an Unsummon.
 
-Ruled 2026-11-24, Bounce by hand on each reviewed card and never proposed: a permanent put into its
-owner's library JUST BENEATH THE TOP X cards, the near-top placement of "second or third from the
-top" (Underdark Rift; Quarry Colossus and Unexpectedly Absent, unreviewed, follow); HALF of a
-player's creatures returned (Split the Party, like "return all"); a creature returned "unless its
-controller" pays the price, a punisher (Decoy Gambit: "unless its controller has you draw a card");
-and the creature a CHOSEN player returns (Multiple Choice: "choose a player. They return a creature
-they control to its owner's hand"). The same return on EVERY player, or on the one whose upkeep it
-is, stays unproposed (Curfew, Sunken Hope, Umbilicus, Words of Wind, Blizzard Specter, Blood Clock:
-none reviewed, a question).
+## Open
 
-Ruled 2026-11-24 (Suspend): "exile target creature and put two time counters on it", which gives it
-suspend, is Bounce and not Removal: its owner casts it again for free when the last counter comes
-off. Sinister Concierge's "exile up to one target creature and put three time counters on it", the
-same effect on a death trigger and Removal by hand since 2026-10-11, goes with it, ruled the same
-day ("Concierge Bounce"): the owner plays it again from exile, as the definition above says. The
-two are the only cards in the pool worded so.
-
-Ruled 2026-11-24 (Subtlety): "choose up to one target creature spell or planeswalker spell. Its owner
-puts it on their choice of the top or bottom of their library" aims only at SPELLS and is Counter,
-not Bounce (Counter.md). Aether Gust, "spell or permanent that's red or green", can be a permanent
-and stays both.
-
-Read 2026-12-08 with Wipe's Q8 of 2026-12-06: the hand may come before the permanents it takes
-back, "return to its owner's hand each creature that player controls with power greater than …"
-(Noetic Scales, Bounce and Wipe by hand). The other two so worded, Engulf the Shore and Profaner of
-the Dead ("return to their owners' hands all creatures …"), are unreviewed.
-
-Read 2026-12-12: the same return on EVERY player, "Each player returns a creature they control to
-its owner's hand" (Curfew, Bounce and Protection by hand since 2026-12-06, 1 of 1 reviewed), is
-Bounce, which turns the question of 2026-11-24 above into a reading for this one wording. The edict
-on whoever's upkeep it is (Sunken Hope, Umbilicus) stays unproposed, and so does a PERMANENT each
-player returns (Words of Wind, unreviewed, on a draw). No unreviewed card moved.
-
-Read 2026-12-12: the edict that spares the OTHER of two targets, "Their controller chooses and
-sacrifices one of them. Return the other to its owner's hand" (Barrin's Spite, Removal and Bounce by
-hand, 1 of 1 reviewed): the one returned is a target of the card and its owner plays it again. No
-unreviewed card moved.
+- Ruled, not read by the code yet: Teferi, Temporal Pilgrim's −12, "Target opponent chooses a
+  permanent they control and returns it to its owner's hand", is a permanent the victim picks and
+  not this (2026-12-13). It is Bounce by hand and proposed so; its other tags stay.
