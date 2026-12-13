@@ -219,10 +219,17 @@ ontology lying to the next reader:
   (a theory whose expected flags span several tags stays in
   `EffectClassifierTests.cs`, beside `MakeCard`). A test pinning the
   ruling that was just overturned is moved, with a comment saying so and when
-- **the ontology** → `docs/ontology/<Tag>.md`, which is the canonical record (a
-  new ruling is its own paragraph, led by its verb and date, wrapped at 100
-  columns; the `CardEffect` member keeps only the pointer to the file), and the
-  `EffectGlossary` tooltip (40–340 characters, enforced by a test)
+- **the ontology** → `docs/ontology/<Tag>.md`, which is the canonical record and
+  says how the tag stands today (`CardAdvantage.md` is the model). The ruling
+  corrects the rule in place, in the section where it belongs, and the rule it
+  overturns goes: git keeps it. Each rule carries one date, its latest
+  decision's; no provenance (which cards were named, reached or handed back, the
+  human's words), and a count only where it is what justifies a border. Wrapped
+  at 100 columns; the `CardEffect` member keeps only the pointer to the file. A
+  file still written as a dated log (its intro opens "Canonical record of the
+  rulings") is corrected the same way: the paragraph that holds the overturned
+  rule is rewritten, not followed by a new one. Then the `EffectGlossary`
+  tooltip (40–340 characters, enforced by a test)
 - **the README** of ScatoloneQuintet, whose ontology table copies the tooltips
   → `scripts/store_pass.py readme` right after the code commit; `classify`
   refuses while the table lags the tooltips

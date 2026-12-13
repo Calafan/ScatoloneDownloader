@@ -223,8 +223,8 @@ on 2026-09-24. It does not pause; it is meant for a terminal.
 
 `classify` reads the rules text and proposes tags from the 25-effect ontology in
 [`Mtg/CardEffect.cs`](ScatoloneDownloader/Mtg/CardEffect.cs). The rulings are in
-[`docs/ontology/`](docs/ontology), one file per member: every boundary, when it
-was decided, the cards that settled it and how many reviewed cards it moved.
+[`docs/ontology/`](docs/ontology), one file per member: every boundary as it
+stands today, with the date of its latest decision.
 The one-line definitions
 shown as tooltips in the tagger are in
 [`Mtg/EffectGlossary.cs`](ScatoloneDownloader/Mtg/EffectGlossary.cs), and the

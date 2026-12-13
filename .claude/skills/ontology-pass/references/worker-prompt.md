@@ -33,7 +33,7 @@ shortcuts.
 
 1. `{CLONE}\.claude\skills\ontology-pass\SKILL.md`
 2. `references/hazards.md` and `references/store.md` in the same skill folder
-3. `docs/ontology/{TAG}.md`, the canonical record for this tag
+3. `docs/ontology/{TAG}.md`, the canonical record for this tag: its rulings as they stand today
 
 ## The task
 
@@ -48,9 +48,10 @@ keep moving.
 
 A finished pass here is steps 1-8 of the skill for {TAG}, minus the store, the README and the
 commits: classifier change with its comments, tests through `splice_tests.py` with real oracle text,
-`docs/ontology/{TAG}.md` and the `EffectGlossary` tooltip when a reading changes, the full test suite
-green, neutralisation with `neutralise.py` on `state/work/cases-{TAG}.json` where every case turns
-its own test red, probe files removed.
+`docs/ontology/{TAG}.md` corrected in place as step 6 of the skill says (no new dated paragraph) and
+the `EffectGlossary` tooltip when a reading changes, the full test suite green, neutralisation with
+`neutralise.py` on `state/work/cases-{TAG}.json` where every case turns its own test red, probe
+files removed.
 
 ## Judgement rules
 

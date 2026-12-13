@@ -1,11 +1,14 @@
 # Effect ontology
 
-One file per `CardEffect` member, in declaration order: every boundary of the tag, when it was
-decided, the cards that settled it and how many reviewed cards it moved. These files are the
-canonical record of the rulings. Rulings that cut across every tag (a card earns a tag only for what
-it does on its own; the effects deliberately absent) are in the `<summary>` of
-[`CardEffect.cs`](../../ScatoloneDownloader/Mtg/CardEffect.cs). The one-line tooltips are in
-[`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg/EffectGlossary.cs).
+One file per `CardEffect` member, in declaration order: the rulings of the tag as they stand today,
+its definition, how it counts, which cards are in and out, its borders with the other tags, what was
+measured and rejected, what is still open. Each rule carries the date of its latest decision; how it
+got there is in the git history. These files are the canonical record of the rulings; the ones
+whose intro still opens "Canonical record of the rulings" are dated logs not yet rewritten, where an
+older paragraph is history wherever a later one contradicts it. Rulings that cut across every tag
+(a card earns a tag only for what it does on its own; the effects deliberately absent) are in the
+`<summary>` of [`CardEffect.cs`](../../ScatoloneDownloader/Mtg/CardEffect.cs). The one-line
+tooltips are in [`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg/EffectGlossary.cs).
 
 - [Tokens](Tokens.md)
 - [Removal](Removal.md)

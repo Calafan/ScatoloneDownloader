@@ -43,9 +43,9 @@
     ///   - LIFEGAIN. A resource, not an interaction. Worth a tag only for a cube
     ///     with an archetype built on it; this one has none.
     ///
-    /// The rulings for each member — every boundary, when it was decided, the
-    /// cards that settled it and how many reviewed cards it moved — are in
-    /// docs/ontology/, one file per member (docs/ontology/Removal.md, …).
+    /// The rulings for each member — every boundary as it stands today, with the
+    /// date of its latest decision — are in docs/ontology/, one file per member
+    /// (docs/ontology/Removal.md, …).
     /// </summary>
     [Flags]
     public enum CardEffect
