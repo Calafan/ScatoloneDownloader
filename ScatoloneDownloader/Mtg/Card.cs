@@ -104,6 +104,10 @@ namespace ScatoloneDownloader.Mtg
         /// the Incubator token turns into a creature only on its back.</summary>
         internal bool IsCreatureToken { get; init; }
 
+        /// <summary>True when the front type line is a token type and also says Planeswalker
+        /// ("Token Planeswalker — Jace").</summary>
+        internal bool IsPlaneswalkerToken { get; init; }
+
         // --- Cube management fields ------------------------------------------
         // Rating/Status/Effects are the tagger-authored evaluation: loaded from
         // the git-tracked metadata directory's rating-tier files by
@@ -199,6 +203,7 @@ namespace ScatoloneDownloader.Mtg
             IsDungeon = DungeonWord().IsMatch(frontType);
             IsTokenType = frontType.StartsWith("Token", StringComparison.Ordinal);
             IsCreatureToken = IsTokenType && frontType.Contains("Creature", StringComparison.Ordinal);
+            IsPlaneswalkerToken = IsTokenType && frontType.Contains("Planeswalker", StringComparison.Ordinal);
 
             // Derived cube-design fields.
             MacroType = MacroTypeResolver.Resolve(TypeLine);

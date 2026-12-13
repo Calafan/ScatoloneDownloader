@@ -96,6 +96,15 @@ public sealed class LibrarySelectorTests
         Assert.Equal(expected, Make("A", typeLine: typeLine).IsCreatureToken);
     }
 
+    [Theory]
+    [InlineData("Token Planeswalker — Jace", true)]
+    [InlineData("Legendary Planeswalker — Jace", false)]
+    [InlineData("Token Artifact — Treasure", false)]
+    public void IsPlaneswalkerToken_ReadsOnlyTheFrontTokenType(string typeLine, bool expected)
+    {
+        Assert.Equal(expected, Make("A", typeLine: typeLine).IsPlaneswalkerToken);
+    }
+
     // --- HasValidLayout -------------------------------------------------------
 
     [Fact]
@@ -477,6 +486,14 @@ public sealed class LibrarySelectorTests
         Card cell = Make("Etherium Cell", oracle: "o", layout: "token", typeLine: "Token Artifact");
 
         Assert.Empty(LibrarySelector.Select([cell], false, false, false));
+    }
+
+    [Fact]
+    public void Select_KeepsAnUnlistedPlaneswalkerToken()
+    {
+        Card jace = Make("Jace", oracle: "o", layout: "token", typeLine: "Token Planeswalker — Jace", legalities: NotLegal());
+
+        Assert.Single(LibrarySelector.Select([jace], false, false, false));
     }
 
     [Fact]

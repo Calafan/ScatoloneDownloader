@@ -6,7 +6,7 @@ namespace ScatoloneDownloader.Filtering
     /// The "library rules": reproduces how the hand-curated library was built. One
     /// printing per card (the earliest plain one), no funny/Vanguard/planar cards, no
     /// card that is legal in no format (dungeons and token-type cards excepted), no
-    /// creature token and only the token-layout cards of <see cref="KeptTokens"/> unless
+    /// creature token and only the token-layout cards of <see cref="IsKeptToken"/> unless
     /// tokens are requested, no Alchemy card, nothing not yet released, and for a card
     /// with no plain printing a fallback to a plain-looking printing from any set, else
     /// to the earliest variant.
@@ -23,6 +23,7 @@ namespace ScatoloneDownloader.Filtering
         /// non-creature tokens, each named after its own subtype (Treasure, Clue, Food
         /// and the like). Dungeons (the Initiative's Undercity too) pass the token gate
         /// on their type and the Role tokens have a flip layout, so neither is listed.
+        /// Planeswalker tokens pass on their type (<see cref="IsKeptToken"/>).
         /// Creature tokens are not wanted; the other reminders (energy, poison,
         /// experience, foretell, plot, emblems) were offered and not chosen.
         /// </summary>
@@ -48,6 +49,13 @@ namespace ScatoloneDownloader.Filtering
             "Vibranium",
             "Heartwood",
         };
+
+        /// <summary>
+        /// A token-layout card the library keeps without tokens being requested: one of
+        /// the <see cref="KeptTokens"/>, or any planeswalker token, whatever its name
+        /// (the user's rule, 2026-12-13; the first is Jace, Reality Fracture).
+        /// </summary>
+        internal static bool IsKeptToken(Card c) => KeptTokens.Contains(c.Name) || c.IsPlaneswalkerToken;
 
         /// <summary>
         /// Library exclusions: funny and Vanguard set types, planar and Vanguard layouts,
@@ -245,7 +253,7 @@ namespace ScatoloneDownloader.Filtering
         /// <para>
         /// Without <paramref name="tokens"/>, creature tokens are dropped (Spirit Sorcerer
         /// Token has a normal layout, so the token gate alone lets it through) and the
-        /// <see cref="KeptTokens"/> pass the token gate. A printing released after
+        /// <see cref="IsKeptToken"/> cards pass the token gate. A printing released after
         /// <paramref name="releasedBy"/> is dropped before the pick, so a preview never
         /// displaces a printing already out; <c>null</c> keeps every printing.
         /// </para>
@@ -257,7 +265,7 @@ namespace ScatoloneDownloader.Filtering
                 && (releasedBy is null || c.ReleasedAt <= releasedBy)).ToList();
             List<Card> result = [];
 
-            bool Eligible(Card c) => CardFilter.IsDownloadable(c, reprints, tokens || KeptTokens.Contains(c.Name), lands);
+            bool Eligible(Card c) => CardFilter.IsDownloadable(c, reprints, tokens || IsKeptToken(c), lands);
 
             if (reprints)
             {
@@ -268,7 +276,7 @@ namespace ScatoloneDownloader.Filtering
             foreach (IGrouping<string, Card> group in kept.Where(c => !c.IsBasicLand).GroupBy(GroupKey))
             {
                 Card? pick = Best(group.Where(Eligible), CompareStrict)
-                    ?? FallbackPick(group, c => tokens || KeptTokens.Contains(c.Name), lands, onlyOverAVariant: false);
+                    ?? FallbackPick(group, c => tokens || IsKeptToken(c), lands, onlyOverAVariant: false);
 
                 if (pick != null)
                 {
