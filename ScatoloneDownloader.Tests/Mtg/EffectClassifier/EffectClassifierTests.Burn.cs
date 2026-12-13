@@ -109,10 +109,10 @@ public sealed partial class EffectClassifierTests
     }
 
     [Fact]
-    // …and the drawback handed to SOMEBODY ELSE'S creature is not the card
-    // shooting anything. Strago and Relm, Skirk Alarmist and Apprentice
-    // Necromancer all print those words inside quotes, about a creature they
-    // just gave you.
+    // …and the drawback written in quotes for a creature the card may turn out
+    // is not the card shooting anything: Strago and Relm's free cast off an
+    // opponent's library may be an instant or a sorcery, and the creature is one
+    // outcome of three (2026-12-13).
     public void Classify_AnEndOfTurnDrawbackGrantedAway_IsNotBurn()
     {
         Card card = MakeCard("Strago and Relm", "Legendary Creature — Human Wizard",
@@ -489,8 +489,8 @@ public sealed partial class EffectClassifierTests
     // 2026-11-06; they moved to the two IsBurn theories of those days.
     // The shield that counters a spell unless its player pays
     // life is Parnesse's Protection, as ward is. "If it has unearth" grants
-    // nothing, an emblem you get is yours, and one point at the end of a list
-    // stays under the threshold.
+    // nothing, an emblem you get that only prevents damage is none, and one
+    // point at the end of a list stays under the threshold.
     [InlineData("Parnesse, the Subtle Brush", "Legendary Creature — Vampire Wizard",
         "Whenever you or a permanent you control becomes the target of a spell or ability an opponent "
         + "controls, counter that spell or ability unless that player pays 4 life.\nWhenever you copy a spell, "

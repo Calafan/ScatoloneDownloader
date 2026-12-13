@@ -2192,7 +2192,7 @@ namespace ScatoloneDownloader.Cube
                     Rx(@"\b(?:has|have) ""at the beginning of your upkeep, you lose [\dX]+ life\b"),
                     // An EMBLEM handed to an opponent burns them on every upkeep
                     // (Chandra, Awakened Inferno, tagged 2026-10-20). One that YOU
-                    // get is your own (Ajani Steadfast's prevention).
+                    // get and that only prevents damage is none (Ajani Steadfast).
                     Rx(@"(?:each|target) (?:opponent|player) gets an emblem with ""[^""]*"
                         + @"\b(?:deals? [\dX]+ damage to you|you lose [\dX]+ life)"),
                     // …and a TOKEN handed to an opponent that burns its controller on
@@ -2225,13 +2225,11 @@ namespace ScatoloneDownloader.Cube
                     // ("tutto allineato" with Ball Lightning, encore and unearth):
                     // Kiki-Jiki, Hate Mirage, Mimic Vat, encore handed out by
                     // Graywater's Fixer, and the token populate makes (Determined
-                    // Iteration). It has to be MADE: a creature the card only
-                    // TAKES — from a graveyard, a hand or an opponent (Corpse
-                    // Dance, Through the Breach, Slave of Bolas) — keeps its
-                    // Reanimate, Cheat or Steal and is not burn ("solo ciò che la
-                    // carta crea o è", same day). The library part was overturned
-                    // 2026-10-27 and the GRAVEYARD part 2026-11-05, both below;
-                    // a hand or an opponent still stands.
+                    // Iteration). A creature the card only TAKES is read by the
+                    // patterns below: from the library (2026-10-27), a graveyard,
+                    // a hand or the command zone (2026-11-06). One taken from an
+                    // OPPONENT is Removal beside the Steal, not burn (Slave of
+                    // Bolas, 2026-11-06).
                     Rx(@"\b(?:create\b[^\n]{0,200}?\btokens?|populate)\b[^\n]{0,200}?\bhaste\b[^\n]{0,160}?"
                         + @"\b(?:(?:sacrifice|exile) (?:it|them|that token|those tokens|the token|the tokens)"
                         + @"|return (?:it|them|that token|those tokens) to (?:its|their) owner'?s hand)"
@@ -2241,7 +2239,7 @@ namespace ScatoloneDownloader.Cube
                     // (Random Encounter, by name), exiled off the top (Anzrag's
                     // Rampage) or searched for (Zirilan of the Claw), the three
                     // reviewed cards with the wording, two realigned. The command
-                    // zone stays out (Hellkite Courser).
+                    // zone is the next pattern's (Hellkite Courser).
                     Rx(@"(?:\blibrar(?:y|ies)\b|\bmilled\b)[^\n]{0,250}?\bonto the battlefield\b[^\n]{0,250}?\bhaste\b"
                         + @"[^\n]{0,250}?\bnext end step\b"),
                     // …and one out of a GRAVEYARD, a HAND or the COMMAND ZONE. The
@@ -2742,9 +2740,9 @@ namespace ScatoloneDownloader.Cube
         // Gandalf's Sanction and Ravenous Tyrannosaurus, Removal and Burn
         // before, handed back; Flame Spill and Ram Through lose the proposal.
         // Blanked and the card asked again, so a burn of its own elsewhere
-        // stays. Noted for Burn's next pass, in the human's words: "se la carta
-        // fa anche altro conta l'altro a meno che il danno sia grande, tipo 4+
-        // da guardare".
+        // stays. The note of that day on a large charge ("tipo 4+") was closed
+        // on 2026-12-13: a charge beside a kill is a rider at any amount (see
+        // ChargeBesideAKill).
         private static readonly Regex ExcessDamageToTheController = Rx(
             @"(?:if [^.\n]{0,60}, )?excess damage is dealt to (?:that|the) (?:creature|permanent|planeswalker)'s controller instead\.?");
 
@@ -2756,9 +2754,10 @@ namespace ScatoloneDownloader.Cube
         // Bedazzle deals 2 damage to target opponent or planeswalker" (named),
         // The Fall of Kroog's "that player" (handed back 11-28), Angrath's Fury and
         // Extended Absence (unreviewed). Ruled 2026-11-29 (C, "Rider anche la
-        // vita", then "Rider sempre, vita e danno": no threshold, the 11-12 note on
-        // 4+ stays open): the LIFE the controller loses — "Destroy target
-        // creature. Its controller loses 2 life" (Bitter Downfall, Liliana, Death
+        // vita", then "Rider sempre, vita e danno": no threshold, confirmed on
+        // 2026-12-13 when the 11-12 note on 4+ was closed): the LIFE the
+        // controller loses — "Destroy target creature. Its controller loses 2
+        // life" (Bitter Downfall, Liliana, Death
         // Mage, Exterminate!, Dalek Drone, Suspended Sentence, Inevitable Defeat:
         // 6 of 6 Burn by hand, handed back without it). A target that is a CARD
         // is no kill (Klothys, God of Destiny, Burn by hand). The charge may sit
@@ -2894,10 +2893,9 @@ namespace ScatoloneDownloader.Cube
 
         /// <summary>"Target player draws three cards and loses 3 life" is never
         /// Burn, ruled 2026-10-16 ("mai Burn"): the life is what the cards cost,
-        /// whoever is pointed at. Monumental Corruption was changed by name;
-        /// Insatiable Avarice, Unscrupulous Contractor and Vault Plunderer were
-        /// already untagged. Blanked and asked again, so Ob Nixilis, the
-        /// Adversary keeps Burn through its +1.
+        /// whoever is pointed at. Insatiable Avarice, Unscrupulous Contractor
+        /// and Vault Plunderer were already untagged. Blanked and asked again,
+        /// so Ob Nixilis, the Adversary keeps Burn through its +1.
         /// <para>EXCEPT a VARIABLE X pointed at a player, ruled 2026-11-05 ("Sì:
         /// target player + X = Burn", asked on Eldritch Pact against Pact of the
         /// Serpent and Monumental Corruption): "TARGET PLAYER draws X cards and
@@ -2936,15 +2934,11 @@ namespace ScatoloneDownloader.Cube
         // same turn and the same attack: Viashino Sandstalker, Archwing Dragon,
         // Glitterfang and the rest of the Viashinos.
         //
-        // NB the reviewed set can barely test this — Ball Lightning is tagged,
-        // Viashino Sandstalker was not and is realigned by the ruling, and the
-        // other thirteen cards written this way have not been reviewed yet. It
-        // is recorded here as a ruling applied forward rather than a rule
-        // measured against ground truth, which is unusual for this file.
-        //
-        // Asked of the card with QUOTED text blanked out, because Strago and
-        // Relm, Skirk Alarmist and Apprentice Necromancer all hand the drawback
-        // to somebody else's creature.
+        // Asked of the card with QUOTED text blanked out, because a drawback in
+        // quotes is another creature's: Strago and Relm's free cast off an
+        // opponent's library may turn out a creature with haste and "At the
+        // beginning of the end step, sacrifice this creature.", one outcome of
+        // three, and stays out (2026-12-13).
         // "YOUR end step" too, found 2026-09-29 on Fleeting Effigy, which the
         // human had tagged Bounce and ruled "come il viashino".
         private static readonly Regex GoneAtEndOfTheTurn = Rx(
