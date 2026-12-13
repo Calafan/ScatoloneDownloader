@@ -1,321 +1,271 @@
 # Removal
 
-Canonical record of the rulings for `CardEffect.Removal`. The one-line tooltip shown in the tagger
-is in [`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg/EffectGlossary.cs).
+The rulings for `CardEffect.Removal` as they stand today. The one-line tooltip shown in the tagger
+is in [`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg/EffectGlossary.cs). Each rule carries the
+date of the decision that holds it; how it got there is in the git history of this file.
 
-**Definition, 2026-11-24: ONE creature or planeswalker of somebody else's leaves the battlefield
-FOR GOOD because of your card, taken by a TARGET (one or more) or ONE per player by a RULE.
-Swords to Plowshares is the card.** For good: destroyed, exiled (for as long as the card stays,
-too), killed by damage, a fight or a toughness malus, shuffled into a library or put on its
-bottom, made a noncreature. One per player: the edict, the punisher, the smallest, the most votes.
-Out: your own creatures; a blink or any exile that gives the creature back (at the next end step,
-when a tapper untaps, when a Saga ends); a creature card in a graveyard; two or more from one side,
-or each creature, by a rule (Wipe); "permanent" in the target (RemovePermanent); the top of a
-library or an exile its owner may play (Bounce); "-N/-0" (Pacify). Kept as exceptions, each with
-its why in the answers of that day at the end: a target limited to a creature type, what only
-touches its blocker, a spell that only sets up damage on your next spells, and a token's one-point
-ping.
+## Definition
 
-Every ruling below is coherent with the definition or is one of those exceptions; Chandra's
-Incinerator and Demon of Loathing are the two cards corrected by name, The Princess Takes Flight
-the one handed back.
+ONE creature or planeswalker of somebody else's leaves the battlefield FOR GOOD because of your
+card, taken by a TARGET (one or more) or ONE per player by a RULE (2026-11-24). Swords to Plowshares
+is the card. For good: destroyed, exiled (for as long as the card stays, too), killed by damage, a
+fight or a toughness malus, shuffled into a library or put on its bottom, made a noncreature. One
+per player: the edict, the punisher, the smallest, the most votes. Out: your own creatures; a blink
+or any exile that gives the creature back (at the next end step, when a tapper untaps, when a Saga
+ends); a creature card in a graveyard; two or more from one side, or each creature, by a rule, which
+is Wipe; "permanent" in the target, which is RemovePermanent; the top of a library or an exile its
+owner may play, which is Bounce; "-N/-0", which is Pacify. Four exceptions are kept, each with its
+why below: a target limited to a creature type, what only touches its blocker, a spell that only
+sets up damage on your next spells, and a token's one-point ping.
 
-Before 2026-11-24: an answer to ONE creature or planeswalker.
+## Damage
 
-A SHRINK counts, ruled 2026-09-15: a creature at zero toughness dies exactly as one that is
-destroyed, in both vocabularies — "target creature gets -3/-3" and "put a -1/-1 counter on target
-creature". Two edges matter. The toughness has to actually go down, so Icy-style "-2/-0" is Pacify,
-not this; and it has to be aimed at ONE named creature, because "each creature gets -1/-1" is a Wipe
-and is tagged as one.
+- DAMAGE to a target creature or planeswalker, or to "any target", whatever the amount: one point
+  from the card itself is as much this tag as five (2026-11-24). A fireball DIVIDED among several
+  things counts, and so does a QUALIFIED target — "target ATTACKING creature", "target creature AN
+  OPPONENT CONTROLS" (2026-09-17).
+- Damage EQUAL TO a creature's power is how the game writes one creature hitting another, in any
+  word order ("target creature deals damage TO ITSELF equal to its power"), with any length of
+  filler (Slash of Light) and to any qualified destination: "to target creature an opponent
+  controls", "to up to one other target creature", "to each of two other target creatures", "to any
+  other target" (2026-09-19). Divided among targets too (Captain America, First Avenger; Orca, Siege
+  Demon; 2026-10-27), and "to you and any target", the damage to you being the price (Ian the
+  Reckless; 2026-12-08).
+- The AMOUNT may be written any way: "half X damage, rounded down" (Banshee), "X plus 1 damage"
+  (Meteor Shower), "X damage to each of X targets" (Firestorm) (2026-09-19); "that much" and "twice
+  that much" (2026-10-14); "that amount of" and "twice X" (Fear of Burning Alive, Torch the
+  Witness), and "that permanent" after a target chosen first (Galvanic Discharge) (2026-10-16).
+- A TRIGGER's damage to any target (Spider-Man 2099, Sawblade Skinripper), a repeatable ping at an
+  attacking or blocking creature (Crimson Manticore, Marjhan, Sawback Manticore), a tapped bite that
+  takes the reply (Gargantuan Gorilla, Karplusan Yeti), each creature you control dealing damage to
+  one of theirs (Case of the Gateway Express), and damage dealt INSTEAD of combat damage (Farrel's
+  Zealot, Soltari Guerrillas, Farrel's Mantle) (2026-10-16).
+- A target chosen first and hit after: "deals 3 damage to it" (Grisly Sigil), "to each of the chosen
+  creatures" (Mega Flare) (2026-10-27); one target per opponent hit "to each of those creatures"
+  (Shellshock; 2026-11-29); a chosen target all your big creatures hit (The Bears of Littjara's
+  chapter III, Kamahl's Will; 2026-11-12).
+- Damage at a creature of the player your source has just hit: the condition is only the trigger
+  (Chandra's Incinerator, The Sea Devils; 2026-11-24).
+- The smallest hit by damage, "deals 2 damage to the creature with the least toughness" (Purging
+  Scythe), and damage REDIRECTED onto "another target creature" (Kor Chant, Kor Dirge, Carom, Razia,
+  Zealous Inquisitor, Karona's Zealot) (2026-12-08). The bodyguard's "dealt to this creature
+  instead" is out.
+- The multikicker bite "deals damage equal to his power to each of up to X targets" (Batroc the
+  Leaper; 2026-12-12).
 
-Widened 2026-09-17 so every rule here reads a QUALIFIED target — "damage to target ATTACKING
-creature", "target creature AN OPPONENT CONTROLS gets -X/-X" — and reads a fireball divided among
-several things, and an EDICT in any wording provided it is aimed at THEM — and, ruled 2026-09-27,
-"EACH PLAYER sacrifices A creature" too, although it costs you one: one creature each is an edict,
-not a board, so it is this tag and not Wipe (Fleshbag Marauder, Plaguecrafter, Accursed Marauder);
-an edict that EXILES says "each opponent chooses a creature they control and exiles it" and counts
-the same, even repeated (Sothera, 2026-09-28). Two shapes are deliberately out: a NONCREATURE
-target, which ends in the same letters and was reading as a kill, and an answer that can only touch
-what is already blocking the card, which is a combat trick.
+## Fights
 
-Widened again 2026-09-19, 113 wrong out of 5,037 reviewed cards down to 67.
+- A FIGHT has to name what it fights: the bare word is also the name of a mode, and School Daze
+  offers "Fight Crime", which counters a spell and draws a card (2026-09-19).
+- A fight or a bite naming "the creature an opponent controls" counts (Beastie Beatdown;
+  2026-10-16). A fighter limited to a creature type does not, nor a fight with a target of one tribe
+  (Ayula, Queen Among Bears; Sawblade Slinger's "fights target Zombie an opponent controls")
+  (2026-11-12).
 
-"EQUAL TO" is how the game writes one creature hitting another, and the rule read one word order,
-one length of filler and four destinations: the order reverses ("target creature deals damage TO
-ITSELF equal to its power"), the filler runs to 99 characters (Slash of Light), and the destination
-is qualified as freely as any other target ("to target creature AN OPPONENT CONTROLS", "to UP TO ONE
-OTHER target creature", "to EACH OF TWO OTHER target creatures", "to ANY OTHER target").
+## Shrinks
 
-The AMOUNT too: "half X damage, rounded down" (Banshee), "X plus 1 damage" (Meteor Shower), "each of
-X targets" (Firestorm).
+- A creature at zero toughness dies exactly as one that is destroyed, in both vocabularies — "target
+  creature gets -3/-3" and "put a -1/-1 counter on target creature" (2026-09-15). The TOUGHNESS has
+  to go down: "-2/-0" is Pacify. Aimed at ONE named creature: "each creature gets -1/-1" is a Wipe.
+- ANY toughness malus counts, whatever its size and whatever happens to the power: "+2/-1" (Funeral
+  Charm), "+1/-1" (Coils of the Medusa), "-0/-1" (Ironclaw Curse), a "-2/-1 counter" (Contagion)
+  (2026-09-19). An AURA says "ENCHANTED CREATURE gets -2/-2" rather than "target", and counts the
+  same.
+- -1/-1 counters on a creature CHOSEN in the sentence before, here by a die roll (Attempted Murder;
+  2026-10-30); a -1/-1 counter every draw step (Giant Oyster); "then if that creature's power is 0
+  or less, destroy it" (Depressurize) (2026-10-16).
+- "Each opponent BLIGHTS 1", a -1/-1 counter on a creature of theirs (High Perfect Morcant;
+  2026-12-12). Blight YOU do, a cost or a rider, is not this tag.
+- A shrink aimed at a creature YOU CONTROL is a pump with a price (Ashnod's Battle Gear;
+  2026-09-19).
 
-An AURA is the third place the shrink lives and says "ENCHANTED CREATURE gets -2/-2" rather than
-"target".
+## Edicts
 
-ANY toughness malus counts, ruled 2026-09-19: the size is not the question and neither is what
-happens to the power, so "+2/-1" (Funeral Charm), "+1/-1" (Coils of the Medusa) and "-0/-1"
-(Ironclaw Curse) are all this tag, and so is a "-2/-1 counter" (Contagion). A threshold tried first,
-requiring real power loss or two whole points of toughness, was reading four hand tags as a rule and
-they were slips. "-2/-0" stays Pacify, which is the same ruling from the other side: it is the
-TOUGHNESS that has to move. A shrink aimed at a creature YOU CONTROL is a pump with a price
-(Ashnod's Battle Gear). A creature on the BOTTOM of a library is answered (The Spot's Portal,
-Dramatic Accusation); on TOP it is handed straight back (Time Ebb).
+- ONE creature per player taken by a rule is an edict, in any wording, provided it reaches them
+  (2026-09-17): "each opponent sacrifices a creature"; "EACH PLAYER sacrifices A creature", although
+  it costs you one, since one creature each is not a board (Fleshbag Marauder, Plaguecrafter,
+  Accursed Marauder; 2026-09-27); the edict that EXILES, "each opponent chooses a creature they
+  control and exiles it", even repeated (2026-09-28).
+- The edict offered as a VILLAINOUS CHOICE, "they sacrifice a nontoken creature" too (Damocles Base,
+  Sword of Kang; 2026-11-29), and the PUNISHER that lets them keep the creature for life or another
+  price (Bellowing Mauler, Fandaniel, Fatal Lore, Pillar Tombs of Aku, Mogis, Tomb Blade, Unnatural
+  Hunger; 2026-10-16).
+- A QUALIFIED edict (Papalymo Totolymo), "then sacrifices a nontoken creature" (Vile Mutilator), the
+  creature with the least power (Drop of Honey), the most votes (Vault 11: Voter's Dilemma), and
+  "chooses and sacrifices one of those creatures" between two targets (Retribution) (2026-10-16).
+- The edict between two targets of the same player, "sacrifices one of them" (Incriminate), the
+  creature you and the opponent each choose secretly among theirs (Malik, Grim Manipulator), ONE
+  creature each player chooses (The Horus Heresy), and one creature per opponent named by its power,
+  "destroy those creatures" (Highcliff Felidar) (2026-10-27). The STATISTIC edict that exiles "a
+  creature with the greatest power among creatures target opponent controls" (Fall of the Impostor;
+  2026-11-05).
+- The opponent who CHOOSES the victim and then sees it destroyed, "Target opponent chooses a
+  creature they control. Destroy that creature." (Imperial Edict, Wei Assassins); EACH OTHER PLAYER,
+  which is each opponent (Grave Pact, Savra, Shattergang Brothers, Syphon Flesh); the creature of
+  theirs you chose, destroyed on a coin flip (Mogg Assassin); the pair of one player's creatures of
+  which you exile one (Cannibalize) or they sacrifice one (Barrin's Spite) (2026-12-08).
+- The coin that picks who sacrifices, "each player whose coin comes up tails sacrifices a creature
+  of their choice" (Goblin Assassin; 2026-12-12).
+- The edict on COMBAT DAMAGE, "whenever this creature deals combat damage to a player, that player
+  sacrifices a creature of their choice", is the edict on the attack one step later (Demon of
+  Loathing, Cabal Executioner, Wasitora; 2026-11-24).
+- An edict on a TRIBE's death that the card sets off by itself (Rampage of the Valkyries, "Whenever
+  an Angel you control dies"; 2026-12-08).
+- Out, as Wipe's: TWO or more creatures, or half of them, sacrificed from ONE side (Jecht's "each
+  opponent sacrifices two creatures", Rush of Dread's half, Make an Example's pile; 2026-11-08), and
+  "each opponent sacrifices THAT MANY creatures" (Ravenous Rotbelly; 2026-11-24); two each from
+  every player (Call to the Void; 2026-10-27); the SAME edict EVERY TURN for every player (Ruthless
+  Winnower; 2026-11-08).
 
-A FIGHT has to name what it fights: the bare word is also the name of a mode, and School Daze offers
-"Fight Crime", which counters a spell and draws a card. Three shapes match the words and answer
-nobody, and all three are read across the WHOLE card so that killing one of theirs and blinking one
-of yours keeps the tag: your OWN creature (Cold Storage, Safe Haven, Niko, Y'shtola), a creature
-CARD IN A GRAVEYARD (Eater of the Dead, Summoner's Sending), and a clause restricted to combat —
-which the game writes in the active voice ("target creature IT'S BLOCKING") and in the trigger
-("WHENEVER THIS CREATURE BLOCKS") as often as the passive one the rule already knew. Measured and
-rejected, twice over: "destroy target \<colour> permanent" as Removal. It ran a day on the reading
-that such a card is aimed at a creature in practice, and was ruled back to RemovePermanent on
-2026-09-20 — the BREADTH is what that tag is for, the same reason Vindicate lives there.
+## Auras and upkeeps
 
-NB a "non\w+" alternation written to catch "nonblack permanent" also catches "NONLAND permanent",
-which is RemovePermanent's whole job — 26 false positives in one measurement.
+- An Aura that can exile what it holds (2026-10-14), and one for an "artifact or creature" whose
+  creature "gets -1/-1" (Clawing Torment; 2026-10-27).
+- A CUMULATIVE UPKEEP an Aura hands the creature, paid in mana or in life (Mana Chains,
+  Decomposition): it does not stop the creature attacking or blocking, it makes it cost until its
+  controller lets it go (2026-12-13). The same tax in another coin, "sacrifice this creature unless
+  you pay its mana cost" every upkeep (Pendrell Flux; 2026-12-08).
+- An Aura that hands its creature "At the beginning of your upkeep, sacrifice a creature." is one
+  player's edict every turn (Inevitable End; 2026-11-29), and so is the end step's "that player
+  sacrifices that creature" with no price (Lingering Death; 2026-12-12). Neither is the every-player
+  edict that Wipe keeps.
+- An Aura that makes the creature a noncreature artifact for as long as it stays is this tag and
+  Pacify (Sugar Coat, In Too Deep; 2026-11-24). An Aura for ANY nonland permanent that does the same
+  is RemovePermanent and Pacify, not this tag: the breadth of Vindicate, not an answer to one
+  creature (Minimus Containment; 2026-11-24). Of the 101 reviewed cards tagged RemovePermanent by
+  hand, 99 carry no Removal; the two that do, Molten Collapse and Witherbloom Command, have a
+  separate creature mode (2026-11-06).
 
-A SPELL that only sets up damage on the next spells you cast removes nothing by itself, ruled
-2026-10-13 on Season of the Bold ("di suo non genera una removal, deve aggiungere un altro
-effetto"); a permanent with that trigger still is (Flaming Tyrannosaurus, Surtr, 4 of 4).
+## For good or given back
 
-Read again 2026-10-14 from the sitting of 10-06..10-10: a creature SHUFFLED into its owner's library
-by a spell or an ability; the edict that EXILES, the one offered as a VILLAINOUS CHOICE, and
-Bellowing Mauler's life-or-a-creature price; a creature that STOPS BEING ONE — a Treasure, a Clue, a
-Food, a face-down 2/2; a phasing that lasts as long as the card does (a tapper's "remains tapped" is
-Pacify's); an Aura that can exile what it holds; and "(twice) that much damage to target creature",
-ruled "Tutte Removal" the same day. Out: a BLINK of any creature (Twining Twins, The Eternal
-Wanderer, Explosive Getaway, 3 of 3), a creature YOU OWN, a token's ONE-POINT ping (the Devils, 3 of
-3 — two or three points from a token that enters or leaves still count), and an exile its owner may
-play from, which is Bounce (Extraordinary Journey).
+- SHUFFLED into its owner's library (Floodpits Drowner; 2026-10-16) or put on its BOTTOM (The Spot's
+  Portal, Dramatic Accusation) is answered; on TOP it is handed straight back, Bounce (Time Ebb)
+  (2026-09-19). A PERMANENT shuffled away is RemovePermanent alone (Audacious Swap; 2026-10-27).
+- A creature MADE A NONCREATURE — a Treasure, a Clue, a Food — or turned face down for good, a 2/2
+  with no abilities (Cyber Conversion) (2026-10-14). A Treasure for good is this tag alone (Vraska,
+  Betrayal's Sting's −2; 2026-11-05), and the colour of the Treasure need not be said (2026-11-06).
+- Loyalty counters taken off a planeswalker an opponent controls, "remove twice X loyalty counters"
+  (Confront the Past; 2026-11-05).
+- An O-RING held by the card that took it, "until this creature leaves the battlefield", returning
+  "the exiled card" (Fiend Hunter, Faceless Butcher, Gelatinous Cube; 2026-11-24). An O-ring on any
+  NONLAND PERMANENT is RemovePermanent alone, and the card's own name is not the creature it answers
+  (Deputy of Detention, Angel of Sanctions, Sundering Archaic; 2026-11-29).
+- An O-RING ON A SAGA is Pacify alone: the creature comes back when the Saga is sacrificed after its
+  last chapter (Summon: Ixion, Trial of a Time Lord, Vault 13: Dweller's Journey), and so is a Saga
+  that exiles a creature at chapter I and returns "the exiled card" at a later one (The Princess
+  Takes Flight, The Measure of a Man) (2026-11-24).
+- A PHASING that lasts as long as the card does (Oubliette; 2026-10-14); a nonland PERMANENT phased
+  out for as long as you control the card is RemovePermanent (The Phasing of Zhalfir; 2026-11-08). A
+  tapper's "remains tapped" is Pacify, and so is an exile that ends when the card UNTAPS (Tawnos's
+  Coffin) (2026-10-16).
+- A BLINK of any creature is out (Twining Twins, The Eternal Wanderer, Explosive Getaway;
+  2026-10-14): a return that follows "If you do," (Astral Drift, Astral Slide; 2026-10-27), ", then
+  return it to the battlefield" after a longer type list (Flicker of Fate, Vizier of Deferment;
+  2026-11-05), and "Return the exiled CARDS to the battlefield … at the beginning of the next end
+  step" (Disorder in the Court; 2026-11-24). The plural only: "the exiled CARD" is also the O-ring's
+  return when it leaves.
+- An exile its owner may PLAY from is Bounce (Extraordinary Journey; 2026-10-14), "for as long as
+  that card remains exiled" too (Prowl, Stoic Strategist; 2026-10-27), and so is Suspend's exile
+  with time counters (2026-11-24).
 
-Ruled 2026-10-16 (the Removal pass, 836 reviewed: 18 proposed wrongly and 26 missed before, 18 and 6
-after, every one of them a ruling below or a known disagreement — Tidal Wave, and Bounty Hunter,
-which has no text): a PUNISHER that lets them keep the creature for life or another price is an
-edict and this tag, like Bellowing Mauler and the villainous choice (Fandaniel, Fatal Lore, Pillar
-Tombs of Aku; Mogis, Tomb Blade, Unnatural Hunger); a target limited to a creature TYPE never is (7
-of the 9 reviewed: the Walls, King Suleiman's Djinn or Efreet, Knight of the Mists — so Rashida
-Scalebane, Phoenix Down and Human Frailty are not), in the spirit of the tribal rulings of 10-15; an
-ultimate's EMBLEM counts (Chandra, Spark Hunter); and a removal ability GRANTED for one turn counts,
-from a spell as from a permanent (Dead Before Sunrise, Gaze of Pain, Vorinclex // The Grand
-Evolution) — Season of the Bold's ruling is about damage set up for the next spells and is not
-extended ("No, conta sempre").
+## Whose creature
 
-Read the same day — this tag: a trigger's damage to any target (14 of 17: Spider-Man 2099, Sawblade
-Skinripper), a repeatable ping at an attacking or blocking creature (8 of 11: Crimson Manticore,
-Marjhan, Sawback Manticore), a qualified edict (5 of 6: Papalymo Totolymo), "artifact or creature"
-(9 of 10: Transforming Flourish), an artifact creature (Hearth Charm, like Chandler), a tap bite
-with its drawback (Gargantuan Gorilla, like Karplusan Yeti), each creature you control dealing
-damage to one of theirs (Case of the Gateway Express), a random mode like any other mode (Umaro,
-Summon: Magus Sisters), damage dealt instead of combat damage (Farrel's Zealot, Soltari Guerrillas,
-Farrel's Mantle), a bite naming "the creature an opponent controls" (Beastie Beatdown), a delayed
-destroy of a target that is not yours (Blood Frenzy; Mogg Cannon and Stone Giant pick your own),
-"then if that creature's power is 0 or less, destroy it" (Depressurize), the creature with the least
-power (Drop of Honey), "the chosen creature(s)" (Expel the Unworthy, V.A.T.S., Sadistic Shell Game;
-Plasma Caster's blocker stays out), "that amount of" and "twice X" damage (Fear of Burning Alive,
-Torch the Witness), a creature with a stun counter shuffled away (Floodpits Drowner), "that
-permanent" (Galvanic Discharge), a -1/-1 counter every draw step (Giant Oyster), a cumulative upkeep
-in MANA handed to it (Mana Chains; Decomposition's life stays out), "chooses and sacrifices one of
-those creatures" (Retribution), half their creatures (Rush of Dread), the most votes (Vault 11:
-Voter's Dilemma), "then sacrifices a nontoken creature" (Vile Mutilator), "each of those creatures
-with flying" (Winter Blast). Not this tag: "and this creature assigns no combat damage" names no
-victim (Goblin Vandal), an exile that ends when the card UNTAPS is Pacify (Tawnos's Coffin), and a
-pure Wipe stays Wipe alone (Misfortune, Withering Wisps: 200 of the 212 reviewed Wipes carry no
-Removal).
+- Your OWN creature, and a creature YOU OWN, are out (2026-10-14): Cold Storage, Safe Haven, Niko,
+  Y'shtola, and "exile any number of target creatures and/or planeswalkers you control" (Semester's
+  End; 2026-11-05). A delayed destroy counts when its target is not yours (Blood Frenzy) and not
+  when the card picks your own (Mogg Cannon, Stone Giant) (2026-10-16).
+- A creature CARD IN A GRAVEYARD answers nobody (Eater of the Dead, Summoner's Sending; 2026-09-19):
+  "target creature card" (Lazotep Quarry; 2026-10-16), and a target "creature or another card" there
+  (Nahiri, the Unforgiving's "creature or Equipment card"; 2026-11-10). A target that may be a
+  creature on the battlefield OR a creature card in a graveyard keeps its battlefield half (Savior
+  of Ollenbock; 2026-11-05).
+- These vetoes, and the combat ones, are read clause by clause across the WHOLE card, so that
+  killing one of theirs and blinking one of yours keeps the tag (2026-09-19).
 
-Ruled 2026-10-16 in the Pacify pass, two boundaries. An O-RING ON A SAGA is NOT this tag but Pacify
-alone ("Sì, solo Pacify"): the creature comes back when the Saga is sacrificed after its last
-chapter (Summon: Ixion and Trial of a Time Lord corrected by name, Vault 13: Dweller's Journey
-handed back); every other O-Ring stays here. And a CUMULATIVE UPKEEP an Aura hands to the creature
-is this tag paid in LIFE as in mana ("Removal, no Pacify"): Decomposition joins Mana Chains, which
-overturns the line above that kept its life payment out.
+## What the target names
 
-Read 2026-10-16: a "target creature card" is in a graveyard, no creature to answer (Lazotep Quarry).
-Tidal Wave is handed back without the tag.
+- "PERMANENT" in the target is RemovePermanent, whatever narrows it: "destroy target \<colour>
+  permanent" is broad, the same reason Vindicate lives there (2026-09-20). A NONCREATURE target is
+  out, though it ends in the same letters.
+- A list that includes the creature counts: "artifact or creature" (Transforming Flourish), an
+  artifact creature (Hearth Charm, Chandler) (2026-10-16), "destroy the chosen permanent" after a
+  target creature, planeswalker or Vehicle (Quag Feast; 2026-10-27), and a type list that closes on
+  the planeswalker, any number of them (Fracture's "destroy target artifact, enchantment, or
+  planeswalker", The Elderspell) (2026-11-12).
+- A colour that turns the answer into an exile, "if that permanent is black, exile it instead"
+  (Divine Smite; 2026-11-12).
+- "The chosen creature(s)" (Expel the Unworthy, V.A.T.S., Sadistic Shell Game), "each of those
+  creatures with flying" after a tap of X targets (Winter Blast), and a random mode like any other
+  mode (Umaro, Summon: Magus Sisters) (2026-10-16).
 
-Read 2026-10-27 from the sitting of 10-20..10-26 (1008 reviewed: 3 proposed wrongly and 12 missed
-before, 0 and 2 after, the 2 the rulings below), one or two cards each, all by the hand tags: damage
-EQUAL TO something divided among targets (Captain America, First Avenger; Orca, Siege Demon); a
-target chosen first and hit after, "deals 3 damage to it" (Grisly Sigil), "destroy the chosen
-permanent" (Quag Feast), "to each of the chosen creatures" (Mega Flare); the edict between two
-targets of the same PLAYER, "sacrifices one of them" (Incriminate), the creature you and the
-opponent each choose secretly among theirs (Malik, Grim Manipulator), ONE creature each player
-chooses (The Horus Heresy, the edict of 2026-09-27; Call to the Void's two each is Wipe by hand),
-one creature per opponent named by its power, "destroy those creatures" (Highcliff Felidar, this
-tag and not Wipe); and an Aura for an "artifact or creature" whose creature "gets -1/-1" (Clawing
-Torment). Out: a blink whose return follows "If you do," (Astral Drift, Astral Slide), an exile
-its owner may play "for as long as that card remains exiled" (Prowl, Stoic Strategist, Bounce by
-hand), and a FIGHTER limited to a creature type (Ayula, Queen Among Bears, untagged), with the
-tribal rulings.
+## Tribes
 
-Ruled 2026-10-27, two cards of the same sitting. ANNIHILATOR is not this tag ("No, togli
-Removal"): its victim is a permanent of their choice, and 6 of the 7 reviewed cards carrying it are
-untagged (Eldrazi Ravager, Breaker of Creation, Nulldrifter, Azlask, Idol of False Gods, Hideous
-Taskmaster); Nazgûl Battle-Mace is corrected by name and keeps its Burn. And a PERMANENT shuffled
-into its owner's library is RemovePermanent alone ("Solo RemovePermanent": Audacious Swap,
-corrected by name), the breadth rule of 2026-09-15; a creature shuffled away stays this tag.
+- A target LIMITED to a creature TYPE is out, by the tribal rulings that hold across every tag (King
+  Suleiman, Knight of the Mists, Rashida Scalebane, Phoenix Down, Human Frailty; 2026-11-24): 7 of
+  the 9 reviewed cards written so were untagged when it was ruled.
+- A list that goes on past the type into a plain creature is not limited (Thraben Exorcism's "exile
+  target Spirit, creature with disturb, or enchantment"), and a "non-Type" target or edict is not
+  limited to a type (Gelatinous Cube's "target non-Ooze creature", Pharika's Spawn's "a non-Gorgon
+  creature", Anowon, the Ruin Sage) (2026-11-24). A list that ends on the type stays out ("target
+  Human creature").
 
-Read 2026-10-30: -1/-1 counters put on a creature CHOSEN in the sentence before, here by die roll
-(Attempted Murder, 1 of 1).
+## Combat
 
-RULED 2026-11-05, corrected 2026-11-06: Minimus Containment is named RemovePermanent ALONE, not
-Removal and not Pacify. An Aura for any nonland permanent that makes it a Treasure artifact with
-"{T}, Sacrifice this artifact: Add one mana of any color" and loses all its other abilities is the
-breadth of Vindicate, not a lock on one creature. It was named "Removal and RemovePermanent" on
-11-05; the human on 11-06: "è sia removal che remove permanent ma basta solo questo
-[RemovePermanent] secondo me per l'ontologia attuale", and of the 101 reviewed cards tagged
-RemovePermanent by hand 99 carry no Removal (the 2 that do, Molten Collapse and Witherbloom Command,
-have a SEPARATE creature mode), as Audacious Swap is "Solo RemovePermanent". Sugar Coat's Aura for a
-creature or Food stays Removal and Pacify ("Aura = +Pacify", Pacify.md), In Too Deep's for a
-creature, planeswalker or Clue stays Removal. The colour of the Treasure need not be said ("a
-Treasure artifact", not "a colorless Treasure").
+- What only touches its BLOCKER is out, however the game writes it: "target creature it's
+  blocking", "whenever this creature blocks" (Plasma Caster's blocker; 2026-11-24). It answers only a creature that has already chosen to fight it, a combat trick, as
+  Wipe keeps the same combat shapes out: 0 of 93 reviewed cards so written are tagged.
+- Damage dealt to the creature that ATTACKS YOU answers only what chose to come at you, and is out
+  (Storm, Queen of Wakanda; Palazzo Archers; Sarkhan the Masterless; Barbed Foliage; Circle of
+  Flame; 2026-12-13). A target attacking creature is aimed and stays (Femeref Archers, Divine
+  Retribution, Desert).
+- "And this creature assigns no combat damage" names no victim (Goblin Vandal; 2026-10-16).
 
-Read 2026-11-05: an edict by PILES, "each opponent separates the creatures they control into two
-piles. … you choose one … sacrifices the creatures in their chosen pile" (Make an Example); the
-STATISTIC edict that exiles "a creature with the greatest power among creatures target opponent
-controls" (Fall of the Impostor); loyalty counters taken off a planeswalker an opponent controls
-("remove twice X loyalty counters", Confront the Past, whose other mode is Reanimate); and a target
-that may be a creature on the battlefield OR a creature card in a graveyard, "exile up to one other
-target creature from the battlefield or creature card from a graveyard" (Savior of Ollenbock): the
-graveyard half answers nobody and is cut off before the veto of 2026-09-28 is asked, so the
-battlefield half still counts.
+## Spells, abilities and tokens
 
-Read 2026-11-05, the other way: "exile any number of target creatures and/or planeswalkers you
-control" shows its "you control" now that the type list may close with and/or and cross a slash
-(Semester's End, Protection alone by hand), and ", then return it to the battlefield" after a longer
-type list is a blink again (Flicker of Fate, the 2026-10-14 reading, was proposed Removal until
-then; Vizier of Deferment, which exiles a creature that attacked or blocked and returns it at the
-end step, goes the same way). Both are unreviewed.
+- A SPELL that only sets up damage on the next spells you cast removes nothing by itself (Season of
+  the Bold); a permanent with that trigger still is this tag (Flaming Tyrannosaurus, Surtr)
+  (2026-11-24).
+- A removal ability GRANTED for one turn counts, from a spell as from a permanent (Dead Before
+  Sunrise, Gaze of Pain, Vorinclex // The Grand Evolution; 2026-10-16), and so does an ultimate's
+  EMBLEM (Chandra, Spark Hunter; 2026-10-16).
+- A token's ONE-POINT ping is out (Tibalt, Rakish Instigator): the token is the card's body, Tokens,
+  and one point from it is not the card's answer. Measured when it was kept: 0 of 10 reviewed
+  tagged, against 88 of 88 for the same ping from the card itself and 4 of 4 for two points or more
+  from a token, which count (2026-11-24).
 
-Moved 2026-11-08 with the RemovePermanent definition: a nonland PERMANENT phased out for as long as
-you control the card is RemovePermanent, not this tag (The Phasing of Zhalfir, corrected by name;
-RemovePermanent.md, Q3). The creature phased out so stays here (Oubliette).
+## Other borders
 
-Moved 2026-11-08 with the Wipe definition (Wipe.md, Q5): TWO or more creatures, or half of them,
-sacrificed from ONE side are Wipe alone, as from every side since 2026-09-27 — Jecht's "each
-opponent sacrifices two creatures", Rush of Dread's half and Make an Example's pile (read here
-2026-10-16 and 2026-11-05) are handed back with Wipe and without this tag. This tag keeps the
-single creature.
+- ANNIHILATOR is not this tag: its victim is a permanent of their choice, and 6 of the 7 reviewed
+  cards carrying it are untagged (Eldrazi Ravager, Breaker of Creation, Nulldrifter, Azlask, Idol of
+  False Gods, Hideous Taskmaster; Nazgûl Battle-Mace keeps its Burn) (2026-10-27).
+- A pure sweeper is Wipe alone (Misfortune, Withering Wisps; 2026-10-16): 200 of the 212 reviewed
+  Wipes carried no Removal. EACH creature dealing damage equal to its power to itself is a Wipe
+  whatever qualifies it (Solar Blaze, Wave of Reckoning, The Akroan War's chapter III, "each tapped
+  creature"; 2026-11-24).
 
-Read 2026-11-10: a target "creature OR ANOTHER CARD" in a graveyard is a card already dead, as
-"target creature card" is — Nahiri, the Unforgiving's "Exile target creature or Equipment card with
-mana value less than Nahiri's loyalty from your graveyard" (Removal never tagged by hand, reviewed
-11-06). Counted broad, a target creature followed by "(or X) card": 26 reviewed, Nahiri the only one
-proposed this tag; Savior of Ollenbock's "creature from the battlefield or creature card from a
-graveyard", the one tagged, keeps its battlefield half.
+## Measured and rejected
 
-Read 2026-11-12: a type list that closes on the planeswalker, and any number of them (Fracture's
-"destroy target artifact, enchantment, or planeswalker", The Elderspell's "destroy any number of
-target planeswalkers"; 34 of 34 reviewed cards that destroy a target planeswalker are tagged), a
-colour that turns the answer into an exile (Divine Smite's "if that permanent is black, exile it
-instead"), and a chosen target all your big creatures hit (The Bears of Littjara's chapter III;
-Kamahl's Will, 2 of 2). Out: a fight with a target of one TRIBE (Sawblade Slinger's "fights target
-Zombie an opponent controls", Disenchant alone), and EACH creature dealing its power to itself,
-which is a Wipe (Solar Blaze; Wave of Reckoning among the unreviewed).
+Recorded so that they are not measured again.
 
-Ruled 2026-11-24, Removal by hand and never proposed: a HYPHEN in the type that is left out, in the
-target (Gelatinous Cube's "exile target non-Ooze creature an opponent controls until …") and in the
-edict (Pharika's Spawn's "each opponent sacrifices a non-Gorgon creature of their choice"; Anowon,
-the Ruin Sage's each-player edict, unreviewed, follows); and a list that goes on past a creature
-type into a plain creature, which is not LIMITED to the type (Thraben Exorcism's "exile target
-Spirit, creature with disturb, or enchantment", Removal and Disenchant by hand), a reading that
-overturns R2 of 2026-10-16 for that card alone: a list that ends on the type stays out ("target
-Human creature", King Suleiman).
+- A threshold on the toughness malus, requiring real power loss or two whole points, read four hand
+  tags as a rule, and they were slips (2026-09-19).
+- "Destroy target \<colour> permanent" as this tag, on the reading that such a card is aimed at a
+  creature in practice: it ran a day and went back to RemovePermanent (2026-09-20).
+- For the edict on combat damage, the broad "that player sacrifices a creature" also reaches the
+  upkeep edicts that are Wipe's (Ruthless Winnower), so the rule is kept to "deals combat damage"
+  (2026-11-24).
 
-Ruled 2026-11-24: a creature that "deals damage to itself equal to its power" is a Wipe whatever
-qualifies it, not only "each creature" (The Akroan War's chapter III, "each TAPPED creature", Wipe
-by hand, no longer Removal); and "each opponent sacrifices THAT MANY creatures", as many as the
-Zombies you sacrificed, is two or more from one side and Wipe's (Ravenous Rotbelly, Removal by hand
-until that day; see Wipe.md). Suspend's exile with time counters is Bounce (Bounce.md).
+## Open
 
-RULED 2026-11-24 with the definition ("Sì, così"), four answers. Q1 "Removal a tutte": damage at a
-creature of the player your source has just hit counts, the condition is only the trigger —
-Chandra's Incinerator ("Whenever a source you control deals noncombat damage to an opponent, this
-creature deals that much damage to target creature or planeswalker that player controls", untagged
-by hand on 11-13) is corrected by name, like The Sea Devils (Removal since 10-15). Q2 "Removal": the
-edict on COMBAT DAMAGE, "whenever this creature deals combat damage to a player, that player
-sacrifices a creature of their choice", is Witch-king's edict on the attack (3 of 3 tagged) one step
-later — Demon of Loathing corrected by name, Cabal Executioner and Wasitora follow; the rule is kept
-to "deals combat damage", because the broad "that player sacrifices a creature" also reaches the
-upkeep edicts that are Wipe's (Ruthless Winnower). Q3 "Tieni l'eccezione": a token's ONE-POINT ping
-stays out (Tibalt, Rakish Instigator; 0 of 10 reviewed tagged, against 88 of 88 for the same ping
-from the card itself and 4 of 4 for two points or more from a token): the token is the card's body,
-Tokens, and one point from it is not the card's answer. Q4 "Come il 10-16: Pacify": a Saga that
-exiles a creature at chapter I and returns "the exiled card" at a later chapter is the O-Ring on a
-Saga of 2026-10-16, Pacify alone — The Princess Takes Flight, Removal by hand since 10-08, is handed
-back without this tag and with Pacify; The Measure of a Man, the only other card written so,
-follows.
+Ruled 2026-12-13 and not read by the code yet: four cards untagged by hand that the rules above make
+this tag. They move with the store in the tag's next ontology session.
 
-The other exceptions, kept with their why. A target limited to a creature TYPE, by the tribal
-rulings of 2026-10-15 that hold across every tag. What only touches its BLOCKER, "target creature
-it's blocking", "whenever this creature blocks" (0 of 93 reviewed tagged): it answers only a
-creature that has already chosen to fight it, a combat trick, as Wipe keeps the same combat shapes
-out. A SPELL that only sets up damage on your next spells (Season of the Bold, 2026-10-13): it
-removes nothing by itself, while a permanent with that trigger does.
-
-Read 2026-11-24: "Return THE EXILED CARDS to the battlefield … at the beginning of the next end
-step" is a blink (Disorder in the Court, Removal never by hand; 0 of 7 reviewed temporary exiles
-tagged). The plural only: "the exiled CARD" is also the O-Ring's return when it leaves (Fiend
-Hunter, Faceless Butcher), which stays this tag.
-
-Read 2026-11-29 from the sitting of 11-27/28, three cards by the hand tags. The O-Ring on any
-nonland permanent "until THIS CREATURE leaves the battlefield" is RemovePermanent alone (Deputy of
-Detention, by the 2026-11-06 ruling): the card's own name is not the creature it answers, so Angel of
-Sanctions and Sundering Archaic, unreviewed, lose this tag too. "Faces a villainous choice — THEY
-sacrifice a nontoken creature" is the villainous edict of 2026-10-14 (Damocles Base, Sword of Kang;
-3 of 3 reviewed villainous sacrifices tagged). An Aura that hands its creature "At the beginning of
-your upkeep, sacrifice a creature." is one player's edict every turn, beside Mana Chains (Inevitable
-End, the one reviewed Aura written so): not the every-player edict Wipe keeps (Wipe.md, Q1).
-
-Read 2026-11-29 (R8; 2 of 2 with Mega Flare): one target per opponent hit "to each of THOSE
-creatures" is Mega Flare's "each of the chosen creatures" of 10-27 again (Shellshock, "For each
-opponent, choose up to one target creature that player controls. Shellshock deals X damage to each
-of those creatures", Removal by hand). Choking Vines' 1 damage to "each of those creatures"
-attacking stays untagged, as reviewed on 09-08.
-
-Read 2026-12-08 (R12 of the sitting of 12-06, seven cards Removal by hand and never proposed), all
-by the definition: the opponent who CHOOSES the victim and then sees it destroyed, "Target opponent
-chooses a creature they control. Destroy that creature." (Imperial Edict; Wei Assassins follows);
-EACH OTHER PLAYER is each opponent, on Sothera's trigger (Grave Pact; Savra, Shattergang Brothers
-and Syphon Flesh follow); an Aura that makes its creature "sacrifice this creature unless you pay
-its mana cost" every upkeep, Mana Chains' tax in another coin (Pendrell Flux); the smallest hit by
-DAMAGE, "deals 2 damage to the creature with the least toughness" (Purging Scythe, Drop of Honey's
-edict); the creature of theirs you chose, destroyed on a coin flip (Mogg Assassin); damage
-REDIRECTED onto "another target creature" (Kor Chant; Kor Dirge, Carom, Razia, Zealous Inquisitor
-and Karona's Zealot follow), while the bodyguard's "dealt to this creature instead" stays out; and
-the pair of one player's creatures of which you exile one (Cannibalize; Barrin's Spite's "their
-controller chooses and sacrifices one of them" is Retribution's). Ruled the same day ("Removal,
-restituita"): an edict on a TRIBE's death the card sets off by itself is the same edict, Rampage
-of the Valkyries ("Whenever an Angel you control dies", reviewed 11-05 before the definition) is
-handed back with this tag.
-
-Read 2026-12-08 in the Burn session ("+Burn e +Removal"): "deal damage equal to its power to YOU
-AND any target", the damage to you its price (Ian the Reckless, reviewed 09-12 without tags before
-the 09-15 "any target" ruling, handed back with Removal and Burn; a family of one).
-
-Read 2026-12-12 (R4 of the sitting of 12-09, four cards Removal by hand and never proposed, one
-family each, each by the definition): the multikicker bite "deals damage equal to his power to each
-of up to X targets", a bite at any target (Batroc the Leaper, Removal and Burn; no other card is
-written so, Firestorm's and Crackle with Power's amount-first "each of X targets" is another rule
-and stays as it was); the coin that picks who sacrifices, "each player flips a coin. Each player
-whose coin comes up tails sacrifices a creature of their choice", ONE creature per player taken by a
-rule like Mogg Assassin's flip (Goblin Assassin); "each opponent BLIGHTS 1", the -1/-1 counter on a
-creature of theirs (High Perfect Morcant, 1 of 12 reviewed blight cards: the 11 others make YOU
-blight, a cost or a rider, none tagged); and the Aura that makes its creature's controller
-"sacrifice that creature" at the end step with no price (Lingering Death, beside Mana Chains and
-Inevitable End). Measured and not read: "TARGET opponent blights 2" (Champion of the Weird, a
-sorcery-speed ability paid with life and a blight of its own, untagged by hand 12-09, 0 of 1), and
-Slow Motion's Aura "sacrifices that creature unless they pay {2}" and comes back to the hand
-(untagged 12-06; its full stop is what Lingering Death needs). Storm, Queen of Wakanda's "Whenever a
-creature with flying attacks you, Storm deals damage equal to her power to that creature", Removal
-proposed and taken off by hand 12-09, is NOT read as a veto: the same wording is Palazzo Archers
-(Removal by hand 09-23, 1 of 2 reviewed) and Sarkhan the Masterless's attack trigger is tagged too,
-so no wording tells Storm from them (a question, see the report of that day). Measured: 1816
-reviewed Removal, missed 4 to 0, proposed wrongly 1 (Storm), no unreviewed card moved.
-
-Ruled 2026-12-13 (Q8, "Palazzo Archers e Sarkhan perdono Removal"): damage dealt to the creature
-that ATTACKS YOU answers only what chose to come at you, and is no Removal. Palazzo Archers and
-Sarkhan the Masterless lose the tag by name, and the code blanks the trigger and asks the card again
-(DamageToWhatAttacksYou): Storm, Palazzo Archers, Sarkhan and Barbed Foliage, 0 of 4 reviewed
-tagged. Unreviewed, Circle of Flame loses the proposal. A target attacking creature is aimed and
-stays (Femeref Archers, Divine Retribution, Desert).
+- Choking Vines, "X target attacking creatures become blocked. Choking Vines deals 1 damage to each
+  of those creatures", aimed at attackers like Desert and at "each of those creatures" like Winter
+  Blast.
+- Slow Motion, an Aura whose creature's controller "sacrifices that creature unless they pay {2}"
+  every upkeep, Pendrell Flux's tax in another coin; its return to the hand is a rider.
+- Champion of the Weird, "Pay 1 life, Blight 2: Target opponent blights 2", High Perfect Morcant's
+  blight at one opponent, the life and the blight of your own being the price.
+- Crackle with Power, "deals five times X damage to each of up to X targets", Firestorm's damage to
+  each of X targets; Burn as well.

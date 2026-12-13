@@ -252,3 +252,6 @@ Recorded so that they are not measured again.
   Audience ("your life total becomes 4", read from the opponent who receives it) (2026-11-28).
 - "Each player's life total becomes" a number is not read: no card with it has been reviewed
   (Worldfire, Repay in Kind, Sway of the Stars, Arbiter of Knollridge; 2026-12-12).
+- Ruled 2026-12-13 and not read by the code yet: Crackle with Power's "deals five times X damage to
+  each of up to X targets", untagged by hand, is this tag and Removal like Firestorm's damage to
+  each of X targets. It moves with the store in the tag's next ontology session.
