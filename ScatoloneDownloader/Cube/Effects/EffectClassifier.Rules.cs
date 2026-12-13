@@ -930,8 +930,9 @@ namespace ScatoloneDownloader.Cube
                 // ALREADY ON THE STACK, anybody's, made over without being
                 // countered — new targets, a new controller, or a copy (aimed, the
                 // next one, or each one of a kind you cast). Out: a card copying
-                // only itself, a copy that is always a creature or another
-                // permanent (Tokens), a trigger that "triggers an additional time",
+                // only itself, a copy of a CREATURE spell (Tokens; a copied
+                // artifact or permanent spell IS this, ruled 2026-12-13 — see the
+                // NB on Iron Man below), a trigger that "triggers an additional time",
                 // an ability copied on every activation (Q1), a copy handed to an
                 // opponent as well (demonstrate, Q2), and a copy that can only
                 // target the card itself (Q3).
@@ -943,30 +944,24 @@ namespace ScatoloneDownloader.Cube
                 // SPELL'S TARGET to another creature" where Deflection says "change
                 // the target of", and no rule reading the second could see the first.
                 //
-                // The DELAYED COPY was tried the same day and ruled out: "when you
-                // next cast an instant or sorcery spell this turn, copy it … you may
-                // choose new targets for the copy" is a card doubling a spell of YOUR
-                // OWN, which is not acting on somebody else's spell on the stack. It
-                // matched 8 reviewed cards, 4 tagged and 4 not, and Ether reads word
-                // for word like Jeong Jeong; the ruling took the tag off all eight
-                // rather than keep a rule that could not tell them apart. What stays
-                // is the aimed copy — "copy TARGET instant or sorcery spell" — which
-                // is Fork, Reverberate and Twincast.
+                // The aimed copy, "copy TARGET instant or sorcery spell", is Fork,
+                // Reverberate and Twincast. The DELAYED COPY of a spell of your own,
+                // ruled out the same day, is this tag since 2026-09-28 (below).
                 // Not when only what targets the CARD ITSELF can be changed, ruled
                 // 2026-12-06 (R17, "solo la carta stessa", Silver Wyvern: "Change the
                 // target of target spell or ability that targets only this creature.
                 // The new target must be a creature", untagged by hand, a veto: 0 of
                 // 1 reviewed with this wording): the card protects itself, which is
-                // the self rule of Redirect.md (Q3, "Fuori, regola di sé"). The one
+                // the self rule of Redirect.md ("Where the copy lands"). The one
                 // card worded so; coded 2026-12-12.
                 (CardEffect.Redirect, [Rx(@"change the targets? of(?! target spell or ability that targets only this \w+)"),
                     Rx(@"change (?:that|target) spell's targets?"),
                     // "Copy ANY NUMBER OF target instant AND/OR sorcery spells"
-                    // (Display of Power), read 2026-10-15. A copy of an ABILITY of
-                    // your own is not this: "you may copy that ability. You may
-                    // choose new targets for the copy" carries no tag on 6 of 7
-                    // reviewed cards (Ertha Jo, Rowan's Talent, Verrak, Firebender
-                    // Ascension; Ashnod handed back).
+                    // (Display of Power), read 2026-10-15. An ABILITY of your own
+                    // copied on every activation is not this, "whenever you
+                    // activate …, you may copy that ability" (Ertha Jo, Rowan's
+                    // Talent, Verrak, Firebender Ascension, Ashnod; Q1 below); the
+                    // NEXT ability you activate is (Dynaheir, Pit Automaton).
                     Rx(@"cop(?:y|ies) (?:any number of )?target[\w /]*(?:spell|ability)"),
                     // Two more ways to act on a spell already on the stack, both
                     // tagged and neither read before 2026-09-28: choosing NEW
@@ -1009,10 +1004,12 @@ namespace ScatoloneDownloader.Cube
                     // reasons — a TRIBAL trigger is never this tag, and copying all
                     // you control is a doubler, as Q1's ability copied on every
                     // activation. The rule "copy all spells you control" read
-                    // Ulalek alone and is removed. No other card in the store has a
-                    // copy on a creature-type cast trigger (Chancellor of Tales,
-                    // Gorion and Jeong Jeong name Adventure and Lesson, not a
-                    // tribe), so the tribal half needs no guard.
+                    // Ulalek alone and is removed. Chancellor of Tales, Gorion and
+                    // Jeong Jeong name Adventure and Lesson, not a tribe. The other
+                    // tribal cast triggers, Double Down's "outlaw spell" and Archmage
+                    // of Echoes's "Faerie or Wizard permanent spell" (both untagged by
+                    // hand), are kept out by the "outlaw|permanent" guard of the last
+                    // rule below.
                     // Copying a spell of YOUR OWN is this tag too, ruled 2026-09-28,
                     // which OVERTURNS the 2026-09-19 ruling that took it off: every
                     // such card reviewed since 09-23 had been tagged (Sword of Wealth
@@ -1065,10 +1062,17 @@ namespace ScatoloneDownloader.Cube
                     // when an opponent copies it as well: demonstrate's reminder
                     // "When you cast that spell, you may copy it. If you do,
                     // choose an opponent to also copy it" (Q2, "Fuori": The
-                    // Twelfth Doctor, untagged). A spell that is always a
-                    // permanent becomes a token (artifact: Iron Man, Bleeding
-                    // Edge); historic and colorless are not always one (The Sixth
-                    // Doctor, Echoes of Eternity, Redirect by hand).
+                    // Twelfth Doctor, untagged). Historic and colorless spells are
+                    // not always permanents (The Sixth Doctor, Echoes of Eternity,
+                    // Redirect by hand).
+                    // NB ruled 2026-12-13, not read yet: a copied ARTIFACT or
+                    // PERMANENT spell is this tag like any copy of your spell
+                    // (Myojin of Cryptic Dreams and Drafna, Redirect by hand;
+                    // Iron Man, Bleeding Edge, Hugh, First of Many's replicate and
+                    // Ashad's casualty, not proposed). The guard below still keeps
+                    // "artifact|permanent spell" out; when it goes, Archmage of
+                    // Echoes's tribal "Faerie or Wizard permanent spell" must stay
+                    // out. Only the CREATURE spell is Tokens instead.
                     Rx(@"\b(?:whenever|when) you (?:next )?cast "
                         + @"(?!this spell\b)(?![^.\n,]{0,60}\b(?:creature|outlaw|permanent|artifact) spell)"
                         + @"[^.\n,]{0,60}\bspells?\b[^.\n,]{0,40}, "
@@ -1153,18 +1157,21 @@ namespace ScatoloneDownloader.Cube
                     // Creatures the OPPONENTS chose, returned (Summon: Valefor),
                     // and the permanent a target opponent chooses (Teferi,
                     // Temporal Pilgrim's -12, 2026-10-14).
+                    // NB ruled 2026-12-13, not read yet: a PERMANENT the victim
+                    // picks, a land allowed, is not this, the land being their way
+                    // out as for a choice edict; Teferi's -12 still reads here.
                     // Ruled 2026-11-24: the creature of a CHOSEN player, "Choose a
                     // player. They return a creature they control" (Multiple Choice,
                     // Bounce by hand); and the creature a punisher gives back
                     // UNLESS its controller pays the price, "return that creature to
                     // its owner's hand unless its controller has you draw a card"
                     // (Decoy Gambit, Bounce by hand). The edict-bounce on whoever's
-                    // upkeep it is stays unproposed (Sunken Hope, Umbilicus: a
-                    // question, 0 reviewed). On EVERY player it is Curfew's, read
+                    // upkeep it is stays out (Sunken Hope, Umbilicus, both untagged
+                    // by hand). On EVERY player it is Curfew's, read
                     // 2026-12-12 now that the hand tags it (Bounce and Protection,
                     // reviewed 2026-12-06, 1 of 1 in the store): "Each player returns
                     // a creature they control to its owner's hand". A PERMANENT so is
-                    // not read (Words of Wind, unreviewed, on a draw).
+                    // not this, a land being the way out (Words of Wind; 2026-12-13).
                     // Read 2026-12-12: the edict that spares the OTHER of two targets,
                     // "Their controller chooses and sacrifices one of them. Return the
                     // other to its owner's hand" (Barrin's Spite, Removal and Bounce by

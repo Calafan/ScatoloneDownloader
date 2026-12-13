@@ -66,6 +66,12 @@ namespace ScatoloneDownloader.Cube
             // A TRIGGER on the opponent's own sacrifice is no edict: "whenever an
             // opponent sacrifices an artifact, this creature deals 2 damage to
             // them" (Vengeful Tracker, untagged; 2026-10-16).
+            // An edict whose victim CHOOSES among types counts for each type it
+            // names (Mire in Misery, Pyretic Prankster). NB ruled 2026-12-13, not
+            // read yet: with a LAND among the choices no type is forced, every
+            // player having a land to give, so Braids, Cabal Minion's "an
+            // artifact, creature, or land of their choice" is not this; this rule
+            // still reads it.
             Rx(OtherPlayer + @"(?<!\bwhenever [\w ]{1,20}) sacrifices?[\w ]{0,20}" + DisenchantNoun),
             // …and so is the one EXILED by its controller, "target opponent
             // exiles an enchantment they control" (Debt to the Kami, Early

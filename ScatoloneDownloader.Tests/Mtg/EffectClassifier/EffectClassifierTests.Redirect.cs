@@ -176,9 +176,10 @@ public sealed partial class EffectClassifierTests
     // activation is a doubler like Panharmonicon, not a play on the stack (The
     // Enigma Jewel ruled -Redirect, Rowan's Talent untagged, 11 of 12). Q2:
     // demonstrate hands an opponent a copy too (The Twelfth Doctor). Q3: a copy
-    // that can only target the card itself is the self rule (Ivy). A copied
-    // ARTIFACT spell is always a permanent and becomes a token (Iron Man,
-    // unreviewed).
+    // that can only target the card itself is the self rule (Ivy).
+    // NB Iron Man: ruled 2026-12-13, a copied ARTIFACT or PERMANENT spell IS
+    // Redirect (Redirect.md, Open); the case moves to the Redirect theory when
+    // the code reads it.
     [InlineData("The Enigma Jewel // Locus of Enlightenment", "Legendary Artifact // Legendary Artifact",
         "The Enigma Jewel enters tapped.\n{T}: Add {C}{C}. Spend this mana only to activate abilities.\nCraft "
         + "with four or more nonlands with activated abilities {8}{U} ({8}{U}, Exile this artifact, Exile the "
