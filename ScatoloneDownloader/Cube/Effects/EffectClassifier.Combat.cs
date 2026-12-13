@@ -636,7 +636,9 @@ namespace ScatoloneDownloader.Cube
         // to … to each of up to X targets": no other card is written so; the
         // other family of "each of up to X targets", an AMOUNT then the targets
         // (Firestorm, tagged, Crackle with Power, untagged), is a different
-        // rule and not touched.
+        // rule and not touched. NB Crackle with Power's "five times X damage to
+        // each of up to X targets" was ruled Removal and Burn 2026-12-13, like
+        // Firestorm, and is not read yet: it moves in the next ontology session.
         private static readonly Regex DamageEqualTo = Rx(
             @"deals? damage equal to [\w' ,\-]{0,110}to (?:(?:you and )?any (?:other )?target|itself"
             + @"|(?:each of )?(?:two |three |X )?(?:any |another |other |a |up to \w+ )*target[\w ,'-]{0,30}creature"
@@ -2093,9 +2095,9 @@ namespace ScatoloneDownloader.Cube
             // …and the Aura that makes it a Clue, a Food or a Treasure and
             // "loses all other ABILITIES", ruled 2026-11-24 ("Pacify a tutte":
             // an Aura that turns the creature into a noncreature artifact holds
-            // it only while the Aura stays). In Too Deep's Clue and Minimus
-            // Containment's Treasure, named, keep their Removal and
-            // RemovePermanent besides.
+            // it only while the Aura stays). In Too Deep's Clue keeps its
+            // Removal besides, and Minimus Containment's Treasure, an Aura for
+            // any nonland permanent, its RemovePermanent (no Removal).
             + @"|^enchanted (?:creature|permanent) is an? [^\n]{0,60}(?:artifact|enchantment)\b[^\n]{0,200}loses all other (?:card types|abilities)"
             // A target creature that BECOMES an enchantment is One with the
             // Stars from an activation, read 2026-12-06 (Soul Sculptor, "Target

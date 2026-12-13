@@ -1212,7 +1212,9 @@ public sealed partial class EffectClassifierTests
     // R4 of the sitting of 12-09, measured and rejected: Champion of the Weird's
     // sorcery-speed 'Target opponent blights 2', paid with life and a blight of
     // its own, is untagged by hand (12-09). Only EACH opponent's blight is read
-    // (Removal.md, 2026-12-12).
+    // (Removal.md, 2026-12-12). NB ruled Removal 2026-12-13, like High Perfect
+    // Morcant, and not read yet: this case moves to the Removal side in the
+    // tag's next ontology session.
     [InlineData("Champion of the Weird", "Creature — Goblin Berserker",
         "As an additional cost to cast this spell, behold a Goblin and exile it. (Exile a Goblin you control "
         + "or a Goblin card from your hand.)\nPay 1 life, Blight 2: Target opponent blights 2. Activate only as "
@@ -1239,7 +1241,9 @@ public sealed partial class EffectClassifierTests
     // R4 of the sitting of 12-09: Slow Motion's Aura sacrifices its creature
     // 'unless they pay {2}' and comes back to the hand, untagged by hand (12-06),
     // so the full stop after 'that creature' is what Lingering Death's reading
-    // needs (Removal.md, 2026-12-12).
+    // needs (Removal.md, 2026-12-12). NB ruled Removal 2026-12-13, Pendrell
+    // Flux's tax in another coin, and not read yet: this case moves to the
+    // Removal side in the tag's next ontology session.
     [InlineData("Slow Motion", "Enchantment — Aura",
         "Enchant creature\nAt the beginning of the upkeep of enchanted creature's controller, that player "
         + "sacrifices that creature unless they pay {2}.\nWhen this Aura is put into a graveyard from the "

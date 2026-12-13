@@ -366,9 +366,10 @@ namespace ScatoloneDownloader.Cube
                     // An Aura that turns ANY nonland permanent into a Treasure is
                     // the breadth of Vindicate: Minimus Containment ("Enchant
                     // nonland permanent … Enchanted permanent is a Treasure
-                    // artifact", RULED 2026-11-05, corrected 2026-11-06: this tag
-                    // ALONE, no Removal; see the Removal pattern for the Auras that
-                    // turn a permanent into a Treasure, a Clue or a Food). The
+                    // artifact", RULED 2026-11-05, corrected 2026-11-06: this tag,
+                    // no Removal, and Pacify since 2026-11-24; see the Removal
+                    // pattern for the Auras that turn a permanent into a Treasure,
+                    // a Clue or a Food). The
                     // Auras that enchant a creature, a planeswalker or a Clue
                     // (In Too Deep, Removal) or a creature or Food (Sugar Coat,
                     // Removal and Pacify) stay without this tag.
@@ -776,12 +777,18 @@ namespace ScatoloneDownloader.Cube
                         // "TARGET opponent blights 2" (Champion of the Weird's
                         // sorcery-speed ability, paid with life and a blight of
                         // its own, untagged 12-09) was measured and rejected:
-                        // Removal on 1 reviewed card of 1, against the hand;
+                        // Removal on 1 reviewed card of 1, against the hand.
+                        // NB ruled Removal 2026-12-13, like Morcant (the life and
+                        // the blight of your own are the price), and not read
+                        // yet: it moves in the tag's next ontology session;
                         + @"|each opponent blights [\dX]+"
                         // and the Aura that makes its creature's controller
                         // sacrifice it at the end step (Lingering Death, no price:
                         // Slow Motion's "unless they pay {2}" and its return to
-                        // hand, untagged by hand 12-06, stays out).
+                        // hand, untagged by hand 12-06, is not read. NB ruled
+                        // Removal 2026-12-13, Pendrell Flux's tax in another coin,
+                        // and not read yet: it moves in the tag's next ontology
+                        // session).
                         + @"|enchanted creature's controller, that player sacrifices that creature\."),
                     // A creature that ends up in a LIBRARY is as answered as one that
                     // is destroyed, and the Auras are the only place this wording
