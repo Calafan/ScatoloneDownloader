@@ -225,11 +225,8 @@ ontology lying to the next reader:
   overturns goes: git keeps it. Each rule carries one date, its latest
   decision's; no provenance (which cards were named, reached or handed back, the
   human's words), and a count only where it is what justifies a border. Wrapped
-  at 100 columns; the `CardEffect` member keeps only the pointer to the file. A
-  file still written as a dated log (its intro opens "Canonical record of the
-  rulings") is corrected the same way: the paragraph that holds the overturned
-  rule is rewritten, not followed by a new one. Then the `EffectGlossary`
-  tooltip (40–340 characters, enforced by a test)
+  at 100 columns; the `CardEffect` member keeps only the pointer to the file.
+  Then the `EffectGlossary` tooltip (40–340 characters, enforced by a test)
 - **the README** of ScatoloneQuintet, whose ontology table copies the tooltips
   → `scripts/store_pass.py readme` right after the code commit; `classify`
   refuses while the table lags the tooltips
