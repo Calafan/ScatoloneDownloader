@@ -1,82 +1,116 @@
 # Sacrifice
 
-Canonical record of the rulings for `CardEffect.Sacrifice`. The one-line tooltip shown in the tagger
-is in [`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg/EffectGlossary.cs).
+The rulings for `CardEffect.Sacrifice` as they stand today. The one-line tooltip shown in the tagger
+is in [`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg/EffectGlossary.cs). Each rule carries the
+date of the decision that holds it; how it got there is in the git history of this file.
 
-**Definition, 2026-11-10 ("Tutto come prima").** A place where you put YOUR OWN creatures or
-artifacts AGAIN AND AGAIN, at a rhythm the opponent does not set: a cost in front of a colon, a
-trigger of yours that repeats (an attack, your upkeep or end step, a spell you cast), or a card you
-cast again for it. The card is Ashnod's Altar, "Sacrifice a creature: Add {C}{C}." Out: a sacrifice
-made once (entering, a cost to cast, kicker, exploit, a cost that transforms the card), an edict,
-a land, an enchantment, a price for damage or lost life. Measured before any code, it already held
-on all 242 reviewed cards but one, Ecstatic Awakener, which the hand had right (read at the end):
-land fuel 0 of 99, enchantment fuel 0 of 29, "each player sacrifices" 0 of 28, an additional cost
-to cast 1 of 52 (Worthy Cause, cast again by buyback), a sacrifice on an attack 33 of 37 (the four
-untagged are edicts). The one exception kept with its reason is the artifact TOKEN of a resource
-(Clue, Food, Blood, Treasure: Sophia, Feasting Troll King), 0 of 30 reviewed: the card cashes the
-currency it made, not the board a Steal fills. The paragraphs below are its readings.
+## Definition
 
-a sacrifice OUTLET for your own creatures (Ashnod's Altar, Goblin Bombardment, Viscera Seer) — the
-half of the combo that makes a stolen creature worth taking, so read it next to Steal.
+A place where you put YOUR OWN creatures or artifacts AGAIN AND AGAIN, at a rhythm the opponent does
+not set: a cost in front of a colon, a trigger of yours that repeats (an attack, your upkeep or end
+step, a spell you cast), or a card you cast again for it (2026-11-10). Ashnod's Altar is the card,
+"Sacrifice a creature: Add {C}{C}." It is the half of the combo that makes a stolen creature worth
+taking, read next to Steal. Out, each with its why below: a sacrifice made once; an edict; a land,
+an enchantment, a creature type or the artifact token of a resource as the fuel; a price for damage
+or lost life.
 
-NOT an edict, which empties somebody else's board (that is Removal's business), and not "as an
-additional cost to cast this spell, sacrifice a creature", which is a price paid once rather than a
-place to put things. Creatures, artifacts and anything named as a permanent all count — Atog and
-Infernal Tribute are Ashnod's Altar with different fuel — but LANDS do not: "sacrifice a land" is
-Harrow paying for a fetch, never an engine.
+## The fuel
 
-Ruled 2026-09-15.
+- A creature, an artifact, or anything named as a permanent: Atog and Infernal Tribute are Ashnod's
+  Altar with different fuel, and so are Orcish Mechanics, The Gold Saucer and Gluttonous Troll's
+  "Sacrifice another nonland permanent" (2026-09-25).
+- Any count: "two", "X", "one or more" (Radiant Lotus), "any number", and "UP TO three permanents"
+  (Baba Lysaga, Night Witch; 2026-11-06).
+- Not a LAND: "sacrifice a land" is Harrow paying for a fetch, never an engine (Zuran Orb). Measured
+  when the definition was set, 0 of 99 reviewed cards fed lands were tagged (2026-11-10).
+- Not an ENCHANTMENT: 0 of 29 reviewed (2026-11-10).
+- Not the artifact TOKEN of a resource, a Clue, a Food, a Blood, a Treasure: the card cashes the
+  currency it made, not the board a Steal fills (Sophia, Dogged Detective; Feasting Troll King). 0
+  of 30 reviewed cards so written were tagged (2026-11-10).
+- Not an Aura "attached to this creature" (Faunsbane Troll; 2026-10-15).
 
-Narrowed to REPEATABLE on 2026-09-25 — "sì, togliamo Sacrifice alle carte una tantum": the human had
-tagged one-shots 36 times up to 2026-09-23 and none of the 50 they met on the 25th, so an entering
-"you may sacrifice another creature" (Boilerbilges Ripper), a spell's "sacrifice a creature. If you
-do" (Tip the Scales), kicker, "rather than pay", exploit, casualty, devour and bargain are all out,
-and so is "any number" made once (Angelic Aberration). What repeats is in: a cost in front of a
-colon, a trigger that sacrifices every time (Kylox's attacks), a sacrifice forced EVERY UPKEEP
-("anche se c'è un sacrificio ad ogni mantenimento": Lord of the Pit, Yawgmoth Demon, and Marjhan's
-upkeep-only cost), a card CAST AGAIN for it ("se si rilancia sì": Worthy Cause's buyback, Wickerfolk
-Indomitable), a loyalty ability, an equip cost, and a sacrificing keyword HANDED ON (Colonel
-Autumn's exploit). The fuel is "creature o artefatti": Orcish Mechanics and The Gold Saucer count,
-Zuran Orb's land was corrected by name, and an artifact TOKEN (Sophia cashing her own Clues) stays a
-resource. Destroying or exiling your OWN permanent at will is the same outlet by another verb
-(Despotic Scepter, Rats of Rath, City of Shadows). 40 reviewed tags moved (28 one-shots off, 12
-repeatables on) and were handed back; Zuran Orb stayed reviewed. The re-review of the 40 kept 39 and
-turned one, the same evening: a trigger the OPPONENT fires is a price, not an outlet — "Oath of
-Lim-Dûl è un effetto extra non è a comando" — so "whenever you lose life, sacrifice" is out, and
-Lich's Tomb with it; damage is the same price, named the same evening ("anche il Phyrexian Negator
-rientra nella categoria"), so Phyrexian Negator, Phyrexian Totem and Lich's "whenever … is dealt
-damage, sacrifice that many" are out too. An upkeep still counts: it comes every turn whatever the
-opponent does.
+## Tribes
 
-Read 2026-10-30: one of your creatures that has just dealt combat damage, every time it happens
-("you may sacrifice one of them", Descendants' Fury, 1 of 1).
+- Fuel LIMITED to a creature TYPE is out, by the tribal rulings that hold across every tag:
+  "Sacrifice a Goblin:" is no place for whatever you steal (Goblin Sledder, Mogg Raider, Siege-Gang
+  Lieutenant, Kykar, Wind's Fury, Thalia's Geistcaller). The 38 reviewed cards so written were all
+  untagged when it was ruled (2026-12-13).
+- A "non-Type" creature is not limited to a type, and a hyphenated qualifier is one word: Dreadfeast
+  Demon's and Promise of Aclazotz's end-step "sacrifice a non-Demon creature", Archdemon of Unx's
+  upkeep "a non-Zombie creature", Ooze Garden's "a non-Ooze creature", Extricator of Sin's "a
+  non-Eldrazi creature" (2026-11-12).
 
-Read 2026-11-06: a cost that sacrifices "UP TO three permanents" is the outlet of 2026-09-25
-whatever the number (Baba Lysaga, Night Witch, 1 of 1), and so is an end-step sacrifice of yours
-whose "if you do" lets each opponent sacrifice too, "each opponent may sacrifice a permanent of
-their choice that shares a card type" (Braids, Arisen Nightmare, 1 of 1): the opponent's reply
-empties nobody's board, so it is no edict. An opponent's "may sacrifice" without your own sacrifice
-before it stays an edict (Fandaniel, Osseous Sticktwister, Rakdos, Braids's Frightful Return, 0 of
-4).
+## What repeats
 
-Read 2026-11-10 under the 2026-09-25 "una tantum": a cost in front of a colon whose effect
-TRANSFORMS THE CARD is paid once, because the ability is gone after it — Ecstatic Awakener, "{2}{B},
-Sacrifice another creature: Draw a card, then transform this creature" (untagged by hand on
-2026-11-06, 0 of 1), and Pious Evangel ("Sacrifice another permanent: Transform this creature",
-unreviewed) with it. Not Hostile Hostel, which transforms only after three sacrifices ("then if
-there are three or more soul counters on it, … transform it"). Counted broad, a cost whose effect
-transforms, sacrifices, exiles or returns the card itself: no other card.
+- A COST in front of a colon, whatever it buys (Ashnod's Altar, Goblin Bombardment, Viscera Seer),
+  including one usable only in your upkeep (Marjhan, Ebon Praetor) (2026-09-25).
+- An activated ability whose EFFECT sacrifices, "{B}, {T}: … then sacrifice an artifact or creature"
+  (Joo Dee, One of Many), a LOYALTY ability (Chandra, Spark Hunter) and an EQUIP cost (Dissection
+  Tools) (2026-09-25).
+- A TRIGGER of yours that sacrifices every time it fires, optional or forced: on an attack (Kylox's
+  "whenever Kylox attacks, sacrifice any number"; 33 of 37 reviewed sacrifices on an attack are
+  tagged, the four untagged are edicts), in your upkeep (Lord of the Pit, Yawgmoth Demon, Redcap
+  Gutter-Dweller's "you may sacrifice"), at your end step (Ziatora, the Incinerator; Kethek,
+  Crucible Goliath; Braids, Arisen Nightmare), at the beginning of combat (Sokenzan Smelter), in
+  your first main phase (Cabal Therapist) (2026-11-10). A forced upkeep sacrifice counts: it comes
+  every turn whatever the opponent does, and a creature stolen for a turn can be fed there.
+- One of your creatures that has just dealt combat damage, every time it happens, "you may sacrifice
+  one of them" (Descendants' Fury; 2026-10-30).
+- The trigger's own condition is not the sacrifice: "whenever you sacrifice a creature, draw" is a
+  payoff, and the sacrifice has to follow the comma (2026-09-25).
+- A card CAST AGAIN for it: buyback on an additional cost (Worthy Cause), "cast … by sacrificing"
+  (Wickerfolk Indomitable, Into the Pit) (2026-09-25).
+- A sacrificing keyword HANDED ON comes round again: exploit given to every other legendary creature
+  (Colonel Autumn), casualty to the first spell of each turn (Anhelo, the Painter) (2026-09-25).
+- Destroying or exiling your OWN permanent at will is the same outlet by another verb: Despotic
+  Scepter's "{T}: Destroy target permanent you own", Rats of Rath, City of Shadows' "{T}, Exile a
+  creature you control:", Staff of Compleation (2026-09-25). Not an Aura attached to your creature,
+  which saves it (Miracle Worker), and not the price of a harness, paid once (The Soul Stone).
 
-Asked 2026-11-10 and withdrawn by the human the same day: narrowing to "solo a comando" (a forced
-upkeep sacrifice out: Lord of the Pit and 13 unreviewed demons), then "mantenimento mai" (no upkeep
-trigger at all, even Redcap Gutter-Dweller's "you may sacrifice"). The follow-up showed the end step
-(Ziatora, Kethek, Braids, 8 reviewed), the beginning of combat (Sokenzan Smelter) and the first main
-phase (Cabal Therapist) in the same shape, all tagged by hand, and that a creature stolen for a turn
-can still be fed there; the answer was "Torniamo indietro, bene mantenimento", then "Tutto come
-prima". So the 2026-09-25 upkeep stands, forced or not: Lord of the Pit stays.
+## Made once
 
-Read 2026-11-12: a hyphenated qualifier is one word, so Dreadfeast Demon's end-step "sacrifice a
-non-Demon creature" is the repeating outlet (Tokens and Sacrifice by hand). It reaches Promise of
-Aclazotz's end-step "you may sacrifice a non-Demon creature", untagged on 2026-10-09 when the rules
-could not read it, handed back with Sacrifice; among the unreviewed, Archdemon of Unx, Extricator of
-Sin and Ooze Garden.
+- A sacrifice made ONCE is no outlet, however it is worded (2026-09-25): as the card enters, "you
+  may sacrifice another creature" (Boilerbilges Ripper); a spell's "sacrifice a creature. If you do"
+  (Tip the Scales); an additional cost to cast, 1 of 52 reviewed tagged when the definition was set
+  (Worthy Cause, cast again by buyback); kicker, "rather than pay", exploit, casualty, devour,
+  bargain and emerge; "any number" sacrificed once (Angelic Aberration).
+- A cost whose effect TRANSFORMS the card is paid once, the ability gone after it: Ecstatic
+  Awakener's "{2}{B}, Sacrifice another creature: Draw a card, then transform this creature", Pious
+  Evangel (2026-11-10). Not one that transforms only after three sacrifices (Hostile Hostel).
+  Counted broad, a cost whose effect transforms, sacrifices, exiles or returns the card itself: no
+  other card.
+
+## Whose sacrifice
+
+- Not an EDICT, which empties somebody else's board and is Removal's business: 0 of 28 reviewed
+  cards where "each player sacrifices" were tagged (2026-11-10). Inside a trigger the sacrifice must
+  be yours (Grave Pact's "each other player sacrifices", Tomb Blade's "unless they sacrifice").
+- An opponent's reply to YOUR sacrifice is no edict: Braids, Arisen Nightmare's end-step sacrifice
+  whose "if you do, each opponent may sacrifice a permanent of their choice that shares a card type
+  with it" empties nobody's board (2026-11-06). An opponent's "may sacrifice" with no sacrifice of
+  yours before it stays an edict (Fandaniel, Osseous Sticktwister, Rakdos, Braids's Frightful
+  Return; 0 of 4 reviewed tagged).
+
+## A price
+
+- A trigger the OPPONENT fires is a price the card makes you pay, not an outlet: "whenever you lose
+  life, sacrifice" (Oath of Lim-Dûl, Lich's Tomb), and damage is the same price (Phyrexian Negator,
+  Phyrexian Totem, Lich's "whenever … is dealt damage, sacrifice that many") (2026-09-25). An upkeep
+  still counts: it comes every turn whatever the opponent does.
+
+## Measured and rejected
+
+Recorded so that they are not measured again.
+
+- Sacrifice only at will, which takes out the forced upkeep sacrifice (Lord of the Pit and 13
+  unreviewed demons), and then no upkeep trigger at all (Redcap Gutter-Dweller): the end step
+  (Ziatora, Kethek, Braids, 8 reviewed), the beginning of combat (Sokenzan Smelter) and the first
+  main phase (Cabal Therapist) have the same shape, all tagged by hand, and a creature stolen for a
+  turn can still be fed there (2026-11-10).
+
+## Open
+
+- Ruled, not read by the code yet: fuel limited to a creature type is out also when the card writes
+  "creature" after the type, "Sacrifice a Goblin creature:" (Airdrop Condor), "a Cleric creature"
+  (Starlit Sanctum), "another Warrior creature" (Blood-Chin Fanatic, unreviewed). All three are
+  proposed so, and the first two are Sacrifice by hand (2026-12-13).
