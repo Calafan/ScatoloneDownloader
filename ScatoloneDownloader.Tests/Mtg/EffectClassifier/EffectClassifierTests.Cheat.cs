@@ -336,7 +336,8 @@ public sealed partial class EffectClassifierTests
     // Cauldron Dance keeps Cheat through its OTHER sentence: a creature from the
     // hand put onto the battlefield and SACRIFICED at the end step, not returned.
     // Metathran Aerostat and Dermoplasm return themselves, not the creature they
-    // put.
+    // put. NB Metathran Aerostat's "mana value X" is a cap since 2026-12-13
+    // (Cheat.md, Open): it leaves this test when the code reads the ruling.
     [InlineData("Cauldron Dance", "Instant",
         "Cast this spell only during combat.\nReturn target creature card from your graveyard to the "
         + "battlefield. That creature gains haste. Return it to your hand at the beginning of the next end "

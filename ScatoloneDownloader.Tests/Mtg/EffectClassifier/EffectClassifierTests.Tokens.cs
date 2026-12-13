@@ -76,8 +76,7 @@ public sealed partial class EffectClassifierTests
         + "Incubator token with X +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a "
         + "0/0 Phyrexian artifact creature.)")]
     // Read 2026-10-13: a LAND or ARTIFACT that animates itself (ruled), an
-    // amass printed bare, cards put face down as 2/2s from a library, and a
-    // permanent spell copied.
+    // amass printed bare, and cards put face down as 2/2s from a library.
     [InlineData("Restless Vinestalk", "Land",
         "This land enters tapped.\n{T}: Add {G} or {U}.\n{3}{G}{U}: Until end of turn, this land becomes a 5/5 "
         + "green and blue Plant creature with trample. It's still a land.\nWhenever this land attacks, up to one "
@@ -93,7 +92,9 @@ public sealed partial class EffectClassifierTests
         + "library onto the battlefield face down under your control. They're 2/2 Cyberman artifact "
         + "creatures.\nCrew 4")]
     // Archmage of Echoes' copied permanent spell moved 2026-11-10 to
-    // Classify_ATribesSpellCopied_IsNotTokens (the tribal rule).
+    // Classify_ATribesSpellCopied_IsNotTokens (the tribal rule). NB a copied
+    // PERMANENT spell is no body at all since 2026-12-13 ("No, come Tamiyo e
+    // Iron Man"); CopiesYourCreatureSpell still reads it, moving no card.
     // Somebody else creating is blanked sentence by sentence, not for the whole
     // card: the Spirits of chapter III and the Samurai you make are yours.
     [InlineData("Oath of the Grey Host", "Enchantment — Saga",

@@ -1362,7 +1362,9 @@ namespace ScatoloneDownloader.Cube
         // return is the sentence after the one that puts. The returned object
         // is the creature that was put (it, that creature, those creatures),
         // never the card's own "this creature": Metathran Aerostat and
-        // Dermoplasm bounce themselves and stay Cheat. From the HAND too, asked
+        // Dermoplasm bounce themselves and this rule leaves them alone
+        // (Metathran Aerostat's "mana value X" is a cap since 2026-12-13,
+        // Cheat.md, Open, not read yet). From the HAND too, asked
         // the same day ("Sì, da qualunque zona"): Ilharg, the Raze-Boar and
         // Surprise Deployment. And the return GRANTED to the creature put, a
         // quoted "At the beginning of your end step, return this creature to
@@ -2946,7 +2948,7 @@ namespace ScatoloneDownloader.Cube
         // and a further {1} and the card carries no tag. Max speed is NOT a
         // blanket difficulty: 34 reviewed cards print it and 4 are tagged.
         // A copied PERMANENT spell is a token, not a second card (Archmage of
-        // Echoes, Tokens alone by hand, 2026-10-13) — see CopiesYourCreatureSpell.
+        // Echoes, no tag since the tribal copy ruling of 2026-11-10).
         // So is a HISTORIC or COLORLESS spell, which is a permanent nearly every
         // time: ruled 2026-10-14 ("Dipende dal tipo copiato"), The Sixth Doctor
         // and Echoes of Eternity Redirect alone, while Storm of Saruman copies

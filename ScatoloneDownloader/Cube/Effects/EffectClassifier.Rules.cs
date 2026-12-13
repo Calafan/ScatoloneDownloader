@@ -2502,8 +2502,8 @@ namespace ScatoloneDownloader.Cube
                 // nothing that comes off the TOP of a library is this tag any more,
                 // whether it is cast free, put onto the battlefield, looked at and
                 // chosen, revealed until a type, milled or cascaded into, once or
-                // again and again; and a FIXED cap or an X the player pays keeps a
-                // card out. See docs/ontology/Cheat.md for the edges and the numbers.
+                // again and again; and EVERY cap keeps a card out, whatever sets it.
+                // See docs/ontology/Cheat.md for the edges and the numbers.
                 (CardEffect.Cheat, [
                     // Out of hand. The lookahead keeps LANDS out — "put a basic
                     // Forest card from your hand onto the battlefield" is Gaea's
@@ -2517,7 +2517,8 @@ namespace ScatoloneDownloader.Cube
                     // Widened 2026-10-13 to "any number of" and to a card named
                     // with a cap after the noun (Ghalta, Last March of the Ents,
                     // Jhoira, Paladin Elizabeth Taggerdy, Vault 101's "hand or
-                    // graveyard", Yuna's Decision) — but not a LESSER cap, ruled
+                    // graveyard", Yuna's Decision; the caps themselves out since
+                    // 2026-11-03, below) — but not a LESSER cap, ruled
                     // the same day (Shadowfax, untagged: "lesser = niente"), and
                     // not an OPPONENT putting from their own hand (Wumpus
                     // Aberration), widened 2026-11-05 to a sentence of its own, ". That player
@@ -2538,6 +2539,12 @@ namespace ScatoloneDownloader.Cube
                     // "X or less", reached), the counters (Aether Vial's "equal
                     // to"), as well as the lesser cap (Arni Metalbrow, Kodama of the
                     // East Tree's "equal or lesser").
+                    // NB ruled 2026-12-13 and not read yet (Cheat.md, Open): a
+                    // creature card "with mana value X", X the counters removed or the
+                    // mana paid, is a cap as well ("Fuori, come Aether Vial": Mercadian
+                    // Lift, Cheat by hand 12-06, and Metathran Aerostat still pass the
+                    // lookahead), and so is a cap on total power and toughness (Meek
+                    // Attack).
                     // Nor EVERY OTHER player, "each other player may put a creature
                     // card from their hand onto the battlefield" (Hunted Wumpus,
                     // untagged by hand 2026-12-10, a veto: 0 of 1 reviewed with the
@@ -2619,8 +2626,8 @@ namespace ScatoloneDownloader.Cube
                         + @"(?:(?!\bamong\b|those cards|exiled|from exile|\bthem\b|copies)[\w ,'-]){0,60}"
                         + @"without paying their mana costs"),
                     // A spell out of your HAND cast free (Great Intelligence's Plan,
-                    // Marvo, One with the Multiverse), ruled 2026-10-13, under no
-                    // fixed cap (2026-11-03).
+                    // One with the Multiverse), ruled 2026-10-13, under no fixed cap
+                    // (2026-11-03: Marvo's 8 keeps it out).
                     // GONE 2026-11-03 ("1. CA"): spells from among a PILE of exiled
                     // cards, mine or theirs, the 2026-10-13 "carta grossa" (Etali,
                     // Dance with Calamity, Kylox, Wand of Wonder, Plargg and Nassari,
@@ -2649,6 +2656,9 @@ namespace ScatoloneDownloader.Cube
                     // spells"). Not a spell cast from EXILE, ruled the same day ("8.
                     // OK"): Charred Foyer's exile is its own impulse, a card off the
                     // top, and Tlincalli Hunter never said "a spell".
+                    // NB As Foretold's "a spell you cast with mana value X or less",
+                    // X its time counters, is a cap since 2026-12-13 (Cheat.md, Open)
+                    // and still passes the first alternative.
                     Rx(@"rather than pay the mana cost for a spell(?! you cast from exile)"
                         + @"|rather than pay the mana cost for (?:[\w-]+ )?spells you cast"
                         + @"|rather than pay the mana cost for (?:a|an) [\w-]+ spell you cast from your hand"

@@ -931,8 +931,11 @@ namespace ScatoloneDownloader.Cube
         // tags it, ruled 2026-09-28: "copia una magia creature è Token" (Case of
         // the Shifting Visage, Jackal, The Clone Saga). Never says "create", so
         // the token wording above cannot see it. Copying any OTHER spell of
-        // yours is Redirect. A PERMANENT spell copied becomes a token too
-        // (read 2026-10-13). "You may copy it" is the same copy, read
+        // yours is Redirect. NB "permanent spell" below is a reading of
+        // 2026-10-13, overturned 2026-12-13 ("No, come Tamiyo e Iron Man": a
+        // copied permanent spell asks for no creature) and not taken out yet;
+        // it moves no card, the one that prints it (Archmage of Echoes) being
+        // a tribe's spell. "You may copy it" is the same copy, read
         // 2026-11-10 (Donal, Herald of Wings).
         // A TRIBE's spell copied is the 2026-10-27 tribal rule, ruled
         // 2026-11-10 ("Fuori, come 10-27"): the card does not make the body by
