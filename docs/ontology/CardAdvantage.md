@@ -65,8 +65,8 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
 ## Parity and Filter
 
 - A CERTAIN gain on the same ability is this tag ALONE: there the two tags are exclusive
-  (2026-09-27, see Filter.md). A scry in front of a self-sacrifice that draws three belongs to the
-  draw (Cryptex; 2026-11-07).
+  (2026-09-27). A scry in front of a self-sacrifice that draws three belongs to the draw (Cryptex;
+  2026-11-07).
 - A gain that depends on a CONDITION, or on which price is paid, is BOTH tags (2026-11-06): a "draw,
   then discard unless" that gains when the condition holds (Shoreline Looter, Wonderscape Sage,
   Chakra Meditation, Arm-Mounted Anchor, Tainted Indulgence, Kaito Shizuki); a selection made every
@@ -189,7 +189,7 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
   (Killer Instinct).
 - EVERY CARD OF A CARD TYPE revealed and put into your hand is this tag, however few are revealed
   (Winding Way, Marina Vendrell, Alrund, God of the Cosmos, For the Ancestors, Forging the Anchor);
-  LANDS alone are not (Wrenn and Seven's +1, Mulch) (2026-11-28). Creature types: see Tribes.
+  LANDS alone are not (Wrenn and Seven's +1, Mulch) (2026-11-28).
 - A MANIFEST is a body, not a card; only the cast that follows counts (Cryptic Pursuit; 2026-11-07).
 - A SEARCH into the hand that repeats is this tag, which is what separates Land Tax from Gift of
   Estates, a land included: Weathered Wayfarer, Hunting Cheetah's damage, Gloryheath Lynx's attack,
