@@ -1,212 +1,166 @@
 # Reanimate
 
-Canonical record of the rulings for `CardEffect.Reanimate`. The one-line tooltip shown in the tagger
-is in [`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg/EffectGlossary.cs).
+The rulings for `CardEffect.Reanimate` as they stand today. The one-line tooltip shown in the tagger
+is in [`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg/EffectGlossary.cs). Each rule carries the
+date of the decision that holds it; how it got there is in the git history of this file.
+
+## Definition
 
 ANOTHER nonland PERMANENT comes back FROM THE DEAD onto the battlefield under YOUR control without
-its mana cost paid: out of a graveyard, or out of the exile this card put it in from a graveyard or
-as it died. Reanimate is the card. It counts with a real alternative cost, for one turn only, and as
-a token copy, and under any mana-value cap — Cheat refuses a cap, this tag does not (62 of 62 capped
-returns tagged by hand). The rest follows from the sentence: a land is not this tag (nonland), nor a
-card bringing itself back (another), nor one handed to its owner or an opponent (your control), nor
-a blink or a card off a library (from the dead), nor a cast that pays the cost (Noctis). The one
-exception kept, with its why, is the creature TYPE (ruled 2026-10-15): a return only a tribe can use
-needs a tribal deck. Redefined 2026-11-06, the last rulings below; every earlier paragraph marked
-"overturned" is history, and no card is kept in or out of this tag by name.
+its mana cost paid (2026-11-06): out of a graveyard, or out of an exile of the dead, a card exiled
+from a graveyard or a creature exiled as it dies or instead of dying. Reanimate is the card. It
+counts under any cap, for one turn only, as a token copy and with a real alternative cost. Out, each
+with its why below: a land; a card bringing itself back; one put under its owner's or another
+player's control; a blink, a library and a milled card; a cast that pays the cost; a return only a
+creature type can use; a save held up for what died this turn.
 
-Three more routes ruled 2026-09-19, because the graveyard is not the only place one comes back from
-and the tag was missing a third of what it should hold. A card THIS CARD EXILED, put onto the
-battlefield under your control, is the same trick with a waiting room in the middle (Purgatory,
-Sothera — OVERTURNED 2026-11-06, exiled off the battlefield, Steal —, The Darkness Crystal, Ghost
-Vacuum) — but blinking a creature YOU CONTROL is not, because
-Cold Storage and Safe Haven exile your own and hand it back, which is a strange kind of protection
-and stays untagged.
+## What comes back
 
-A TOKEN COPY of a creature card in a graveyard is not the card itself, but what lands on the table
-is the same thing (Cursecloth Wrappings' embalm, Ardyn, Coiling Rebirth). And a LAND out of the
-graveyard is not this tag (7 reviewed cards put one back and only 1 carried it) — nor Ramp, measured
-2026-09-29 at 1 of 8 (Lumra the one): the human files it under Regrowth or nothing (Undergrowth
-Recon was handed back without the Regrowth tag on 2026-10-16; Ramp only if the card filled the
-graveyard itself, ruled 2026-10-13, Ramp.md). Vetoing the card that claws ITSELF out — unearth,
-escape, sarcophagus, "{B}: Return this card from your graveyard to the battlefield", a death trigger
-that returns it — was measured and rejected on 09-19 (16 of 21 untagged, 7 points of recall) and
-RULED IN on 2026-10-13: "mai Reanimate" for a card returning or casting itself (Helbrute, Wave of
-Rats, Lunar Hatchling named; 22 more realigned and handed back: Balustrade Wurm, Bloodfeather
-Phoenix, Necrosavant, Skeleton Crew …). Asked of Regrowth too the same day: a card returning itself
-to HAND is not Regrowth either ("Mai Regrowth (come Reanimate)").
+- Any nonland PERMANENT card, not only a creature: an artifact, an enchantment, a Vehicle (Brilliant
+  Restoration, Greasefang, Okiba Boss, Argivian Restoration; 30 of 35 reviewed tagged; 2026-11-06).
+- An Aura or Equipment card put onto the battlefield attached, from your hand or graveyard (Danitha,
+  Benalia's Hope; Vault 101: Birthday Party; Liberated Livestock; 2026-11-06).
+- A TOKEN COPY of a permanent card in a graveyard or exiled from one, since a permanent enters as
+  the card would (2026-11-06): Cursecloth Wrappings' embalm, Ardyn, the Usurper, Coiling Rebirth,
+  Mordor on the March, Abyssal Harvester; Anikthea, Hand of Erebos's enchantment, Tamiyo, Compleated
+  Sage's nonland permanent card, the artifact card of Leonardo da Vinci and Osgir, the
+  Reconstructor, the creature or Equipment card of Nahiri, the Unforgiving.
+- Not a creature that BECOMES a copy of a card exiled from a graveyard: nothing enters (Mimeoplasm,
+  Revered One; Lazav, Wearer of Faces; 2026-11-06).
+- Not a token copy of THIS creature (Uchuulon) or of a creature token you control, populate's
+  (Selesnya Eulogist): it copies nothing that was in the graveyard (2026-11-06).
+- A LAND is not this tag (1 of 7 reviewed tagged; 2026-11-06). It is Ramp only when the card filled
+  the graveyard itself.
 
-Read 2026-10-13, every wording tagged by hand on the reviewed cards that say it: a long list before
-"from", "OF your graveyard" (Shallow Grave), a PUT of a described or PERMANENT card, the Aura that
-brings back the card it enchants (Animate Dead), the verb first (Squirming Emergence),
-hand-or-battlefield (Zuko's Conviction), the mass swap (Living Death), cards chosen in a graveyard
-(Afterlife from the Loam), a library-and/or-graveyard search, every creature of yours that dies
-(Valkyrie's Call). A creature put back under its OWNER's or an opponent's control is not this: it is
-not yours (Immortal Obligation, Mysterious Limousine).
+## Without paying
 
-Ruled 2026-10-15 with Cheat ("Reanimate e Cheat non dovrebbero contare" for the tribal ones): a
-creature only a TYPE can bring back is not this tag — a Pirate card (Admiral Brass, Unsinkable), a
-Bird creature card (Kastral, the Windcrested), an Assassin whose token copies follow it (Altaïr
-Ibn-La'Ahad) — nor is one behind a cost only OTHER members of the type pay (Gravespawn Sovereign's
-five Zombies, Meanders Guide's other Merfolk); a "Saga card" reads the same way, as the hand had it
-(Rydia, Summoner of Mist; OVERTURNED 2026-11-06, a Saga is no tribe). Not tribal: an exclusion
-(Junji's non-Dragon), a card any creature could be in the same sentence (Thwart the Grave), a
-Vehicle, Spacecraft or Cave card, one creature of the type
-(Slimefoot and Squee's Saproling), a type the card makes tokens of (Rat King, Verminister). The 7
-reviewed tribal Reanimates were handed back. A tribal trigger the card fires ITSELF stays Reanimate,
-asked the same day ("Restano"): Vulpine Harvester is a Phyrexian and needs no tribal deck.
+- Under ANY CAP on the mana value or the power, whatever sets it: Cheat refuses a cap, this tag does
+  not (62 of 62 reviewed capped returns tagged; Nissa of Shadowed Boughs's "mana value less than or
+  equal to the number of lands you control"; 2026-11-24).
+- For ONE TURN, the card given back to the hand at the end step (Greasefang, Okiba Boss; Swift
+  Warkite; 2 of 2 reviewed; 2026-11-06), which Cheat refuses as a borrowed creature.
+- With a real ALTERNATIVE cost paid for another card, Anrakyr the Traveller's life "rather than
+  paying its mana cost" (2026-11-06); not a card casting ITSELF that way (Scourge of Nel Toth).
+- A card CAST FREE from your graveyard when it lands a permanent, which is Regrowth as well
+  (Counterpoint; Shiko, Paragon of the Way's copy; 2026-11-08).
+- Not a cast from the graveyard that PAYS the cost: that is Regrowth (Noctis, Prince of Lucis's
+  artifacts; 15 of 21 reviewed untagged, the 6 tagged returning a creature to the battlefield as
+  well; 2026-11-06).
 
-Read 2026-10-16: an enchanted creature that dies returned UNDER YOUR CONTROL (Necrogen Communion,
-False Demise; Abduction returns it to its owner and is Steal), a creature put into your graveyard
-returned to the battlefield (Angelic Renewal, moved from Regrowth), and a creature or permanent CAST
-FREE from your graveyard (Counterpoint, and Shiko, Paragon of the Way's copy). Handed back: All
-Hallow's Eve, Cass and False Demise with the tag; Noctis, Prince of Lucis, which casts artifacts
-from your graveyard for their cost, without it.
+## From the dead
 
-Overturned 2026-10-30 with Buff and Cheat ("Se scegli tu il tipo quando gioco la carta è diverso da
-un tribale fisso", for every tag): a creature card of the CHOSEN type, or "of that type" after the
-choice, is any creature, and is Reanimate again. From the Rubble, untagged by hand, was realigned
-and handed back; Haunting Voyage and Bloodline Bidding are proposed. A type printed on the card
-stays tribal, and so does one SHARED with another creature.
+- Out of ANY graveyard. Out of an opponent's it is this tag alone, never Steal, because a card in a
+  graveyard is no permanent (Necromancy, Coffin Queen, Ashen Powder, Geth's Summons, Grasping
+  Tentacles, Thrilling Encore, Supper for Spiders; 2026-11-08).
+- Out of an EXILE OF THE DEAD (2026-11-06): a card this card exiled from a graveyard (Ghost Vacuum;
+  Yggdrasil, Rebirth Engine; Winter, Cynical Opportunist's permanent card; Savior of Ollenbock's
+  creature card, put back when it leaves), or a creature exiled as it dies or instead of dying
+  (Purgatory, The Darkness Crystal; Gisa, Glorious Resurrector).
+- Not an exile OFF THE BATTLEFIELD, whatever comes back after it (2026-11-06): your own creature
+  blinked (Cold Storage, Safe Haven, Synod Sanctum, Northampton Farm); an opponent's creature taken,
+  which is Steal (Sothera, the Supervoid; Profane Procession; Sisters of Stone Death).
+- Not a LIBRARY: cards exiled only from the top of one (Journey to the Lost City; 2026-11-06), and a
+  spell cast free from among the cards an opponent exiled from their library, graveyard and hand at
+  once (Crabomination, Discard alone; 2026-11-10).
+- Not a card MILLED and put onto the battlefield, at once or later in the turn: it comes off the
+  library and never died, whoever was milled and however the sentence is written (Gyruda, Doom of
+  Depths' "from among the milled cards", The Cyber-Controller's and Random Encounter's "milled this
+  way", Vorinclex // The Grand Evolution, Bramble Familiar // Fetch Quest; 2026-12-13). A card put
+  into a graveyard "from anywhere", dying among the ways, and then put onto the battlefield keeps
+  the tag (Lorcan, Warlock Collector; 2026-11-08).
+- A creature that DIES and comes back: every creature of yours that dies (Valkyrie's Call;
+  2026-10-13), a creature put into your graveyard returned (Angelic Renewal; 2026-10-16), and the
+  Aura that says "when enchanted creature dies, return that card / it to the battlefield under your
+  control" (False Demise, Minion's Return, Necrogen Communion, Unhallowed Pact, Unholy Indenture,
+  Shade's Form, Changing Loyalty; 2026-12-12).
 
-Ruled 2026-10-30 with Regrowth (Anikthea, Hand of Erebos): a token copy of a CREATURE card exiled
-from your graveyard stays Reanimate (Ardyn, Mordor on the March, Abyssal Harvester); a noncreature
-card's copy is Regrowth (OVERTURNED 2026-11-06 for every permanent card: Anikthea is Reanimate).
+## Whose control
 
-Read 2026-11-05: a creature CARD exiled from a graveyard and put onto the battlefield when the
-exiler leaves, "exile up to one other target creature from the battlefield or creature card from a
-graveyard … put the exiled cards onto the battlefield under their owners' control" (Savior of
-Ollenbock, Removal and Reanimate by hand, 1 of 1). It reads the graveyard half: the rule of
-2026-10-13 that a card handed back to its OWNER is no reanimation (Mysterious Limousine, Vault 13)
-is about a creature taken off the battlefield, while this card is named from a graveyard and comes
-back from the dead.
+- Under YOUR control. Not a card put back under its OWNER's control or handed to an opponent
+  (Immortal Obligation, Mysterious Limousine, Vault 13: Dweller's Journey, Mechtitan Core's cards
+  exiled with the Vehicle and returned "tapped under their owners' control"; 2026-11-06), nor the
+  Aura that returns the creature to its owner (Abduction, which is Steal; Fungal Fortitude) or a
+  creature card the OTHER players return, "each other player may return a creature card from their
+  graveyard to the battlefield" (Enslaved Horror) (2026-12-12).
+- "Each player" returns one, you among them, and keeps the tag (Exhume, All Hallow's Eve, Living
+  Death's mass swap; 2026-12-12).
+- Not a return any player can buy off: Aether Rift's random discard returned "unless any player pays
+  5 life" (Burn alone; 2026-12-12).
 
-Read 2026-11-06, the sitting of 11-03..05 and the older misses of the same wordings, each tagged by
-hand: several creature cards chosen in a graveyard and returned "each of them" or "two of them at
-random" in the next sentence (Sinister Waltz, The War in Heaven, 2 of 2); ALL the cards of a kind
-returned, the verb first (Gerrard, Weatherlight Hero, 1 of 1; Faith's Reward, proposed the same,
-loses it on 2026-11-12 because it is held up, below);
-and a permanent card put from among the cards the card exiled from your graveyard (Winter, Cynical
-Opportunist, 1 of 1). Not this: a token copy of THIS creature, "exile up to one target creature card
-from an opponent's graveyard. If you do, create a token that's a copy of this creature" (Uchuulon),
-or of a creature token you control, populate's reminder (Selesnya Eulogist): the token copies
-nothing that was in the graveyard, so nobody comes back (both Tokens alone by hand, 0 of 2); and
-cards exiled with a Vehicle returned "tapped under their owners' control" (Mechtitan Core), handed
-back to their owners as Mysterious Limousine is.
+## The card itself
 
-RULED 2026-11-06, "No: dal grimorio non è Reanimate" (Journey to the Lost City), as a refinement of
-the 09-19 route "a card THIS CARD exiled, put onto the battlefield": it does not hold when the card
-exiled cards only from the top of a LIBRARY, since nothing came back from the dead. A card that
-exiles from a graveyard as well keeps the tag (Yggdrasil, Rebirth Engine).
+- A card bringing ITSELF back is never this tag, by unearth, escape, an activation from the
+  graveyard or a death trigger (Helbrute, Wave of Rats, Lunar Hatchling, Balustrade Wurm,
+  Bloodfeather Phoenix, Necrosavant, Skeleton Crew; 2026-10-13), an Aura returning itself from its
+  owner's graveyard among them (Traveling Plague, Necrotic Plague; 2026-12-12).
 
-REDEFINED 2026-11-06 ("Sì, confermo"), from Reanimate the card: the paragraph at the top. Measured
-on the reviewed cards before any code: an artifact, enchantment or Vehicle card back from the
-graveyard was tagged on 30 of 35 (Brilliant Restoration, Greasefang, Argivian Restoration), a return
-under a mana-value or power cap on 62 of 62, a return given back to the hand at the end step on 2 of
-2 (Greasefang, Swift Warkite), while a cast from the graveyard that pays the cost was untagged on 15
-of 21 (Regrowth, as Noctis; the 6 tagged also return a creature to the battlefield). Asked the same
-day, one at a time, each answer below.
+## Held up
 
-RULED 2026-11-06, "-Reanimate, +Steal": Sothera, the Supervoid's creature is exiled off an
-opponent's battlefield, so nothing came back from the dead, and taking it is a theft (Steal.md,
-Abstruse Appropriation). Profane Procession and Sisters of Stone Death read the same. With it the
-09-19 route reads only an exile OF THE DEAD — a card exiled from a graveyard, or a creature exiled
-as it dies or instead of dying (The Darkness Crystal, Gisa) — and that one test replaces the four
-guards of 09-19, 10-13, 11-05 and 11-06: your own creature blinked (Cold Storage, Safe Haven; Synod
-Sanctum and Northampton Farm lose the proposal), a permanent handed back to its owner (Mysterious
-Limousine, Vault 13, Mechtitan Core), a library (Journey to the Lost City), and the graveyard half
-of Savior of Ollenbock, which now simply passes.
+- What died THIS TURN brought back by a card you HOLD UP, an instant or an activation, is a save
+  after the fact and Protection alone (Brought Back; Othelm, Sigardian Outcast; Gerrard's Hourglass
+  Pendant; Revivify; Faith's Reward; 2026-11-12).
+- A TRIGGER is not held up and keeps the tag: "When Gerrard dies" (Gerrard, Weatherlight Hero),
+  "Whenever Moira deals combat damage" (Moira, Urborg Haunt) (2026-11-12), and the Aura of the dying
+  creature, flash or not (Changing Loyalty, Protection as well; 2026-12-12). So do the cards put
+  from another player's graveyard under your control, whatever died this turn (Thrilling Encore,
+  Grim Return, Supper for Spiders; 2026-11-12).
 
-RULED 2026-11-06, "+Reanimate a tutte e 3": an Aura or Equipment card put from your hand or
-graveyard onto the battlefield, attached (Danitha, Benalia's Hope; Vault 101: Birthday Party;
-Liberated Livestock), as Swift Warkite's creature card from hand or graveyard.
+## Wordings
 
-RULED 2026-11-06, "Saga non è tribale": the tribe is a creature type, the one a tribal deck is built
-around, and a Saga is an enchantment as a Vehicle is an artifact. Rydia, Summoner of Mist is
-Reanimate.
+Each read on the reviewed cards that say it, all tagged by hand:
 
-RULED 2026-11-06: a creature that BECOMES a copy of a card exiled from a graveyard is not this tag,
-because nothing enters the battlefield (Mimeoplasm, Revered One, against Lazav, Wearer of Faces,
-untagged). A token copy is, because a permanent enters.
+- a long list before "from"; "OF your graveyard" (Shallow Grave); a PUT of a described or permanent
+  card; the Aura that brings back the card it enchants (Animate Dead); the verb first (Squirming
+  Emergence); hand or battlefield (Zuko's Conviction); cards chosen in a graveyard (Afterlife from
+  the Loam); a search of the library and/or the graveyard (2026-10-13);
+- several creature cards chosen and returned "each of them" or "two of them at random" in the next
+  sentence (Sinister Waltz, The War in Heaven); ALL the cards of a kind, the verb first (Gerrard,
+  Weatherlight Hero) (2026-11-06);
+- a permanent card CHOSEN in a graveyard and then put (Breach the Multiverse's "a creature or
+  planeswalker card in that player's graveyard. Put those cards", Grim Return, Scrounge; 2026-11-08)
+  or RETURNED (Drana, the Last Bloodchief; 2026-11-29);
+- the targets first and "put them onto the battlefield under your control" two sentences later
+  (Command the Dreadhorde; 2026-11-12);
+- the zone after "onto the battlefield", "from your hand or graveyard" (Nissa of Shadowed Boughs;
+  2026-11-24);
+- "return the chosen cards to the battlefield tapped", two chosen and a creature sacrificed
+  (Victimize; 2026-12-12).
+- Not a return that depends on an IF, with the hand otherwise: Bortuk Bonerattle is Regrowth alone
+  (2026-11-29).
 
-RULED 2026-11-06, "Reanimate al posto di Regrowth": a token copy of a noncreature PERMANENT card
-exiled from your graveyard (Anikthea, Hand of Erebos's enchantment, as Tamiyo, Compleated Sage's
-nonland permanent card), overturning 10-30 for every permanent card.
+## Tribes
 
-Read 2026-11-06 under the definition, and handed back: Grasping Tentacles (an artifact card from an
-opponent's graveyard), Nahiri, the Unforgiving (a token copy of a creature or Equipment card, exiled
-at the end step), Leonardo da Vinci and Osgir, the Reconstructor (a token copy of an artifact card
-from your graveyard). Read on the two misses, each Reanimate by hand: a real alternative cost,
-Anrakyr the Traveller's life "rather than paying its mana cost" (as Cheat counts Leyline of
-Mutation), and Crabomination's spell cast free from among the cards an opponent exiled, one of them
-from their graveyard (OVERTURNED 2026-11-10, below). Not a card casting itself for an alternative
-cost (Scourge of Nel Toth).
+- A return only a creature TYPE can use is not this tag, since it needs a tribal deck (2026-10-15):
+  a type card (Admiral Brass, Unsinkable's Pirate card; Kastral, the Windcrested's Bird creature
+  card), an Assassin whose token copies follow it (Altaïr Ibn-La'Ahad), a cost only OTHER members of
+  the type pay (Gravespawn Sovereign's five Zombies, Meanders Guide's other Merfolk), and a type
+  SHARED with another creature (2026-10-30).
+- Not a tribe: a type CHOSEN as the card is played, "of that type" after the choice, which is any
+  creature (From the Rubble, Haunting Voyage, Bloodline Bidding; 2026-10-30); a tribal trigger the
+  card fires ITSELF (Vulpine Harvester, a Phyrexian; 2026-10-15); an exclusion (Junji, the Midnight
+  Sky's non-Dragon), any creature in the same sentence (Thwart the Grave), a Vehicle, Spacecraft or
+  Cave card, ONE creature of the type (Slimefoot and Squee's Saproling), a type the card makes
+  tokens of (Rat King, Verminister) (2026-10-15); a Saga card, an enchantment as a Vehicle is an
+  artifact (Rydia, Summoner of Mist; 2026-11-06).
 
-Read 2026-11-10, from the second sitting: Crabomination is Discard alone by hand. A spell cast free
-from among the cards an opponent exiled from three zones at once (the top of their library, a card
-at random from their graveyard and one from their hand) is not this tag, and the alternative written
-for it on 11-06 is gone: no other card says it.
+## Other borders
 
-RULED 2026-11-08 with the Steal definition (Steal.md, Q2 "Solo Reanimate, anche i 4"): out of an
-OPPONENT'S graveyard is this tag alone, never Steal as well (a card in a graveyard is no permanent),
-the pair Necromancy and Coffin Queen against Ashen Powder and Geth's Summons; 17 cards lost Steal.
-Two wordings read with it, each named: any permanent card CHOSEN in a graveyard and then put, "a
-creature or planeswalker card in that player's graveyard. Put those cards" (Breach the Multiverse)
-and "artifact or creature card in an opponent's graveyard that was put there from their library
-this turn. Put it" (Captain N'ghathrod); and a creature card PUT INTO a graveyard and then put onto
-the battlefield (Helm of Obedience, which mills until one turns up; Lorcan, Warlock Collector).
-Colossal Grave-Reaver, the same with your own mill, reviewed untagged on 2026-09-10, was reached and
-handed back; Grim Return and Scrounge are proposed the same.
+- The HAND and a LIBRARY are Cheat's, the graveyard is this tag's (2026-09-18). A card put from
+  "your hand or graveyard" is this tag, and Cheat only by Cheat's own rules: Danitha, Benalia's Hope
+  is both, Swift Warkite (borrowed) and Nissa of Shadowed Boughs (capped) are not.
+- Back to the HAND is Regrowth, and so is a cast from the graveyard that pays the cost.
 
-RULED 2026-11-12, "Solo Protection": what died THIS TURN brought back from your graveyard by a card
-you HOLD UP, an instant or an activation, is a save after the fact and Protection alone, not this
-tag, though it returns to the battlefield. Brought Back, Othelm, Sigardian Outcast and Gerrard's
-Hourglass Pendant were already Protection alone by hand. Revivify, Reanimate and Protection by hand
-on 11-11, is reached and handed back; Faith's Reward, unreviewed, loses the tag. A TRIGGER is not
-held up and stays this tag: "When Gerrard dies" (Gerrard, Weatherlight Hero) and "Whenever Moira
-deals combat damage" (Moira, Urborg Haunt). Nor are the cards put from another player's graveyard
-under your control (Thrilling Encore, Grim Return, Supper for Spiders), which keep it.
+## Open
 
-Read 2026-11-12: the targets chosen first and "put them onto the battlefield under your control" two
-sentences later (Command the Dreadhorde, 1 of 1).
+Ruled 2026-12-13 and not read by the code yet: three cards the milled-card rule in From the dead
+keeps out. They move with the store in the tag's next ontology session.
 
-Ruled 2026-11-24: a creature put from the graveyard onto the battlefield is this tag whatever the
-mana value cap, and the hand beside it takes nothing away. Nissa of Shadowed Boughs's "put a
-creature card with mana value less than or equal to the number of lands you control onto the
-battlefield from your hand or graveyard" (Reanimate by hand; the zone comes after "onto the
-battlefield", 1 of 1).
-
-Read 2026-11-29: a card CHOSEN in a graveyard and then RETURNED to the battlefield, the return
-wording of the 11-08 "put it" (Drana, the Last Bloodchief, "defending player chooses a nonlegendary
-creature card in your graveyard. You return that card to the battlefield", Reanimate by hand on
-11-27). Not when the return depends on an IF with the hand otherwise: Bortuk Bonerattle is Regrowth
-alone (10-16). Brought Back and Othelm, Sigardian Outcast say the same words and stay Protection
-alone under the 11-12 ruling.
-
-RULED 2026-11-29, "Mai: Gyruda è un errore": a creature card put onto the battlefield FROM AMONG THE
-MILLED CARDS is a dig off the library and not this tag, whoever was milled. The 10-13 "Cheat, not
-Reanimate" on Vorinclex // The Grand Evolution and Bramble Familiar // Fetch Quest stands (its Cheat
-overturned on 11-03, Cheat.md); Gyruda, Doom of Depths, tagged Reanimate and Mill by hand on 11-28,
-was the error and keeps Mill alone. No unreviewed card says it. The 11-08 readings keep their tag
-(Helm of Obedience, Colossal Grave-Reaver: a creature card PUT INTO a graveyard and then put onto
-the battlefield), the wording being a different one.
-
-RULED 2026-12-12, Q5, "Reanimate a tutta la famiglia" (asked on Shade's Form and Changing Loyalty):
-every Aura that says "when enchanted creature dies, return that card / it to the battlefield under
-your control" is Reanimate. 7 reviewed, all tagged by hand: False Demise, Minion's Return, Necrogen
-Communion, Unhallowed Pact, Unholy Indenture, and now Shade's Form (Buff and Reanimate) and Changing
-Loyalty (Protection and Reanimate). Changing Loyalty, with flash and replicate, writes "return it",
-the one wording the pattern did not read. Abduction and Fungal Fortitude, which give the creature
-back to its owner, stay out. The Protection side of the same answer is in Protection.md. No
-unreviewed card moves.
-
-Read 2026-12-12 (R16 of the sitting of 12-06): two creature cards chosen in your graveyard, a
-creature sacrificed, "return the chosen cards to the battlefield tapped" (Victimize, Reanimate by
-hand, 1 of 1; no other card says "the chosen cards").
-
-Not this, 2026-12-12, each 0 of 1 reviewed: Aether Rift's random discard returned "unless any player
-pays 5 life" (Burn alone by hand: any player can buy the creature off); Traveling Plague, an Aura
-that returns ITSELF from its owner's graveyard (Removal alone; a card bringing itself back is never
-this tag, 2026-10-13), and with it Necrotic Plague, unreviewed, which loses the proposal; and
-Enslaved Horror (R17 of 12-06), whose creature goes to the OTHER players, "each other player may
-return a creature card from their graveyard to the battlefield" (your control, above). "Each player"
-puts one back for you as well and stays (Exhume, All Hallow's Eve, tagged).
+- Helm of Obedience, "Target opponent mills a card, then repeats this process until a creature card
+  or X cards have been put into their graveyard this way … put one of them onto the battlefield
+  under your control", Reanimate and Mill by hand, to keep Mill alone and be handed back.
+- Colossal Grave-Reaver, "Whenever one or more creature cards are put into your graveyard from your
+  library, put one of them onto the battlefield", Reanimate by hand, to be untagged and handed back.
+- Captain N'ghathrod, "At the beginning of your end step, choose target artifact or creature card in
+  an opponent's graveyard that was put there from their library this turn. Put it onto the
+  battlefield under your control.", Reanimate and Mill by hand, to keep Mill alone and be handed
+  back.
