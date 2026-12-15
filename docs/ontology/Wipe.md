@@ -89,8 +89,10 @@ the two combat shapes.
 ## Every turn
 
 - The SAME EDICT EVERY TURN for every player is this tag, an exception to "at once": no creature
-  outlives the turns, for every player and with no target, a Wrath by instalments (Dystopia, this
-  tag alone; The Abyss; Woebringer Demon, Magus of the Abyss, Smokestack; 2026-11-08).
+  outlives the turns, each player losing one of theirs at each of their own upkeeps, a Wrath by
+  instalments, even where the words say "target" for the victim's choice (Dystopia, this tag alone;
+  The Abyss; Woebringer Demon, Magus of the Abyss, Smokestack; 2026-12-15). One permanent a round,
+  at your upkeep only, the cheapest of anybody's, is not (Culling Scales, RemovePermanent alone).
 - An edict that only ever lands on the OPPONENTS is Removal however often it comes back (Sothera,
   the Supervoid's, on every creature of yours that dies; 2026-09-28), and so is one player's edict
   every turn (2026-11-29).
