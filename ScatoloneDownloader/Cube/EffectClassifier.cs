@@ -1597,7 +1597,8 @@ namespace ScatoloneDownloader.Cube
             // BaseItHasForOneOfYours.
             if (!result.HasFlag(CardEffect.Buff)
                 && (((BaseForOneOfYours.IsMatch(text) || BigBaseForAnyCreature.IsMatch(text))
-                        && (result & ~CardEffect.Filter) == CardEffect.None)
+                        && (result & ~CardEffect.Filter) == CardEffect.None
+                        && !(card.MacroType == MacroType.Creature && BaseHandedByActivation.IsMatch(text)))
                     || (BaseItHasForOneOfYours.IsMatch(text) && FusedCard.IsMatch(text))))
             {
                 result |= CardEffect.Buff;

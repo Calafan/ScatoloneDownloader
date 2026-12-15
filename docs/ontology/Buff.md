@@ -258,12 +258,3 @@ Recorded so that they are not measured again.
 - A broad rule on "base power and toughness 5/5": 4 tagged and 5 untagged among the reviewed cards,
   so the five stay as they are (Allosaurus Shepherd, Brokers Initiate, Risen Riptide, Timber
   Paladin, Tenth District Hero: self-animations, the Elves, a tiered state; 2026-12-12).
-
-## Open
-
-- Ruled 2026-12-13 and not read by the code yet. The CARD TYPE (Tribes and tokens): the tribe's
-  capital-letter test reads "Artifact creatures" and "Land creatures" opening a line or a chapter as
-  a tribe, so Urza, Prince of Kroog, Class-4 Tactical Cube, The Best of Both Worlds' chapter II,
-  Blossoming Tortoise and Toph, Greatest Earthbender are untagged by hand and Tempered Steel is not
-  proposed, where "Other artifact creatures" is Buff (7 of 7 reviewed). OMNIBIAN (Bases) is still
-  proposed. They move with the store in the tag's next ontology session.

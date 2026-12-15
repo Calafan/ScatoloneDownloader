@@ -239,6 +239,42 @@ public sealed partial class EffectClassifierTests
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
+    [Theory]
+    // Ruled 2026-12-13 (Buff.md, Tribes and tokens): a CARD TYPE is no tribe, so
+    // an anthem for artifact, enchantment or land creatures is Buff like the
+    // team's, however it opens the clause. Urza, Prince of Kroog, Class-4 Tactical
+    // Cube, The Best of Both Worlds' chapter II, Blossoming Tortoise and Toph,
+    // Greatest Earthbender were read as a tribe (capitalised opener) and are
+    // untagged by hand before the ruling; Tempered Steel is unreviewed. Counted
+    // 2026-12-14: 7 reviewed cards gain Buff, 7 unreviewed.
+    [InlineData("Urza, Prince of Kroog", "Legendary Creature — Human Artificer",
+        "Artifact creatures you control get +2/+2.\n{6}: Create a token that's a copy of target artifact you "
+        + "control, except it's a 1/1 Soldier creature in addition to its other types.")]
+    [InlineData("Class-4 Tactical Cube", "Artifact — Spacecraft",
+        "When this Spacecraft enters, create two 1/1 colorless Borg artifact creature tokens.\nStation (Tap "
+        + "another creature you control: Put charge counters equal to its power on this Spacecraft. Station "
+        + "only as a sorcery. It's an artifact creature at 7+.)\n7+ | Flying\nArtifact creatures you control get "
+        + "+1/+1.")]
+    [InlineData("The Best of Both Worlds", "Enchantment — Saga",
+        "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — "
+        + "Assimilate target nonartifact creature an opponent controls. (Gain control of it and put a +1/+1 "
+        + "counter on it. It's a Borg artifact creature and loses all other creature types.)\nII — Artifact "
+        + "creatures you control get +2/+2 until end of turn.\nIII — Exile the Borg assimilated with this Saga, "
+        + "then return it to the battlefield under its owner's control.")]
+    [InlineData("Blossoming Tortoise", "Creature — Turtle",
+        "Whenever this creature enters or attacks, mill three cards, then return a land card from your "
+        + "graveyard to the battlefield tapped.\nActivated abilities of lands you control cost {1} less to "
+        + "activate.\nLand creatures you control get +1/+1.")]
+    [InlineData("Toph, Greatest Earthbender", "Legendary Creature — Human Warrior Ally",
+        "When Toph enters, earthbend X, where X is the amount of mana spent to cast her.\nLand creatures you "
+        + "control have double strike.")]
+    [InlineData("Tempered Steel", "Enchantment",
+        "Artifact creatures you control get +2/+2.")]
+    public void Classify_TheDecember13ACardTypeIsNoTribe_IsBuff(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
+    }
+
     [Fact]
     public void Classify_ALordThatAlsoPumpsSomethingUnrestricted_StaysBuff()
     {
@@ -1206,7 +1242,7 @@ public sealed partial class EffectClassifierTests
     // ANY target creature is Buff when it is the whole card, a cantrip no other
     // effect, and the base power is three or more. Serpentine Ambush is tagged by
     // hand; Suit Up is reached and handed back; Startling Development,
-    // Mordenkainen's Polymorph and Omnibian are unreviewed.
+    // Mordenkainen's Polymorph is unreviewed.
     [InlineData("Serpentine Ambush", "Instant",
         "Until end of turn, target creature becomes a blue Serpent with base power and toughness 5/5.")]
     [InlineData("Suit Up", "Instant",
@@ -1218,11 +1254,6 @@ public sealed partial class EffectClassifierTests
     [InlineData("Mordenkainen's Polymorph", "Instant",
         "Until end of turn, target creature becomes a Dragon with base power and toughness 4/4 and gains "
         + "flying. (It loses all other creature types.)")]
-    // NB ruled OUT 2026-12-13, not in the code yet: a base a creature hands
-    // another every turn until end of turn is an extra of the body (see Bases
-    // and Open in Buff.md). This case moves to the not-Buff side with the code.
-    [InlineData("Omnibian", "Creature — Frog",
-        "{T}: Target creature becomes a Frog with base power and toughness 3/3 until end of turn.")]
     public void Classify_TheNovember5ABigBaseForAnyCreature_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
@@ -1240,6 +1271,18 @@ public sealed partial class EffectClassifierTests
         + "next room.)\nAt the beginning of combat on your turn, if you've completed a dungeon, up to one target "
         + "creature becomes a Bird with base power and toughness 1/1 and flying until end of turn.")]
     public void Classify_TheNovember5AShrinkingBase_IsNotBuff(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
+    }
+
+    [Theory]
+    // Ruled 2026-12-13 (Buff.md, Bases): a base a CREATURE hands another every
+    // turn until end of turn is an extra of the body, like its small repeated
+    // pump. Omnibian is unreviewed and the only card of the store that says it; it
+    // was Buff by the big-base reading of 2026-11-05 until the ruling.
+    [InlineData("Omnibian", "Creature — Frog",
+        "{T}: Target creature becomes a Frog with base power and toughness 3/3 until end of turn.")]
+    public void Classify_TheDecember13ABaseACreatureHandsEveryTurn_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }

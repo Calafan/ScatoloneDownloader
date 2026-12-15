@@ -913,6 +913,17 @@ namespace ScatoloneDownloader.Cube
             @"target creature(?: or vehicle)? becomes [^.\n]{0,60}with base power and toughness (?:[3-9]|\d{2,})/\d+"
             + @"|\btarget creature has base power and toughness (?:[3-9]|\d{2,})/\d+");
 
+        // …but not when a CREATURE hands it every turn, ruled 2026-12-13 (Bases,
+        // Buff.md): Omnibian's "{T}: Target creature becomes a Frog with base
+        // power and toughness 3/3 until end of turn" is an extra of the body,
+        // like its small repeated pump. Read as an activation cost in front of
+        // the base on a creature card. Counted: 0 reviewed cards say it, and
+        // Omnibian (unreviewed) is the only card in the store that does; the
+        // other reviewed big bases (11 tagged) are all spells or one-shot
+        // triggers.
+        private static readonly Regex BaseHandedByActivation = Rx(
+            @"^[^\n""]{0,60}:\s*(?:until end of turn, )?(?:up to one )?target creature(?: or vehicle)? (?:becomes|has) [^.\n]{0,60}?base power and toughness");
+
         // The counters a card puts on what it has just ANIMATED are that body's
         // size, not a pump, read 2026-11-12: Rise and Shine's "becomes a 0/0
         // artifact creature. Put four +1/+1 counters on each artifact that
@@ -1161,8 +1172,17 @@ namespace ScatoloneDownloader.Cube
         // creatures you control get +2/+2" (Urza, Prince of Kroog, Tempered
         // Steel) and "Land creatures you control" (Blossoming Tortoise) read as
         // a tribe, while "Other artifact creatures you control get" (7 of 7
-        // reviewed tagged) does not. Ruled 2026-12-13 that a card type is no
-        // tribe, and not read here yet: see Open in Buff.md.
+        // reviewed tagged) does not. Ruled 2026-12-13 ("A CARD TYPE is no tribe
+        // either: an anthem for artifact, enchantment or land creatures is Buff
+        // like the team's, however it is written", Buff.md) and read here, in
+        // NotATribe: Artifact, Enchantment and Land are no tribe, whatever
+        // their place in the clause. Measured: 7 reviewed cards gain Buff, all
+        // 7 untagged by hand before the ruling: the five it names (Urza, Prince
+        // of Kroog, Class-4 Tactical Cube, The Best of Both Worlds, Blossoming
+        // Tortoise, Toph, Greatest Earthbender) and two it does not
+        // (Artificer's Dragon's "{R}: Artifact creatures you control get +1/+0
+        // until end of turn", Supplementation Node's quoted counter). Seven
+        // unreviewed cards gain it too: Tempered Steel and six Borg.
         // A STATE may stand in front of the tribe without making it any less
         // one: Gornog's "Attacking Warriors you control get +X/+0" pumps
         // Warriors. Ruled not Buff 2026-09-25. The state alone is still not a
@@ -1173,7 +1193,7 @@ namespace ScatoloneDownloader.Cube
         private const string NotATribe =
             @"(?!(?:All|Each|Other|Those|These|Target|Attacking|Blocking|Untapped|Tapped|Enchanted|Equipped"
             + @"|Then|When|Whenever|If|And|But|Your|Their|Creature|Permanent|Token|Legendary|Multicolored"
-            + @"|Colorless|White|Blue|Black|Red|Green|Non[\w-]*)s?\b)";
+            + @"|Colorless|White|Blue|Black|Red|Green|Artifact|Enchantment|Land|Non[\w-]*)s?\b)";
 
         // NB case-SENSITIVE, unlike everything else here. The clause openers were
         // widened on 2026-09-17: a lord can sit behind an activation cost
