@@ -41,12 +41,15 @@ somebody else's spell into your problem-solver, and two tags would hold a few do
   Alania, Divergent Storm, Taigam, Master Opportunist; 2026-09-28): the next instant or sorcery you
   cast this turn (Tzaangor Shaman, Flamehold Grappler) and the next ability you activate (Dynaheir,
   Invoker Adept, Pit Automaton) (2026-10-30).
-- A keyword GIVEN to your spells is the same copy, read through its reminder, which says "that
-  spell": storm (Crackling Spellslinger), replicate (Djinn Illuminatus, Threefold Signal), conspire
-  (Wort, the Raidmother) (2026-09-28).
+- A keyword GIVEN to your spells is the same copy, read through its reminder: storm (Crackling
+  Spellslinger), replicate (Djinn Illuminatus, Threefold Signal), conspire (Wort, the Raidmother),
+  casualty on instants and sorceries (Anhelo, the Painter; Silverquill, the Disputant) (2026-12-15).
 - A copy of an ARTIFACT or PERMANENT spell is a copy of your spell like any other, though it becomes
   a token: "Copy target permanent spell you control three times" (Myojin of Cryptic Dreams), "Copy
-  target artifact spell you control" (Drafna, Founder of Lat-Nam) (2026-12-13).
+  target artifact spell you control" (Drafna, Founder of Lat-Nam). A keyword or a trigger giving
+  the copy is the same: replicate on your artifact spells (Hugh, First of Many), casualty on the
+  first nonlegendary artifact spell (Ashad, the Lone Cyberman), "Whenever you cast an artifact
+  spell, you may copy it" (Iron Man, Bleeding Edge) (2026-12-13).
 - A copy of a CREATURE spell becomes a body and is Tokens instead (Case of the Shifting Visage,
   Jackal, Genius Geneticist; 2026-09-28).
 - Recasting your own exiled spells is no copy (Forger's Foundry, which is CardAdvantage; Kefka,
@@ -86,12 +89,3 @@ somebody else's spell into your problem-solver, and two tags would hold a few do
   spell or not (Double Down's outlaw spell, Archmage of Echoes's "Faerie or Wizard permanent
   spell"). A cast trigger on Adventure or Lesson spells names no tribe (Chancellor of Tales, Gorion,
   Wise Mentor, Jeong Jeong, the Deserter).
-
-## Open
-
-- Ruled, not read by the code yet: a copy of an artifact or permanent spell given by a keyword or a
-  trigger is this tag like Myojin's (2026-12-13): replicate on your artifact spells (Hugh, First of
-  Many), casualty on the first nonlegendary artifact spell (Ashad, the Lone Cyberman), "Whenever you
-  cast an artifact spell, you may copy it" (Iron Man, Bleeding Edge). Hugh and Ashad are reviewed
-  without the tag, Iron Man is unreviewed; the code proposes none of them, and the tooltip still
-  says "a copied permanent spell (Tokens)".

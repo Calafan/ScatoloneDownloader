@@ -950,8 +950,8 @@ namespace ScatoloneDownloader.Cube
                 // countered — new targets, a new controller, or a copy (aimed, the
                 // next one, or each one of a kind you cast). Out: a card copying
                 // only itself, a copy of a CREATURE spell (Tokens; a copied
-                // artifact or permanent spell IS this, ruled 2026-12-13 — see the
-                // NB on Iron Man below), a trigger that "triggers an additional time",
+                // artifact spell IS this, ruled 2026-12-13 — see the "ARTIFACT
+                // spell" comment below), a trigger that "triggers an additional time",
                 // an ability copied on every activation (Q1), a copy handed to an
                 // opponent as well (demonstrate, Q2), and a copy that can only
                 // target the card itself (Q3).
@@ -1084,19 +1084,39 @@ namespace ScatoloneDownloader.Cube
                     // Twelfth Doctor, untagged). Historic and colorless spells are
                     // not always permanents (The Sixth Doctor, Echoes of Eternity,
                     // Redirect by hand).
-                    // NB ruled 2026-12-13, not read yet: a copied ARTIFACT or
-                    // PERMANENT spell is this tag like any copy of your spell
-                    // (Myojin of Cryptic Dreams and Drafna, Redirect by hand;
-                    // Iron Man, Bleeding Edge, Hugh, First of Many's replicate and
-                    // Ashad's casualty, not proposed). The guard below still keeps
-                    // "artifact|permanent spell" out; when it goes, Archmage of
-                    // Echoes's tribal "Faerie or Wizard permanent spell" must stay
-                    // out. Only the CREATURE spell is Tokens instead.
+                    // A copied ARTIFACT spell is this tag like any copy of your
+                    // spell, ruled 2026-12-13 (Redirect.md, "Your own spells": "A
+                    // copy of an ARTIFACT or PERMANENT spell is a copy of your
+                    // spell like any other, though it becomes a token"; Myojin of
+                    // Cryptic Dreams and Drafna, Redirect by hand, read by the
+                    // "copy target" rule above). Read here for the trigger and the
+                    // keyword reminder: Iron Man, Bleeding Edge's "whenever you cast
+                    // an artifact spell, you may copy it" and Hugh, First of Many's
+                    // replicate reminder, "whenever you cast an artifact spell, copy
+                    // it for each time you paid its replicate cost". The guard
+                    // against "artifact spell" is gone: it moves exactly those two
+                    // cards (Hugh, Iron Man) and no other. "permanent" stays in the
+                    // guard, MEASURED 2026-12-14: no card prints an untribed
+                    // "permanent spell" cast trigger, and dropping the word moves
+                    // Archmage of Echoes (0 of 1 reviewed tagged) in, its tribal
+                    // "Faerie or Wizard permanent spell" (a tribal cast trigger is
+                    // never this tag, Redirect.md "Tribes"). Only the CREATURE spell
+                    // is Tokens instead.
                     Rx(@"\b(?:whenever|when) you (?:next )?cast "
-                        + @"(?!this spell\b)(?![^.\n,]{0,60}\b(?:creature|outlaw|permanent|artifact) spell)"
+                        + @"(?!this spell\b)(?![^.\n,]{0,60}\b(?:creature|outlaw|permanent) spell)"
                         + @"[^.\n,]{0,60}\bspells?\b[^.\n,]{0,40}, "
                         + @"(?:you may )?copy (?:it|that spell)\b(?! for each time you've cast your commander)"
-                        + @"(?!\. if you do, choose an opponent to also copy)")]),
+                        + @"(?!\. if you do, choose an opponent to also copy)"),
+                    // CASUALTY given to your spells is the same copy as storm and
+                    // replicate, ruled 2026-12-13 for artifact spells (Ashad, the
+                    // Lone Cyberman: "The first nonlegendary artifact spell you cast
+                    // each turn has casualty 2") and 2026-12-15 for instants and
+                    // sorceries (Anhelo, the Painter, reviewed without the tag;
+                    // Silverquill, the Disputant). Its reminder says "copy the
+                    // spell", which no wording above reads. The family is these
+                    // three cards; the casualty a card has on itself ("Casualty 2",
+                    // Cut Your Losses) is not granted and stays out.
+                    Rx(@"\bspells? you cast\b[^.\n]{0,40}\b(?:has|have) casualty\b")]),
 
                 // Bounce has to say WHICH permanent goes back, because the bare
                 // sentence is just as often the price the card pays: Ovinomancer's

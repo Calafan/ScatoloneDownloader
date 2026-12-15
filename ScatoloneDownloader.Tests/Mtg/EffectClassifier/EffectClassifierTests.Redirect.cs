@@ -116,6 +116,37 @@ public sealed partial class EffectClassifierTests
         "The \"legend rule\" doesn't apply to Spiders you control.\nWhenever you cast a spell from anywhere "
         + "other than your hand, you may copy it. If you do, you may choose new targets for the copy. If the "
         + "copy is a permanent spell, it gains haste. Do this only once each turn.")]
+    // A copied ARTIFACT spell is a copy of your own spell like any other, ruled
+    // 2026-12-13 (Redirect.md, Your own spells): the trigger of Iron Man, the
+    // replicate reminder of Hugh and the casualty granted to artifact spells by
+    // Ashad. Myojin of Cryptic Dreams and Drafna are read by the copy-target rule.
+    [InlineData("Iron Man, Bleeding Edge", "Legendary Artifact Creature — Human Hero",
+        "Flying\nWhenever you cast an artifact spell, you may copy it, except the copy isn't legendary. Do "
+        + "this only once each turn. (The copy becomes a token.)")]
+    [InlineData("Hugh, First of Many", "Legendary Artifact Creature — Borg",
+        "Artifact spells you cast have replicate {2}{U}. (Whenever you cast an artifact spell, copy it for "
+        + "each time you paid its replicate cost. Each copy becomes a token.)")]
+    [InlineData("Ashad, the Lone Cyberman", "Legendary Artifact Creature — Cyberman",
+        "The first nonlegendary artifact spell you cast each turn has casualty 2. (As you cast it, you may "
+        + "sacrifice a creature with power 2 or greater. When you do, copy it. A copy of an artifact spell "
+        + "becomes a token.)\nWhenever you sacrifice another creature, put a +1/+1 counter on Ashad.")]
+    // Casualty given to instants and sorceries, ruled 2026-12-15 like storm and
+    // replicate: Anhelo was reviewed without the tag, Silverquill unreviewed.
+    [InlineData("Anhelo, the Painter", "Legendary Creature — Vampire Assassin",
+        "Deathtouch\nThe first instant or sorcery spell you cast each turn has casualty 2. (As you cast that "
+        + "spell, you may sacrifice a creature with power 2 or greater. When you do, copy the spell and you may "
+        + "choose new targets for the copy.)")]
+    [InlineData("Silverquill, the Disputant", "Legendary Creature — Elder Dragon",
+        "Flying, vigilance\nEach instant and sorcery spell you cast has casualty 1. (As you cast that spell, "
+        + "you may sacrifice a creature with power 1 or greater. When you do, copy the spell and you may choose "
+        + "new targets for the copy.)")]
+    [InlineData("Myojin of Cryptic Dreams", "Legendary Creature — Spirit",
+        "Myojin of Cryptic Dreams enters with an indestructible counter on it if you cast it from your "
+        + "hand.\nRemove an indestructible counter from Myojin of Cryptic Dreams: Copy target permanent spell "
+        + "you control three times. (The copies become tokens.)")]
+    [InlineData("Drafna, Founder of Lat-Nam", "Legendary Creature — Human Artificer Advisor",
+        "{1}{U}: Return target artifact you control to its owner's hand.\n{3}, {T}: Copy target artifact spell "
+        + "you control. (The copy becomes a token.)")]
     public void Classify_CopyingYourOwnSpell_IsRedirect(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Redirect));
@@ -177,9 +208,6 @@ public sealed partial class EffectClassifierTests
     // Enigma Jewel ruled -Redirect, Rowan's Talent untagged, 11 of 12). Q2:
     // demonstrate hands an opponent a copy too (The Twelfth Doctor). Q3: a copy
     // that can only target the card itself is the self rule (Ivy).
-    // NB Iron Man: ruled 2026-12-13, a copied ARTIFACT or PERMANENT spell IS
-    // Redirect (Redirect.md, Open); the case moves to the Redirect theory when
-    // the code reads it.
     [InlineData("The Enigma Jewel // Locus of Enlightenment", "Legendary Artifact // Legendary Artifact",
         "The Enigma Jewel enters tapped.\n{T}: Add {C}{C}. Spend this mana only to activate abilities.\nCraft "
         + "with four or more nonlands with activated abilities {8}{U} ({8}{U}, Exile this artifact, Exile the "
@@ -200,9 +228,13 @@ public sealed partial class EffectClassifierTests
     [InlineData("Ivy, Gleeful Spellthief", "Legendary Creature — Faerie Rogue",
         "Flying\nWhenever a player casts a spell that targets only a single creature other than Ivy, you may "
         + "copy that spell. The copy targets Ivy. (A copy of an Aura spell becomes a token.)")]
-    [InlineData("Iron Man, Bleeding Edge", "Legendary Artifact Creature — Human Hero",
-        "Flying\nWhenever you cast an artifact spell, you may copy it, except the copy isn't legendary. Do "
-        + "this only once each turn. (The copy becomes a token.)")]
+    // Archmage of Echoes copies a TRIBE's permanent spell (Faerie or Wizard): a
+    // tribal cast trigger is never Redirect (Redirect.md, Tribes). It is why the
+    // 'permanent spell' guard stays on the cast-trigger rule: without it the card
+    // moves in (measured 2026-12-14).
+    [InlineData("Archmage of Echoes", "Creature — Faerie Wizard",
+        "Flying, ward {2}\nWhenever you cast a Faerie or Wizard permanent spell, copy it. (The copy becomes a "
+        + "token.)")]
     public void Classify_OutsideTheRedirectDefinition_IsNotRedirect(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Redirect));
