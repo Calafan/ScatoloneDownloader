@@ -139,14 +139,16 @@ itself destroys; a shield for one tribe or for tokens, read as tribes are read f
   battlefield" is no condition; 2026-12-08). Back to the HAND, with or without a payment (Sigil of
   the New Dawn's "you may pay {1}{W}. If you do, return that card to your hand", Enduring Renewal's
   "Whenever a creature is put into your graveyard from the battlefield, return it to your hand"),
-  and at the next end step (Liesa, Forgotten Archangel) (2026-12-13).
+  and at the next end step (Liesa, Forgotten Archangel) (2026-12-13). A THRESHOLD of seven cards in
+  your own graveyard, "as long as", that gives the card the return is no condition (Decaying Soil;
+  2026-12-13).
 - A CONDITION keeps the return out (2026-12-13): only face-down creatures (Yarus, Roar of the Old
   Gods), a +1/+1 counter the creature must have (Marchesa), a budget of reprieve counters
   (Magnanimous Magistrate), one tribe (Thunderbolts Conspiracy's Villains), a creature you do not
   own (Edea), the creature an Equipment is on (Resurrection Orb), "if it was enchanted or equipped"
-  (Koll), a multicolored creature (Rienne), an attacking one (Ares), "as long as" seven cards are in
-  the graveyard (Decaying Soil). A return FACE DOWN brings back something that is not the creature
-  (Yedora, Grave Gardener's Forest land, Missy's 2/2 Cyberman; 2026-11-10).
+  (Koll), a multicolored creature (Rienne), an attacking one (Ares). A return FACE DOWN brings back
+  something that is not the creature (Yedora, Grave Gardener's Forest land, Missy's 2/2 Cyberman;
+  2026-11-10).
 
 ## Blinks, unsummons and phasing
 
@@ -243,10 +245,6 @@ Recorded so that they are not measured again.
 
 ## Open
 
-- Ruled 2026-12-13 and not read by the code yet: Blessed Sanctuary and The Wanderer (Areas; Gideon's
-  Intervention says it for sources with a chosen name), Burrenton Forge-Tender (Prevention), Fungal
-  Fortitude and Ferocity of the Hunt (Auras and Equipment). They move with the store in the tag's
-  next ontology session.
 - A prevention THIS TURN for you and creatures you control, cast once: Eerie Interference's "Prevent
   all damage that would be dealt to you and creatures you control this turn by creatures" is
   untagged by hand and read as a fog, with Safe Passage, Endure, Channel Harm and Divine Deflection

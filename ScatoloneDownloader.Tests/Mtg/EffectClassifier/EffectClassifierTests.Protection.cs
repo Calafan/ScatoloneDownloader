@@ -1106,11 +1106,9 @@ public sealed partial class EffectClassifierTests
         "Enchant creature\nWhen enchanted creature dies, return that card to the battlefield under your "
         + "control with a +1/+1 counter on it.")]
     // Fungal Fortitude, a FLASH Aura whose creature comes back "under its owner's
-    // control", was ruled Protection on 2026-12-13 like Minion's Return; the code
-    // does not read it yet (Protection.md, Open), so this pins today's output.
-    [InlineData("Fungal Fortitude", "Enchantment — Aura",
-        "Flash\nEnchant creature\nEnchanted creature gets +2/+0.\nWhen enchanted creature dies, return it to the "
-        + "battlefield tapped under its owner's control.")]
+    // control", pinned here as not Protection until 2026-12-13, was ruled
+    // Protection that day like Minion's Return and moved to
+    // Classify_TheDecember13Readings_AreProtection.
     [InlineData("Charix, the Raging Isle", "Legendary Creature — Leviathan Crab",
         "Spells your opponents cast that target Charix cost {2} more to cast.\n{3}: Charix gets +X/-X until "
         + "end of turn, where X is the number of Islands you control.")]
@@ -1289,5 +1287,63 @@ public sealed partial class EffectClassifierTests
     public void Classify_TheDecember13Answer_AReturnToTheHandFromDeathWithoutAPayment_IsProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
+    }
+
+    [Theory]
+    // Read 2026-12-13 under rulings Protection.md already held. Areas: a static
+    // prevention with you beside your permanents (Blessed Sanctuary, The Wanderer,
+    // and Gideon's Intervention for the sources with a chosen name; none had
+    // Protection by hand before the ruling). Prevention: a colour already printed
+    // in 'a red source of your choice' (Burrenton Forge-Tender). Auras and
+    // Equipment: a flash Aura whose creature comes back under its OWNER's control,
+    // tapped (Fungal Fortitude, moved here from the not-Protection theory of
+    // 2026-11-24, and Ferocity of the Hunt). Q4 of the sitting: Decaying Soil's
+    // return to the hand under a threshold of seven cards in the graveyard.
+    [InlineData("Blessed Sanctuary", "Enchantment",
+        "Prevent all noncombat damage that would be dealt to you and creatures you control.\nWhenever a "
+        + "nontoken creature you control enters, create a 2/2 white Unicorn creature token.")]
+    [InlineData("The Wanderer", "Legendary Planeswalker",
+        "Prevent all noncombat damage that would be dealt to you and other permanents you control.\n−2: Exile "
+        + "target creature with power 4 or greater.")]
+    [InlineData("Gideon's Intervention", "Enchantment",
+        "As this enchantment enters, choose a card name.\nYour opponents can't cast spells with the chosen "
+        + "name.\nPrevent all damage that would be dealt to you and permanents you control by sources with the "
+        + "chosen name.")]
+    [InlineData("Burrenton Forge-Tender", "Creature — Kithkin Wizard",
+        "Protection from red\nSacrifice this creature: Prevent all damage a red source of your choice would "
+        + "deal this turn.")]
+    [InlineData("Fungal Fortitude", "Enchantment — Aura",
+        "Flash\nEnchant creature\nEnchanted creature gets +2/+0.\nWhen enchanted creature dies, return it to the "
+        + "battlefield tapped under its owner's control.")]
+    [InlineData("Ferocity of the Hunt", "Enchantment — Aura",
+        "Flash\nEnchant creature\nEnchanted creature gets +1/+0 and has deathtouch.\nWhen enchanted creature "
+        + "dies, return that card to the battlefield tapped under its owner's control.")]
+    [InlineData("Decaying Soil", "Enchantment",
+        "At the beginning of your upkeep, exile a card from your graveyard.\nThreshold — As long as there are "
+        + "seven or more cards in your graveyard, this enchantment has \"Whenever a nontoken creature is put "
+        + "into your graveyard from the battlefield, you may pay {1}. If you do, return that card to your "
+        + "hand.\"")]
+    public void Classify_TheDecember13Readings_AreProtection(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
+    }
+
+    [Theory]
+    // Borders of the 2026-12-13 readings, pinned so that they do not widen. A
+    // prevention THIS TURN for you and creatures you control, cast once, stays a
+    // fog (Eerie Interference reviewed untagged; Safe Passage unreviewed;
+    // Protection.md, Open); an Aura without flash that returns its creature under
+    // its owner's control is Steal here (Abduction).
+    [InlineData("Eerie Interference", "Instant",
+        "Prevent all damage that would be dealt to you and creatures you control this turn by creatures.")]
+    [InlineData("Safe Passage", "Instant",
+        "Prevent all damage that would be dealt to you and creatures you control this turn.")]
+    [InlineData("Abduction", "Enchantment — Aura",
+        "Enchant creature\nWhen this Aura enters, untap enchanted creature.\nYou control enchanted "
+        + "creature.\nWhen enchanted creature dies, return that card to the battlefield under its owner's "
+        + "control.")]
+    public void Classify_TheDecember13Borders_AreNotProtection(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 }

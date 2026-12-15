@@ -1391,8 +1391,10 @@ namespace ScatoloneDownloader.Cube
             // the player alone and does not fit (Auriok Replica). Unreviewed, it
             // reaches Pay No Heed and Prahv, Spires of Order. Burrenton
             // Forge-Tender's "a red source of your choice" was ruled the same
-            // shield on 2026-12-13 and is not read yet (Protection.md, Open).
-            + @"|\bprevent all damage (?:an? source of your choice|that sources of the color of your choice) would deal this turn");
+            // shield on 2026-12-13 (Protection.md, Prevention and redirection:
+            // "with a colour already printed too"), and is read with the
+            // others: 1 of 1 card says it, Burrenton Forge-Tender, unreviewed.
+            + @"|\bprevent all damage (?:an? (?:[\w ]{1,20} )?source of your choice|that sources of the color of your choice) would deal this turn");
 
         // Three exclusions, each drawn from how the user already tags:
         //   - a shield the card puts on ITSELF is a stat line, as with Buff.
@@ -1697,6 +1699,19 @@ namespace ScatoloneDownloader.Cube
             + @"|^(?:creatures|permanents) can'?t be the targets? of"
             + @"|^prevent all (?:noncombat |combat )?damage that would be dealt to (?:other )?(?:creatures|permanents)\b"
             + @"|damage that would be dealt to you and other permanents you control is dealt to this creature instead"
+            // …and the static prevention with you BESIDE your permanents, read
+            // 2026-12-13 under the area ruling ("with you beside your permanents
+            // too", Protection.md, Areas): Blessed Sanctuary's "Prevent all
+            // noncombat damage that would be dealt to you and creatures you
+            // control" and The Wanderer's "…you and other permanents you
+            // control", both untagged by hand before the ruling; Gideon's
+            // Intervention, unreviewed, says it for sources with a chosen name.
+            // "This turn" anywhere in the sentence keeps it out: that is a fog
+            // cast once, which Protection.md leaves for a ruling (Eerie
+            // Interference, reviewed untagged; Safe Passage, Endure and
+            // Channel Harm unreviewed; You Look Upon the Tarrasque's mode is
+            // held up and tagged already).
+            + @"|^prevent all (?:noncombat |combat )?damage that would be dealt to you and (?:other )?(?:creatures|permanents) you control\b(?![^.\n]*\bthis turn\b)"
             // …and WARD over the same area written out in full, read 2026-10-24
             // under the same ruling: Parnesse, the Subtle Brush's "Whenever you
             // or a permanent you control becomes the target of a spell or
@@ -1760,9 +1775,17 @@ namespace ScatoloneDownloader.Cube
             // of the next end step" (untagged 11-13). 3 of 3 reviewed; Koll's "if
             // it was enchanted or equipped", Rienne's multicolored creature and
             // Ares' attacking creature are conditions and do not fit.
-            // Decaying Soil's gives the line to the card only "as long as"
-            // seven cards are in the graveyard, a condition, and the ^ keeps it out.
-            + @"|^whenever a creature is put into your graveyard from the battlefield, (?:you may pay (?:\{[^}]+\})+\. if you do, )?return (?:it|that card) to your hand"
+            // Decaying Soil's gives the line to the card "as long as" seven cards
+            // are in the graveyard, and that threshold is no condition that
+            // keeps the return out, ruled 2026-12-13 (Q4 of the sitting, Decaying
+            // Soil kept as Protection against the recommendation). It is read as
+            // the one wording of the card, quoted trigger included, and
+            // "nontoken" joined with it: 1 of 1 reviewed (Decaying Soil, tagged
+            // by hand), and no other card of the store says it. The broader
+            // threshold line "as long as there are seven or more cards in your
+            // graveyard, … has" fits 2 tagged and 9 untagged reviewed cards
+            // (keyword grants to a creature): measured and not read.
+            + @"|^(?:threshold — as long as there are seven or more cards in your graveyard, this enchantment has "")?whenever a (?:nontoken )?creature is put into your graveyard from the battlefield, (?:you may pay (?:\{[^}]+\})+\. if you do, )?return (?:it|that card) to your hand"
             + @"|^whenever (?:a|another) (?:nontoken )?creature you control dies, return (?:it|that card) to (?:your|its owner's) hand(?: at the beginning of the next end step)?",
             RegexOptions.Multiline);
 
@@ -1851,11 +1874,17 @@ namespace ScatoloneDownloader.Cube
         // your control"). The same Aura at sorcery speed is Reanimate alone
         // (False Demise, Necrogen Communion, Unholy Indenture): WithoutAWornShield
         // blanks it unless the card has flash. A return under its OWNER's
-        // control is the same shield, ruled 2026-12-13 (Fungal Fortitude,
-        // Ferocity of the Hunt), and not read yet: the pattern still asks
-        // "under your control" (Protection.md, Open).
+        // control is the same shield, ruled 2026-12-13 (Protection.md, Auras and
+        // Equipment: "whatever control the return names"): Fungal Fortitude's
+        // "return it to the battlefield tapped under its owner's control" and
+        // Ferocity of the Hunt's, the only two cards of the store that say it
+        // on a flash Aura (Buff by hand on Fungal Fortitude, and no card of the
+        // store is Protection written so). "Tapped" joined with it. Aura
+        // reanimations at sorcery speed say "under its owner's control" too
+        // (Abduction, Steal by hand) and stay out as before:
+        // WithoutAWornShield blanks them without flash.
         private static readonly Regex EnchantedCreatureComesBack = Rx(
-            @"when enchanted creature dies, return (?:that card|it) to the battlefield under your control");
+            @"when enchanted creature dies, return (?:that card|it) to the battlefield(?: tapped)? under (?:your|its owner's) control");
 
         // A permanent that died THIS TURN brought back from your graveyard is a
         // save after the fact, when it can be held up (Samwise the Stouthearted's
@@ -2189,11 +2218,10 @@ namespace ScatoloneDownloader.Cube
         // anybody, ruled 2026-11-24 (Blessed Sanctuary, Tokens alone by hand:
         // "Prevent all noncombat damage that would be dealt to you and creatures
         // you control"). Being static over your creatures it is the area of
-        // Protection, ruled 2026-12-13 (with The Wanderer), and not read yet
-        // (Protection.md, Open). So the
-        // Pacify table reads this narrower pattern; Protection keeps the one
-        // above, which is what holds a Fog spell for you and yours out of it
-        // (Eerie Interference, untagged). The Wanderer and Gideon's
+        // Protection, ruled 2026-12-13 (with The Wanderer) and read as AreaShield.
+        // So the Pacify table reads this narrower pattern; Protection keeps the
+        // one above, which is what holds a Fog spell for you and yours out of
+        // it (Eerie Interference, untagged). The Wanderer and Gideon's
         // Intervention, unreviewed, say it the same way and lose Pacify.
         // Rejected 2026-11-24: narrowing PreventsDamageToYouAlone itself, which
         // moved 5 cards onto Protection (Eerie Interference, reviewed untagged,
