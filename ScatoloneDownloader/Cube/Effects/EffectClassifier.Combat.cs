@@ -3343,9 +3343,14 @@ namespace ScatoloneDownloader.Cube
         // 2026-10-16 with "REVEAL THOSE CARDS" only: Tithe's two Plains to
         // hand fix like Gift of Estates' three, and Tithe was handed back with
         // it, while Analyze the Pollen's "creature or land card. Reveal THAT
-        // card" stays out. NB: ruled 2026-12-13 ManaFixing as well (its basic
-        // land to hand, like Stoic Farmer's other branch; ManaFixing.md, Open),
-        // not read here yet.
+        // card" stays out. Then ruled 2026-12-13 (ManaFixing.md): "Analyze the
+        // Pollen, 'Search your library for a basic land card. If evidence was
+        // collected, instead search your library for a creature or land card.
+        // Reveal that card, put it into your hand', Tutor by hand: the basic
+        // land to the hand is this tag, as on Stoic Farmer's other branch" (and
+        // it keeps Tutor): the last alternative below reads it. Measured
+        // 2026-12-14: the wording "a basic land card. If …, instead search your
+        // library for …" matches Analyze the Pollen alone, 0 of 1 tagged.
         private static readonly Regex LandSearchToHand = Rx(
             @"search your library for[\w ,'-]{0,60}(?:land|plains|island|swamp|mountain|forest)"
             + @"[\w ,'-]{0,40}card[\w ,'-]{0,40}put (?:it|that card|those cards|them) into your hand"
@@ -3361,7 +3366,11 @@ namespace ScatoloneDownloader.Cube
             // (Scholar of New Horizons the other). The split of Boreas Charger is
             // LandSearchSplitToHand, below.
             + @"|search your library for an? (?:basic )?(?:land|plains|island|swamp|mountain|forest) card(?: and reveal it)?\."
-            + @"(?: [^.\n]{0,100}\.)? (?:otherwise|if you don't put[^.\n]{0,60}),? put (?:it|that card) into your hand");
+            + @"(?: [^.\n]{0,100}\.)? (?:otherwise|if you don't put[^.\n]{0,60}),? put (?:it|that card) into your hand"
+            // The basic land of the FIRST branch, when the other branch is a wider
+            // search that also ends in the hand (Analyze the Pollen, 2026-12-13).
+            + @"|search your library for an? basic land card\. [^.\n]{0,60}, instead search your library for [^.\n]{0,60}\."
+            + @" reveal that card, put it into your hand");
         private static readonly Regex LandSearchToTop = Rx(
             @"search your library for[\w ,'-]{0,60}(?:land|plains|island|swamp|mountain|forest)"
             + @"[\w ,'-]{0,60}put (?:that card|it) on top");

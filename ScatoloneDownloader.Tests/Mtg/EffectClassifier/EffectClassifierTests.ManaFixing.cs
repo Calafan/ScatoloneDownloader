@@ -445,6 +445,23 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // Ruled 2026-12-13 (Analyze the Pollen, Tutor by hand): the basic land card
+    // the first branch sends to the hand is ManaFixing, as on Stoic Farmer's other
+    // branch, and the wider search of the evidence branch keeps Tutor.
+    [InlineData("Analyze the Pollen", "Sorcery",
+        "As an additional cost to cast this spell, you may collect evidence 8. (Exile cards with total mana "
+        + "value 8 or greater from your graveyard.)\nSearch your library for a basic land card. If evidence was "
+        + "collected, instead search your library for a creature or land card. Reveal that card, put it into "
+        + "your hand, then shuffle.")]
+    public void Classify_TheDecember13Ruling_ABasicLandToHandOnTheFirstBranch_IsManaFixingAndTutor(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.ManaFixing));
+        Assert.True(result.HasFlag(CardEffect.Tutor));
+    }
+
+    [Theory]
     // A creature or land card is a tutor, not a fix (Archdruid's Charm).
     [InlineData("Archdruid's Charm", "Instant",
         "Choose one —\n• Search your library for a creature or land card and reveal it. Put it onto the "

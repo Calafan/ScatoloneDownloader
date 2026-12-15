@@ -48,7 +48,10 @@ land; a land is never asked whether its mana is free.
 - On the other branch of a condition: "search your library for a Plains card and reveal it. If an
   opponent controls more lands than you, put it onto the battlefield tapped. Otherwise, put it into
   your hand", a basic land or a "Plains card" alike (Stoic Farmer, Scholar of New Horizons, Ruin in
-  Their Wake; Ramp as well; 2026-11-05).
+  Their Wake; Ramp as well; 2026-11-05). The basic land of a first branch whose other branch
+  searches wider for the hand is this tag too, and the card keeps Tutor (Analyze the Pollen:
+  "Search your library for a basic land card. If evidence was collected, instead search your
+  library for a creature or land card"; 2026-12-13).
 - The CULTIVATE split, "put one onto the battlefield tapped and the other into your hand", is Ramp
   for the land in play and this tag for the land in hand (2026-11-10): "the rest" (Boreas Charger,
   Nissa's Pilgrimage), "two of them onto the battlefield" (Viewpoint Synchronization, Verdant
@@ -167,13 +170,3 @@ property of the source rather than a service.
 - The storage wording "X mana in any combination of {W} and/or {U}" off a storage land: it added
   Burnt Offering (a sacrifice) and Vivi Ornitier ({0}), Ramp by hand without this tag (0 of 2
   tagged; 2026-12-12).
-
-## Open
-
-Ruled 2026-12-13 and not read by the code yet. It moves with the store in the tag's next ontology
-session.
-
-- Analyze the Pollen, "Search your library for a basic land card. If evidence was collected, instead
-  search your library for a creature or land card. Reveal that card, put it into your hand", Tutor
-  by hand: the basic land to the hand is this tag, as on Stoic Farmer's other branch. To keep Tutor,
-  gain this tag and be handed back.
