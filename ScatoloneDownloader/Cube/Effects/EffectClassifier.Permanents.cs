@@ -1533,8 +1533,24 @@ namespace ScatoloneDownloader.Cube
         // A hyphenated qualifier is one word, read 2026-11-12: Dreadfeast Demon's
         // end-step "sacrifice a non-Demon creature" (Sacrifice by hand, the
         // hyphen stopped the reading).
+        //
+        // Fuel LIMITED to a creature TYPE is out, ruled 2026-12-13 (Sacrifice.md,
+        // "Tribes"): "Fuel LIMITED to a creature TYPE is out, by the tribal
+        // rulings that hold across every tag: 'Sacrifice a Goblin:' is no place
+        // for whatever you steal". The bare "Sacrifice a Goblin:" was never
+        // read, since the pattern asks for "creature", "artifact" or
+        // "permanent" after the qualifier; the lookahead makes the same fuel
+        // out when the card writes "creature" after the type, which is the
+        // same fuel in longer words: Airdrop Condor "a Goblin creature",
+        // Starlit Sanctum "a Cleric creature", Blood-Chin Fanatic "another
+        // Warrior creature", Atogatog "an Atog creature". A type is a
+        // CAPITALISED word right before "creature" (oracle text writes types
+        // so, and nothing else in that slot): "an artifact creature", "a
+        // nontoken creature", colours, "a legendary creature", "an attacking
+        // creature" and the hyphenated "a non-Demon creature" stay fuel.
         private const string WhatAnOutletEats =
-            @"sacrifices? (?:a|an|another|two|three|\d+|x|any number of|one or more|up to \w+) [\w -]*(?:creature|artifact|permanent)";
+            @"sacrifices? (?:a|an|another|two|three|\d+|x|any number of|one or more|up to \w+) "
+            + @"(?!(?-i:[A-Z][a-z]+) creatures?\b)[\w -]*(?:creature|artifact|permanent)";
 
         // Only a REPEATABLE outlet is this tag, ruled 2026-09-25: "sì, togliamo
         // Sacrifice alle carte una tantum". The human had tagged one-shots 36

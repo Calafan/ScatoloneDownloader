@@ -2450,9 +2450,10 @@ namespace ScatoloneDownloader.Cube
                 //
                 // NB fuel limited to a creature TYPE is not this tag, ruled
                 // 2026-12-13 (Sacrifice.md, "Tribes"): a bare "Sacrifice a Goblin:"
-                // is never read, but "a Goblin creature" still is, through the word
-                // "creature" — Airdrop Condor, Starlit Sanctum and Blood-Chin
-                // Fanatic's "another Warrior creature" are proposed and wrong.
+                // is never read, and "a Goblin creature" (Airdrop Condor, Starlit
+                // Sanctum, Blood-Chin Fanatic's "another Warrior creature") is
+                // taken out by WhatAnOutletEats, which IsSacrificeOutlet asks of
+                // every card this rule proposes; the gate below still reads it.
                 (CardEffect.Sacrifice, [
                     // An Aura "ATTACHED TO this creature" is not a creature
                     // sacrificed (Faunsbane Troll, 2026-10-15).

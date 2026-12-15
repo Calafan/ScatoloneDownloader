@@ -35,6 +35,11 @@ or lost life.
   "Sacrifice a Goblin:" is no place for whatever you steal (Goblin Sledder, Mogg Raider, Siege-Gang
   Lieutenant, Kykar, Wind's Fury, Thalia's Geistcaller). The 38 reviewed cards so written were all
   untagged when it was ruled (2026-12-13).
+- The same fuel is out when the card writes "creature" after the type: "Sacrifice a Goblin
+  creature:" (Airdrop Condor), "a Cleric creature" (Starlit Sanctum), "an Atog creature" (Atogatog),
+  "another Warrior creature" (Blood-Chin Fanatic). A type is a capitalised word before "creature";
+  "an artifact creature", "a nontoken creature", a colour, "an untapped creature" and "another
+  legendary creature" stay fuel (2026-12-13).
 - A "non-Type" creature is not limited to a type, and a hyphenated qualifier is one word: Dreadfeast
   Demon's and Promise of Aclazotz's end-step "sacrifice a non-Demon creature", Archdemon of Unx's
   upkeep "a non-Zombie creature", Ooze Garden's "a non-Ooze creature", Extricator of Sin's "a
@@ -107,10 +112,3 @@ Recorded so that they are not measured again.
   (Ziatora, Kethek, Braids, 8 reviewed), the beginning of combat (Sokenzan Smelter) and the first
   main phase (Cabal Therapist) have the same shape, all tagged by hand, and a creature stolen for a
   turn can still be fed there (2026-11-10).
-
-## Open
-
-- Ruled, not read by the code yet: fuel limited to a creature type is out also when the card writes
-  "creature" after the type, "Sacrifice a Goblin creature:" (Airdrop Condor), "a Cleric creature"
-  (Starlit Sanctum), "another Warrior creature" (Blood-Chin Fanatic, unreviewed). All three are
-  proposed so, and the first two are Sacrifice by hand (2026-12-13).

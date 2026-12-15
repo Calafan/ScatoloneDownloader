@@ -75,6 +75,21 @@ public sealed partial class EffectClassifierTests
     [InlineData("City of Shadows", "Land",
         "{T}, Exile a creature you control: Put a storage counter on this land.\n{T}: Add {C} for each storage "
         + "counter on this land.")]
+    // Words in the type's slot that are no creature type stay fuel (2026-12-13):
+    // nontoken, artifact, a colour, untapped. Lower case, where a type is
+    // capitalised.
+    [InlineData("Knight of the Last Breath", "Creature — Giant Knight",
+        "{3}, Sacrifice another nontoken creature: Create a 1/1 white and black Spirit creature token with "
+        + "flying.\nAfterlife 3 (When this creature dies, create three 1/1 white and black Spirit creature "
+        + "tokens with flying.)")]
+    [InlineData("Reclamation Specialist", "Artifact Creature — Borg",
+        "{1}, Sacrifice an artifact creature: Draw a card.")]
+    [InlineData("Ayara, First of Locthwain", "Legendary Creature — Elf Noble",
+        "Whenever Ayara or another black creature you control enters, each opponent loses 1 life and you gain "
+        + "1 life.\n{T}, Sacrifice another black creature: Draw a card.")]
+    [InlineData("Betrothed of Fire", "Enchantment — Aura",
+        "Enchant creature\nSacrifice an untapped creature: Enchanted creature gets +2/+0 until end of "
+        + "turn.\nSacrifice enchanted creature: Creatures you control get +2/+0 until end of turn.")]
     public void Classify_SacrificeOutlet_IsSacrifice(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Sacrifice));
@@ -204,6 +219,23 @@ public sealed partial class EffectClassifierTests
         "Indestructible\n{T}: Add {B}.\n{6}{B}, {T}, Exile a creature you control: Harness The Soul Stone. "
         + "(Once harnessed, its ∞ ability is active.)\n∞ — At the beginning of your upkeep, return target "
         + "creature card from your graveyard to the battlefield.")]
+    // Ruled 2026-12-13 (Sacrifice.md, Tribes): fuel LIMITED to a creature TYPE is
+    // out, also when the card writes 'creature' after the type. Airdrop Condor and
+    // Starlit Sanctum were Sacrifice by hand, Atogatog too; Blood-Chin Fanatic was
+    // unreviewed.
+    [InlineData("Airdrop Condor", "Creature — Bird",
+        "Flying\n{1}{R}, Sacrifice a Goblin creature: This creature deals damage equal to the sacrificed "
+        + "creature's power to any target.")]
+    [InlineData("Starlit Sanctum", "Land",
+        "{T}: Add {C}.\n{W}, {T}, Sacrifice a Cleric creature: You gain life equal to the sacrificed "
+        + "creature's toughness.\n{B}, {T}, Sacrifice a Cleric creature: Target player loses life equal to the "
+        + "sacrificed creature's power.")]
+    [InlineData("Blood-Chin Fanatic", "Creature — Orc Warrior",
+        "{1}{B}, Sacrifice another Warrior creature: Target player loses X life and you gain X life, where X "
+        + "is the sacrificed creature's power.")]
+    [InlineData("Atogatog", "Legendary Creature — Atog",
+        "Sacrifice an Atog creature: Atogatog gets +X/+X until end of turn, where X is the sacrificed "
+        + "creature's power.")]
     public void Classify_SacrificeThatIsNotAnOutlet_IsNotSacrifice(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Sacrifice));
