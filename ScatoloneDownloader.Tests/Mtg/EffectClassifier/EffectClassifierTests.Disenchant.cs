@@ -132,6 +132,35 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // Ruled 2026-12-13, read 2026-12-14: with a LAND among the choices no type is
+    // forced, every player having a land to give, so the edict is not Disenchant
+    // (Braids, Cabal Minion was Disenchant by hand and proposed until then; the
+    // store hand tag is proposed -Disenchant). The veto is a land offered as a
+    // choice, not any land after the sacrifice: Structural Collapse sacrifices an
+    // artifact AND a land, both, so the artifact is forced (pinned below).
+    [InlineData("Braids, Cabal Minion", "Legendary Creature — Human Minion",
+        "At the beginning of each player's upkeep, that player sacrifices an artifact, creature, or land of "
+        + "their choice.")]
+    public void Classify_AnEdictWithALandAmongTheChoices_IsNotDisenchant(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Disenchant));
+    }
+
+    [Theory]
+    // The land is sacrificed WITH the artifact, not offered instead of it (read
+    // 2026-12-14): the bare word land after the sacrifice vetoed this card in a
+    // first draft, measured and rejected.
+    [InlineData("Structural Collapse", "Sorcery",
+        "Target player sacrifices an artifact and a land of their choice. Structural Collapse deals 2 damage "
+        + "to that player.")]
+    [InlineData("Mire in Misery", "Sorcery",
+        "Each opponent sacrifices a creature or enchantment of their choice.")]
+    public void Classify_AnEdictThatTakesAnArtifactAndALand_IsDisenchant(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Disenchant));
+    }
+
+    [Theory]
     // A sacrifice an opponent makes on their own is a trigger's condition, not an
     // edict, and a card in a graveyard is no permanent to answer (0 of 31
     // reviewed).

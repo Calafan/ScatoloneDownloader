@@ -67,12 +67,19 @@ namespace ScatoloneDownloader.Cube
             // opponent sacrifices an artifact, this creature deals 2 damage to
             // them" (Vengeful Tracker, untagged; 2026-10-16).
             // An edict whose victim CHOOSES among types counts for each type it
-            // names (Mire in Misery, Pyretic Prankster). NB ruled 2026-12-13, not
-            // read yet: with a LAND among the choices no type is forced, every
-            // player having a land to give, so Braids, Cabal Minion's "an
-            // artifact, creature, or land of their choice" is not this; this rule
-            // still reads it.
-            Rx(OtherPlayer + @"(?<!\bwhenever [\w ]{1,20}) sacrifices?[\w ]{0,20}" + DisenchantNoun),
+            // names (Mire in Misery, Pyretic Prankster). Read 2026-12-14 under the
+            // 2026-12-13 ruling: with a LAND among the choices no type is forced,
+            // every player having a land to give, so Braids, Cabal Minion's "that
+            // player sacrifices an artifact, creature, or land of their choice"
+            // (Disenchant by hand and proposed until then, 1 of 1 reviewed with
+            // the wording) is not this. The veto is a land OFFERED as a choice,
+            // "or land" / "land or", in the same sentence after "sacrifices", as
+            // the permanent a victim picks is no Bounce either (Teferi, Temporal
+            // Pilgrim's -12). Measured and rejected: the bare word "land" after
+            // "sacrifices", which also took Structural Collapse ("sacrifices an
+            // artifact AND a land of their choice", unreviewed, proposed): both
+            // are sacrificed, so the artifact is forced.
+            Rx(OtherPlayer + @"(?<!\bwhenever [\w ]{1,20}) sacrifices?(?![\w ,]{0,40}(?:\bor (?:an? )?land\b|\bland,? or\b))[\w ]{0,20}" + DisenchantNoun),
             // …and so is the one EXILED by its controller, "target opponent
             // exiles an enchantment they control" (Debt to the Kami, Early
             // Winter), read 2026-10-15.

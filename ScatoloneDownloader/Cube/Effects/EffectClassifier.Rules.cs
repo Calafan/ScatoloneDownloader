@@ -1193,12 +1193,21 @@ namespace ScatoloneDownloader.Cube
                         + @"(?: or land)?(?: an opponent controls)? on top of its owner's library"
                         // FOURTH joined 2026-10-14 (Lost to Legend).
                         + @"|\btarget [^.\n]{0,60}\binto (?:their|its owner's) library (?:(?:second|third|fourth) from the top|just beneath the top)"),
-                    // Creatures the OPPONENTS chose, returned (Summon: Valefor),
-                    // and the permanent a target opponent chooses (Teferi,
-                    // Temporal Pilgrim's -12, 2026-10-14).
-                    // NB ruled 2026-12-13, not read yet: a PERMANENT the victim
-                    // picks, a land allowed, is not this, the land being their way
-                    // out as for a choice edict; Teferi's -12 still reads here.
+                    // Creatures the OPPONENTS chose, returned (Summon: Valefor).
+                    // Read 2026-12-14 under the 2026-12-13 ruling: a PERMANENT the
+                    // victim picks, a land allowed, is not this, the land being
+                    // their way out as for a choice edict (Teferi, Temporal
+                    // Pilgrim's -12, "Target opponent chooses a permanent they
+                    // control and returns it to its owner's hand", Bounce by hand
+                    // and proposed until then, 1 of 1 reviewed, no unreviewed card
+                    // words it so). So the two "chooses ... returns" wordings
+                    // below name a CREATURE only; "choose a player. They return a
+                    // permanent" moved no card (0 in the store), narrowed with it
+                    // so the two do not contradict. A "nonland permanent" kept in
+                    // them is not written: counted, "chooses a nonland permanent"
+                    // is 3 cards (1 reviewed, Consuming Tide), and none of them
+                    // says "they control and returns it"; Tide returns "all ...
+                    // not chosen", read by its own line.
                     // Ruled 2026-11-24: the creature of a CHOSEN player, "Choose a
                     // player. They return a creature they control" (Multiple Choice,
                     // Bounce by hand); and the creature a punisher gives back
@@ -1219,8 +1228,8 @@ namespace ScatoloneDownloader.Cube
                     Rx(@"return those (?:creatures|permanents) to their owners' hands"
                         + @"|\bsacrifices one of them\. return the other to its owner's hand"
                         + @"|\beach player returns a creature they control to its owner's hand"
-                        + @"|chooses an? [\w ]{0,20}(?:permanent|creature) they control and returns it to its owner's hand"
-                        + @"|choose a player\. they return an? [\w ]{0,20}(?:permanent|creature) they control to its owner's hand"
+                        + @"|chooses an? [\w ]{0,20}creature they control and returns it to its owner's hand"
+                        + @"|choose a player\. they return an? [\w ]{0,20}creature they control to its owner's hand"
                         + @"|return that (?:creature|permanent) to its owner's hand unless"),
                     // A creature exiled with TIME COUNTERS and given suspend comes
                     // back to its owner within turns, ruled 2026-11-24 (Suspend,

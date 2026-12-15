@@ -342,6 +342,32 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // Ruled 2026-12-13, read 2026-12-14: a PERMANENT the victim picks, a land
+    // allowed, is not Bounce, the land being their way out as for a choice edict;
+    // they return a land and play it again, so no nonland permanent is forced.
+    // Teferi, Temporal Pilgrim's -12 was Bounce by hand and proposed until then
+    // (the store hand tag is proposed -Bounce); the others were never proposed and
+    // stay out.
+    [InlineData("Teferi, Temporal Pilgrim", "Legendary Planeswalker — Teferi",
+        "Whenever you draw a card, put a loyalty counter on Teferi.\n0: Draw a card.\n−2: Create a 2/2 blue "
+        + "Spirit creature token with vigilance and \"Whenever you draw a card, put a +1/+1 counter on this "
+        + "token.\"\n−12: Target opponent chooses a permanent they control and returns it to its owner's hand. "
+        + "Then they shuffle each nonland permanent they control into its owner's library.")]
+    [InlineData("Blizzard Specter", "Snow Creature — Specter",
+        "Flying\nWhenever this creature deals combat damage to a player, choose one —\n• That player returns a "
+        + "permanent they control to its owner's hand.\n• That player discards a card.")]
+    [InlineData("Blood Clock", "Artifact",
+        "At the beginning of each player's upkeep, that player returns a permanent they control to its "
+        + "owner's hand unless they pay 2 life.")]
+    [InlineData("Words of Wind", "Enchantment",
+        "{1}: The next time you would draw a card this turn, each player returns a permanent they control to "
+        + "its owner's hand instead.")]
+    public void Classify_APermanentTheVictimPicks_IsNotBounce(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Bounce));
+    }
+
+    [Theory]
     // Ruled 2026-11-24: an exile with time counters that gives the creature
     // suspend is Bounce and not Removal, because its owner casts it again for free
     // (Suspend, Bounce by hand). The same effect with UP TO ONE target on a death

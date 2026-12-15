@@ -42,7 +42,8 @@ that comes back.
 - An edict whose victim CHOOSES among types counts for each type it names (Mire in Misery's "a
   creature or enchantment of their choice", Pyretic Prankster's "an artifact or creature";
   2026-12-13). With a LAND among the choices no type is forced, since every player has a land to
-  give, and it is not this (2026-12-13).
+  give, and it is not this (Braids, Cabal Minion's "an artifact, creature, or land of their
+  choice"; 2026-12-13). A land sacrificed WITH the artifact is no choice (Structural Collapse).
 - Not a sacrifice watched by "whenever an opponent sacrifices", which is a trigger and no edict
   (Vengeful Tracker; 2026-10-16).
 
@@ -101,9 +102,3 @@ that comes back.
 
 - "On the bottom of its owner's library" read alone, without the artifact or enchantment named: 1 of
   27 reviewed cards tagged (2026-11-24).
-
-## Open
-
-- Ruled, not read by the code yet: Braids, Cabal Minion ("At the beginning of each player's upkeep,
-  that player sacrifices an artifact, creature, or land of their choice") is not this, the land
-  among the choices being the way out (2026-12-13). It is Disenchant by hand and proposed so.

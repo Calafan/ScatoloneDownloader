@@ -162,13 +162,10 @@ public sealed partial class EffectClassifierTests
     [InlineData("Lost to Legend", "Instant", CardEffect.Bounce,
         "Put target nonland historic permanent into its owner's library fourth from the top. (Artifacts, "
         + "legendaries, and Sagas are historic.)")]
-    // The permanent an opponent chooses, then the rest shuffled away.
-    // NB the Bounce case: ruled 2026-12-13, a permanent the victim picks, a land
-    // allowed, is not Bounce (Bounce.md, Open); it leaves when the code reads it.
-    [InlineData("Teferi, Temporal Pilgrim", "Legendary Planeswalker — Teferi", CardEffect.Bounce,
-        "Whenever you draw a card, put a loyalty counter on Teferi.\n0: Draw a card.\n−12: Target opponent "
-        + "chooses a permanent they control and returns it to its owner's hand. Then they shuffle each nonland "
-        + "permanent they control into its owner's library.")]
+    // The permanent an opponent chooses, then the rest shuffled away. Its Bounce
+    // case was here until the ruling of 2026-12-13 (a permanent the victim picks,
+    // a land allowed, is not Bounce) was read, 2026-12-14: see
+    // Classify_APermanentTheVictimPicks_IsNotBounce.
     [InlineData("Teferi, Temporal Pilgrim", "Legendary Planeswalker — Teferi", CardEffect.Wipe,
         "Whenever you draw a card, put a loyalty counter on Teferi.\n0: Draw a card.\n−12: Target opponent "
         + "chooses a permanent they control and returns it to its owner's hand. Then they shuffle each nonland "

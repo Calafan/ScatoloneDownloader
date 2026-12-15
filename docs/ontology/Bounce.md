@@ -66,9 +66,10 @@ spells; CARDS in a graveyard or in exile; the bottom of the library or a shuffle
 - Not the return each player makes at the beginning of their own upkeep (Sunken Hope, Umbilicus;
   2026-12-12).
 - Not a PERMANENT the victim picks, a land allowed: they return a land and play it again, so no
-  nonland permanent is forced, as a land among the choices is the way out of an edict (Blizzard
-  Specter's "That player returns a permanent they control to its owner's hand", Blood Clock, Words
-  of Wind; 2026-12-13).
+  nonland permanent is forced, as a land among the choices is the way out of an edict (Teferi,
+  Temporal Pilgrim's "Target opponent chooses a permanent they control and returns it to its
+  owner's hand", Blizzard Specter's "That player returns a permanent they control to its owner's
+  hand", Blood Clock, Words of Wind; 2026-12-13).
 
 ## What leaves
 
@@ -106,9 +107,3 @@ spells; CARDS in a graveyard or in exile; the bottom of the library or a shuffle
   reading earns, for every tag (2026-11-08): Alchemist's Retrieval's "Return target nonland
   permanent [you control]" is Protection printed and Bounce cleaved, Lunar Rejection's "[Wolf or
   Werewolf] creature" is an Unsummon.
-
-## Open
-
-- Ruled, not read by the code yet: Teferi, Temporal Pilgrim's −12, "Target opponent chooses a
-  permanent they control and returns it to its owner's hand", is a permanent the victim picks and
-  not this (2026-12-13). It is Bounce by hand and proposed so; its other tags stay.
