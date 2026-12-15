@@ -311,8 +311,9 @@ namespace ScatoloneDownloader.Cube
                 // than "nonland" — "target LEGENDARY permanent" (Commander Sofia
                 // Daguerre), "NONCREATURE permanent" (Extinguisher Battleship),
                 // "noncreature, nonland permanent" (Thief of Existence; Molten
-                // Collapse, 3:1, handed back) — or be a TOKEN (Kraul
-                // Whipcracker). A permanent CARD is in a graveyard (Savvy Trader,
+                // Collapse, 3:1, handed back). (A bare TOKEN was read here too,
+                // Kraul Whipcracker, until 2026-12-13: see the rule below.)
+                // A permanent CARD is in a graveyard (Savvy Trader,
                 // Split the Spoils). A blink is no answer when the return follows
                 // straight on, ", then return it" or ". Return that card"
                 // (Eldrazi Confluence, Mistmeadow Vanisher) — a return further
@@ -342,7 +343,15 @@ namespace ScatoloneDownloader.Cube
                         + @"(?!s?(?: and [^.\n]{0,40})?\.[^.\n]{0,60}\bits owner may (?:play|cast) it\b)"
                         + @"(?![\s\S]*\breturn the exiled cards? to (?:their|its) owners?'? hands?)"
                         + @"|destroy up to \w+ other target nonland permanents"),
-                    Rx(@"(?:destroy|exile) (?:[\w ]{0,15})?target tokens?\b"),
+                    // NB a bare "destroy target token" is NOT here since 2026-12-13
+                    // ("Togliamo RemovePermanent a 'target token'", Q5 of the
+                    // sitting, reversing 2026-10-15): the family measured 2 cards
+                    // of 2 (Kraul Whipcracker, RemovePermanent since 2026-09-25;
+                    // The Ruinous Wrecking Crew, Removal and Burn by hand, no
+                    // RemovePermanent), no unreviewed one. "Target creature token"
+                    // (Dogged Hunter) and "target artifact token" (Pinecone
+                    // Strike) never matched it and are Removal by hand.
+                    //
                     // A permanent SHUFFLED into its owner's library, as a creature
                     // is for Removal (2026-10-14): "the owner of target
                     // nonenchantment permanent shuffles it into their library"
@@ -362,11 +371,15 @@ namespace ScatoloneDownloader.Cube
                     // permanent that player controls. Destroy one of them chosen at
                     // random" (RemovePermanent by hand, 1 of 1 reviewed). Not the
                     // plain edict of 2026-10-15, where THEY choose.
-                    // NB a VOTE is your choice too, ruled 2026-12-13 and not read
-                    // yet: Council's Judgment's "each player votes for a nonland
-                    // permanent you don't control. Exile each permanent with the
-                    // most votes or tied for most votes" (unreviewed, untagged).
                     Rx(@"for each opponent, choose an? nonland permanent that player controls\. destroy one of them chosen at random"),
+                    // A VOTE is your choice when your vote always ends at least
+                    // tied for most, ruled 2026-12-13: Council's Judgment's "each
+                    // player votes for a nonland permanent you don't control.
+                    // Exile each permanent with the most votes or tied for most
+                    // votes" (unreviewed; the only card worded so, 1 of 1 in the
+                    // store). The "or tied for most votes" is the guarantee; a
+                    // vote with no tie clause is not asked.
+                    Rx(@"each player votes for an? nonland permanent you don't control\. (?:exile|destroy) each permanent with the most votes or tied for most votes"),
                     // An Aura that turns ANY nonland permanent into a Treasure is
                     // the breadth of Vindicate: Minimus Containment ("Enchant
                     // nonland permanent … Enchanted permanent is a Treasure

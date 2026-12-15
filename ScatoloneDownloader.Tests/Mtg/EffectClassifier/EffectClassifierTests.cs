@@ -313,9 +313,6 @@ public sealed partial class EffectClassifierTests
         "Devoid (This card has no color.)\nWhen you cast this spell, exile up to one target noncreature, nonland "
         + "permanent an opponent controls with mana value 4 or less. If you do, Thief of Existence gains \"When "
         + "this creature leaves the battlefield, target opponent draws a card.\"")]
-    // A token is a permanent.
-    [InlineData("Kraul Whipcracker", "Creature — Insect Assassin", CardEffect.RemovePermanent,
-        "Reach\nWhen this creature enters, destroy target token an opponent controls.")]
     // Named by its mana value, destroyed on the reflexive trigger.
     [InlineData("Behemoth of Vault 0", "Artifact Creature — Robot", CardEffect.RemovePermanent,
         "Trample\nWhen this creature enters, you get {E}{E}{E}{E} (four energy counters).\nWhen this creature "

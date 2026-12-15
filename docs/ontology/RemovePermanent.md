@@ -9,10 +9,10 @@ carries the date of the decision that holds it; how it got there is in the git h
 Somebody else's permanent of ANY type, chosen by YOU, taken off the battlefield for good: destroyed,
 exiled (also until the card that exiled it leaves), shuffled into its owner's library, phased out
 for as long as you keep the card, or turned into a Treasure (2026-11-08). Vindicate is the card. Any
-type means the card says "permanent", narrowed or not; chosen by you means a target, or a pool you
-name. Out, each with its why below: a LIST of types; a permanent you own or control; a blink; an
-edict, where they choose; an exile its owner may play, a return to hand or near the top of a library
-(Bounce); a permanent card in a graveyard.
+type means the card says "permanent", narrowed or not; chosen by you means a target, a pool you
+name, or a vote you cannot lose. Out, each with its why below: a LIST of types; a token alone; a
+permanent you own or control; a blink; an edict, where they choose; an exile its owner may play, a
+return to hand or near the top of a library (Bounce); a permanent card in a graveyard.
 
 ## Any type
 
@@ -21,7 +21,6 @@ edict, where they choose; an exile its owner may play, a return to hand or near 
 - Narrowed by what it is NOT, or as LEGENDARY: "target noncreature, nonland permanent" (Thief of
   Existence), "noncreature permanent" (Extinguisher Battleship), "target legendary permanent"
   (Commander Sofia Daguerre) (2026-10-15).
-- A TOKEN, "destroy target token" (Kraul Whipcracker; 2026-10-15).
 - A COLOUR: "destroy target red permanent" answers whatever is in the way, and that breadth is the
   point even when you would usually aim it at a creature (Active Volcano, Flash Flood, Northern
   Paladin, Southern Paladin, the Elemental Blasts; 2026-09-20). A colour COUNT is the same, "exile
@@ -37,6 +36,9 @@ edict, where they choose; an exile its owner may play, a return to hand or near 
   permanent you chose, "chooses a permanent they control that shares a card type", then sacrificed
   (Fatal Grudge; 2026-10-15); permanents chosen among your opponents' (The Legend of Yangchen;
   2026-11-08).
+- A VOTE is your choice when your vote always ends at least tied for most, "each player votes for a
+  nonland permanent you don't control. Exile each permanent with the most votes or tied for most
+  votes" (Council's Judgment; 2026-12-13).
 - Not an EDICT, where THEY choose: "each opponent sacrifices a nonland permanent of their choice"
   (Shard of the Void Dragon, Throne of the Grim Captain), "sacrifices half the nonland permanents
   they control of their choice" (Lord Xander), an opponent who MAY sacrifice, a punisher (Braids,
@@ -87,13 +89,5 @@ edict, where they choose; an exile its owner may play, a return to hand or near 
 - "Target permanent", which can be a land, is not LandDestruction (Generous Gift, Vindicate;
   2026-11-24).
 - Not a permanent CARD in a graveyard (Savvy Trader, Split the Spoils; 2026-10-15).
-
-## Open
-
-- Ruled, not read by the code yet: a VOTE is your choice when your vote always ends at least tied
-  for most, "each player votes for a nonland permanent you don't control. Exile each permanent with
-  the most votes or tied for most votes" (Council's Judgment, unreviewed, untagged and not proposed;
+- Not a TOKEN alone, "destroy target token" (Kraul Whipcracker, The Ruinous Wrecking Crew;
   2026-12-13).
-- Two Sagas that hold a permanent for as long as they stay are read two ways: an O-ring on a Saga is
-  Pacify alone (Summon: Ixion, Trial of a Time Lord), while The Phasing of Zhalfir's phase-out is
-  this tag without Pacify (2026-12-13).

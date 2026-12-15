@@ -28,6 +28,35 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // RULED 2026-12-13 (Q5 of the sitting, reversing 2026-10-15): 'destroy target
+    // token' alone is no RemovePermanent. The whole family is these two cards:
+    // Kraul Whipcracker was RemovePermanent by hand since 2026-09-25 and has no
+    // tag since 2026-12-15; The Ruinous Wrecking Crew was Removal and Burn by
+    // hand without it.
+    [InlineData("Kraul Whipcracker", "Creature — Insect Assassin",
+        "Reach\nWhen this creature enters, destroy target token an opponent controls.")]
+    [InlineData("The Ruinous Wrecking Crew", "Legendary Creature — Human Villain",
+        "The Ruinous Wrecking Crew enters with X +1/+1 counters on it.\nWhen The Ruinous Wrecking Crew enters, "
+        + "choose up to X —\n• Discard a card, then draw a card.\n• Target opponent loses 2 life.\n• Destroy "
+        + "target token.\n• Each player sacrifices a creature of their choice.")]
+    public void Classify_ABareTargetToken_IsNotRemovePermanent(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.RemovePermanent));
+    }
+
+    [Theory]
+    // RULED 2026-12-13: a vote is your choice when your own vote always ends at
+    // least tied for most. Council's Judgment (unreviewed, the only card worded
+    // so).
+    [InlineData("Council's Judgment", "Sorcery",
+        "Will of the council — Starting with you, each player votes for a nonland permanent you don't "
+        + "control. Exile each permanent with the most votes or tied for most votes.")]
+    public void Classify_AVoteTiedForMostIsYourChoice_IsRemovePermanent(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.RemovePermanent));
+    }
+
+    [Theory]
     // Guff Rewrites History's targets shuffled into their owners' libraries,
     // RemovePermanent by hand (2026-10-29) like Audacious Swap.
     [InlineData("Guff Rewrites History", "Instant",

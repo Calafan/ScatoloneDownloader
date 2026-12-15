@@ -42,7 +42,7 @@
 
             [CardEffect.RemovePermanent] =
                 "Somebody else's permanent of ANY type, chosen by you, gone for good: \"destroy/exile target "
-                + "(nonland) permanent\", a token, a colour, the O-ring family, shuffled away, made a Treasure. "
+                + "(nonland) permanent\", a colour, the O-ring family, shuffled away, made a Treasure. "
                 + "Vindicate. Not an edict (they choose), a list of types, your own, a blink, nor an exile its "
                 + "owner may play.",
 
