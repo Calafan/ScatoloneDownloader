@@ -275,7 +275,7 @@ namespace ScatoloneDownloader.Cube
             // unreviewed, follow.
             + @"|(?:\bwhenever\b|\bat the beginning of\b)[^.\n]*?,[^\n]{0,200}?\. if [^,.\n]{0,80}, (?:you )?adds? (?:\{|\w+ mana\b)");
 
-        // The trigger words shared with AttackTriggerWithItsModes.
+        // The words of an attack or combat-damage trigger line.
         private const string AttackTriggerWords = @"\bwhenever [^,.\n]*\b(?:attacks?|attack with|deals? combat damage)\b";
 
         private static readonly Regex OnAnAttack = Rx(AttackTriggerWords);
@@ -392,21 +392,16 @@ namespace ScatoloneDownloader.Cube
             + @"\n• (?:[^\n—]{1,30} — )?add (?:\{|one mana|two mana|three mana|x mana)",
             RegexOptions.Multiline);
 
-        // An ATTACK or combat-damage trigger with the modes under it, blanked
-        // before UntapsLands is asked, so that lands untapped by an attack are
-        // not read: Pip-Boy 3000's "Whenever equipped creature attacks, choose
-        // one — … • Check Map — Untap up to two target lands" and Bumi,
-        // Unleashed's "Whenever Bumi deals combat damage to a player, untap all
-        // lands you control". Lost Jitte's "• Untap target land" is under the
-        // charge-counter activation, not under its combat trigger, and stays
-        // Ramp. NB: OVERTURNED 2026-12-13 and not read yet: from an attack what
-        // outlasts the combat counts — several Treasures (Prosperous Bandit, 11
-        // of 11 reviewed), mana that stays the turn (AttackManaKeptTheTurn) —
-        // and lands untapped by it are Ramp too (docs/ontology/Ramp.md, Open).
-        // The code and the store follow in the tag's next ontology session.
-        private static readonly Regex AttackTriggerWithItsModes = Rx(
-            @"^[^\n]*" + AttackTriggerWords + @"[^\n]*(?:\n• [^\n]*)*",
-            RegexOptions.Multiline);
+        // LANDS UNTAPPED by an attack or by combat damage are Ramp, ruled
+        // 2026-12-13 (Ramp.md, "Attacks and combat damage": from an attack
+        // what outlasts the combat counts — several Treasures, mana that stays
+        // the turn, and lands untapped). They were blanked until then, with
+        // the modes under their trigger, as "spent that turn": Pip-Boy 3000's
+        // "Whenever equipped creature attacks, choose one — … • Check Map —
+        // Untap up to two target lands", Bumi, Unleashed's "Whenever Bumi deals
+        // combat damage to a player, untap all lands you control", Sword of
+        // Feast and Famine, Bear Umbra, Nature's Will. UntapsLands now reads
+        // the whole card, trigger lines included.
 
         // …but not a SAGA CHAPTER's burst of mana, ruled 2026-09-29 ("non è
         // Ramp"): 4 of the 6 reviewed chapters that add mana are untagged

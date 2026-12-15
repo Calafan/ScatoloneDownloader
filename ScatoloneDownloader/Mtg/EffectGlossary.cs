@@ -62,7 +62,7 @@
                 "Mana of yours beyond the land of the turn: one more land in play, a source adding mana or "
                 + "discounting other spells every turn, or a burst that is the card's point. Rampant Growth. "
                 + "Not a land tapping for one, mana costing mana, a land for a land, mana for others, one "
-                + "Treasure per trigger, or attack mana or lands that don't stay the turn.",
+                + "Treasure per trigger, or attack mana that doesn't stay the turn.",
 
             [CardEffect.Disenchant] =
                 "An artifact or enchantment that can be somebody else's, named as artifact, enchantment or Aura "

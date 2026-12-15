@@ -118,6 +118,9 @@ attack or combat damage only what outlasts the combat counts (2026-12-13).
   Several from one trigger stay (Gluntch, Ziatora). "A Treasure for each" is several at once on a
   spell (Covetous Elegy) and one per trigger on a trigger (Edward Kenway); ten Treasures are Ramp
   (Ancient Adamantoise; 2026-10-15).
+- Left on purpose: Quark, Humble Proprietor's Treasure at each upkeep (every player's) is Ramp by
+  hand, a ruling on the card alone. The code proposes ManaFixing only, as for the other reviewed
+  cards that make a Treasure on a shared step (Relic Retriever, Smuggler's Share; 2026-12-13).
 - One Treasure made ONCE is a rider, like the Clue (2026-09-18): from an ability that sacrifices the
   card (Volatile Fault, Contested Game Ball, Pictures of Spider-Man, Reckless Lackey; 2026-10-15) or
   discards it (Magma Opus, Creative Outburst, Elemental Masterpiece; 2026-11-05), from exiling it
@@ -223,8 +226,7 @@ attack or combat damage only what outlasts the combat counts (2026-12-13).
   Savage Ventmaw; Neheb, Dreadhorde Champion's "If you do, draw that many cards and add that much
   {R}"; 2026-11-29) or for good (Fangorn, Tree Shepherd's unspent green, Ozai, the Phoenix King's
   firebending turned red; 2026-11-12), and LANDS UNTAPPED (Bumi, Unleashed; Sword of Feast and
-  Famine; Bear Umbra; Nature's Will; Pip-Boy 3000's "Untap up to two target lands"; 2026-12-13,
-  under Open).
+  Famine; Bear Umbra; Nature's Will; Pip-Boy 3000's "Untap up to two target lands"; 2026-12-13).
 - Out: one Treasure per trigger (under Treasures), mana kept only until end of COMBAT (Avatar Roku,
   Fire Lord Ozai) and mana that is lost as the step ends (Tesak, Judith's Hellhound; 2026-11-12).
 
@@ -246,12 +248,3 @@ attack or combat damage only what outlasts the combat counts (2026-12-13).
 ## Other borders
 
 - Lands searched into the HAND are ManaFixing (Gift of Estates, Tithe; 2026-10-16).
-
-## Open
-
-- Ruled 2026-12-13 and not read by the code yet. LANDS UNTAPPED by an attack or by combat damage
-  (Attacks and combat damage) were out as "spent that turn"; mana from an attack that stays the turn
-  is Ramp, so they are Ramp too. Bumi, Unleashed is untagged by hand (reviewed 2026-11-10); Sword of
-  Feast and Famine, Bear Umbra, Nature's Will and Pip-Boy 3000's mode are not proposed. They move
-  with the store in the tag's next ontology session, and so does the tooltip ("attack mana or lands
-  that don't stay the turn").

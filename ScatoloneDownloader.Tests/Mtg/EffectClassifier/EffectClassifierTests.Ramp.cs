@@ -734,6 +734,30 @@ public sealed partial class EffectClassifierTests
     [InlineData("Ozai, the Phoenix King", "Legendary Creature — Human Noble",
         "Trample, firebending 4, haste\nIf you would lose unspent mana, that mana becomes red instead.\nOzai "
         + "has flying and indestructible as long as you have six or more unspent mana.")]
+    // Ruled 2026-12-13 (Ramp.md, Attacks and combat damage): lands untapped by an
+    // attack or by combat damage outlast the combat like the mana that stays the
+    // turn, so they are Ramp. Bumi, Unleashed and Pip-Boy 3000's Check Map mode
+    // were reviewed untagged / Filter before the ruling; the other three were
+    // never proposed.
+    [InlineData("Pip-Boy 3000", "Artifact — Equipment",
+        "Whenever equipped creature attacks, choose one —\n• Sort Inventory — Draw a card, then discard a "
+        + "card.\n• Pick a Perk — Put a +1/+1 counter on that creature.\n• Check Map — Untap up to two target "
+        + "lands.\nEquip {2}")]
+    [InlineData("Bumi, Unleashed", "Legendary Creature — Human Noble Ally",
+        "Trample\nWhen Bumi enters, earthbend 4.\nWhenever Bumi deals combat damage to a player, untap all "
+        + "lands you control. After this phase, there is an additional combat phase. Only land creatures can "
+        + "attack during that combat phase.")]
+    [InlineData("Sword of Feast and Famine", "Artifact — Equipment",
+        "Equipped creature gets +2/+2 and has protection from black and from green.\nWhenever equipped "
+        + "creature deals combat damage to a player, that player discards a card and you untap all lands you "
+        + "control.\nEquip {2}")]
+    [InlineData("Bear Umbra", "Enchantment — Aura",
+        "Enchant creature\nEnchanted creature gets +2/+2 and has \"Whenever this creature attacks, untap all "
+        + "lands you control.\"\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage "
+        + "from it and destroy this Aura.)")]
+    [InlineData("Nature's Will", "Enchantment",
+        "Whenever one or more creatures you control deal combat damage to a player, tap all lands that player "
+        + "controls and untap all lands you control.")]
     public void Classify_TheNovember12Ruling_AttackManaThatStays_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
@@ -1036,23 +1060,12 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-09: lands untapped by an attack or by combat damage are not
-    // Ramp (Pip-Boy 3000's mode, Bumi, Unleashed). NB: OVERTURNED 2026-12-13 and
-    // not read yet — they outlast the combat like the mana that stays the turn
-    // (TheNovember12Ruling_AttackManaThatStays_IsRamp) and are Ramp
-    // (docs/ontology/Ramp.md, Open); the two cases move to the IsRamp side in
-    // the tag's next ontology session. The
-    // NEXT spell of a tribe costing less is the tribe's (Invasion of the Giants,
-    // read); a creature typed Treasure cracking itself is one Treasure, colour
-    // ('-Ramp +ManaFixing': Goldhound).
-    [InlineData("Pip-Boy 3000", "Artifact — Equipment",
-        "Whenever equipped creature attacks, choose one —\n• Sort Inventory — Draw a card, then discard a "
-        + "card.\n• Pick a Perk — Put a +1/+1 counter on that creature.\n• Check Map — Untap up to two target "
-        + "lands.\nEquip {2}")]
-    [InlineData("Bumi, Unleashed", "Legendary Creature — Human Noble Ally",
-        "Trample\nWhen Bumi enters, earthbend 4.\nWhenever Bumi deals combat damage to a player, untap all "
-        + "lands you control. After this phase, there is an additional combat phase. Only land creatures can "
-        + "attack during that combat phase.")]
+    // The NEXT spell of a tribe costing less is the tribe's (Invasion of the
+    // Giants, read); a creature typed Treasure cracking itself is one Treasure,
+    // colour ('-Ramp +ManaFixing': Goldhound). Lands untapped by an attack were
+    // pinned here as not Ramp on 2026-11-09, overturned 2026-12-13: Pip-Boy 3000
+    // and Bumi, Unleashed are in the IsRamp theory
+    // (TheNovember12Ruling_AttackManaThatStays_IsRamp).
     [InlineData("Invasion of the Giants", "Enchantment — Saga",
         "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Scry "
         + "2.\nII — Draw a card. Then you may reveal a Giant card from your hand. When you do, this Saga deals 2 "

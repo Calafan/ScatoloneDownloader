@@ -418,7 +418,7 @@ namespace ScatoloneDownloader.Cube
                     && Quoted.Replace(text, " ").Split('\n').Any(line => TriggeredMana.IsMatch(line) && (!OnAnAttack.IsMatch(line) || AttackManaKeptTheTurn.IsMatch(line))))
                 || (card.MacroType != MacroType.Spell && ModeAddsManaOnATrigger.IsMatch(text))
                 || LandFromHandToPlay.IsMatch(ownLandDrops)
-                || UntapsLands.IsMatch(AttackTriggerWithItsModes.Replace(text, " "))
+                || UntapsLands.IsMatch(text)
                 || TheirLandsTappedForYou.IsMatch(text)
                 || (card.MacroType != MacroType.Land
                     && LandOntoTheBattlefield.IsMatch(ownLandDrops)
