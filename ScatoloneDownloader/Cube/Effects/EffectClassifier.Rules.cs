@@ -1512,6 +1512,20 @@ namespace ScatoloneDownloader.Cube
                     // it sits on the line, behind a kicker clause or a pump.
                     Rx(@"[.,] whenever\b[^.\n]{0,120}\bthis turn, (?:you )?draws? (?:a|one) card"
                         + @"|\buntil (?:end of turn|your next turn), whenever\b[^.\n]{0,120}, (?:you )?draws? (?:a|one) card"),
+                    // The window can be a REPLACEMENT that moves the draw to you,
+                    // ruled 2026-12-13 (sitting question 3, left against the
+                    // recommendation): Plagiarize, "Until end of turn, if target
+                    // player would draw a card, instead that player skips that
+                    // draw and you draw a card", steals every draw of the turn and
+                    // is this tag, an exception to the one-shot count. It is not
+                    // the replacement of ReplacesTheDraw, which spends a draw of
+                    // YOURS on something else: here the card comes to you. Counted:
+                    // 1 of 1 reviewed (Plagiarize), nothing else moves. The standing
+                    // sibling Notion Thief ("except the first one they draw in each
+                    // of their draw steps", unreviewed) is NOT read: it waits on the
+                    // opponents' extra draws (ADrawYouCannotCount's opponents'
+                    // choice), and the "until end of turn" anchor keeps it out.
+                    Rx(@"\buntil end of turn, if target player would draw a card, instead that player skips that draw and you draw a card"),
                     // Three more shapes of the same trigger, each tagged by hand
                     // on the one reviewed card that says it (2026-10-14): an
                     // ENTERS trigger joined to a repeating one, "When this

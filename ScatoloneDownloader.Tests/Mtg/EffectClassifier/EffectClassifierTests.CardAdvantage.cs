@@ -518,6 +518,13 @@ public sealed partial class EffectClassifierTests
         "Whenever you sacrifice this artifact or another artifact, you may pay {2}. If you do, at "
         + "the beginning of the next end step, create a token that's a copy of that artifact.\n"
         + "{2}, Sacrifice this artifact: Draw a card.")]
+    // Ruled 2026-12-13: a window of one turn that moves a player's draws to you is
+    // this tag, an exception to the one-shot count. It is not the replacement of
+    // Aladdin's Lamp, which spends a draw of yours: here the card comes to you.
+    // Notion Thief, standing and waiting on extra draws, is not read.
+    [InlineData("Plagiarize", "Instant",
+        "Until end of turn, if target player would draw a card, instead that player skips that draw and you "
+        + "draw a card.")]
     public void Classify_TheOneOffsThatStillGainACard_AreCardAdvantage(
         string name, string typeLine, string oracle)
     {
@@ -525,15 +532,14 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-09-21. A REPLACEMENT draw adds nothing — it spends the draw you
-    // were going to have anyway (0 of 3 reviewed cards tagged). A repeatable
-    // draw whose trigger names something NARROW is not one you can count on: a
-    // coin flip, or becoming the target of an Aura spell or an activated
-    // ability. (Paying an opponent a permanent for it was on this list until
-    // 2026-10-14 — see Classify_ADrawPaidForWithAPermanentGivenAway_IsCardAdvantage.)
-    // The line this does not cross is Surrak, whose trigger is any spell an
-    // opponent aims at your creatures — that happens by itself, and Surrak
-    // keeps the tag.
+    // A REPLACEMENT draw adds nothing: it spends the draw you were going to have
+    // anyway (Aladdin's Lamp). A draw the card cannot bring about by itself is
+    // not in the count: it waits on chance (Goblin Artisans' coin flip, so out:
+    // a draw you cannot count on), on a second card of yours aimed at it (Fugitive
+    // Druid, an Aura spell or an activated ability targeting it), or on the
+    // opponents' extra draws (Notion Thief). The line this does not cross is
+    // Surrak, whose trigger is any spell an opponent aims at your creatures:
+    // that happens by itself, and Surrak keeps the tag.
     [InlineData("Aladdin's Lamp", "Artifact",
         "{X}, {T}: The next time you would draw a card this turn, instead look at the top X cards of "
         + "your library, put all but one of them on the bottom of your library in a random order, then "
@@ -543,6 +549,12 @@ public sealed partial class EffectClassifierTests
         + "artifact spell you control.")]
     [InlineData("Fugitive Druid", "Creature — Human Druid",
         "Whenever this creature becomes the target of an Aura spell, you draw a card.")]
+    // Notion Thief steals only the draws an opponent makes beyond the first of
+    // each draw step, so it waits on the opponents' extra draws; it is not
+    // Plagiarize's window of one turn.
+    [InlineData("Notion Thief", "Creature — Human Rogue",
+        "Flash\nIf an opponent would draw a card except the first one they draw in each of their draw steps, "
+        + "instead that player skips that draw and you draw a card.")]
     public void Classify_ADrawYouCannotCountOn_IsNotCardAdvantage(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));

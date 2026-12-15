@@ -19,6 +19,12 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
   Racers' Scoreboard print the same words on an activated ability and on an enters trigger, and only
   the Tome is this tag (2026-09-19). Niambi, Esteemed Speaker discards one and draws two on every
   activation and nets one each time (2026-11-03).
+- STEALING A PLAYER'S DRAWS for the turn is an exception to the one-shot count (2026-12-13):
+  Plagiarize, "Until end of turn, if target player would draw a card, instead that player skips that
+  draw and you draw a card", is this tag, because the card it takes is the target's, not one of your
+  own. It is not the replacement that adds nothing (Aladdin's Lamp, in "Other borders"). The same
+  words as a standing permission that waits on the opponents' extra draws are not read (Notion
+  Thief).
 - A PERMANENT PAID is no card of the hand: Soldevi Sage nets one, Falkenrath Pit Fighter discards
   one for two (2026-11-07).
 - Cards paid out of the GRAVEYARD cost nothing: forage (Osteomancer Adept), escape (The Grim
@@ -306,4 +312,4 @@ Recorded so that they are not measured again.
 
 Reached by the readings of 2026-12-12 and 2026-12-13 and not read, all unreviewed: Conundrum Sphinx,
 Liar's Pendulum (a guess made by the opponent), Iterative Analysis (already proposed), Trail of
-Mystery's face-down creature entering.
+Mystery's face-down creature entering, Notion Thief (Plagiarize's words, standing).
