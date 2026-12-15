@@ -162,6 +162,18 @@ public sealed partial class EffectClassifierTests
         "Choose one or both —\n• Return target creature to its owner's hand.\n• Target player searches their "
         + "library and/or graveyard for a card named Ezio, Blade of Vengeance, reveals it, and puts it into "
         + "their hand. If they search their library this way, they shuffle.")]
+    // 2026-12-13: the gift ruling stops at 'each other player' and 'each
+    // opponent'. 'Each player' still searches for themselves (Weird Harvest), and
+    // Tempt with Discovery keeps the tag through its own search in the first
+    // sentence.
+    [InlineData("Weird Harvest", "Sorcery",
+        "Each player may search their library for up to X creature cards, reveal those cards, put them into "
+        + "their hand, then shuffle.")]
+    [InlineData("Tempt with Discovery", "Sorcery",
+        "Tempting offer — Search your library for a land card and put it onto the battlefield. Each opponent "
+        + "may search their library for a land card and put it onto the battlefield. For each opponent who "
+        + "searches a library this way, search your library for a land card and put it onto the battlefield. "
+        + "Then each player who searched a library this way shuffles.")]
     public void Classify_TheNovember8Redefinition_AnotherPlayersOwnSearch_IsTutor(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tutor));
@@ -294,5 +306,22 @@ public sealed partial class EffectClassifierTests
     public void Classify_TheDecember12Readings_AFlashbackSearchOfTargetPlayersLibraryAndAThreeCardExile_IsTutor(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tutor));
+    }
+
+    [Theory]
+    // 2026-12-13 (Tutor.md): a search only the OTHER players make is a gift, not a
+    // tutor, as the same gift is no Cheat and no Reanimate: Hired Giant's 'each
+    // other player may search' and Boldwyr Heavyweights' 'each opponent may
+    // search'. Hired Giant keeps the Ramp it already earns; Boldwyr Heavyweights
+    // had no other tag.
+    [InlineData("Hired Giant", "Creature — Giant",
+        "When this creature enters, each other player may search their library for a land card and put that "
+        + "card onto the battlefield. Then each player who searched their library this way shuffles.")]
+    [InlineData("Boldwyr Heavyweights", "Creature — Giant Warrior",
+        "Trample\nWhen this creature enters, each opponent may search their library for a creature card and "
+        + "put it onto the battlefield. Then each player who searched their library this way shuffles.")]
+    public void Classify_TheDecember13Ruling_ASearchOnlyTheOtherPlayersMake_IsAGiftNotTutor(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tutor));
     }
 }

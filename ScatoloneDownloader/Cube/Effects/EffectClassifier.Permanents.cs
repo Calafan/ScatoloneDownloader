@@ -218,11 +218,22 @@ namespace ScatoloneDownloader.Cube
             // (read 2026-11-08: Scheming Symmetry's "each of them searches", and
             // Varragoth's "target player searches", 2 of 2 tagged by hand), as
             // Noble Benefactor's "each player may search" already was.
-            // NB: a search only the OTHER players make is a gift, ruled out
-            // 2026-12-13 (Tutor.md, Open) and not in the code yet: "each other
-            // player may search their library" (Hired Giant) and "each opponent
-            // may search their library" (Boldwyr Heavyweights) still read here.
-            Rx(@"search(?:es)? (?:your|their) library[\w ,/]{0,40}for (?:up to \w+ |two |three |four |five |\d+ )?"
+            // A search only the OTHER players make is a gift, not a tutor, ruled
+            // 2026-12-13 (Tutor.md): "a search only the OTHER players make is a
+            // gift, not a tutor, 'each other player may search their library for a
+            // land card' (Hired Giant), 'each opponent may search their library for
+            // a creature card' (Boldwyr Heavyweights), as the same gift is no Cheat
+            // and no Reanimate". Read as Cheat reads Hunted Wumpus's "each other
+            // player may put" (a lookbehind on the verb) and Reanimate reads Enslaved
+            // Horror's "each other player may return" (ReanimatedForSomebodyElse).
+            // "Each player" stays (Noble Benefactor, Weird Harvest), and so does a
+            // search of your own on the same line (Tempt with Discovery's first
+            // sentence). Counted before the code, from the store's text: the two
+            // cards are the only ones that say it with "each other player" or "each
+            // opponent" before the search, and both were proposed Tutor and
+            // unreviewed (Hired Giant keeps its Ramp, Boldwyr Heavyweights loses its
+            // only tag).
+            Rx(@"(?<!\beach (?:other player|opponent) (?:may )?)search(?:es)? (?:your|their) library[\w ,/]{0,40}for (?:up to \w+ |two |three |four |five |\d+ )?"
                 + @"[\w ,'\-/]{0,50}cards?\b"),
             // Demonic Consultation never searches: it names a card and then digs
             // until the NAME turns up. The name is the whole point — "reveal cards

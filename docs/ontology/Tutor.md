@@ -36,6 +36,10 @@ search exiles, which is Filter; learn's Lesson.
   searches" (Varragoth, Bloodsky Sire; Auditore Ambush's "a card named Ezio, Blade of Vengeance"),
   every player tutoring instead of drawing (Maralen of the Mornsong, Mornsong Aria). A search you
   share with the opponents keeps the tag (Tempt with Discovery).
+- Not a search only the OTHER players make: it is a gift, not a tutor, "each other player may
+  search their library for a land card" (Hired Giant), "each opponent may search their library for
+  a creature card" (Boldwyr Heavyweights), as the same gift is no Cheat and no Reanimate
+  (2026-12-13).
 - The target player who is yourself: "Search target player's library for up to three cards with
   flashback and put them into that player's graveyard" (Quiet Speculation; 2026-12-12). Not a search
   of an opponent's library, which hands you nothing of yours (Jester's Cap, Haunting Echoes;
@@ -85,10 +89,3 @@ search exiles, which is Filter; learn's Lesson.
 - REVEALING UNTIL a type turns up hands you whichever card was nearest the top, not one you chose
   (The Regalia, House Cartographer, Yuna's Whistle, Hei Bai, Forest Guardian, Sacred Guide;
   2026-09-19). Demonic Consultation digs for a NAME you picked and counts.
-
-## Open
-
-- Ruled, not read by the code yet: a search only the OTHER players make is a gift, not a tutor,
-  "each other player may search their library for a land card" (Hired Giant), "each opponent may
-  search their library for a creature card" (Boldwyr Heavyweights), as the same gift is no Cheat and
-  no Reanimate (2026-12-13). Both unreviewed; the code proposes Tutor.
