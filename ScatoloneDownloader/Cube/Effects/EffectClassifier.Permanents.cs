@@ -615,10 +615,10 @@ namespace ScatoloneDownloader.Cube
             // Rocco, Etali, Plargg and Nassari) all play the cards, so the veto
             // keeps them out, as it did when "each player" was left off for them.
             // A TOKEN's quoted ability counted from 2026-11-10 (Q2 "Conta, come
-            // Burn", Ashiok, Nightmare Muse, the one card): the quotes are no
-            // longer skipped. NB: OVERTURNED 2026-12-13 (Mill.md, Tokens): what a
-            // token does is the token's, as for Burn and Steal, so Ashiok,
-            // Nightmare Muse loses Mill; not in the code yet.
+            // Burn", Ashiok, Nightmare Muse, the one card). OVERTURNED 2026-12-13
+            // (Mill.md, Tokens: what a token does is the token's, as for Burn and
+            // Steal): the quote is blanked before MillPatterns is asked, see
+            // TokenMills.
             // Nor when the players keep part of what they exiled, Q3 below
             // (Pyxis of Pandemonium's permanents, unreviewed).
             // Nor when the exile only FEEDS another effect, ruled 2026-12-12 (Q3,
@@ -661,13 +661,47 @@ namespace ScatoloneDownloader.Cube
             // Expedited Inheritance, Knowledge Pool) and a villainous branch that
             // exiles four and plays none (Ensnared by the Mara, whose cast comes
             // first). Not when the rest go back to their library (Lieutenant Nyota
-            // Uhura). Not read: the verb in front with no play (Grimoire Thief,
-            // Mindreaver, Jester's Scepter, three, unreviewed, 0 reviewed say it).
+            // Uhura). The verb in front with NO play follows, the rule after this.
             Rx(@"^(?![^\n]*(?:\n[^\n]*)?" + TheRestBackInTheirLibrary + @")"
                 + @"[^\n]*?\bexiles? (?:the top (?:three|four|five|six|seven|eight|nine|ten|x) cards|that many cards from the top)"
                 + @" of (?:their|that player's|target opponent's) library"
                 + @"[^\n]*?(?:\n[^\n]*?)?\b(?:you may (?:look at and )?(?:play|cast)|under your control)\b",
                 RegexOptions.Multiline),
+            // …and THREE cards or more exiled with the verb in front and NOTHING
+            // played, "exile the top three cards of target opponent's library"
+            // (Grimoire Thief, Mindreaver, Jester's Scepter): Mill by the
+            // definition, "exiled when the card plays none of them" (Mill.md, Exiled
+            // tops), read 2026-12-14 with the rule above, which only reaches the
+            // ones that play. Counted broad, "exile the top <3 or more> cards of
+            // target player's/opponent's library": 4 reviewed cards, all Mill by
+            // hand (Gix, Laughing Jasper Flint, You Find Some Prisoners, Korvold),
+            // 0 untagged; 6 unreviewed, 3 of them already proposed through the
+            // rule above (Ashiok, Nightmare Weaver, Inside Information, Lord of the
+            // Void) and the other 3 gain the tag. Wider, "exile the top N cards of
+            // target player's library" of any N is NOT here: the 24 reviewed cards
+            // that say it with N below three carry no Mill (Ragavan, Mindleecher,
+            // Predators' Hour: CardAdvantage), and the count is a ruling of its own.
+            // Not when the rest go back.
+            Rx(@"^(?![^\n]*(?:\n[^\n]*)?" + TheRestBackInTheirLibrary + @")"
+                + @"[^\n]*?\bexile the top (?:three|four|five|six|seven|eight|nine|ten|x) cards of target (?:player|opponent)'s library",
+                RegexOptions.Multiline),
+            // A library SEARCHED and the cards EXILED, three or more at a time:
+            // "search target player's library for up to seven cards and exile them"
+            // (Denying Wind, Mill by hand), ruled 2026-12-13 Q6 "Mill da 3 carte
+            // cercate", reversing the Exiled tops line that the cards you do not play
+            // are lost only when YOU may play some. Read with the count of the
+            // rule above, and "X" as the definition counts an amount not fixed
+            // (Neverending Torment, Nightmare Incursion, unreviewed). One card
+            // stays out (Rootwater Thief; Extract, Bitter Ordeal, Praetor's Grasp,
+            // Grinning Totem, Thada Adel), and so does a library searched into
+            // the GRAVEYARD, not asked (Quiet Speculation, Life's Finale).
+            // Counted broad, "search target player's/opponent's library for
+            // <3 or more> cards ... exile them": 2 reviewed, Denying Wind tagged
+            // and Jester's Cap not (3 cards, reviewed 09-05, handed back);
+            // 3 unreviewed gain the tag (Supreme Inquisitor, Earwig Squad,
+            // Sadistic Sacrament) and 2 more through X.
+            Rx(@"\bsearch target (?:player|opponent)'s library for (?:up to )?(?:three|four|five|six|seven|eight|nine|ten|x|\d+) cards"
+                + @"[^.\n]*?(?:,|\band) exile (?:them|those cards)"),
             // ANOTHER player's top REVEALED or LOOKED AT, and cards from it put
             // into THEIR graveyard: the definition of 2026-11-10 read on the
             // reveal and look-at wordings, which no rule above can read.
@@ -732,6 +766,15 @@ namespace ScatoloneDownloader.Cube
             + @"\bput (?:that card|it|one of (?:them|those cards)) into (?:their|that player's) graveyard"
             + @"|\blook at the top (?:two|three) cards of (?:their|(?:target|each|that) (?:player|opponent)'s) library\.[^\n]*?"
             + @"\bput one back and the rest into (?:their|that player's) graveyard");
+
+        // What a TOKEN the card makes does afterwards is the token's, as for Burn
+        // (DamageFromSomethingItMade) and Steal (TokenSteals); ruled 2026-12-13
+        // (Mill.md, Tokens). The quote is blanked and the card asked again, so a
+        // card that also mills on a line of its own keeps the tag. Counted broad,
+        // "token with "<ability>"": the one card whose quote mills is Ashiok,
+        // Nightmare Muse (Mill by hand, which the 2026-12-13 ruling takes off);
+        // 0 other cards in the store move.
+        private static readonly Regex TokenMills = Rx(@"\btokens? with (?:[\w ,]{0,40} and )?""[^""\n]*""");
 
         private static readonly Regex GrantedActivation = Rx(@"""[^""\n:]{1,40}:");
 

@@ -119,10 +119,11 @@ public sealed partial class EffectClassifierTests
     // graveyard chosen by you (Wand of Denial, Thief of Sanity); 'each player'
     // exiling (Timesifter, OVERTURNED 2026-12-12 by Q3 'lasciare senza Mill': it
     // moved to Classify_TheDecember12Ruling_AnExileOfTheTopThatOnlyFeedsAComparison_IsNotMill);
-    // Q2 'Conta, come Burn', a token's quoted ability
-    // (Ashiok, Nightmare Muse; NB: overturned 2026-12-13, Mill.md Tokens, not in
-    // the code yet: it leaves this theory with the code). Cruel Fate and Eye
-    // Spy, one card once, were here until the 2026-11-12 threshold moved them to
+    // Ashiok, Nightmare Muse (Q2 'Conta, come Burn', a token's quoted ability)
+    // was here until 2026-12-13, when Mill.md's Tokens ruling overturned it: it is
+    // in Classify_TheDecember13Ruling_WhatATokenMills_IsTheTokensAndNotMill now.
+    // Cruel Fate and Eye Spy, one card once, were here until the 2026-11-12
+    // threshold moved them to
     // Classify_TheNovember12Ruling_OneOrTwoCardsMilledOnce_IsNotMill.
     [InlineData("Mind Funeral", "Sorcery",
         "Target opponent reveals cards from the top of their library until four land cards are revealed. That "
@@ -144,12 +145,6 @@ public sealed partial class EffectClassifierTests
         "Flying\nWhenever this creature deals combat damage to a player, look at the top three cards of that "
         + "player's library, exile one of them face down, then put the rest into their graveyard. You may cast "
         + "that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.")]
-    [InlineData("Ashiok, Nightmare Muse", "Legendary Planeswalker — Ashiok",
-        "+1: Create a 2/3 blue and black Nightmare creature token with \"Whenever this token attacks or "
-        + "blocks, each opponent exiles the top two cards of their library.\"\n−3: Return target nonland "
-        + "permanent to its owner's hand, then that player exiles a card from their hand.\n−7: You may cast up "
-        + "to three spells from among face-up cards your opponents own from exile without paying their mana "
-        + "costs.")]
     public void Classify_TheNovember10Definition_AnotherPlayersTopIntoTheirGraveyard_IsMill(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
@@ -382,6 +377,100 @@ public sealed partial class EffectClassifierTests
         + "exiled the card with the greatest mana value takes an extra turn after this one. If two or more "
         + "players' cards are tied for greatest, the tied players repeat this process until the tie is broken.")]
     public void Classify_TheDecember12Ruling_AnExileOfTheTopThatOnlyFeedsAComparison_IsNotMill(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
+    }
+
+    [Theory]
+    // 2026-12-14, reading of Mill.md (Exiled tops: exiled when the card plays none
+    // of them): 'exile the top three cards of target opponent's library' with
+    // nothing played, the verb in front (Grimoire Thief, Mindreaver, Jester's
+    // Scepter, unreviewed).
+    [InlineData("Grimoire Thief", "Creature — Merfolk Rogue",
+        "Whenever this creature becomes tapped, exile the top three cards of target opponent's library face "
+        + "down.\nYou may look at cards exiled with this creature.\n{U}, Sacrifice this creature: Turn all cards "
+        + "exiled with this creature face up. Counter all spells with those names.")]
+    [InlineData("Mindreaver", "Creature — Human Wizard",
+        "Heroic — Whenever you cast a spell that targets this creature, exile the top three cards of target "
+        + "player's library.\n{U}{U}, Sacrifice this creature: Counter target spell with the same name as a card "
+        + "exiled with this creature.")]
+    [InlineData("Jester's Scepter", "Artifact",
+        "When this artifact enters, exile the top five cards of target player's library face down. You may "
+        + "look at those cards for as long as they remain exiled.\n{2}, {T}, Put a card exiled with this "
+        + "artifact into its owner's graveyard: Counter target spell if it has the same name as that card.")]
+    public void Classify_TheDecember14Reading_ThreeOrMoreExiledWithNothingPlayed_IsMill(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
+    }
+
+    [Theory]
+    // 2026-12-13 Q6 (Mill da 3 carte cercate): a library SEARCHED for three cards
+    // or more and the cards exiled is Mill, up to seven (Denying Wind, Mill by
+    // hand), three (Jester's Cap, Earwig Squad), up to five (Supreme Inquisitor),
+    // up to three (Sadistic Sacrament) and X, the definition's amount not fixed
+    // (Neverending Torment, Nightmare Incursion).
+    [InlineData("Denying Wind", "Sorcery",
+        "Search target player's library for up to seven cards and exile them. Then that player shuffles.")]
+    [InlineData("Jester's Cap", "Artifact",
+        "{2}, {T}, Sacrifice this artifact: Search target player's library for three cards and exile them. "
+        + "Then that player shuffles.")]
+    [InlineData("Earwig Squad", "Creature — Goblin Rogue",
+        "Prowl {2}{B} (You may cast this for its prowl cost if you dealt combat damage to a player this turn "
+        + "with a Goblin or Rogue.)\nWhen this creature enters, if its prowl cost was paid, search target "
+        + "opponent's library for three cards and exile them. Then that player shuffles.")]
+    [InlineData("Supreme Inquisitor", "Creature — Human Wizard",
+        "Tap five untapped Wizards you control: Search target player's library for up to five cards and exile "
+        + "them. Then that player shuffles.")]
+    [InlineData("Sadistic Sacrament", "Sorcery",
+        "Kicker {7} (You may pay an additional {7} as you cast this spell.)\nSearch target player's library "
+        + "for up to three cards, exile them, then that player shuffles. If this spell was kicked, instead "
+        + "search that player's library for up to fifteen cards, exile them, then that player shuffles.")]
+    [InlineData("Neverending Torment", "Sorcery",
+        "Search target player's library for X cards, where X is the number of cards in your hand, and exile "
+        + "them. Then that player shuffles.\nEpic (For the rest of the game, you can't cast spells. At the "
+        + "beginning of each of your upkeeps, copy this spell except for its epic ability. You may choose a new "
+        + "target for the copy.)")]
+    [InlineData("Nightmare Incursion", "Sorcery",
+        "Search target player's library for up to X cards, where X is the number of Swamps you control, and "
+        + "exile them. Then that player shuffles.")]
+    public void Classify_TheDecember13Ruling_ThreeOrMoreSearchedAndExiled_IsMill(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
+    }
+
+    [Theory]
+    // The same ruling's other side: one searched card exiled stays out (Rootwater
+    // Thief, Extract, Praetor's Grasp, Grinning Totem).
+    [InlineData("Rootwater Thief", "Creature — Merfolk Rogue",
+        "{U}: This creature gains flying until end of turn.\nWhenever this creature deals combat damage to a "
+        + "player, you may pay {2}. If you do, search that player's library for a card and exile it, then the "
+        + "player shuffles.")]
+    [InlineData("Extract", "Sorcery",
+        "Search target player's library for a card and exile it. Then that player shuffles.")]
+    [InlineData("Praetor's Grasp", "Sorcery",
+        "Search target opponent's library for a card and exile it face down. Then that player shuffles. You "
+        + "may play that card for as long as it remains exiled.")]
+    [InlineData("Grinning Totem", "Artifact",
+        "{2}, {T}, Sacrifice this artifact: Search target opponent's library for a card and exile it. Then "
+        + "that player shuffles. Until the beginning of your next upkeep, you may play that card. At the "
+        + "beginning of your next upkeep, if you haven't played it, put it into its owner's graveyard.")]
+    public void Classify_TheDecember13Ruling_OneSearchedCardExiled_IsNotMill(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
+    }
+
+    [Theory]
+    // 2026-12-13 (Mill.md, Tokens): what a token the card makes does afterwards is
+    // the token's, as for Burn and Steal; Ashiok, Nightmare Muse's Nightmare token
+    // exiles the top two cards, and the card earns no Mill (Mill by hand until
+    // then).
+    [InlineData("Ashiok, Nightmare Muse", "Legendary Planeswalker — Ashiok",
+        "+1: Create a 2/3 blue and black Nightmare creature token with \"Whenever this token attacks or "
+        + "blocks, each opponent exiles the top two cards of their library.\"\n−3: Return target nonland "
+        + "permanent to its owner's hand, then that player exiles a card from their hand.\n−7: You may cast up "
+        + "to three spells from among face-up cards your opponents own from exile without paying their mana "
+        + "costs.")]
+    public void Classify_TheDecember13Ruling_WhatATokenMills_IsTheTokensAndNotMill(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }

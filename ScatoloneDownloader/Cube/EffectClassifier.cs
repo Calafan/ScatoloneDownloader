@@ -877,8 +877,9 @@ namespace ScatoloneDownloader.Cube
 
             // A mill made ONCE has to take three cards or more, ruled 2026-11-12;
             // repeated, one card is enough. Blanked line by line and asked again.
-            // See AFewMilledOnce.
-            if (result.HasFlag(CardEffect.Mill) && !MillPatterns.Any(p => p.IsMatch(WithoutAFewMilledOnce(text))))
+            // See AFewMilledOnce. What a token the card makes mills is the token's,
+            // not the card's (TokenMills, 2026-12-13).
+            if (result.HasFlag(CardEffect.Mill) && !MillPatterns.Any(p => p.IsMatch(WithoutAFewMilledOnce(TokenMills.Replace(text, " ")))))
             {
                 result &= ~CardEffect.Mill;
             }

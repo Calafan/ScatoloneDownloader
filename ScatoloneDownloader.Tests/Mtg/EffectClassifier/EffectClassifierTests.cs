@@ -291,10 +291,10 @@ public sealed partial class EffectClassifierTests
         "Flying\nWhenever this creature deals combat damage to a player, that player exiles the top card of "
         + "their library.\nYou may play lands and cast spells from among cards exiled with this creature.")]
     // Ashiok, Nightmare Muse was here ("a token's quoted ability is the token's")
-    // until 2026-11-10, when Mill's Q2 "Conta, come Burn" overturned it; it is in
-    // EffectClassifierTests.Mill.cs now, expected Mill. NB: ruled back 2026-12-13
-    // (Mill.md, Tokens: the token's, as for Burn and Steal), not in the code yet;
-    // it comes back here with the code.
+    // until 2026-11-10, when Mill's Q2 "Conta, come Burn" overturned it; ruled back
+    // 2026-12-13 (Mill.md, Tokens: the token's, as for Burn and Steal), it is in
+    // EffectClassifierTests.Mill.cs as
+    // Classify_TheDecember13Ruling_WhatATokenMills_IsTheTokensAndNotMill.
     public void Classify_TheOctoberSmallGaps_DoNotCarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(effect));

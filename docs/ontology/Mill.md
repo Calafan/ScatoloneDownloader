@@ -8,11 +8,12 @@ date of the decision that holds it; how it got there is in the git history of th
 
 ANOTHER player loses cards off the TOP of their library, or the BOTTOM, to your card (2026-11-10):
 put into their graveyard, or exiled when the card plays none of them, or exiled three or more at a
-time even when you may play some (2026-11-28). Glimpse the Unthinkable is the card, with Millstone
-and Altar of Dementia. A mill made once takes three cards or more; a repeated one counts from one
-card (2026-11-12). Out, each with its why below: your own library, which is fuel; one or two cards
-once; one or two exiled cards you may play, which are CardAdvantage at most; a top the player keeps
-part of; an exile that only serves another effect; what a token does.
+time even when you may play some (2026-11-28), or SEARCHED out three or more at a time and exiled
+(2026-12-13). Glimpse the Unthinkable is the card, with Millstone and Altar of Dementia. A mill
+made once takes three cards or more; a repeated one counts from one card (2026-11-12). Out, each
+with its why below: your own library, which is fuel; one or two cards once; one or two exiled cards
+you may play, which are CardAdvantage at most; a top the player keeps part of; an exile that only
+serves another effect; what a token does.
 
 ## Whose library
 
@@ -78,9 +79,21 @@ part of; an exile that only serves another effect; what a token does.
   card it finds (The Caretaker) (2026-11-28).
 - Not the rest put back into their library (Lieutenant Nyota Uhura), nor the players who play their
   own cards (Memory Vessel, Expedited Inheritance, Knowledge Pool) (2026-11-28).
+- THREE cards or more exiled with the verb in front and NOTHING played are Mill by the same
+  definition, "exile the top three cards of target opponent's library" (Grimoire Thief, Mindreaver,
+  Jester's Scepter; 2026-11-10).
 - Not an exile of the top that only SERVES another effect: "each player exiles the top card of their
   library" to compare mana values (Timesifter; 2026-12-12), and the four cards Ensnared by the Mara
   exiles to deal their total mana value as damage (2026-11-28).
+
+## Searched
+
+- THREE cards or more SEARCHED out of another player's library and exiled are Mill, the cards being
+  gone from it for good (2026-12-13): "search target player's library for up to seven cards and
+  exile them" (Denying Wind, Jester's Cap, Supreme Inquisitor, Earwig Squad, Sadistic Sacrament),
+  and X, an amount not fixed (Neverending Torment, Nightmare Incursion).
+- One searched and exiled card is a tutor of theirs, not a mill (Rootwater Thief, Extract; Praetor's
+  Grasp and Grinning Totem play it) (2026-12-13).
 
 ## The bottom
 
@@ -95,12 +108,7 @@ part of; an exile that only serves another effect; what a token does.
 
 ## Open
 
-- Ruled, not read by the code yet: the token's mill above. Ashiok, Nightmare Muse is Mill by hand
-  and in the code's proposal.
-- Mill by the definition and not read by the code: the verb in front with nothing played, "exile the
-  top three cards of target opponent's library" (Grimoire Thief, Mindreaver, Jester's Scepter;
-  unreviewed, no reviewed card says it).
 - Not asked: Dream Harvest's "until they have exiled cards with total mana value 5 or greater",
   which plays several but finds them by a sum; a library SEARCHED into their graveyard, "search
   target opponent's library for up to three creature cards and put them into their graveyard"
-  (Life's Finale). The code leaves both out.
+  (Life's Finale, Quiet Speculation). The code leaves both out.
