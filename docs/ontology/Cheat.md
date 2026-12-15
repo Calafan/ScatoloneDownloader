@@ -134,17 +134,3 @@ Recorded so that they are not measured again.
 - The bare "without paying its mana cost": it is on 624 cards in the bulk and almost all of them are
   the impulse rider on one exiled card, against 119 for the hand-to-battlefield wording
   (2026-09-18).
-
-## Open
-
-Ruled 2026-12-13 and not read by the code yet: four cards the Caps section keeps out. They move with
-the store in the tag's next ontology session.
-
-- Mercadian Lift, "Remove X winch counters from this artifact: You may put a creature card with mana
-  value X from your hand onto the battlefield", Cheat by hand on 2026-12-06, to be untagged and
-  handed back.
-- Metathran Aerostat, "{X}{U}: You may put a creature card with mana value X from your hand onto the
-  battlefield", and As Foretold, "{0} rather than pay the mana cost for a spell you cast with mana
-  value X or less, where X is the number of time counters", both unreviewed and proposed.
-- Meek Attack, "a creature card with total power and toughness 5 or less from your hand", unreviewed
-  and proposed Cheat and Burn.

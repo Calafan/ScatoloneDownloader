@@ -162,7 +162,7 @@
             [CardEffect.Cheat] =
                 "Skips the mana cost of a card YOU CHOSE: a NONLAND permanent from hand (Sneak Attack) or SEARCHED "
                 + "from any library (Natural Order, Bribery), or a standing free cast or fixed alternative cost (Omniscience). "
-                + "Nothing off the TOP of a library, under any mana-value cap, tribal, or sent back to hand. "
+                + "Nothing off the TOP of a library, under any cap, tribal, or sent back to hand. "
                 + "A graveyard is Reanimate, a land Ramp.",
 
             [CardEffect.Redirect] =

@@ -335,17 +335,14 @@ public sealed partial class EffectClassifierTests
     [Theory]
     // Cauldron Dance keeps Cheat through its OTHER sentence: a creature from the
     // hand put onto the battlefield and SACRIFICED at the end step, not returned.
-    // Metathran Aerostat and Dermoplasm return themselves, not the creature they
-    // put. NB Metathran Aerostat's "mana value X" is a cap since 2026-12-13
-    // (Cheat.md, Open): it leaves this test when the code reads the ruling.
+    // Dermoplasm returns itself, not the creature it puts. Metathran Aerostat
+    // left this test on 2026-12-14: its "mana value X" is a cap since 2026-12-13,
+    // see Classify_TheDecember13Ruling_AnXChosenOrAPowerPlusToughnessCap_IsNotCheat.
     [InlineData("Cauldron Dance", "Instant",
         "Cast this spell only during combat.\nReturn target creature card from your graveyard to the "
         + "battlefield. That creature gains haste. Return it to your hand at the beginning of the next end "
         + "step.\nYou may put a creature card from your hand onto the battlefield. That creature gains haste. "
         + "Its controller sacrifices it at the beginning of the next end step.")]
-    [InlineData("Metathran Aerostat", "Creature — Metathran",
-        "Flying\n{X}{U}: You may put a creature card with mana value X from your hand onto the battlefield. If "
-        + "you do, return this creature to its owner's hand.")]
     [InlineData("Dermoplasm", "Creature — Shapeshifter",
         "Flying\nMorph {2}{U}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up "
         + "any time for its morph cost.)\nWhen this creature is turned face up, you may put a creature card with "
@@ -699,6 +696,33 @@ public sealed partial class EffectClassifierTests
         + "Emergency Powers.\nAddendum — If you cast this spell during your main phase, you may put a permanent "
         + "card with mana value 7 or less from your hand onto the battlefield.")]
     public void Classify_TheNovember3Redefinition_AnyCapOnACardFromTheHand_IsNotCheat(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
+    }
+
+    [Theory]
+    // Ruled 2026-12-13 (Cheat.md, Caps), read 2026-12-14: an X the player pays or
+    // chooses is a cap, and so is a cap on something other than the mana value. A
+    // creature card with mana value X from the hand, X the counters removed
+    // (Mercadian Lift, untagged by hand and handed back) or the mana paid
+    // (Metathran Aerostat); a spell cast for {0} with mana value X or less (As
+    // Foretold); a creature card with total power and toughness 5 or less (Meek
+    // Attack).
+    [InlineData("Mercadian Lift", "Artifact",
+        "{1}, {T}: Put a winch counter on this artifact.\n{T}, Remove X winch counters from this artifact: You "
+        + "may put a creature card with mana value X from your hand onto the battlefield.")]
+    [InlineData("Metathran Aerostat", "Creature — Metathran",
+        "Flying\n{X}{U}: You may put a creature card with mana value X from your hand onto the battlefield. If "
+        + "you do, return this creature to its owner's hand.")]
+    [InlineData("As Foretold", "Enchantment",
+        "At the beginning of your upkeep, put a time counter on this enchantment.\nOnce each turn, you may pay "
+        + "{0} rather than pay the mana cost for a spell you cast with mana value X or less, where X is the "
+        + "number of time counters on this enchantment.")]
+    [InlineData("Meek Attack", "Enchantment",
+        "{1}{R}: You may put a creature card with total power and toughness 5 or less from your hand onto the "
+        + "battlefield. That creature gains haste. At the beginning of the next end step, sacrifice that "
+        + "creature.")]
+    public void Classify_TheDecember13Ruling_AnXChosenOrAPowerPlusToughnessCap_IsNotCheat(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }

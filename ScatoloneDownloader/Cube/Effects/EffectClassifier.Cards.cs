@@ -1378,8 +1378,8 @@ namespace ScatoloneDownloader.Cube
         // is the creature that was put (it, that creature, those creatures),
         // never the card's own "this creature": Metathran Aerostat and
         // Dermoplasm bounce themselves and this rule leaves them alone
-        // (Metathran Aerostat's "mana value X" is a cap since 2026-12-13,
-        // Cheat.md, Open, not read yet). From the HAND too, asked
+        // (Metathran Aerostat's "mana value X" is a cap since 2026-12-13, and
+        // Cheat's own patterns leave it out). From the HAND too, asked
         // the same day ("Sì, da qualunque zona"): Ilharg, the Raze-Boar and
         // Surprise Deployment. And the return GRANTED to the creature put, a
         // quoted "At the beginning of your end step, return this creature to

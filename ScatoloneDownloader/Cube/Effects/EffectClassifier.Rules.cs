@@ -2577,12 +2577,18 @@ namespace ScatoloneDownloader.Cube
                     // "X or less", reached), the counters (Aether Vial's "equal
                     // to"), as well as the lesser cap (Arni Metalbrow, Kodama of the
                     // East Tree's "equal or lesser").
-                    // NB ruled 2026-12-13 and not read yet (Cheat.md, Open): a
+                    // Read 2026-12-14 from Cheat.md's Caps section (2026-12-13: "An X
+                    // the player PAYS or CHOOSES" is a cap, "Fuori, come Aether Vial"): a
                     // creature card "with mana value X", X the counters removed or the
-                    // mana paid, is a cap as well ("Fuori, come Aether Vial": Mercadian
-                    // Lift, Cheat by hand 12-06, and Metathran Aerostat still pass the
-                    // lookahead), and so is a cap on total power and toughness (Meek
-                    // Attack).
+                    // mana paid (Mercadian Lift, Cheat by hand 12-06 and to be untagged;
+                    // Metathran Aerostat), and a cap on total power and toughness
+                    // ("A cap on something other than the mana value": Meek Attack).
+                    // Counted as a family before writing it: "put ... mana value X ...
+                    // from your hand" 1 reviewed tagged (Mercadian Lift) against 4 untagged
+                    // that no other rule proposes (Kinscaer Sentry, Eddie Brock, Jhoira,
+                    // Paladin Elizabeth Taggerdy), 3 unreviewed of which 1 proposed
+                    // (Metathran Aerostat); "total power and toughness" from the hand
+                    // 0 reviewed, 1 unreviewed and proposed (Meek Attack).
                     // Nor EVERY OTHER player, "each other player may put a creature
                     // card from their hand onto the battlefield" (Hunted Wumpus,
                     // untagged by hand 2026-12-10, a veto: 0 of 1 reviewed with the
@@ -2591,7 +2597,7 @@ namespace ScatoloneDownloader.Cube
                     // yours, as the opponent's (Wumpus Aberration) and "that player"
                     // (Divine Gambit) above.
                     Rx(@"(?<!opponent may |\. that player may |\beach other player may )put (?:an?|any number of|up to \w+|one or more) "
-                        + @"(?![^.\n]{0,80}\b(?:lesser\b|less than\b|mana value (?:equal to\b|\w+ or less\b)))"
+                        + @"(?![^.\n]{0,80}\b(?:lesser\b|less than\b|total power and toughness\b|mana value (?:equal to\b|x\b|\w+ or less\b)))"
                         + @"(?![\w ]{0,25}(?<!(?:creature|artifact|enchantment|planeswalker|permanent),? or )(?:land|forest|island|swamp|mountain|plains) cards? from)"
                         + @"[\w ,/-]{0,60}cards?[\w ,/'-]{0,80} from (?:your|their) hand(?: or graveyard)? onto the battlefield"),
                     // Out of the library by a SEARCH, the one way a library card is
@@ -2694,10 +2700,12 @@ namespace ScatoloneDownloader.Cube
                     // spells"). Not a spell cast from EXILE, ruled the same day ("8.
                     // OK"): Charred Foyer's exile is its own impulse, a card off the
                     // top, and Tlincalli Hunter never said "a spell".
-                    // NB As Foretold's "a spell you cast with mana value X or less",
-                    // X its time counters, is a cap since 2026-12-13 (Cheat.md, Open)
-                    // and still passes the first alternative.
-                    Rx(@"rather than pay the mana cost for a spell(?! you cast from exile)"
+                    // Read 2026-12-14 from Cheat.md's Caps section (2026-12-13): As
+                    // Foretold's "a spell you cast with mana value X or less", X its time
+                    // counters, is a cap, so the first alternative skips it ("a {0} cost
+                    // for a spell of mana value X or less"). Counted: 1 card, unreviewed
+                    // and proposed; no reviewed or other card has the wording.
+                    Rx(@"rather than pay the mana cost for a spell(?! you cast from exile| you cast with mana value x\b)"
                         + @"|rather than pay the mana cost for (?:[\w-]+ )?spells you cast"
                         + @"|rather than pay the mana cost for (?:a|an) [\w-]+ spell you cast from your hand"
                         + @"|rather than pay the mana cost of the next spell you cast"
