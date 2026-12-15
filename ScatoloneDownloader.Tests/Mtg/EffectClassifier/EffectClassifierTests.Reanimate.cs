@@ -561,13 +561,10 @@ public sealed partial class EffectClassifierTests
     [Theory]
     // Ruled 2026-11-08 ('Solo Reanimate, anche i 4'): whose graveyard it is no
     // longer matters. A card in a graveyard is no permanent, so reanimating out of
-    // an opponent's is Reanimate alone; Breach the Multiverse, Captain N'ghathrod,
-    // Helm of Obedience and Lorcan gained the tag, named, and Colossal Grave-
-    // Reaver (your own mill, reached) with them.
-    // NB: RULED 2026-12-13 and not read by the code yet: a card MILLED and put
-    // onto the battlefield, at once or later in the turn, is not Reanimate
-    // (Reanimate.md, From the dead). Captain N'ghathrod, Helm of Obedience and
-    // Colossal Grave-Reaver move out of this theory in the tag's next session.
+    // an opponent's is Reanimate alone; Breach the Multiverse and Lorcan gained the
+    // tag, named. Captain N'ghathrod, Helm of Obedience and Colossal Grave-Reaver,
+    // named or reached with them, left this theory on 2026-12-13: a card MILLED and
+    // put onto the battlefield is not Reanimate (see the December13Ruling theory).
     [InlineData("Ashen Powder", "Sorcery",
         "Put target creature card from an opponent's graveyard onto the battlefield under your control.")]
     [InlineData("Geth's Summons", "Sorcery",
@@ -586,23 +583,10 @@ public sealed partial class EffectClassifierTests
         "Each player mills ten cards. For each player, choose a creature or planeswalker card in that "
         + "player's graveyard. Put those cards onto the battlefield under your control. Then each creature you "
         + "control becomes a Phyrexian in addition to its other types.")]
-    [InlineData("Captain N'ghathrod", "Legendary Creature — Horror Pirate",
-        "Horrors you control have menace.\nWhenever a Horror you control deals combat damage to a player, that "
-        + "player mills that many cards.\nAt the beginning of your end step, choose target artifact or creature "
-        + "card in an opponent's graveyard that was put there from their library this turn. Put it onto the "
-        + "battlefield under your control.")]
-    [InlineData("Helm of Obedience", "Artifact",
-        "{X}, {T}: Target opponent mills a card, then repeats this process until a creature card or X cards "
-        + "have been put into their graveyard this way, whichever comes first. If one or more creature cards "
-        + "were put into that graveyard this way, sacrifice this artifact and put one of them onto the "
-        + "battlefield under your control. X can't be 0.")]
     [InlineData("Lorcan, Warlock Collector", "Legendary Creature — Devil",
         "Flying\nWhenever a creature card is put into an opponent's graveyard from anywhere, you may pay life "
         + "equal to its mana value. If you do, put it onto the battlefield under your control. It's a Warlock "
         + "in addition to its other types.\nIf a Warlock you control would die, exile it instead.")]
-    [InlineData("Colossal Grave-Reaver", "Creature — Dragon",
-        "Flying\nWhenever this creature enters or attacks, mill three cards.\nWhenever one or more creature "
-        + "cards are put into your graveyard from your library, put one of them onto the battlefield.")]
     public void Classify_TheNovember8Ruling_TheirGraveyard_IsReanimateNotSteal(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
@@ -726,6 +710,35 @@ public sealed partial class EffectClassifierTests
     public void Classify_TheNovember29Ruling_PutFromAmongTheMilledCards_IsNotReanimate(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
+    }
+
+    [Theory]
+    // RULED 2026-12-13 (Reanimate.md, From the dead): a card MILLED and then put
+    // onto the battlefield, at once or later in the turn, comes off the library and
+    // never died, however the sentence is written. Helm of Obedience's "put into
+    // that graveyard this way", Colossal Grave-Reaver's "put into your graveyard
+    // from your library" and Captain N'ghathrod's "put there from their library this
+    // turn". Helm and Captain keep Mill (the last column), Colossal has none.
+    // Lorcan ("from anywhere") and Breach the Multiverse stay in the November 8 theory.
+    [InlineData("Helm of Obedience", "Artifact",
+        "{X}, {T}: Target opponent mills a card, then repeats this process until a creature card or X cards "
+        + "have been put into their graveyard this way, whichever comes first. If one or more creature cards "
+        + "were put into that graveyard this way, sacrifice this artifact and put one of them onto the "
+        + "battlefield under your control. X can't be 0.", true)]
+    [InlineData("Captain N'ghathrod", "Legendary Creature — Horror Pirate",
+        "Horrors you control have menace.\nWhenever a Horror you control deals combat damage to a player, that "
+        + "player mills that many cards.\nAt the beginning of your end step, choose target artifact or creature "
+        + "card in an opponent's graveyard that was put there from their library this turn. Put it onto the "
+        + "battlefield under your control.", true)]
+    [InlineData("Colossal Grave-Reaver", "Creature — Dragon",
+        "Flying\nWhenever this creature enters or attacks, mill three cards.\nWhenever one or more creature "
+        + "cards are put into your graveyard from your library, put one of them onto the battlefield.", false)]
+    public void Classify_TheDecember13Ruling_AMilledCardPutOntoTheBattlefield_IsNotReanimate(string name, string typeLine, string oracle, bool keepsMill)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.False(result.HasFlag(CardEffect.Reanimate));
+        Assert.Equal(keepsMill, result.HasFlag(CardEffect.Mill));
     }
 
     [Theory]

@@ -690,11 +690,18 @@ namespace ScatoloneDownloader.Cube
             // "artifact or creature card in an opponent's graveyard THAT WAS PUT
             // THERE from their library this turn", both named. Counted broad: 3
             // reviewed, Afterlife from the Loam already tagged; 4 unreviewed.
-            // NB: RULED 2026-12-13 and not read here yet: a card MILLED and then
-            // put onto the battlefield, at once or later in the turn, never died
-            // and is not Reanimate (Reanimate.md, From the dead). Captain
-            // N'ghathrod, which takes only cards put there from the library this
-            // turn, is to lose the tag; Breach the Multiverse keeps it.
+            // NOT a card MILLED and then put onto the battlefield, at once or
+            // later in the turn: ruled 2026-12-13 ("Not a card MILLED and put onto
+            // the battlefield, at once or later in the turn: it comes off the
+            // library and never died, whoever was milled and however the sentence
+            // is written", Reanimate.md, From the dead). Captain N'ghathrod's "card
+            // in an opponent's graveyard THAT WAS PUT THERE FROM THEIR LIBRARY this
+            // turn" is that card, so the graveyard may not be followed by it
+            // ("from your/their library" only). Counted: 3 reviewed cards say it,
+            // Captain N'ghathrod the only one this pattern read (Reanimate by hand,
+            // to be untagged by the ruling). Both guards together move exactly
+            // these three cards and no unreviewed one. Breach the Multiverse keeps
+            // the tag: nothing says the card was milled.
             // RETURNED instead of put, read 2026-11-29 on Drana, the Last
             // Bloodchief ("defending player chooses a nonlegendary creature card
             // in your graveyard. You return that card to the battlefield",
@@ -703,7 +710,7 @@ namespace ScatoloneDownloader.Cube
             // Otherwise, put it into your hand" is Regrowth (the "if" stops it),
             // and Brought Back and Othelm, Sigardian Outcast bring back what died
             // this turn, Protection alone (11-12, WithoutHeldUpUndo).
-            Rx(@"\b" + APermanentCardType + @"\b[\w ,']{0,30}?cards? in [\w ']{0,30}graveyard(?: that [\w ']{0,60})?\. "
+            Rx(@"\b" + APermanentCardType + @"\b[\w ,']{0,30}?cards? in [\w ']{0,30}graveyard(?! that was put there from (?:their|your|that player's) library)(?: that [\w ']{0,60})?\. "
                 + @"(?:put (?:those cards|that card|them|it) onto the battlefield|(?:you )?return (?:those cards|that card|them|it) to the battlefield(?! if\b))"
                 // …"the chosen cards" read 2026-12-12 on Victimize ("Choose two
                 // target creature cards in your graveyard. Sacrifice a creature.
@@ -712,18 +719,19 @@ namespace ScatoloneDownloader.Cube
                 // the chosen cards to the battlefield": the same one card).
                 + @"|creature cards? (?:in|from) your graveyard[^\n]{0,160}\breturn (?:each card chosen this way|the other|the chosen cards) to the battlefield"),
             // A creature card PUT INTO a graveyard and then put onto the
-            // battlefield, the same ruling: Helm of Obedience mills until one
-            // turns up, Lorcan, Warlock Collector takes each that reaches an
-            // opponent's graveyard, both named; a mill is Path of the Schemer's
-            // route, tagged. Counted broad: 3 reviewed, none tagged — the third,
-            // Colossal Grave-Reaver, mills YOUR library and was reviewed untagged
-            // on 2026-09-10, reached by the ruling and handed back.
-            // NB: RULED 2026-12-13 and not read here yet: a card MILLED and put
-            // onto the battlefield never died and is not Reanimate, as Gyruda's
-            // "from among the milled cards" (Reanimate.md, From the dead). Helm
-            // of Obedience and Colossal Grave-Reaver are to lose the tag; Lorcan,
-            // whose card reaches the graveyard "from anywhere", keeps it.
-            Rx(@"creature cards? (?:is|are|were) put into [\w ']{0,30}graveyard[^\n]{0,120}?\bput (?:it|one of them|that card) onto the battlefield"),
+            // battlefield, the same ruling: Lorcan, Warlock Collector takes each
+            // that reaches an opponent's graveyard "from anywhere", named.
+            // NOT a card MILLED and put onto the battlefield ("it comes off the
+            // library and never died, whoever was milled and however the sentence
+            // is written", ruled 2026-12-13, Reanimate.md, From the dead, as
+            // Gyruda's "from among the milled cards"). Read as the graveyard
+            // followed by "this way", which is the mill that put the cards there
+            // (Helm of Obedience's "put into that graveyard this way"), or by
+            // "from your/their library" (Colossal Grave-Reaver). Lorcan, whose
+            // card reaches the graveyard "from anywhere", keeps the tag: dying is
+            // among the ways (Reanimate.md, same section, 2026-11-08).
+            Rx(@"creature cards? (?:is|are|were) put into [\w ']{0,30}graveyard(?! this way\b| from (?:your|their|that player's) library\b)"
+                + @"[^\n]{0,120}?\bput (?:it|one of them|that card) onto the battlefield"),
             Rx(@"search your library and/or graveyard for[^.\n]{0,60}creature card[^.\n]{0,80}put it onto the battlefield"),
             Rx(@"whenever (?:a|another) [^.\n]{0,40}creature you control dies, return that card to the battlefield"),
             // …and the one creature an Aura is on, "when enchanted creature dies,

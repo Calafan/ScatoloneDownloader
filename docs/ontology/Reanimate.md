@@ -149,18 +149,3 @@ Each read on the reviewed cards that say it, all tagged by hand:
   "your hand or graveyard" is this tag, and Cheat only by Cheat's own rules: Danitha, Benalia's Hope
   is both, Swift Warkite (borrowed) and Nissa of Shadowed Boughs (capped) are not.
 - Back to the HAND is Regrowth, and so is a cast from the graveyard that pays the cost.
-
-## Open
-
-Ruled 2026-12-13 and not read by the code yet: three cards the milled-card rule in From the dead
-keeps out. They move with the store in the tag's next ontology session.
-
-- Helm of Obedience, "Target opponent mills a card, then repeats this process until a creature card
-  or X cards have been put into their graveyard this way … put one of them onto the battlefield
-  under your control", Reanimate and Mill by hand, to keep Mill alone and be handed back.
-- Colossal Grave-Reaver, "Whenever one or more creature cards are put into your graveyard from your
-  library, put one of them onto the battlefield", Reanimate by hand, to be untagged and handed back.
-- Captain N'ghathrod, "At the beginning of your end step, choose target artifact or creature card in
-  an opponent's graveyard that was put there from their library this turn. Put it onto the
-  battlefield under your control.", Reanimate and Mill by hand, to keep Mill alone and be handed
-  back.
