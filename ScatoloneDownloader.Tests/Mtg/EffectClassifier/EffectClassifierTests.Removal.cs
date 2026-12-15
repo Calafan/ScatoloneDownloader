@@ -1209,22 +1209,6 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // R4 of the sitting of 12-09, measured and rejected: Champion of the Weird's
-    // sorcery-speed 'Target opponent blights 2', paid with life and a blight of
-    // its own, is untagged by hand (12-09). Only EACH opponent's blight is read
-    // (Removal.md, 2026-12-12). NB ruled Removal 2026-12-13, like High Perfect
-    // Morcant, and not read yet: this case moves to the Removal side in the
-    // tag's next ontology session.
-    [InlineData("Champion of the Weird", "Creature — Goblin Berserker",
-        "As an additional cost to cast this spell, behold a Goblin and exile it. (Exile a Goblin you control "
-        + "or a Goblin card from your hand.)\nPay 1 life, Blight 2: Target opponent blights 2. Activate only as "
-        + "a sorcery.\nWhen this creature leaves the battlefield, return the exiled card to its owner's hand.")]
-    public void Classify_TheDecember12R4_TargetOpponentBlightsAtSorcerySpeed_IsNotRemoval(string name, string typeLine, string oracle)
-    {
-        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
-    }
-
-    [Theory]
     // R4 of the sitting of 12-09 (Removal by hand, 1 of 1): Lingering Death's 'At
     // the beginning of the end step of enchanted creature's controller, that
     // player sacrifices that creature.' is Mana Chains' and Inevitable End's Aura
@@ -1238,19 +1222,34 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // R4 of the sitting of 12-09: Slow Motion's Aura sacrifices its creature
-    // 'unless they pay {2}' and comes back to the hand, untagged by hand (12-06),
-    // so the full stop after 'that creature' is what Lingering Death's reading
-    // needs (Removal.md, 2026-12-12). NB ruled Removal 2026-12-13, Pendrell
-    // Flux's tax in another coin, and not read yet: this case moves to the
-    // Removal side in the tag's next ontology session.
+    // Ruled 2026-12-13 (Removal.md) and read 2026-12-14, each untagged by hand and
+    // the only card written so: Choking Vines's 'X target attacking creatures
+    // become blocked' and its damage to each of those creatures (Winter Blast's
+    // shape, aimed at attackers like Desert), Slow Motion's Aura that sacrifices
+    // its creature unless they pay {2} (Pendrell Flux's tax in another coin; the
+    // return to the hand is a rider), Champion of the Weird's 'Target opponent
+    // blights 2' (High Perfect Morcant's blight at one opponent, the life and the
+    // blight of your own being the price), and Crackle with Power's 'five times X
+    // damage to each of up to X targets' (Firestorm's damage to each of X
+    // targets). Champion of the Weird and Slow Motion were pinned as not Removal
+    // here until 2026-12-13.
+    [InlineData("Choking Vines", "Instant",
+        "Cast this spell only during the declare blockers step.\nX target attacking creatures become blocked. "
+        + "Choking Vines deals 1 damage to each of those creatures. (This spell works on creatures that can't "
+        + "be blocked.)")]
     [InlineData("Slow Motion", "Enchantment — Aura",
         "Enchant creature\nAt the beginning of the upkeep of enchanted creature's controller, that player "
         + "sacrifices that creature unless they pay {2}.\nWhen this Aura is put into a graveyard from the "
         + "battlefield, return it to its owner's hand.")]
-    public void Classify_TheDecember12R4_AnAuraSacrificeUnlessThePricePaid_IsNotRemoval(string name, string typeLine, string oracle)
+    [InlineData("Champion of the Weird", "Creature — Goblin Berserker",
+        "As an additional cost to cast this spell, behold a Goblin and exile it. (Exile a Goblin you control "
+        + "or a Goblin card from your hand.)\nPay 1 life, Blight 2: Target opponent blights 2. Activate only as "
+        + "a sorcery.\nWhen this creature leaves the battlefield, return the exiled card to its owner's hand.")]
+    [InlineData("Crackle with Power", "Sorcery",
+        "Crackle with Power deals five times X damage to each of up to X targets.")]
+    public void Classify_TheDecember13Rulings_NowRead_AreRemoval(string name, string typeLine, string oracle)
     {
-        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]

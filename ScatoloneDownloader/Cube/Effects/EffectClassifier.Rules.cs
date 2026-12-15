@@ -497,7 +497,12 @@ namespace ScatoloneDownloader.Cube
                     // (Self-Destruct) and "EACH OF X targets" (Firestorm).
                     // "Each of UP TO two targets" too (Chandra, Hope's Beacon's −X),
                     // read 2026-10-14.
-                    Rx(@"deals? (?:half )?[\dX]+(?: plus \d+)? damage(?:, rounded (?:down|up),)? "
+                    // The amount "FIVE TIMES X" (Crackle with Power's "deals five
+                    // times X damage to each of up to X targets", untagged by hand
+                    // 11-13) is Firestorm's damage to each of X targets, ruled
+                    // Removal and Burn 2026-12-13 (Removal.md, Burn.md); read
+                    // 2026-12-14, the only card with "times X damage" (0 unreviewed).
+                    Rx(@"deals? (?:half |\w+ times )?[\dX]+(?: plus \d+)? damage(?:, rounded (?:down|up),)? "
                         + @"to (?:any (?:other )?target|that creature(?!'s)|each of (?:up to )?(?:[\dX]+|two|three) targets)"),
                     // The SECOND half of a split shot, which has no "deals" of its
                     // own: "4 damage to another target battle or opponent AND 1
@@ -522,7 +527,13 @@ namespace ScatoloneDownloader.Cube
                     // Creatures NAMED by an earlier clause and hit as a group, read
                     // 2026-10-16: Winter Blast's "Tap X target creatures. Winter
                     // Blast deals 2 damage to each of those creatures with flying".
-                    Rx(@"\btap x target creatures\.[^\n]*deals? [\dX]+ damage to each of those creatures"),
+                    // …and the ATTACKERS named the same way, read 2026-12-14 under the
+                    // ruling of 2026-12-13 (Removal.md, "aimed at attackers like
+                    // Desert and at 'each of those creatures' like Winter Blast"):
+                    // Choking Vines's "X target attacking creatures become blocked.
+                    // Choking Vines deals 1 damage to each of those creatures",
+                    // untagged by hand 09-08, the only card written so (0 unreviewed).
+                    Rx(@"\b(?:tap x target creatures|x target attacking creatures become blocked)\.[^\n]*deals? [\dX]+ damage to each of those creatures"),
                     // "That much damage" is an amount too — Screaming Nemesis hands
                     // back whatever it was dealt.
                     // And at a target CREATURE, however the amount was reached —
@@ -775,25 +786,29 @@ namespace ScatoloneDownloader.Cube
                         + @"|each player whose coin comes up tails sacrifices (?:a|an|one) [\w -]{0,25}(?<!non)(?<!non-)creature"
                         // BLIGHT, which is a -1/-1 counter on a creature the player
                         // controls (High Perfect Morcant's "each opponent blights
-                        // 1"): the opponent's own shrink, 1 of 1. Only EACH
-                        // opponent's: the 11 other reviewed blight cards make YOU
-                        // blight, a cost or a rider, none of them tagged, and
+                        // 1"): the opponent's own shrink, 1 of 1. Only a blight
+                        // aimed at THEM: the 11 other reviewed blight cards make
+                        // YOU blight, a cost or a rider, none of them tagged.
                         // "TARGET opponent blights 2" (Champion of the Weird's
                         // sorcery-speed ability, paid with life and a blight of
-                        // its own, untagged 12-09) was measured and rejected:
-                        // Removal on 1 reviewed card of 1, against the hand.
-                        // NB ruled Removal 2026-12-13, like Morcant (the life and
-                        // the blight of your own are the price), and not read
-                        // yet: it moves in the tag's next ontology session;
-                        + @"|each opponent blights [\dX]+"
+                        // its own, untagged 12-09) was measured and rejected on
+                        // 2026-12-12 (Removal on 1 reviewed card of 1, against the
+                        // hand) and OVERTURNED 2026-12-13 (Removal.md, "Pay 1
+                        // life, Blight 2: Target opponent blights 2", High Perfect
+                        // Morcant's blight at one opponent, the life and the
+                        // blight of your own being the price). Read 2026-12-14:
+                        // the only card with "target opponent blights" (1 of 1
+                        // reviewed, 0 unreviewed).
+                        + @"|(?:each|target) opponent blights [\dX]+"
                         // and the Aura that makes its creature's controller
-                        // sacrifice it at the end step (Lingering Death, no price:
-                        // Slow Motion's "unless they pay {2}" and its return to
-                        // hand, untagged by hand 12-06, is not read. NB ruled
-                        // Removal 2026-12-13, Pendrell Flux's tax in another coin,
-                        // and not read yet: it moves in the tag's next ontology
-                        // session).
-                        + @"|enchanted creature's controller, that player sacrifices that creature\."),
+                        // sacrifice it at the end step (Lingering Death, no price),
+                        // or unless they pay a mana tax every upkeep: Slow Motion's
+                        // "sacrifices that creature unless they pay {2}", untagged
+                        // by hand 12-06 and ruled Removal 2026-12-13 (Removal.md,
+                        // "Pendrell Flux's tax in another coin"), read 2026-12-14;
+                        // its return to the hand is a rider. Family of one (0
+                        // unreviewed).
+                        + @"|enchanted creature's controller, that player sacrifices that creature(?: unless they pay \{\d+\})?\."),
                     // A creature that ends up in a LIBRARY is as answered as one that
                     // is destroyed, and the Auras are the only place this wording
                     // appears: The Spot's Portal puts it on the bottom, Dramatic
@@ -2037,7 +2052,11 @@ namespace ScatoloneDownloader.Cube
                     // OTHER opponent" (Parapet Thrasher), "defending player"
                     // (Ghost-Spider), "the player" (Monsoon), "them" (Vexing
                     // Arcanix) and "the controller of" (Suffocation).
-                    Rx(@"deals? (?:half )?[\dX]+(?: plus \d+)? damage(?:, rounded (?:down|up),)? to " + BurnTarget + @"\b"),
+                    // "FIVE TIMES X damage to each of up to X targets" (Crackle with
+                    // Power, untagged by hand 11-13) is Firestorm's damage to each of
+                    // X targets, ruled Burn and Removal 2026-12-13 (Burn.md), read
+                    // 2026-12-14; the only card with "times X damage".
+                    Rx(@"deals? (?:half |\w+ times )?[\dX]+(?: plus \d+)? damage(?:, rounded (?:down|up),)? to " + BurnTarget + @"\b"),
                     Rx(@"deals? that much damage to " + BurnTarget + @"\b"),
                     Rx(@"deals? [\dX]+ damage to [\w ,]{0,45}each (?:player|opponent)"),
                     // "Each opponent loses 2 life" is a Lava Spike at every face at

@@ -41,6 +41,11 @@ public sealed partial class EffectClassifierTests
     [InlineData("Lightning Bolt", "Instant", "Lightning Bolt deals 3 damage to any target.")]
     [InlineData("Disintegrate", "Sorcery",
         "Disintegrate deals X damage to any target. If it's a creature, it can't be regenerated this turn, and if it would die this turn, exile it instead.")]
+    // Ruled 2026-12-13 (Burn.md, Removal.md), read 2026-12-14: 'five times X
+    // damage to each of up to X targets' (Crackle with Power) is Firestorm's
+    // damage to each of X targets, Burn and Removal.
+    [InlineData("Crackle with Power", "Sorcery",
+        "Crackle with Power deals five times X damage to each of up to X targets.")]
     public void Classify_DamageAtAnyTarget_IsBothBurnAndRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));

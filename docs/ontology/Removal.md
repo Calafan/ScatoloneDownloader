@@ -34,7 +34,8 @@ sets up damage on your next spells, and a token's one-point ping.
 - The AMOUNT may be written any way: "half X damage, rounded down" (Banshee), "X plus 1 damage"
   (Meteor Shower), "X damage to each of X targets" (Firestorm) (2026-09-19); "that much" and "twice
   that much" (2026-10-14); "that amount of" and "twice X" (Fear of Burning Alive, Torch the
-  Witness), and "that permanent" after a target chosen first (Galvanic Discharge) (2026-10-16).
+  Witness), and "that permanent" after a target chosen first (Galvanic Discharge) (2026-10-16);
+  "five times X damage to each of up to X targets" (Crackle with Power; 2026-12-13).
 - A TRIGGER's damage to any target (Spider-Man 2099, Sawblade Skinripper), a repeatable ping at an
   attacking or blocking creature (Crimson Manticore, Marjhan, Sawback Manticore), a tapped bite that
   takes the reply (Gargantuan Gorilla, Karplusan Yeti), each creature you control dealing damage to
@@ -43,7 +44,8 @@ sets up damage on your next spells, and a token's one-point ping.
 - A target chosen first and hit after: "deals 3 damage to it" (Grisly Sigil), "to each of the chosen
   creatures" (Mega Flare) (2026-10-27); one target per opponent hit "to each of those creatures"
   (Shellshock; 2026-11-29); a chosen target all your big creatures hit (The Bears of Littjara's
-  chapter III, Kamahl's Will; 2026-11-12).
+  chapter III, Kamahl's Will; 2026-11-12); X target ATTACKING creatures made blocked and hit "to
+  each of those creatures", aimed like Desert and like Winter Blast (Choking Vines; 2026-12-13).
 - Damage at a creature of the player your source has just hit: the condition is only the trigger
   (Chandra's Incinerator, The Sea Devils; 2026-11-24).
 - The smallest hit by damage, "deals 2 damage to the creature with the least toughness" (Purging
@@ -75,7 +77,9 @@ sets up damage on your next spells, and a token's one-point ping.
   2026-10-30); a -1/-1 counter every draw step (Giant Oyster); "then if that creature's power is 0
   or less, destroy it" (Depressurize) (2026-10-16).
 - "Each opponent BLIGHTS 1", a -1/-1 counter on a creature of theirs (High Perfect Morcant;
-  2026-12-12). Blight YOU do, a cost or a rider, is not this tag.
+  2026-12-12), and "Target opponent blights 2" at one opponent, the life and the blight of your own
+  being the price (Champion of the Weird; 2026-12-13). Blight YOU do, a cost or a rider, is not this
+  tag.
 - A shrink aimed at a creature YOU CONTROL is a pump with a price (Ashnod's Battle Gear;
   2026-09-19).
 
@@ -124,7 +128,8 @@ sets up damage on your next spells, and a token's one-point ping.
 - A CUMULATIVE UPKEEP an Aura hands the creature, paid in mana or in life (Mana Chains,
   Decomposition): it does not stop the creature attacking or blocking, it makes it cost until its
   controller lets it go (2026-12-13). The same tax in another coin, "sacrifice this creature unless
-  you pay its mana cost" every upkeep (Pendrell Flux; 2026-12-08).
+  you pay its mana cost" every upkeep (Pendrell Flux; 2026-12-08), and "sacrifices that creature
+  unless they pay {2}" (Slow Motion; 2026-12-13), whose return to the hand is a rider.
 - An Aura that hands its creature "At the beginning of your upkeep, sacrifice a creature." is one
   player's edict every turn (Inevitable End; 2026-11-29), and so is the end step's "that player
   sacrifices that creature" with no price (Lingering Death; 2026-12-12). Neither is the every-player
@@ -254,18 +259,3 @@ Recorded so that they are not measured again.
 - For the edict on combat damage, the broad "that player sacrifices a creature" also reaches the
   upkeep edicts that are Wipe's (Ruthless Winnower), so the rule is kept to "deals combat damage"
   (2026-11-24).
-
-## Open
-
-Ruled 2026-12-13 and not read by the code yet: four cards untagged by hand that the rules above make
-this tag. They move with the store in the tag's next ontology session.
-
-- Choking Vines, "X target attacking creatures become blocked. Choking Vines deals 1 damage to each
-  of those creatures", aimed at attackers like Desert and at "each of those creatures" like Winter
-  Blast.
-- Slow Motion, an Aura whose creature's controller "sacrifices that creature unless they pay {2}"
-  every upkeep, Pendrell Flux's tax in another coin; its return to the hand is a rider.
-- Champion of the Weird, "Pay 1 life, Blight 2: Target opponent blights 2", High Perfect Morcant's
-  blight at one opponent, the life and the blight of your own being the price.
-- Crackle with Power, "deals five times X damage to each of up to X targets", Firestorm's damage to
-  each of X targets; Burn as well.

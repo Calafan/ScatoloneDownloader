@@ -630,10 +630,10 @@ namespace ScatoloneDownloader.Cube
         // Removal and Burn by hand, 1 of 1). Counted broad, "deals damage equal
         // to … to each of up to X targets": no other card is written so; the
         // other family of "each of up to X targets", an AMOUNT then the targets
-        // (Firestorm, tagged, Crackle with Power, untagged), is a different
-        // rule and not touched. NB Crackle with Power's "five times X damage to
-        // each of up to X targets" was ruled Removal and Burn 2026-12-13, like
-        // Firestorm, and is not read yet: it moves in the next ontology session.
+        // (Firestorm, Crackle with Power), is a different rule, in Rules.cs:
+        // Crackle with Power's "five times X damage to each of up to X targets"
+        // was ruled Removal and Burn 2026-12-13, like Firestorm, and is read
+        // there since 2026-12-14.
         private static readonly Regex DamageEqualTo = Rx(
             @"deals? damage equal to [\w' ,\-]{0,110}to (?:(?:you and )?any (?:other )?target|itself"
             + @"|(?:each of )?(?:two |three |X )?(?:any |another |other |a |up to \w+ )*target[\w ,'-]{0,30}creature"
