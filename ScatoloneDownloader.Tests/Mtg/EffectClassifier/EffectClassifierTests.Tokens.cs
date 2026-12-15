@@ -94,7 +94,7 @@ public sealed partial class EffectClassifierTests
     // Archmage of Echoes' copied permanent spell moved 2026-11-10 to
     // Classify_ATribesSpellCopied_IsNotTokens (the tribal rule). NB a copied
     // PERMANENT spell is no body at all since 2026-12-13 ("No, come Tamiyo e
-    // Iron Man"); CopiesYourCreatureSpell still reads it, moving no card.
+    // Iron Man"), and CopiesYourCreatureSpell no longer reads it.
     // Somebody else creating is blanked sentence by sentence, not for the whole
     // card: the Spirits of chapter III and the Samurai you make are yours.
     [InlineData("Oath of the Grey Host", "Enchantment — Saga",
@@ -875,7 +875,13 @@ public sealed partial class EffectClassifierTests
     // ('Fuori, come 10-27'): the card does not make the body by itself. Thurid,
     // Archmage of Echoes and Double Down untagged by name (moved here from the
     // Tokens theories), Tawnos untagged by hand; demonstrate's reminder hands an
-    // opponent a copy (Silverquill Lecturer, untagged).
+    // opponent a copy (Silverquill Lecturer, untagged). Archmage's copy is
+    // out on two counts since 2026-12-13: a tribe's spell, and a PERMANENT
+    // spell, which asks for no creature. No store card prints the permanent
+    // wording without a tribe, so this case stays green with either one
+    // alone; it goes red only with both gone (the cast branch of
+    // BlankTribalBodyTriggers returning the line, and "permanent" back in
+    // CopiesYourCreatureSpell).
     [InlineData("Thurid, Mare of Destiny", "Legendary Creature — Pegasus",
         "Flying, lifelink\nWhenever you cast a Pegasus, Unicorn, or Horse creature spell, copy it. (The copy "
         + "becomes a token.)\nOther Pegasi, Unicorns, and Horses you control get +1/+1.")]

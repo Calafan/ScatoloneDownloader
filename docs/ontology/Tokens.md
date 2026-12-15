@@ -186,10 +186,6 @@ Recorded so that they are not measured again.
 
 ## Open
 
-- Ruled 2026-12-13 and not read by the code yet: the copied PERMANENT spell above. The code still
-  reads "whenever you cast a … permanent spell, copy it" as a body; no card in the store moves, the
-  one that prints it (Archmage of Echoes) being out as a tribe's spell. It goes in the tag's next
-  ontology session.
 - Captive Audience enters under an opponent's control and makes its five Zombies for "each opponent"
   of that player, which is you and your partner. It is Tokens, Discard and Burn by hand, read from
   the side that receives it; no rule reads it, being one card, and it stays a known disagreement

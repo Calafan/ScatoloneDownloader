@@ -944,11 +944,14 @@ namespace ScatoloneDownloader.Cube
         // tags it, ruled 2026-09-28: "copia una magia creature è Token" (Case of
         // the Shifting Visage, Jackal, The Clone Saga). Never says "create", so
         // the token wording above cannot see it. Copying any OTHER spell of
-        // yours is Redirect. NB "permanent spell" below is a reading of
-        // 2026-10-13, overturned 2026-12-13 ("No, come Tamiyo e Iron Man": a
-        // copied permanent spell asks for no creature) and not taken out yet;
-        // it moves no card, the one that prints it (Archmage of Echoes) being
-        // a tribe's spell. "You may copy it" is the same copy, read
+        // yours is Redirect. A copied PERMANENT spell is no body, ruled
+        // 2026-12-13 ("No, come Tamiyo e Iron Man": it asks for no creature,
+        // as Tamiyo's copy of a nonland permanent card does): the reading of
+        // 2026-10-13 that took "permanent spell" here is out. Measured: it
+        // moves no card in the store, the one that prints the wording
+        // (Archmage of Echoes) being a tribe's spell, untagged by hand and
+        // blanked by BlankTribalBodyTriggers already, so no real oracle text
+        // turns a test red on it. "You may copy it" is the same copy, read
         // 2026-11-10 (Donal, Herald of Wings).
         // A TRIBE's spell copied is the 2026-10-27 tribal rule, ruled
         // 2026-11-10 ("Fuori, come 10-27"): the card does not make the body by
@@ -959,7 +962,7 @@ namespace ScatoloneDownloader.Cube
         // may copy it" and hands an opponent a copy (Silverquill Lecturer,
         // untagged; Redirect's demonstrate ruling of 2026-11-09).
         private static readonly Regex CopiesYourCreatureSpell = Rx(
-            @"(?:whenever|when) you (?:next )?cast [^.\n]{0,60}\b(?:creature|permanent) spells?\b[^.\n]{0,60}, "
+            @"(?:whenever|when) you (?:next )?cast [^.\n]{0,60}\bcreature spells?\b[^.\n]{0,60}, "
             + @"(?:you may )?copy (?:it|that spell)\b"
             // "…that doesn't share a creature type with a creature you control or a
             // creature card in your graveyard, copy that spell" (Volo, Guide to
@@ -971,7 +974,7 @@ namespace ScatoloneDownloader.Cube
             // The Clone Saga) against 3 untagged (Archmage of Echoes, Tawnos,
             // Thurid), the tribal ones the 2026-11-10 blank keeps out; Volo is the
             // only card moved either way, so the narrow one ships.
-            + @"|(?:whenever|when) you (?:next )?cast an? (?:creature|permanent) spell that doesn't share a creature type"
+            + @"|(?:whenever|when) you (?:next )?cast a creature spell that doesn't share a creature type"
             + @"[^.\n]{0,100}, (?:you may )?copy (?:it|that spell)\b");
 
         // ---- A CREATURE that makes one or two bodies, once ------------------
