@@ -1218,4 +1218,29 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
+
+    [Theory]
+    // Ruled 2026-12-17: a noncreature card that transforms into a creature is no
+    // body besides the card. Its creature face is the card itself, which the
+    // counts already take as a creature, since the macro type reads every face of
+    // the type line (58 of 59 reviewed untagged when ruled; Skin Invasion, the one
+    // tagged, overturned). An Aura, a Saga and a battle.
+    [InlineData("Skin Invasion // Skin Shedder", "Enchantment — Aura // Creature — Insect Horror",
+        "Enchant creature\nEnchanted creature attacks each combat if able.\nWhen enchanted creature dies, "
+        + "return this card to the battlefield transformed under your control.")]
+    [InlineData("Kumano Faces Kakkazan // Etching of Kumano", "Enchantment — Saga // Enchantment Creature — Human Shaman",
+        "(As this Saga enters and after your draw step, add a lore counter.)\nI — This Saga deals 1 damage to "
+        + "each opponent and each planeswalker they control.\nII — When you next cast a creature spell this "
+        + "turn, that creature enters with an additional +1/+1 counter on it.\nIII — Exile this Saga, then "
+        + "return it to the battlefield transformed under your control.\nHaste\nIf a creature dealt damage this "
+        + "turn by a source you controlled would die, exile it instead.")]
+    [InlineData("Invasion of Karsus // Refraction Elemental", "Battle — Siege // Creature — Elemental",
+        "(As a Siege enters, choose an opponent to protect it. You and others can attack it. When it's "
+        + "defeated, exile it, then cast it transformed.)\nWhen this Siege enters, it deals 3 damage to each "
+        + "creature and each planeswalker.\nWard—Pay 2 life.\nWhenever you cast a spell, this creature deals 2 "
+        + "damage to each opponent.")]
+    public void Classify_TheDecember17Ruling_ANoncreatureCardThatTransformsIntoACreature_IsNotTokens(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
+    }
 }
