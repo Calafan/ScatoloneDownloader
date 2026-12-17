@@ -404,6 +404,9 @@ const FILTERS = [
   { id: "all",      short: "",          label: "all cards",                          match: () => true },
   { id: "untagged", short: "untagged",  label: "untagged only",                      match: c => c.effects.size === 0 },
   { id: "auto",     short: "auto",      label: "auto — pending review",              match: isAutoPending },
+  // The complement of the queue. With the rating picker on "unrated" it finds
+  // the cards confirmed by mistake: a review almost always comes with a rating.
+  { id: "reviewed", short: "reviewed",  label: "reviewed — confirmed by a human",    match: c => c.reviewed },
 ];
 
 // The rating axis. Separate from the review filter on purpose:

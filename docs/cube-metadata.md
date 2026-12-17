@@ -171,7 +171,9 @@ the first line instead of as a mysteriously empty store.
    something to propose, so a card it read and found nothing for stays
    untagged and would never surface in an auto-only view, while an
    untagged-only view hides every auto suggestion. The Review picker offers
-   **to review / all cards / untagged only / auto**; a card leaves the queue only once a
+   **to review / all cards / untagged only / auto / reviewed** (*reviewed* is the
+   complement of the queue: with Rating on *unrated* it shows the cards confirmed by
+   mistake); a card leaves the queue only once a
    human confirms it (any edit, or `c` to confirm with no change), which is
    what makes the backlog finite. The queue is re-cut when a picker changes and on reload,
    not on each save, so cards don't vanish under the cursor mid-pass.
