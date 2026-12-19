@@ -696,4 +696,35 @@ public sealed partial class EffectClassifierTests
         Assert.False(result.HasFlag(CardEffect.Wipe));
         Assert.False(result.HasFlag(CardEffect.Bounce));
     }
+
+    [Theory]
+    // Read 2026-12-19 under Wipe.md (Out to the hand, the library or a phasing:
+    // not for a turn): a board exiled and brought back at the next end step is
+    // gone for a turn, not swept. Planar Guide is Protection and not Wipe by hand;
+    // Sudden Disappearance, unreviewed, is the other card that says it.
+    [InlineData("Planar Guide", "Creature — Human Cleric",
+        "{3}{W}, Exile this creature: Exile all creatures. At the beginning of the next end step, return "
+        + "those cards to the battlefield under their owners' control.")]
+    [InlineData("Sudden Disappearance", "Sorcery",
+        "Exile all nonland permanents target player controls. Return the exiled cards to the battlefield "
+        + "under their owner's control at the beginning of the next end step.")]
+    public void Classify_TheDecember19Reading_ABoardExiledForATurn_IsNotWipe(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
+    }
+
+    [Theory]
+    // Ruled 2026-12-19: each player's end-step edict when no creature attacked is
+    // the same edict every turn, Wipe alone like Ruthless Winnower's; it asks
+    // whether the player attacked, not which creatures stayed home (Season of the
+    // Witch stays out).
+    [InlineData("Keldon Twilight", "Enchantment",
+        "At the beginning of each player's end step, if no creatures attacked this turn, that player "
+        + "sacrifices a creature of their choice that they controlled since the beginning of the turn.")]
+    public void Classify_TheDecember19Ruling_AnEndStepEdictOnATurnWithNoAttack_IsWipeAlone(string name, string typeLine, string oracle)
+    {
+        var effects = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+        Assert.True(effects.HasFlag(CardEffect.Wipe));
+        Assert.False(effects.HasFlag(CardEffect.Removal));
+    }
 }

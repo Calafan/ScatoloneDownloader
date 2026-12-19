@@ -261,8 +261,16 @@ namespace ScatoloneDownloader.Cube
                     // permanent" whenever one enters: Wipe on 2026-09-27, ruled
                     // LandDestruction alone on 2026-10-17, which took out the only
                     // alternative that read it.
+                    // The end step's edict on a turn with NO ATTACK is the same
+                    // edict every turn, Wipe alone like Ruthless Winnower's, ruled
+                    // 2026-12-19 (Keldon Twilight, Removal alone by hand 12-13):
+                    // "if no creatures attacked" asks whether the player attacked,
+                    // and is not the combat shape that kills only the creatures
+                    // that stayed home (Season of the Witch, Total War;
+                    // SweepsOnlyWhatIsInCombat). The one card written so.
                     Rx(@"at the beginning of each (?:player's )?upkeep, (?:that player sacrifices [\w ,-]{0,40}(?:creature|permanent)"
-                        + @"|destroy target[^.\n]{0,40}creature that player controls)"),
+                        + @"|destroy target[^.\n]{0,40}creature that player controls)"
+                        + @"|at the beginning of each player's end step, if no creatures attacked this turn, that player sacrifices (?:a|an|one) [\w -]{0,25}creature"),
                     // The old-set sweepers take everything printed in one expansion,
                     // however they word the kill — Golgothian Sylex and City in a
                     // Bottle make the controllers sacrifice. Ruled 2026-09-27.
@@ -342,7 +350,22 @@ namespace ScatoloneDownloader.Cube
                         // period (Suspend Aggression, Bounce, Q2 of 2026-11-08).
                         + @"(?!s?(?: and [^.\n]{0,40})?\.[^.\n]{0,60}\bits owner may (?:play|cast) it\b)"
                         + @"(?![\s\S]*\breturn the exiled cards? to (?:their|its) owners?'? hands?)"
-                        + @"|destroy up to \w+ other target nonland permanents"),
+                        + @"|destroy up to \w+ other target nonland permanents"
+                        // …and the O-ring on "UP TO ONE OTHER target nonland
+                        // permanent", whose filler is one character past the limit
+                        // above, read 2026-12-19 under the O-ring ruling of 2026-11-29
+                        // (Removal.md, "For good or given back"): Constable of the
+                        // Realm, Removal by hand 11-10, and Aang's Iceberg, Filter
+                        // alone by hand 09-10, both reviewed before the O-ring rules
+                        // and handed back. Only the O-ring: "exile up to one other
+                        // target nonland permanent" is also a blink of your own
+                        // (Phelia, The Mind Stone).
+                        + @"|exile up to one other target nonland permanent until this (?:creature|enchantment) leaves the battlefield"),
+                    // An Aura for ANY permanent that makes it pay its mana cost every
+                    // upkeep, ruled 2026-12-19 (Essence Leak, Removal by hand 12-15:
+                    // "RemovePermanent", the 2026-11-24 rule on Auras for any
+                    // permanent). The one card written so (1 of 1 reviewed).
+                    Rx(@"enchanted permanent [\w ]{0,30}, it has ""at the beginning of your upkeep, sacrifice this permanent unless you pay its mana cost\."""),
                     // NB a bare "destroy target token" is NOT here since 2026-12-13
                     // ("Togliamo RemovePermanent a 'target token'", Q5 of the
                     // sitting, reversing 2026-10-15): the family measured 2 cards
@@ -477,7 +500,19 @@ namespace ScatoloneDownloader.Cube
                     // permanent, RemovePermanent alone by hand (2026-11-06 ruling
                     // on Minimus Containment, 99 of 101).
                     Rx(@"exile target(?:(?! cards?\b)[\w -])*(?<!non)(?<!non-)(?<!\bthis )creature"),
-                    Rx(@"destroy target[\w ]*((?<!non)creature|planeswalker)"),
+                    // THIS creature is never the victim of a "destroy target": Dwarven
+                    // Driller's "Destroy target land unless its controller has this
+                    // creature deal 2 damage to them" found its creature at the far end
+                    // (Burn and LandDestruction by hand 12-15, never Removal), read
+                    // 2026-12-19 with the rule of Goblin Vandal (Removal.md, "And this
+                    // creature assigns no combat damage names no victim"). Counted: of
+                    // the 12 reviewed cards that destroy or exile a target with "this
+                    // creature" after it, 6 are tagged and each names ANOTHER creature
+                    // as the victim (the O-rings' "until this creature leaves", "power
+                    // less than this creature's"), which this rule leaves alone; of the
+                    // 6 untagged, Dwarven Driller was the one that reached the tag by
+                    // this word alone.
+                    Rx(@"destroy target[\w ]*((?<!non)(?<!\bthis )creature|planeswalker)"),
                     // A type list that closes on the planeswalker, and any number
                     // of them, read 2026-11-12: Fracture's "destroy target
                     // artifact, enchantment, or planeswalker" (Removal and
@@ -503,7 +538,16 @@ namespace ScatoloneDownloader.Cube
                     // Ruled 2026-11-06 with the Burn definition ("Steal + Removal",
                     // asked on Slave of Bolas and In Thrall to the Pit's kicker): the
                     // attack is Act of Treason's and no Burn, the sacrifice is this.
-                    Rx(@"\bgain control of target creature\b[^\n]{0,200}?\bsacrifice (?:it|that creature|the creature) at the beginning of the next end step"),
+                    // The same steal worded with the timing FIRST, read 2026-12-19
+                    // (the human's tag of 12-17): Spinal Embrace's "Untap target
+                    // creature you don't control and gain control of it. … At the
+                    // beginning of the next end step, sacrifice it." (Removal and
+                    // Steal by hand; 1 of 1 reviewed, 0 of 0 unreviewed written so).
+                    // Counted broad, "gain control of target creature / it …
+                    // sacrifice": 2 of 2 reviewed tagged (Spinal Embrace, In Thrall
+                    // to the Pit), so the order of the words is all that was missing.
+                    Rx(@"\bgain control of target creature\b[^\n]{0,200}?\bsacrifice (?:it|that creature|the creature) at the beginning of the next end step"
+                        + @"|\bgain control of it\.[^\n]{0,200}?at the beginning of the next end step, sacrifice it\b"),
                     // The AMOUNT is written as freely as the target: "half X damage,
                     // rounded down" (Banshee), "X plus 1 damage" (Meteor Shower). And
                     // "any target" has two more spellings — "any OTHER target"
@@ -570,7 +614,20 @@ namespace ScatoloneDownloader.Cube
                         // takes the hit: the broad "dealt to … creature instead" is
                         // tagged on Kor Chant alone, 1 of 11 reviewed (Veteran
                         // Bodyguard, Martyrs of Korlis untagged).
-                        + @"|\bis dealt to (?:another )?target creature instead"),
+                        // …and when the destination is any of the three a damage
+                        // spell may name, read 2026-12-19: Captain's Maneuver's "The
+                        // next X damage that would be dealt to target creature,
+                        // planeswalker, or player this turn is dealt to another target
+                        // creature, planeswalker, or player instead" (Removal,
+                        // Protection and Burn by hand, answered 12-15; Removal.md,
+                        // "damage REDIRECTED onto another target creature"). Counted
+                        // broad, "is dealt to (another) target … instead": 4 tagged
+                        // (Kor Chant, Karona's Zealot, Zealous Inquisitor, Captain's
+                        // Maneuver) against 6 untagged, and the six send the damage to
+                        // "target creature YOU CONTROL" (the en-Kor cycle, General's
+                        // Regalia), which stays on your side; so only the creature and
+                        // the full three-way list are written.
+                        + @"|\bis dealt to (?:another )?target creature(?:, planeswalker, or player)? instead"),
                     Rx(@"deals damage to [\w ]{0,20}target [\w -]{0,28}(?<!non)creature equal to"),
                     // A target CHOSEN first and hit after, read 2026-10-16:
                     // "Choose target creature or planeswalker. … deals that much
@@ -598,7 +655,16 @@ namespace ScatoloneDownloader.Cube
                     // card written so), Mana Chains' tax in another coin.
                     Rx(@"enchanted creature has ""cumulative upkeep(?: \{|—pay \d+ life)"
                         + @"|enchanted creature has ""at the beginning of your upkeep, sacrifice a creature\."""
-                        + @"|enchanted creature has ""at the beginning of your upkeep, sacrifice this creature unless you pay its mana cost\."""),
+                        // …or discards a card every upkeep, read 2026-12-19: Coral Net's
+                        // "Enchanted creature has 'At the beginning of your upkeep,
+                        // sacrifice this creature unless you discard a card.'" (Removal
+                        // by hand 12-15), Pendrell Flux's tax in another coin
+                        // (Removal.md, "Auras and upkeeps"). Counted broad, the same
+                        // granted upkeep with any price: 2 of 2 reviewed Auras for a
+                        // CREATURE tagged (Coral Net, Pendrell Flux). Essence Leak's
+                        // "Enchant PERMANENT" with the same tax is not here: the Aura
+                        // for any permanent is RemovePermanent's (ruled 2026-12-19).
+                        + @"|enchanted creature has ""at the beginning of your upkeep, sacrifice this creature unless you (?:pay its mana cost|discard a card)\."""),
                     // A fireball split between several things still kills one of them.
                     // The amount may be "equal to" something, read 2026-10-27 (2 of
                     // 2 reviewed: Captain America, First Avenger's Equipment's mana
@@ -613,6 +679,27 @@ namespace ScatoloneDownloader.Cube
                     // Slinger's "fights target Zombie an opponent controls"
                     // (Disenchant alone by hand, the one reviewed card written so).
                     Rx(@"\bfights? [\w ,'-]{0,30}target(?! (?-i:[A-Z])[a-z]+ (?:an opponent controls|you don't control))|\bfights? (?:each|it)\b"),
+                    // A fight with a creature CHOSEN first, read 2026-12-19 (Removal.md,
+                    // "Fights", the creature an opponent controls): Time to Feed's
+                    // "Choose target creature an opponent controls. … Target creature
+                    // you control fights that creature" (Removal by hand 12-17, 1 of 1
+                    // reviewed). Counted broad, "fight(s) that creature": 1 tagged, 1
+                    // untagged (Skophos Maze-Warden, whose fighter is any creature that
+                    // became the target of a Labyrinth ability, no target of the
+                    // card's own), so the rule is kept to the chosen opponent's
+                    // creature.
+                    Rx(@"\bchoose target creature an opponent controls\.[^\n]*\bfights that creature\b"),
+                    // Damage an Aura hands back to the creature it enchants, read
+                    // 2026-12-19: Guilty Conscience's "Whenever enchanted creature
+                    // deals damage, this Aura deals that much damage to that creature"
+                    // (Removal by hand 12-15, 1 of 1 reviewed written so; no ruling in
+                    // Removal.md, so the rule is as narrow as the card). Counted broad,
+                    // "deals that much damage to that / enchanted creature": 1 tagged
+                    // against 6 untagged (Backfire, Binding Agony, Justice and
+                    // Repercussion hit the creature's CONTROLLER; Mangara's Equity and
+                    // Tephraderm hit back what dealt damage to you or to the card),
+                    // hence the Aura that watches the enchanted creature's own damage.
+                    Rx(@"\bwhenever enchanted creature deals damage, this aura deals that much damage to that creature\."),
                     // A pump that SENTENCES the creature, read 2026-10-16: Blood
                     // Frenzy's "Target attacking or blocking creature gets +4/+0
                     // until end of turn. Destroy that creature at the beginning
@@ -797,6 +884,19 @@ namespace ScatoloneDownloader.Cube
                         // up tails sacrifices a creature of their choice", the
                         // edict of Mogg Assassin's flip (2026-12-08);
                         + @"|each player whose coin comes up tails sacrifices (?:a|an|one) [\w -]{0,25}(?<!non)(?<!non-)creature"
+                        // The edict on EACH OPPONENT'S upkeep, read 2026-12-19 under
+                        // Wipe.md ("An edict that only ever lands on the OPPONENTS is
+                        // Removal however often it comes back") and Removal.md,
+                        // "Edicts": Sheoldred, Whispering One's "At the beginning of
+                        // each opponent's upkeep, that player sacrifices a creature of
+                        // their choice", and the emblem of Sorin, Solemn Visitor's −6.
+                        // Counted: the only 2 cards written so, both unreviewed (0
+                        // reviewed). The first alternative above stops at the
+                        // apostrophe of "opponent's". Never "each PLAYER's upkeep",
+                        // the every-player edict that stays Wipe's (Ruthless Winnower,
+                        // Call to the Grave, The Abyss), nor Mogis's "unless they
+                        // sacrifice", which is the punisher above.
+                        + @"|each opponent's [\w ]{0,20}, that player sacrifices (?:a|an|one) [\w -]{0,25}(?<!non)(?<!non-)creature"
                         // BLIGHT, which is a -1/-1 counter on a creature the player
                         // controls (High Perfect Morcant's "each opponent blights
                         // 1"): the opponent's own shrink, 1 of 1. Only a blight
@@ -822,6 +922,22 @@ namespace ScatoloneDownloader.Cube
                         // its return to the hand is a rider. Family of one (0
                         // unreviewed).
                         + @"|enchanted creature's controller, that player sacrifices that creature(?: unless they pay \{\d+\})?\."),
+                    // Every creature DEALT DAMAGE destroyed, ruled 2026-12-19 ("Sì,
+                    // entrambe Removal"): any damage becomes a kill, for one turn
+                    // (Shriveling Rot's mode, Removal by hand 12-17) or for as long
+                    // as the card stays (Death Pits of Rath, untagged 09-08). The
+                    // only 2 cards written so (2 of 2 reviewed).
+                    Rx(@"whenever a creature is dealt damage, destroy it"),
+                    // A TOKEN destroyed or exiled is a creature answered, ruled
+                    // 2026-12-19 ("una pedina creatura è una creatura"): Dogged
+                    // Hunter's "Destroy target creature token" (Removal by hand
+                    // 12-10, read already by KillsAcrossCommas), Kraul Whipcracker's
+                    // "destroy target token an opponent controls" (untagged 09-25)
+                    // and The Ruinous Wrecking Crew's mode. Counted: 3 reviewed, 0
+                    // unreviewed. The broader "target … token(s)" (6 tagged, 8
+                    // untagged) is mostly a blink or a shield of your own (Flicker,
+                    // Become Anonymous) and is not read.
+                    Rx(@"(?:destroy|exile) target (?:creature )?token\b(?! you control)"),
                     // A creature that ends up in a LIBRARY is as answered as one that
                     // is destroyed, and the Auras are the only place this wording
                     // appears: The Spot's Portal puts it on the bottom, Dramatic
@@ -2134,8 +2250,11 @@ namespace ScatoloneDownloader.Cube
                     // ruled 2026-11-08 ("Burn"), when Steal stopped taking
                     // anything but a permanent: Mirror Universe, Mister Negative,
                     // Psychic Transfer and Profane Transfusion, Steal by hand
-                    // until then and all four named in the question.
-                    Rx(@"exchange life totals"),
+                    // until then and all four named in the question. A
+                    // REDISTRIBUTION is the same exchange among any number of
+                    // players, read 2026-12-19 (Reverse the Sands, Burn by hand
+                    // 12-18, the one card written so).
+                    Rx(@"exchange life totals|redistribute any number of players' life totals"),
                     // …unless the one point comes AGAIN AND AGAIN. Revised
                     // 2026-09-29 ("ripetuto sì, singolo no"): since 09-23 the
                     // human had tagged twelve of sixteen repeated one-point drains
@@ -2428,10 +2547,50 @@ namespace ScatoloneDownloader.Cube
                     // CONTROLLER, ruled 2026-12-12 (New Way Forward, Burn by hand
                     // 12-09): "deals that much damage to that source's controller",
                     // the face the old punishers name as "that permanent's
-                    // controller" (DamageToTheirController). Eye for an Eye, 09-02,
-                    // untagged by hand, says it word for word and predates the
-                    // 2026-11-06 definition: proposed as a hand-tag change.
+                    // controller" (DamageToTheirController). Eye for an Eye says it
+                    // word for word: untagged 09-02, before the 2026-11-06
+                    // definition, and Burn by hand since the review of 12-13.
                     Rx(@"\bdeals? that much damage to that source's controller\b"),
+                    // …and damage aimed at ANY target REDIRECTED to another one, a
+                    // creature, a planeswalker or a player, ruled 2026-12-19
+                    // (Captain's Maneuver, Burn by hand 12-15: "solo se devia danno
+                    // altrui"). Damage aimed at the card itself or at you and sent on
+                    // to any target is a shield, as Tephraderm's is (Glarecaster,
+                    // Mirrorwood Treefolk, Zhalfirin Crusader: 0 of 3 reviewed
+                    // tagged; Harm's Way, Shining Shoal, Ward of Piety unreviewed).
+                    Rx(@"damage that would be dealt to target creature, planeswalker, or player this turn is dealt to another target creature, planeswalker, or player instead"),
+                    // …and a BID of life the opponent can win to stop the card:
+                    // Mages' Contest, "you and target spell's controller bid life
+                    // … the high bidder loses life equal to the high bid. If you win
+                    // the bidding, counter that spell", Burn by hand 12-15 under
+                    // "life paid to stop the card" (Burn.md). Family: 1 reviewed
+                    // card, tagged, 0 unreviewed. Illicit Auction, the other card
+                    // that bids life (Steal alone, reviewed 09-08), bids for a
+                    // creature instead of against a spell and does not match.
+                    Rx(@"\bbid life\b[^\n]{0,400}?\bcounter that spell\b"),
+                    // …and damage handed to a target CHOSEN BEFORE the amount is
+                    // known: Erratic Explosion's "choose any target. Reveal cards …
+                    // deals damage equal to that card's mana value to that
+                    // permanent or player", Burn and Removal by hand 12-15, "any
+                    // target" read as the face it can be (Burn.md, Faces). Family:
+                    // 1 reviewed card, tagged; Blast of Genius, Explosive
+                    // Revelation, Heretic's Punishment and Riddle of Lightning,
+                    // unreviewed, gain the tag. "To that permanent or player" on
+                    // its own was measured and rejected: 6 tagged of 18 reviewed,
+                    // the twelve untagged being damage doublers and prevention
+                    // (Furnace of Rath, Benevolent Unicorn, Quest for Pure Flame).
+                    Rx(@"\bchoose any target\b[^\n]{0,300}?\bdeals? damage\b[^.\n]{0,100}?\bto that permanent or player\b"),
+                    // …and a token that is no copy, with haste and the sacrifice in
+                    // the quotes it is given: Sparkspitter's "create a 3/1 red
+                    // Elemental creature token named Spark Elemental. It has trample,
+                    // haste, and 'At the beginning of the end step, sacrifice this
+                    // token.'", Burn by hand 12-17 under the made-by-the-card ruling
+                    // of 2026-10-14 and its quoted-sacrifice reading of 2026-12-12.
+                    // The family of every token made with haste is 47 tagged of 100
+                    // reviewed, so only this quoted wording is read: 1 reviewed
+                    // card, tagged.
+                    Rx(@"\bcreate [^\n""]{0,150}\btoken\b[^\n"".]{0,100}\.\s?it has [^\n""]{0,60}\bhaste\b[^\n""]{0,30}"
+                        + @"""at the beginning of (?:the|your) end step, (?:sacrifice|exile) this token\."""),
                     // …and the keyword that does it, handed to OTHER cards: unearth
                     // in the graveyard (Dregscape Sliver, Sedris, Ghost Ark), blitz
                     // on the creature spells you cast (Henzie). The cards that have
@@ -2822,10 +2981,38 @@ namespace ScatoloneDownloader.Cube
         // "IS DEALT TO that spell's controller" is the passive voice of the
         // same thing: Reverberation turns a sorcery round on the player who
         // cast it, which is a Lava Spike they wrote themselves.
+        // "ENCHANTED artifact's controller" is the Aura's way of naming the same
+        // face (Gremlin Infestation's "deals 2 damage to enchanted artifact's
+        // controller", Burn by hand 12-17, the Artifact Possession ruling of
+        // 2026-09-20; the one card in the store written so). "Enchanted X's
+        // controller" on its own was measured and rejected: 18 tagged of 33
+        // reviewed, every kind of Aura line (Dance of the Dead, Slow Motion,
+        // Paralyze), so only the damage dealt to it is read. "Is dealt to that
+        // SOURCE's controller" is the 2026-12-13 "that source's controller" in the
+        // passive voice: Reflect Damage, the one card so worded, reviewed 09-08
+        // before that ruling and without Burn, proposed as a hand-tag change.
         private static readonly Regex DamageToTheirController = Rx(
-            @"(?:deals?|is dealt) (?:[\dX]+|that much|half [\dX]+)? ?damage[\w ,'-]{0,40}to (?:that|the) "
-            + @"(?:creature|land|artifact|permanent|spell)'s controller"
-            + @"|damage[\w ,'-]{0,80}is dealt to that (?:creature|land|artifact|permanent|spell)'s controller");
+            @"(?:deals?|is dealt) (?:[\dX]+|that much|half [\dX]+)? ?damage[\w ,'-]{0,40}to "
+            + @"(?:(?:that|the) (?:creature|land|artifact|permanent|spell)|enchanted (?:creature|land|artifact|permanent))'s controller"
+            + @"|damage[\w ,'-]{0,80}is dealt to that (?:creature|land|artifact|permanent|spell|source)'s controller");
+
+        // A SHIELD ON THE CARD, not a burn: "whenever a spell deals damage to THIS
+        // creature, this creature deals that much damage to that spell's
+        // controller" only answers whoever aims at the card and sends the damage
+        // back at the source's controller, a protection that discourages
+        // targeting it. Ruled 2026-12-17 ("ha una protezione che disincentiva il
+        // bersagliarlo"), Tephraderm, reviewed 12-15 without Burn: the one card in
+        // the store worded so (0 reviewed tagged, 1 untagged, 0 unreviewed).
+        // Narrow on purpose. "Whenever this creature is dealt damage, it deals that
+        // much damage to any target" stays Burn (Brash Taunter, Screaming Nemesis:
+        // 9 of 10 reviewed cards that say it are tagged, and Jackal Pup, the one
+        // untagged, hits YOU), and so does Eye for an Eye's "that source's
+        // controller": a shield that protects the player, not the card. Blanked
+        // and the card asked again.
+        private static readonly Regex ShieldAgainstTargetingTheCard = Rx(
+            @"\bwhenever an? (?:spell|creature|source|permanent)\b[^.\n]{0,40}?\bdeals? (?:combat )?damage to "
+            + @"this (?:creature|permanent|artifact|enchantment|land), this (?:creature|permanent|artifact|enchantment|land) "
+            + @"deals that much damage to that (?:spell|creature|source|permanent)'s controller\.?");
 
         // …and the other seven, which are the same words hanging off an ANSWER.
         // Ruled 2026-09-20: a card that kills the permanent and then charges its

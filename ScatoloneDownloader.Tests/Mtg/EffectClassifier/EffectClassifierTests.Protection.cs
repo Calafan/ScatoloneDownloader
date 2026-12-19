@@ -1346,4 +1346,111 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
+
+    [Theory]
+    // Read 2026-12-19 under rulings Protection.md already holds, each
+    // tagged Protection by hand: a return from death handed
+    // to a creature (Rhys, Cauldron of Souls: persist), an unsummon of your own at
+    // instant speed (Saving Grasp, Part the Veil, Cloud Cover on becoming the
+    // target), a blink of anybody's board by an activation (Planar Guide), static
+    // prevention over your creatures (Lashknife Barrier), a regeneration granted
+    // in quotes beside a keyword and one spread over your creatures (Run Wild,
+    // Wrap in Vigor), the type chosen as the card enters is no tribe (Steely
+    // Resolve), a phasing of your own with a flash entry (U.S.S. Defiant) and a
+    // redirection to another target (Captain's Maneuver).
+    [InlineData("Rhys, the Evermore", "Legendary Creature — Elf Warrior",
+        "Flash\nWhen Rhys enters, another target creature you control gains persist until end of turn. (When "
+        + "it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control "
+        + "with a -1/-1 counter on it.)\n{W}, {T}: Remove any number of counters from target creature you "
+        + "control. Activate only as a sorcery.")]
+    [InlineData("Cauldron of Souls", "Artifact",
+        "{T}: Choose any number of target creatures. Each of those creatures gains persist until end of turn. "
+        + "(When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's "
+        + "control with a -1/-1 counter on it.)")]
+    [InlineData("Cloud Cover", "Enchantment",
+        "Whenever another permanent you control becomes the target of a spell or ability an opponent "
+        + "controls, you may return that permanent to its owner's hand.")]
+    [InlineData("Saving Grasp", "Instant",
+        "Return target creature you own to your hand.\nFlashback {W} (You may cast this card from your "
+        + "graveyard for its flashback cost. Then exile it.)")]
+    [InlineData("Lashknife Barrier", "Enchantment",
+        "When this enchantment enters, draw a card.\nIf a source would deal damage to a creature you control, "
+        + "it deals that much damage minus 1 to that creature instead.")]
+    [InlineData("Run Wild", "Instant",
+        "Until end of turn, target creature gains trample and \"{G}: Regenerate this creature.\"")]
+    [InlineData("Steely Resolve", "Enchantment",
+        "As this enchantment enters, choose a creature type.\nCreatures of the chosen type have shroud. (They "
+        + "can't be the targets of spells or abilities.)")]
+    [InlineData("U.S.S. Defiant, Mirror Migrant", "Legendary Artifact — Spacecraft",
+        "Flash\nWhen U.S.S. Defiant enters, it and up to one target creature you control phase out. (Treat "
+        + "them and anything attached to them as though they don't exist until your next turn.)\nStation\n8+ | "
+        + "Flying")]
+    [InlineData("Planar Guide", "Creature — Human Cleric",
+        "{3}{W}, Exile this creature: Exile all creatures. At the beginning of the next end step, return "
+        + "those cards to the battlefield under their owners' control.")]
+    [InlineData("Captain's Maneuver", "Instant",
+        "The next X damage that would be dealt to target creature, planeswalker, or player this turn is dealt "
+        + "to another target creature, planeswalker, or player instead.")]
+    [InlineData("Part the Veil", "Instant — Arcane",
+        "Return all creatures you control to their owner's hand.")]
+    [InlineData("Wrap in Vigor", "Instant",
+        "Regenerate each creature you control.")]
+    // Ruled 2026-12-19: regeneration of your creatures as a charm's mode (Wail of
+    // the Nim); a planeswalker type chosen as the card enters is no tribe
+    // (Deification); spell damage lessened for everybody, yours among them
+    // (Benevolent Unicorn); damage to a creature narrowed by one word sent to you
+    // or to the card (Vassal's Duty, Daughter of Autumn).
+    [InlineData("Wail of the Nim", "Instant",
+        "Choose one —\n• Regenerate each creature you control.\n• Wail of the Nim deals 1 damage to each "
+        + "creature and each player.\nEntwine {B} (Choose both if you pay the entwine cost.)")]
+    [InlineData("Deification", "Enchantment",
+        "As this enchantment enters, choose a planeswalker type.\nPlaneswalkers you control of the chosen type "
+        + "have hexproof.\nAs long as you control a creature, if damage dealt to a planeswalker you control of "
+        + "the chosen type would result in all loyalty counters on it being removed, instead all but one of "
+        + "those counters are removed.")]
+    [InlineData("Benevolent Unicorn", "Creature — Unicorn",
+        "If a spell would deal damage to a permanent or player, it deals that much damage minus 1 to that "
+        + "permanent or player instead.")]
+    [InlineData("Vassal's Duty", "Enchantment",
+        "{1}: The next 1 damage that would be dealt to target legendary creature you control this turn is "
+        + "dealt to you instead.")]
+    [InlineData("Daughter of Autumn", "Legendary Creature — Avatar",
+        "{W}: The next 1 damage that would be dealt to target white creature this turn is dealt to Daughter "
+        + "of Autumn instead.")]
+    public void Classify_TheDecember19Readings_AreProtection(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
+    }
+
+    [Theory]
+    // Borders of the 2026-12-19 readings, pinned so that they do not widen:
+    // persist or undying on the card itself (Endling), on a tribe (Dusk Legion
+    // Sergeant) or through a quoted trigger (Haunted One); a return to hand set
+    // off by anybody's creature becoming a target (Cowardice); a tribe regenerated
+    // (Full Moon's Rise). Benevolent Unicorn was pinned here until it was ruled
+    // Protection the same day; it is in the theory above.
+    [InlineData("Endling", "Creature — Zombie Shapeshifter",
+        "{B}: This creature gains menace until end of turn.\n{B}: This creature gains deathtouch until end of "
+        + "turn.\n{B}: This creature gains undying until end of turn. (When this creature dies, if it had no "
+        + "+1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on "
+        + "it.)\n{1}: This creature gets +1/-1 or -1/+1 until end of turn.")]
+    [InlineData("Dusk Legion Sergeant", "Creature — Vampire Soldier",
+        "Menace\n{1}{B}, Sacrifice this creature: Each nontoken Vampire creature you control gains persist "
+        + "until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield "
+        + "under its owner's control with a -1/-1 counter on it.)")]
+    [InlineData("Haunted One", "Legendary Enchantment — Background",
+        "Commander creatures you own have \"Whenever this creature becomes tapped, it and other creatures you "
+        + "control that share a creature type with it each get +2/+0 and gain undying until end of turn.\" (When "
+        + "a creature with undying dies, if it had no +1/+1 counters on it, return it to the battlefield under "
+        + "its owner's control with a +1/+1 counter on it.)")]
+    [InlineData("Cowardice", "Enchantment",
+        "Whenever a creature becomes the target of a spell or ability, return that creature to its owner's "
+        + "hand. (It won't be affected by the spell or ability.)")]
+    [InlineData("Full Moon's Rise", "Enchantment",
+        "Werewolf creatures you control get +1/+0 and have trample.\nSacrifice this enchantment: Regenerate "
+        + "all Werewolf creatures you control.")]
+    public void Classify_TheDecember19Borders_AreNotProtection(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
+    }
 }

@@ -50,8 +50,13 @@ sets up damage on your next spells, and a token's one-point ping.
   (Chandra's Incinerator, The Sea Devils; 2026-11-24).
 - The smallest hit by damage, "deals 2 damage to the creature with the least toughness" (Purging
   Scythe), and damage REDIRECTED onto "another target creature" (Kor Chant, Kor Dirge, Carom, Razia,
-  Zealous Inquisitor, Karona's Zealot) (2026-12-08). The bodyguard's "dealt to this creature
-  instead" is out.
+  Zealous Inquisitor, Karona's Zealot) (2026-12-08), whose destination may be any of "creature,
+  planeswalker, or player" (Captain's Maneuver; 2026-12-15). The bodyguard's "dealt to this
+  creature instead" is out, and so is damage sent to a creature YOU control (the en-Kor cycle).
+- An Aura that deals back to its creature the damage that creature deals (Guilty Conscience;
+  2026-12-15). Backfire and Binding Agony hit the creature's CONTROLLER, and stay Burn.
+- Every creature DEALT DAMAGE destroyed, for one turn or for as long as the card stays: any damage
+  becomes a kill (Shriveling Rot, Death Pits of Rath; 2026-12-19).
 - The multikicker bite "deals damage equal to his power to each of up to X targets" (Batroc the
   Leaper; 2026-12-12).
 
@@ -63,6 +68,8 @@ sets up damage on your next spells, and a token's one-point ping.
   2026-10-16). A fighter limited to a creature type does not, nor a fight with a target of one tribe
   (Ayula, Queen Among Bears; Sawblade Slinger's "fights target Zombie an opponent controls")
   (2026-11-12).
+- A fight against a creature CHOSEN first, "Choose target creature an opponent controls. … Target
+  creature you control fights that creature" (Time to Feed; 2026-12-17).
 
 ## Shrinks
 
@@ -81,7 +88,8 @@ sets up damage on your next spells, and a token's one-point ping.
   being the price (Champion of the Weird; 2026-12-13). Blight YOU do, a cost or a rider, is not this
   tag.
 - A shrink aimed at a creature YOU CONTROL is a pump with a price (Ashnod's Battle Gear;
-  2026-09-19).
+  2026-09-19), in counters too: "put two -1/-1 counters on target creature you control" (Defiant
+  Greatmaw; 2026-12-17).
 
 ## Edicts
 
@@ -115,11 +123,14 @@ sets up damage on your next spells, and a token's one-point ping.
   Loathing, Cabal Executioner, Wasitora; 2026-11-24).
 - An edict on a TRIBE's death that the card sets off by itself (Rampage of the Valkyries, "Whenever
   an Angel you control dies"; 2026-12-08).
+- The edict at EACH OPPONENT'S upkeep, every turn, lands only on them (Sheoldred, Whispering One;
+  the emblem of Sorin, Solemn Visitor; 2026-09-28). The same edict for EVERY player is Wipe's.
 - Out, as Wipe's: TWO or more creatures, or half of them, sacrificed from ONE side (Jecht's "each
   opponent sacrifices two creatures", Rush of Dread's half, Make an Example's pile; 2026-11-08), and
   "each opponent sacrifices THAT MANY creatures" (Ravenous Rotbelly; 2026-11-24); two each from
   every player (Call to the Void; 2026-10-27); the SAME edict EVERY TURN for every player (Ruthless
-  Winnower; 2026-11-08).
+  Winnower; 2026-11-08), also when it falls only on a turn with no attack (Keldon Twilight;
+  2026-12-19).
 
 ## Auras and upkeeps
 
@@ -129,7 +140,9 @@ sets up damage on your next spells, and a token's one-point ping.
   Decomposition): it does not stop the creature attacking or blocking, it makes it cost until its
   controller lets it go (2026-12-13). The same tax in another coin, "sacrifice this creature unless
   you pay its mana cost" every upkeep (Pendrell Flux; 2026-12-08), and "sacrifices that creature
-  unless they pay {2}" (Slow Motion; 2026-12-13), whose return to the hand is a rider.
+  unless they pay {2}" (Slow Motion; 2026-12-13), whose return to the hand is a rider, and
+  "sacrifice this creature unless you discard a card" (Coral Net; 2026-12-15). The same tax from an
+  Aura for ANY permanent is RemovePermanent alone (Essence Leak; 2026-12-19).
 - An Aura that hands its creature "At the beginning of your upkeep, sacrifice a creature." is one
   player's edict every turn (Inevitable End; 2026-11-29), and so is the end step's "that player
   sacrifices that creature" with no price (Lingering Death; 2026-12-12). Neither is the every-player
@@ -149,12 +162,16 @@ sets up damage on your next spells, and a token's one-point ping.
 - A creature MADE A NONCREATURE — a Treasure, a Clue, a Food — or turned face down for good, a 2/2
   with no abilities (Cyber Conversion) (2026-10-14). A Treasure for good is this tag alone (Vraska,
   Betrayal's Sting's −2; 2026-11-05), and the colour of the Treasure need not be said (2026-11-06).
+- A creature STOLEN and sacrificed at the next end step is gone for good, a kill beside the Steal,
+  in either order of the words (In Thrall to the Pit's kicker, "gain control of it … at the
+  beginning of the next end step, sacrifice it" in Spinal Embrace; 2026-12-17).
 - Loyalty counters taken off a planeswalker an opponent controls, "remove twice X loyalty counters"
   (Confront the Past; 2026-11-05).
 - An O-RING held by the card that took it, "until this creature leaves the battlefield", returning
   "the exiled card" (Fiend Hunter, Faceless Butcher, Gelatinous Cube; 2026-11-24). An O-ring on any
-  NONLAND PERMANENT is RemovePermanent alone, and the card's own name is not the creature it answers
-  (Deputy of Detention, Angel of Sanctions, Sundering Archaic; 2026-11-29).
+  NONLAND PERMANENT is RemovePermanent alone, and the card's own name or "this creature" is not the
+  creature it answers (Deputy of Detention, Angel of Sanctions, Sundering Archaic, Constable of the
+  Realm's "up to one other"; 2026-12-19).
 - An O-RING ON A SAGA is Pacify alone: the creature comes back when the Saga is sacrificed after its
   last chapter (Summon: Ixion, Trial of a Time Lord, Vault 13: Dweller's Journey), and so is a Saga
   that exiles a creature at chapter I and returns "the exiled card" at a later one (The Princess
@@ -223,7 +240,9 @@ sets up damage on your next spells, and a token's one-point ping.
   (Storm, Queen of Wakanda; Palazzo Archers; Sarkhan the Masterless; Barbed Foliage; Circle of
   Flame; 2026-12-13). A target attacking creature is aimed and stays (Femeref Archers, Divine
   Retribution, Desert).
-- "And this creature assigns no combat damage" names no victim (Goblin Vandal; 2026-10-16).
+- "And this creature assigns no combat damage" names no victim (Goblin Vandal; 2026-10-16), nor
+  does "destroy target land unless its controller has this creature deal 2 damage to them"
+  (Dwarven Driller; 2026-12-15).
 
 ## Spells, abilities and tokens
 
@@ -237,6 +256,8 @@ sets up damage on your next spells, and a token's one-point ping.
   and one point from it is not the card's answer. Measured when it was kept: 0 of 10 reviewed
   tagged, against 88 of 88 for the same ping from the card itself and 4 of 4 for two points or more
   from a token, which count (2026-11-24).
+- A TOKEN destroyed or exiled is a creature answered: "target creature token" and "target token an
+  opponent controls" (Dogged Hunter, Kraul Whipcracker; 2026-12-19).
 
 ## Other borders
 
@@ -247,6 +268,8 @@ sets up damage on your next spells, and a token's one-point ping.
   Wipes carried no Removal. EACH creature dealing damage equal to its power to itself is a Wipe
   whatever qualifies it (Solar Blaze, Wave of Reckoning, The Akroan War's chapter III, "each tapped
   creature"; 2026-11-24).
+- HAUNT names a creature without removing it: "exile it haunting target creature" is not an exile
+  (Benediction of Moons; 2026-12-17).
 
 ## Measured and rejected
 

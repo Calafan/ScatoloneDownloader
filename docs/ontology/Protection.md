@@ -20,8 +20,10 @@ itself destroys; a shield for one tribe or for tokens, read as tribes are read f
 
 - A KEYWORD GRANTED and DAMAGE PREVENTION aimed at something else do the same job: you hold them up
   and something survives (Mother of Runes, Mystic Veil; Healing Salve, Orim; 2026-09-15).
-- REGENERATING somebody else (Death Ward, Village Elder, Life Matrix's granted one, Delif's Cube)
-  and a SHIELD COUNTER (Protection Magic) (2026-09-28).
+- REGENERATING somebody else (Death Ward, Village Elder, Life Matrix's granted one, Delif's Cube),
+  the granted one beside a keyword (Run Wild), and each creature you control at once, at instant
+  speed, also as a charm's mode (Wrap in Vigor, Wail of the Nim), and a SHIELD COUNTER (Protection
+  Magic) (2026-09-28; 2026-12-19).
 - A shield CHOSEN and then handed out, the keyword and its beneficiary in two sentences: Linvala,
   Shield of Sea Gate's "Sacrifice Linvala: Choose hexproof or indestructible. Creatures you control
   gain that ability" (2026-11-24).
@@ -77,12 +79,17 @@ itself destroys; a shield for one tribe or for tokens, read as tribes are read f
 - A STATIC shield over a group of your permanents with no condition (2026-09-29): a group named by
   card type or colour (Restricted Office, The Walls of Ba Sing Se, Righteous War, Shalai), a
   targeting ban on everybody (Dense Foliage), static prevention (Inner Sanctum, Crystal Barricade,
-  Bubble Matrix), with you beside your permanents too (Blessed Sanctuary's "Prevent all noncombat
-  damage that would be dealt to you and creatures you control", The Wanderer; 2026-12-13), damage to
-  you and your permanents redirected to one creature (Ancient Adamantoise). A filter that leaves
-  part of the group out still names an area ("non-Angel", "without flying"; 2026-11-10).
+  Bubble Matrix) or damage lessened for them, "it deals that much damage minus 1 to that creature
+  instead" (Lashknife Barrier; 2026-12-15), with you beside your permanents too (Blessed
+  Sanctuary's "Prevent all noncombat damage that would be dealt to you and creatures you control",
+  The Wanderer; 2026-12-13), damage to you and your permanents redirected to one creature (Ancient
+  Adamantoise). A filter that leaves part of the group out still names an area ("non-Angel",
+  "without flying"; 2026-11-10).
 - ALL creatures shielded, yours among them: Absolute Grace's "All creatures have protection from
-  black", Absolute Law, Smoke Bomb, Everybody Lives! (2026-12-08).
+  black", Absolute Law, Smoke Bomb, Everybody Lives! (2026-12-08), and the creatures of a type
+  CHOSEN as the card enters, which is no tribe (Steely Resolve's "Creatures of the chosen type have
+  shroud"), nor is a planeswalker type (Deification) (2026-12-19). The damage of SPELLS lessened
+  for every permanent and player, yours among them (Benevolent Unicorn; 2026-12-19).
 - "You AND permanents you control" shields the permanents (Veil of Summer), and so does phasing out
   every permanent you control (Teferi's Protection, Perch Protection) (2026-09-29).
 - A CONDITION puts the area out: counters, tapped or untapped, during your turn, as long as
@@ -114,15 +121,20 @@ itself destroys; a shield for one tribe or for tokens, read as tribes are read f
   FOG names no recipient and saves no permanent from a threat (Angus Mackenzie) (2026-09-15).
 - REDIRECTION away from your creature: to you or another permanent (Blood of the Martyr, Reflect
   Damage, Martyrdom; 2026-09-28), to another target creature (Kor Chant, Kor Dirge, Razia, Boros
-  Archangel, Carom, for anybody's creature), and "is dealt to you instead" (Sivvi's Valor)
-  (2026-12-08). The en-Kor's "dealt to this creature" is a self-shield (0 of 5 reviewed tagged;
+  Archangel, Carom, for anybody's creature; Captain's Maneuver, whose target and new recipient may
+  be a creature, a planeswalker or a player; 2026-12-15), and "is dealt to you instead" (Sivvi's
+  Valor) (2026-12-08), for a creature narrowed by a word too, "target legendary creature you
+  control" (Vassal's Duty) or "target white creature" sent to the card (Daughter of Autumn)
+  (2026-12-19). The en-Kor's "dealt to this creature" is a self-shield (0 of 5 reviewed tagged;
   2026-12-08).
 
 ## Returns from death
 
 - A RETURN FROM DEATH handed to a creature (Presumed Dead; 2026-09-28), coming back from exile too
   and to the hand (Ashnod's Intervention; 2026-10-24), with a keyword beside it (Return to Action,
-  whose +1/+0 stays Buff; 2026-10-30).
+  whose +1/+0 stays Buff; 2026-10-30). Persist or undying handed to a TARGET is the same return
+  (Rhys, the Evermore's flash entry, Cauldron of Souls; 2026-12-17); to the card itself or to a
+  tribe it is not (Endling, Dusk Legion Sergeant).
 - What died THIS TURN brought back from your graveyard by a card you hold up is this tag ALONE,
   never Reanimate (Samwise the Stouthearted, Gerrard's Hourglass Pendant, Revivify, Faith's Reward,
   Cryptek; 2026-11-12): permanent cards "in graveyards" put there from the battlefield this turn and
@@ -156,7 +168,8 @@ itself destroys; a shield for one tribe or for tokens, read as tribes are read f
   Scrollshift's "artifact, creature, or enchantment you control"), anybody's until the next end step
   (Getaway Glamer, Parting Gust, Twining Twins) or straight back, "Exile target artifact or
   creature, then return it" (Planar Incision, Eldrazi Confluence's mode, Eldrazi Displacer, Flicker
-  of Fate, Spaceshift; 2026-11-05), your own airbent when targeted (Monk Gyatso). Your own in the
+  of Fate, Spaceshift; 2026-11-05), the whole board by an activation, back at the next end step
+  (Planar Guide, no Wipe; 2026-12-15), your own airbent when targeted (Monk Gyatso). Your own in the
   plural, "any number of target creatures and/or planeswalkers you control" (Semester's End;
   2026-11-05), or a number of them, "Exile two target permanents you control" (Temporal Tribulation,
   Lake-town Mariners, Ghostly Flicker; 2026-11-29). A return that opens a d20 table (Lae'zel's
@@ -172,13 +185,16 @@ itself destroys; a shield for one tribe or for tokens, read as tribes are read f
   (Narrow Escape); its type as a pair (Rescue, Pepper Potts's "up to one other target artifact or
   creature you control"; 2026-11-29); any number of them (Scapegoat), this creature with one (Wizard
   Mentor, Snow Hound), the one each player returns (Curfew) (2026-12-08); the creatures you OWN
-  chosen as targets (The Eagles Are Coming!; 2026-12-12). It answers nobody, so it is not Bounce;
+  chosen as targets (The Eagles Are Coming!; 2026-12-12, Saving Grasp; 2026-12-17); all of them
+  (Part the Veil; 2026-12-18); a trigger on your permanent becoming the target of an opponent's
+  spell or ability (Cloud Cover; 2026-12-17). It answers nobody, so it is not Bounce;
   Curfew is Bounce as well, because the opponents return theirs (2026-12-12). A PERMANENT each
   player returns is not read (Words of Wind; 2026-12-08).
 - A PHASING of your own: an artifact (Vision Charm; 2026-09-28); "any number of target … you
   control" (Clever Concealment, Gallifrey Falls // No More, Ripples of Potential's "those
   permanents"; 2026-10-14); target creatures in the plural and a target permanent (March of Swirling
-  Mist, Unite the Coalition; 2026-10-24); one of several types (Spectral Adversary), an option of
+  Mist, Unite the Coalition; 2026-10-24); the card itself with a creature of yours, on a flash
+  entry (U.S.S. Defiant; 2026-12-17); one of several types (Spectral Adversary), an option of
   the sentence after the targets (Change of Plans' "You may have any number of them phase out"), "It
   phases out" after a target creature, which nobody does to a creature of an opponent (Slip Out the
   Back) (2026-11-05). Out: your lands alone (Taniwha; 2026-10-14); one that "can't phase in" or
@@ -200,8 +216,9 @@ itself destroys; a shield for one tribe or for tokens, read as tribes are read f
 - The PLAYER ALONE: "you have protection from each of your opponents" (Absolute Virtue), "you gain
   hexproof" (Blossoming Calm), "you gain shroud" (Gilded Light) are neither this tag nor Pacify
   (2026-09-29).
-- ONE TRIBE or TOKENS: a shield for one (Basri's Cats, Ainok Strike Leader's tokens) or a tribe's
-  regeneration (Baron Sengir) (2026-09-28); a tribe's creature spell entering with hexproof (Jade
+- ONE TRIBE or TOKENS (a type CHOSEN as the card enters is none, as for Buff): a shield for one
+  (Basri's Cats, Ainok Strike Leader's tokens) or a tribe's regeneration (Baron Sengir)
+  (2026-09-28); a tribe's creature spell entering with hexproof (Jade
   Orb of Dragonkind; 2026-10-14); a tribe's prevention (Rescue Retriever, Goldbug; 2026-10-24);
   protection from a creature TYPE over the area, the same tribe seen from the other side (Gor
   Muldrak's "You and permanents you control have protection from Salamanders", Lord of the Nazgûl's

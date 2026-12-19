@@ -427,8 +427,30 @@ namespace ScatoloneDownloader.Cube
         // Widened to {0,20} on 2026-09-19: "destroy UP TO ONE OTHER target
         // creature" is 16 characters of filler, and Faller's Faithful and Koh
         // both fell one word past the old limit.
+        // "Destroy target … this creature" is never a kill of THIS creature, read
+        // 2026-12-19 (Dwarven Driller's "Destroy target land unless its controller has
+        // this creature deal 2 damage to them", Burn and LandDestruction by hand, 0 of
+        // 1 reviewed tagged; the table's destroy rule has the same lookbehind). The
+        // EXILE half has it too since 2026-12-19, when the human confirmed the O-ring
+        // ruling of 11-29 on Constable of the Realm ("exile up to one other target
+        // nonland permanent until this creature leaves", Removal by hand 11-10,
+        // RemovePermanent alone since): it moves Constable and Admonition Angel
+        // (unreviewed), whose only creature was the card's own.
         private static readonly Regex KillsAcrossCommas = Rx(
-            @"(?:destroy|exile) (?:[\w -]{0,20})?target[\w ,-]{0,45}(?<!non)creature");
+            @"destroy (?:[\w -]{0,20})?target[\w ,-]{0,45}(?<!non)(?<!\bthis )creature"
+            + @"|exile (?:[\w -]{0,20})?target[\w ,-]{0,45}(?<!non)(?<!\bthis )creature");
+
+        // HAUNT is no exile of the creature it names: the card haunts a creature
+        // of either side and the creature is not removed, read 2026-12-19 (the
+        // human's tag of 12-17, Benediction of Moons, "exile it haunting target
+        // creature" in the reminder, untagged). Blanked before KillsAcrossCommas
+        // is asked, so a haunt card whose haunt trigger destroys a creature keeps
+        // its tag from that line (Seize the Soul, Orzhov Euthanist). Counted: 1
+        // reviewed card, untagged; 9 unreviewed, of which 6 lose a Removal that
+        // came only from this phrase (Absolver Thrull, Belfry Spirit, Blind
+        // Hunter, Cry of Contrition, Graven Dominator, Orzhov Pontiff).
+        private static readonly Regex HauntingACreature = Rx(
+            @"exile it haunting target creature");
 
         // THIS creature is never the victim, read 2026-10-16. Goblin Vandal's
         // "destroy target artifact defending player controls AND THIS CREATURE
@@ -700,7 +722,15 @@ namespace ScatoloneDownloader.Cube
         // creature", Removal by hand (1 of 1).
         private static readonly Regex ShrinkCounters = Rx(
             @"put(?:s)? (?:a|an|two|three|four|\d+|x) -[\dX]+/-[1-9X] counters? on "
-            + @"(?:[\w ,'\-/]{0,40}(?:target|up to)|enchanted creature)"
+            // Not a creature YOU CONTROL, read 2026-12-19 (Removal.md, "A shrink
+            // aimed at a creature YOU CONTROL is a pump with a price"): Defiant
+            // Greatmaw's "put two -1/-1 counters on target creature you control"
+            // (untagged by hand 12-17, 0 of 1 reviewed; 7 unreviewed lose the tag:
+            // Baleful Ammit, Channeler Initiate, Crocodile of the Crossing,
+            // Exemplar of Strength, Manticore of the Gauntlet, Ornery Kudu, Plague
+            // Belcher). ShrinksOneCreature has the same guard since 2026-09-19
+            // ("(?<!you control )gets").
+            + @"(?:[\w ,'\-/]{0,40}(?:target|up to)(?! [\w -]{0,28}creature you control)|enchanted creature)"
             + @"|at the beginning of each of your draw steps, put a -1/-1 counter on that creature"
             + @"|\bchoose target creature\. [^\n]{0,120}\bput (?:a|an|two|three|four|\d+|x) -[\dX]+/-[1-9X] counters? on that creature"
             + @"|distributes? (?:a|an|two|three|four|\d+|x) -[\dX]+/-[1-9X] counters? among");
@@ -1446,9 +1476,23 @@ namespace ScatoloneDownloader.Cube
         // "regenerate this creature". A creature regenerating ITSELF is a stat
         // line and stays out — nothing here says "this creature" except inside
         // a quoted grant.
+        // The granted regeneration may follow a keyword, read 2026-12-19 under the
+        // same ruling (Protection.md, Shields): Run Wild's "target creature gains
+        // trample and "{G}: Regenerate this creature."" (Protection by hand, 4 of
+        // 4 reviewed cards that grant it in quotes are tagged: Life Matrix,
+        // Defiling Tears, Resuscitate, Run Wild; no unreviewed card says it).
+        // …and EACH or ALL of your creatures regenerated, "Regenerate each
+        // creature you control" (Wrap in Vigor, an instant, Protection by hand
+        // 12-18): the regeneration of somebody else spread over a group at a
+        // moment of yours. 1 tagged and 1 untagged among the reviewed cards:
+        // Wail of the Nim's mode of the same words (12-10, Wipe and Burn by
+        // hand) is a question, see the report. A tribe's ("all Werewolf creatures
+        // you control", Full Moon's Rise) does not fit: the type stands between
+        // "all" and "creatures". Reaches Golgari Charm and Loxodon Hierarch.
         private static readonly Regex RegeneratesSomebody = Rx(
             @"regenerate (?:another |each |all |up to \w+ )?(?:other )?target\b|regenerate (?:enchanted|equipped) creature\b"
-            + @"|gains? ""[^""\n]*regenerate this creature");
+            + @"|gains? [^""\n.]{0,40}""[^""\n]*regenerate this creature"
+            + @"|\bregenerate (?:each|all) (?:other )?creatures? you control\b");
 
         // …but not a TRIBE's (Baron Sengir's Vampires, Elephant Graveyard), for
         // the reason a tribal shield below is not. Case-SENSITIVE: the type is
@@ -1531,7 +1575,12 @@ namespace ScatoloneDownloader.Cube
             // of target creatures you control to their owner's hand" and Wizard
             // Mentor's "{T}: Return this creature and target creature you
             // control to their owner's hand".
-            + @"|(?<!additional cost to cast this spell, )\breturn (?:up to one |another |an? |any number of |this creature and )?(?:other )?(?:target )?(?:\w+ (?:or|and/or) (?:\w+ )?)?(?:nonland )?(?:permanent|creature)s? you control to (?:its|their) owner'?s? hands?(?!:)"
+            // ALL of them too, read 2026-12-19 under the same instant-speed
+            // unsummon (Part the Veil, an instant: "Return all creatures you
+            // control to their owner's hand", Protection by hand 12-18; 1 of 1
+            // reviewed, and no other card of the store returns "all"/"each"/
+            // "every" creature or permanent you control to the hand).
+            + @"|(?<!additional cost to cast this spell, )\breturn (?:up to one |another |an? |all |any number of |this creature and )?(?:other )?(?:target )?(?:\w+ (?:or|and/or) (?:\w+ )?)?(?:nonland )?(?:permanent|creature)s? you control to (?:its|their) owner'?s? hands?(?!:)"
             // …and EACH PLAYER returning one, yours chosen by you, read the same
             // day: Curfew's instant "Each player returns a creature they control
             // to its owner's hand" (Bounce and Protection by hand, 1 of 1). A
@@ -1544,6 +1593,27 @@ namespace ScatoloneDownloader.Cube
             // hand", Tokens and Protection by hand, 1 of 1; no other card words it
             // so). The unsummon of your own at instant speed of 2026-09-29.
             + @"|\btarget creatures? you own\.\s*return each chosen creature to your hand"
+            // …and the plain one, read 2026-12-19 under the same ruling (Saving
+            // Grasp, an instant: "Return target creature you own to your hand",
+            // Protection by hand 12-17; 1 of 1 reviewed, no other card says it).
+            + @"|\breturn target creature you own to your hand\b"
+            // …and an unsummon of your own set off by the permanent BECOMING
+            // THE TARGET of an opponent's spell or ability, a response by
+            // construction (ReactiveTrigger): Cloud Cover's "Whenever another
+            // permanent you control becomes the target of a spell or ability an
+            // opponent controls, you may return that permanent to its owner's
+            // hand" (Protection by hand 12-17, 1 of 1). Cowardice's "Whenever a
+            // creature becomes the target of a spell or ability, return that
+            // creature" (untagged 12-09) names no "you control" and is anybody's,
+            // so it does not fit.
+            + @"|\bwhenever (?:another |a )?(?:permanent|creature) you control becomes the target of a spell or ability an opponent controls, you may return that (?:permanent|creature) to its owner's hand"
+            // …and a BOARD exiled and brought back at the next end step by an
+            // activation, "anybody's until the next end step" of the blink
+            // ruling (Planar Guide's "{3}{W}, Exile this creature: Exile all
+            // creatures. At the beginning of the next end step, return those
+            // cards to the battlefield under their owners' control", Protection
+            // by hand 12-15, 1 of 1; Wipe.md reads the same board as no sweep).
+            + @"|\bexile all creatures\.\s*at the beginning of the next end step, return those cards to the battlefield"
             // …and an exile its CONTROLLER may accept, marked with a counter and
             // brought back by a second activation, the way Safe Haven's is
             // (Livio, Oathsworn Sentinel's aegis counters, 2026-10-24, 1 of 1
@@ -1593,7 +1663,39 @@ namespace ScatoloneDownloader.Cube
             // save in the other word order. Not the en-Kor's "dealt to THIS
             // creature … is dealt to target creature you control", a self-shield
             // (0 of 5 reviewed tagged), which says "this creature" first.
-            + @"|damage that would be dealt (?:this turn )?to target creature(?: you control)?[^.\n]{0,40}is dealt to (?:you|another target creature) instead");
+            + @"|damage that would be dealt (?:this turn )?to target creature(?: you control)?[^.\n]{0,40}is dealt to (?:you|another target creature) instead"
+            // …the target and the new recipient both a creature, a planeswalker
+            // or a player, read 2026-12-19 under the same ruling: Captain's
+            // Maneuver's "The next X damage that would be dealt to target
+            // creature, planeswalker, or player this turn is dealt to another
+            // target creature, planeswalker, or player instead" (Removal,
+            // Protection and Burn by hand 12-15, 1 of 1; the other cards that
+            // say "another target" are all tagged already).
+            + @"|damage that would be dealt to target creature, planeswalker, or player this turn is dealt to another target creature, planeswalker, or player instead"
+            // …and a creature NARROWED by one word, sent to you or to the card,
+            // ruled 2026-12-19: Vassal's Duty's "target legendary creature you
+            // control … is dealt to you instead" (untagged 12-18, "leggendaria non è
+            // una tribù") and Daughter of Autumn's "target white creature … is dealt
+            // to Daughter of Autumn instead" (untagged 09-05, before the 2026-09-28
+            // redirection to a martyr, handed back). The only 2 cards written so.
+            + @"|damage that would be dealt to target (?!creature\b)\w+ creature(?: you control)? this turn is dealt to (?!another\b)[\w ,'-]{1,40}? instead"
+            // PERSIST and UNDYING handed to a creature are the return from death
+            // of Presumed Dead, read 2026-12-19 under that ruling (Protection.md,
+            // Returns from death: "A RETURN FROM DEATH handed to a creature";
+            // "persist or undying handed to the area" is already read): Rhys, the
+            // Evermore's "another target creature you control gains persist until
+            // end of turn" on a flash creature and Cauldron of Souls' "each of
+            // those creatures gains persist" on an activation, Protection by hand
+            // (2 of 2 reviewed). The 3 untagged reviewed cards that grant it
+            // say none of this: Endling's "this creature gains undying" is a
+            // self-shield, Dusk Legion Sergeant's "each nontoken Vampire creature
+            // you control gains persist" is a tribe, and Haunted One's quoted
+            // trigger gives it to creatures that share a type. The type of the
+            // target may not be capitalised (a tribe is), which the inline
+            // case-sensitive group asks. Reaches Antler Skulkin, Cauldron Haze
+            // and Undying Evil, unreviewed. HeldUp asks the rest.
+            + @"|\btarget (?-i:(?![A-Z]))(?:[\w-]+ ){0,2}creatures?(?: you control)? gains? (?:persist|undying)\b"
+            + @"|\beach of those creatures gains? (?:persist|undying)\b");
 
         // UMBRA ARMOR (and its older name) on an Aura cast in response is a
         // shield for the enchanted creature: Dog Umbra has flash and is tagged,
@@ -1712,6 +1814,21 @@ namespace ScatoloneDownloader.Cube
             // already read); no unreviewed card says it.
             + @"|^(?:all )?creatures (?:have|has)\b[^.\n]{0,60}\b(?:hexproof|shroud|indestructible|protection from|ward)"
             + @"|^(?:creatures|permanents) can'?t be the targets? of"
+            // …and the creatures of a type CHOSEN as the card enters, anybody's:
+            // Steely Resolve's "As this enchantment enters, choose a creature
+            // type. Creatures of the chosen type have shroud" (Protection by hand
+            // 12-17, 1 of 1). Read 2026-12-19 under two rulings: a type chosen as
+            // the card enters is no tribe, for every tag (Buff.md, 2026-10-30), and
+            // all creatures shielded, yours among them, is an area
+            // (Protection.md, Areas, 2026-12-08). Counted broad, "of the chosen
+            // type" followed by a shield: 2 tagged (this one and And They Shall
+            // Know No Fear's indestructible, read already) and Deification's
+            // "Planeswalkers you control of the chosen type have hexproof",
+            // untagged 10-06 and ruled Protection 2026-12-19 (a planeswalker type
+            // is no tribe either). Cover of Darkness's chosen type carries fear,
+            // no shield.
+            + @"|^creatures of the chosen type (?:have|gain) (?:hexproof|shroud|indestructible|protection from|ward)"
+            + @"|^planeswalkers you control of the chosen type have (?:hexproof|shroud|indestructible|protection from|ward)"
             + @"|^prevent all (?:noncombat |combat )?damage that would be dealt to (?:other )?(?:creatures|permanents)\b"
             + @"|damage that would be dealt to you and other permanents you control is dealt to this creature instead"
             // …and the static prevention with you BESIDE your permanents, read
@@ -1804,6 +1921,25 @@ namespace ScatoloneDownloader.Cube
             + @"|^whenever (?:a|another) (?:nontoken )?creature you control dies, return (?:it|that card) to (?:your|its owner's) hand(?: at the beginning of the next end step)?",
             RegexOptions.Multiline);
 
+        // DAMAGE LESSENED, always, for your creatures: Lashknife Barrier's "If a
+        // source would deal damage to a creature you control, it deals that much
+        // damage minus 1 to that creature instead" (Protection by hand 12-15, 1
+        // of 1). Read 2026-12-19 as the static prevention over a group of your
+        // permanents of 2026-09-29 (Protection.md, Areas: Inner Sanctum, Crystal
+        // Barricade, Bubble Matrix). Its own shape, and not an AreaShield
+        // alternative, because the sentence opens with "if" and ShieldCondition
+        // would read the replacement effect's own word as a condition. The
+        // damage of SPELLS lessened for every permanent and player is the area of
+        // everybody, yours among them (Protection.md, Areas, 2026-12-08), ruled
+        // 2026-12-19: Benevolent Unicorn's "If a spell would deal damage to a
+        // permanent or player, it deals that much damage minus 1 to that permanent
+        // or player instead" (untagged 09-08). With it the broad "deals that much
+        // damage minus N" is 2 of 2 reviewed.
+        private static readonly Regex AreaDamageReduced = Rx(
+            @"^if a source would deal damage to a creature you control, it deals that much damage minus \d+ to that creature instead"
+            + @"|^if a spell would deal damage to a permanent or player, it deals that much damage minus \d+ to that permanent or player instead",
+            RegexOptions.Multiline);
+
         // …and a creature TYPE in front of "creatures" is a tribe, not an area
         // ("Human creatures you control" — Riders of Gavony, Sliver Hivelord).
         // Case-SENSITIVE: the type is what is capitalised.
@@ -1865,7 +2001,15 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex PhasesYourPermanentsOut = Rx(
             @"\ball (?:nonland )?(?:permanents|creatures) you control phase out"
             + @"|\bpermanents you control\b[^.\n]{0,80}\. those permanents phase out"
-            + @"|\btarget creatures you control\b[^.\n]{0,40}\. you may have (?:any number of |up to \w+ of )?them phase out");
+            + @"|\btarget creatures you control\b[^.\n]{0,40}\. you may have (?:any number of |up to \w+ of )?them phase out"
+            // …and the card itself WITH a creature of yours, read 2026-12-19 under
+            // the phasing of your own (Protection.md, Blinks, unsummons and
+            // phasing): U.S.S. Defiant's flash entry, "it and up to one target
+            // creature you control phase out" (Protection by hand 12-17, 1 of 1;
+            // no other card of the store says it). Here, not in PhasesOthersOut,
+            // because HeldUp has to ask the flash of a card whose trigger is its
+            // entry.
+            + @"|\b(?:it|this \w+) and (?:up to \w+ )?(?:other )?target creatures? you control phase out");
 
         // BACKUP hands the abilities printed below it to the creature it lands
         // on, so a backup creature with flash and hexproof shields somebody else
@@ -2725,6 +2869,26 @@ namespace ScatoloneDownloader.Cube
         // one sentence, and the second half is a Wrath.
         private static readonly Regex SweepsOneCreatureType = new(
             @"\b(?:each|all) [A-Z][a-z]+ creatures?\b", RegexOptions.CultureInvariant);
+
+        // A board exiled and brought back at the NEXT END STEP is gone for a turn,
+        // not swept: "Not for a turn" (Wipe.md, Out to the hand, the library or a
+        // phasing; Teferi, Timeless Voyager's phasing until the end of your next
+        // turn is no Wipe either). Read 2026-12-19 on Planar Guide, whose "{3}{W},
+        // Exile this creature: Exile all creatures. At the beginning of the next
+        // end step, return those cards to the battlefield under their owners'
+        // control" is Protection and not Wipe by hand (12-15, 1 of 1 reviewed).
+        // Both word orders are read, the clock first (Planar Guide) and the
+        // return first (Sudden Disappearance's "Exile all nonland permanents
+        // target player controls. Return the exiled cards … at the beginning of
+        // the next end step", unreviewed and the one other card it moves: a
+        // question in the report). Blanked rather than vetoed, so a card that
+        // also sweeps in another sentence keeps the tag. The "next combat"
+        // (Legion's Initiative) and "you control" (Ghostway, Eerie Interlude)
+        // boards were never Wipe.
+        private static readonly Regex ExilesTheBoardForATurn = Rx(
+            @"\bexile (?:all|each) [\w ,'-]{0,40}(?:creatures|permanents)\b[^.\n]{0,40}\.\s*"
+            + @"(?:at the beginning of the next end step, return (?:those|the exiled) cards"
+            + @"|return (?:those|the exiled) cards[^.\n]{0,80}at the beginning of the next end step)[^.\n]*");
 
         // A DEXTERITY card sweeps whatever it lands on, which is one or two
         // things on a real table: Chaos Orb and Falling Star, both reviewed and

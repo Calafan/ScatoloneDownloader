@@ -1273,4 +1273,123 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
+
+    [Theory]
+    // Wipe.md, 'An edict that only ever lands on the OPPONENTS is Removal however
+    // often it comes back': Sheoldred's upkeep edict and the emblem of Sorin,
+    // Solemn Visitor's -6 (2026-12-19). The every-player upkeep edict stays
+    // Wipe's.
+    [InlineData("Sheoldred, Whispering One", "Legendary Creature — Phyrexian Praetor",
+        "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nAt the "
+        + "beginning of your upkeep, return target creature card from your graveyard to the battlefield.\nAt the "
+        + "beginning of each opponent's upkeep, that player sacrifices a creature of their choice.")]
+    [InlineData("Sorin, Solemn Visitor", "Legendary Planeswalker — Sorin",
+        "+1: Until your next turn, creatures you control get +1/+0 and gain lifelink.\n−2: Create a 2/2 black "
+        + "Vampire creature token with flying.\n−6: You get an emblem with \"At the beginning of each opponent's "
+        + "upkeep, that player sacrifices a creature of their choice.\"")]
+    public void Classify_TheDecember19Reading_AnEdictOnEachOpponentsUpkeep_IsRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // Removal.md, Auras and upkeeps: Pendrell Flux's tax in another coin; Coral
+    // Net's 'sacrifice this creature unless you discard a card' (Removal by hand
+    // 12-15, 2026-12-19).
+    [InlineData("Coral Net", "Enchantment — Aura",
+        "Enchant green or white creature\nEnchanted creature has \"At the beginning of your upkeep, sacrifice "
+        + "this creature unless you discard a card.\"")]
+    public void Classify_TheDecember19Reading_AnAuraThatTaxesItsCreatureWithADiscard_IsRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // Removal.md, Damage: damage REDIRECTED onto another target creature;
+    // Captain's Maneuver names creature, planeswalker or player (Removal by hand
+    // 12-15, 2026-12-19).
+    [InlineData("Captain's Maneuver", "Instant",
+        "The next X damage that would be dealt to target creature, planeswalker, or player this turn is dealt "
+        + "to another target creature, planeswalker, or player instead.")]
+    public void Classify_TheDecember19Reading_DamageRedirectedToAnyOfThreeTargets_IsRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // Removal.md, Fights: the creature an opponent controls; Time to Feed chooses
+    // it first and the fight comes after (Removal by hand 12-17, 2026-12-19).
+    [InlineData("Time to Feed", "Sorcery",
+        "Choose target creature an opponent controls. When that creature dies this turn, you gain 3 life. "
+        + "Target creature you control fights that creature. (Each deals damage equal to its power to the "
+        + "other.)")]
+    public void Classify_TheDecember19Reading_AFightAgainstACreatureChosenFirst_IsRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // The steal that ends sacrificed, worded with the timing first: Spinal Embrace
+    // (Removal and Steal by hand 12-17, 2026-12-19); In Thrall to the Pit is the
+    // other order.
+    [InlineData("Spinal Embrace", "Instant",
+        "Cast this spell only during combat.\nUntap target creature you don't control and gain control of it. "
+        + "It gains haste until end of turn. At the beginning of the next end step, sacrifice it. If you do, "
+        + "you gain life equal to its toughness.")]
+    public void Classify_TheDecember19Reading_AStealSacrificedWithTheTimingFirst_IsRemoval(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Removal));
+        Assert.True(result.HasFlag(CardEffect.Steal));
+    }
+
+    [Theory]
+    // Guilty Conscience hands back to its creature the damage that creature deals
+    // (Removal by hand 12-15, 2026-12-19); Backfire and Binding Agony hit the
+    // controller and stay out.
+    [InlineData("Guilty Conscience", "Enchantment — Aura",
+        "Enchant creature\nWhenever enchanted creature deals damage, this Aura deals that much damage to that "
+        + "creature.")]
+    public void Classify_TheDecember19Reading_AnAuraThatDealsBackTheDamage_IsRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // False positives of 2026-12-19, untagged by hand 12-15/12-17: Benediction of
+    // Moons (haunt names a creature without removing it), Defiant Greatmaw (-1/-1
+    // counters on a creature you control), Dwarven Driller (destroy target land;
+    // 'this creature' is its own body).
+    [InlineData("Benediction of Moons", "Sorcery",
+        "You gain 1 life for each player.\nHaunt (When this spell card is put into a graveyard after "
+        + "resolving, exile it haunting target creature.)\nWhen the creature this card haunts dies, you gain 1 "
+        + "life for each player.")]
+    [InlineData("Defiant Greatmaw", "Creature — Hippo",
+        "When this creature enters, put two -1/-1 counters on target creature you control.\nWhenever you put "
+        + "one or more -1/-1 counters on this creature, remove a -1/-1 counter from another target creature you "
+        + "control.")]
+    [InlineData("Dwarven Driller", "Creature — Dwarf",
+        "{T}: Destroy target land unless its controller has this creature deal 2 damage to them.")]
+    public void Classify_TheDecember19Reading_HauntOwnCountersAndThisCreature_IsNotRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // Ruled 2026-12-19. Every creature dealt damage destroyed, for a turn or for
+    // good (Shriveling Rot, Death Pits of Rath); a token destroyed, a creature
+    // token being a creature (Kraul Whipcracker).
+    [InlineData("Shriveling Rot", "Instant",
+        "Choose one —\n• Until end of turn, whenever a creature is dealt damage, destroy it.\n• Until end of "
+        + "turn, whenever a creature dies, that creature's controller loses life equal to its "
+        + "toughness.\nEntwine {2}{B} (Choose both if you pay the entwine cost.)")]
+    [InlineData("Death Pits of Rath", "Enchantment",
+        "Whenever a creature is dealt damage, destroy it. It can't be regenerated.")]
+    [InlineData("Kraul Whipcracker", "Creature — Insect Assassin",
+        "Reach\nWhen this creature enters, destroy target token an opponent controls.")]
+    public void Classify_TheDecember19Rulings_AreRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
 }

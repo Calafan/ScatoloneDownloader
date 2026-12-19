@@ -49,7 +49,10 @@ return to hand or near the top of a library (Bounce); a permanent card in a grav
 - Exiled until the card that exiled it leaves the battlefield, the O-ring family, when what it names
   is a nonland permanent (Web Up, Seam Rip, Banishing Light; 2026-09-19). The card's own name in
   "until this creature leaves" is not the creature it answers (Deputy of Detention, Angel of
-  Sanctions, Sundering Archaic; 2026-11-29).
+  Sanctions, Sundering Archaic, Constable of the Realm's "up to one other"), and the same O-ring on
+  an enchantment is this tag too (Aang's Iceberg) (2026-12-19).
+- An Aura for ANY permanent that makes it pay its mana cost every upkeep, the tax an Aura for a
+  creature makes Removal (Essence Leak; 2026-12-19).
 - SHUFFLED into its owner's library, "the owner of target nonenchantment permanent shuffles it into
   their library" (Audacious Swap, Chaos Warp, Oblation), this tag alone, as a creature shuffled away
   is Removal's (2026-10-27). One target per player with the owners named after the targets, "Those

@@ -546,7 +546,7 @@ namespace ScatoloneDownloader.Cube
             // A target that is a creature on the battlefield OR a card in a
             // graveyard (Savior of Ollenbock) is only half a graveyard target:
             // see BattlefieldOrGraveyard.
-            if (KillsAcrossCommas.IsMatch(text) && !ReturnsItToPlay.IsMatch(text)
+            if (KillsAcrossCommas.IsMatch(HauntingACreature.Replace(text, " ")) && !ReturnsItToPlay.IsMatch(text)
                 && !TargetsAGraveyard.IsMatch(BattlefieldOrGraveyard.Replace(text, "creature from the battlefield")))
             {
                 result |= CardEffect.Removal;
@@ -771,6 +771,14 @@ namespace ScatoloneDownloader.Cube
                 result &= ~CardEffect.Wipe;
             }
 
+            // …and a board exiled for a turn, back at the next end step. See
+            // ExilesTheBoardForATurn.
+            if (result.HasFlag(CardEffect.Wipe) && ExilesTheBoardForATurn.IsMatch(sweptText)
+                && !WipePatterns.Any(p => p.IsMatch(ExilesTheBoardForATurn.Replace(sweptText, " "))))
+            {
+                result &= ~CardEffect.Wipe;
+            }
+
             // Returns to hand that answer nobody. See NotAnAnswerToHand.
             if (result.HasFlag(CardEffect.Bounce))
             {
@@ -925,8 +933,10 @@ namespace ScatoloneDownloader.Cube
             // Burn, both ways round. The old punishers name a face as "that
             // permanent's controller", and a card that killed the permanent
             // first is charging for the kill rather than burning. See the two
-            // patterns for the ruling and the seven cards it turns on.
-            if (DamageToTheirController.IsMatch(text) && !ChargesForAKillItJustMade.IsMatch(text))
+            // patterns for the ruling and the seven cards it turns on. A shield on
+            // the card itself is none: see ShieldAgainstTargetingTheCard.
+            if (DamageToTheirController.IsMatch(ShieldAgainstTargetingTheCard.Replace(text, " "))
+                && !ChargesForAKillItJustMade.IsMatch(text))
             {
                 result |= CardEffect.Burn;
             }
@@ -1433,7 +1443,8 @@ namespace ScatoloneDownloader.Cube
                 || HeldUp(card, protectable, EnchantedCreatureComesBack)
                 || HeldUp(card, protectable, ReturnsWhatDiedThisTurn)
                 || ShieldsAnAreaStatically(protectable)
-                || AreaReturnsFromDeath.IsMatch(protectable))
+                || AreaReturnsFromDeath.IsMatch(protectable)
+                || AreaDamageReduced.IsMatch(protectable))
             {
                 result |= CardEffect.Protection;
             }

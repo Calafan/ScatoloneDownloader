@@ -1176,4 +1176,131 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
     }
+
+    [Theory]
+    // Ruled 2026-12-17: a punisher that fires only when something deals damage to
+    // THIS card and sends that damage back to the source's controller is a
+    // protection that discourages targeting the card, not a burn (Tephraderm,
+    // reviewed 12-15 without Burn).
+    [InlineData("Tephraderm", "Creature — Beast",
+        "Whenever a creature deals damage to this creature, this creature deals that much damage to that "
+        + "creature.\nWhenever a spell deals damage to this creature, this creature deals that much damage to "
+        + "that spell's controller.")]
+    public void Classify_TheDecember17Ruling_AShieldOnTheCardItself_IsNotBurn(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // The narrow side of the 2026-12-17 ruling: the damage a creature is dealt
+    // sent on to any target is still Burn (Brash Taunter, Screaming Nemesis, 9 of
+    // 10 reviewed cards tagged), and so is Eye for an Eye, whose shield protects
+    // the player and not the card.
+    [InlineData("Brash Taunter", "Creature — Goblin",
+        "Indestructible\nWhenever this creature is dealt damage, it deals that much damage to target "
+        + "opponent.\n{2}{R}, {T}: This creature fights another target creature.")]
+    [InlineData("Screaming Nemesis", "Creature — Spirit",
+        "Haste\nWhenever this creature is dealt damage, it deals that much damage to any other target. If a "
+        + "player is dealt damage this way, they can't gain life for the rest of the game.")]
+    [InlineData("Eye for an Eye", "Instant",
+        "The next time a source of your choice would deal damage to you this turn, instead that source deals "
+        + "that much damage to you and Eye for an Eye deals that much damage to that source's controller.")]
+    public void Classify_TheDecember17Ruling_DamageBackAtAnyTargetOrASourcesController_StaysBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // Readings of rulings Burn.md already holds, each Burn by hand: Gremlin
+    // Infestation's damage to enchanted artifact's controller (that permanent's
+    // controller, 2026-09-20), Mages' Contest's bid of life against a counter
+    // (life paid to stop the card, 2026-11-06), Erratic Explosion's damage at any
+    // target chosen first (any target is both), Sparkspitter's hasty token
+    // sacrificed in its own quotes (made by the card, 2026-10-14 and 2026-12-12).
+    // Reflect Damage, reviewed 09-08 without Burn before the that-
+    // source's-controller ruling of 2026-12-13, is proposed as a hand-tag change;
+    // Heretic's Punishment is unreviewed and worded like Erratic Explosion.
+    [InlineData("Gremlin Infestation", "Enchantment — Aura",
+        "Enchant artifact\nAt the beginning of your end step, this Aura deals 2 damage to enchanted artifact's "
+        + "controller.\nWhen enchanted artifact is put into a graveyard, create a 2/2 red Gremlin creature "
+        + "token.")]
+    [InlineData("Mages' Contest", "Instant",
+        "You and target spell's controller bid life. You start the bidding with a bid of 1. In turn order, "
+        + "each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses "
+        + "life equal to the high bid. If you win the bidding, counter that spell.")]
+    [InlineData("Erratic Explosion", "Sorcery",
+        "Choose any target. Reveal cards from the top of your library until you reveal a nonland card. "
+        + "Erratic Explosion deals damage equal to that card's mana value to that permanent or player. Put the "
+        + "revealed cards on the bottom of your library in any order.")]
+    [InlineData("Heretic's Punishment", "Enchantment",
+        "{3}{R}: Choose any target, then mill three cards. This enchantment deals damage to that permanent or "
+        + "player equal to the greatest mana value among the milled cards.")]
+    [InlineData("Sparkspitter", "Creature — Elemental Spellshaper",
+        "{R}, {T}, Discard a card: Create a 3/1 red Elemental creature token named Spark Elemental. It has "
+        + "trample, haste, and \"At the beginning of the end step, sacrifice this token.\"")]
+    [InlineData("Reflect Damage", "Instant",
+        "The next time a source of your choice would deal damage this turn, that damage is dealt to that "
+        + "source's controller instead.")]
+    public void Classify_TheDecember18Readings_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // The edges of the 12-18 readings stay out: Illicit Auction bids life for a
+    // creature, not against a spell (Steal alone by hand), and Quest for Pure
+    // Flame only doubles damage (ruled 2026-12-17, as Sawhorn Nemesis).
+    [InlineData("Illicit Auction", "Sorcery",
+        "Each player may bid life for control of target creature. You start the bidding with a bid of 0. In "
+        + "turn order, each player may top the high bid. The bidding ends if the high bid stands. The high "
+        + "bidder loses life equal to the high bid and gains control of the creature. (This effect lasts "
+        + "indefinitely.)")]
+    [InlineData("Quest for Pure Flame", "Enchantment",
+        "Whenever a source you control deals damage to an opponent, you may put a quest counter on this "
+        + "enchantment.\nRemove four quest counters from this enchantment and sacrifice it: If any source you "
+        + "control would deal damage to a permanent or player this turn, it deals double that damage to that "
+        + "permanent or player instead.")]
+    public void Classify_TheDecember18Readings_AreNotBurn(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // Ruled 2026-12-19. Damage aimed at any target redirected to another one, a
+    // player among them (Captain's Maneuver); life totals redistributed among any
+    // number of players, the exchange of 2026-11-08 (Reverse the Sands); a
+    // creature taken from the graveyard with haste and exiled at the end step is a
+    // shot with legs even when it comes back every upkeep (Dawn of the Dead).
+    [InlineData("Captain's Maneuver", "Instant",
+        "The next X damage that would be dealt to target creature, planeswalker, or player this turn is dealt "
+        + "to another target creature, planeswalker, or player instead.")]
+    [InlineData("Reverse the Sands", "Sorcery",
+        "Redistribute any number of players' life totals. (Each of those players gets one life total back.)")]
+    [InlineData("Dawn of the Dead", "Enchantment",
+        "At the beginning of your upkeep, you lose 1 life.\nAt the beginning of your upkeep, you may return "
+        + "target creature card from your graveyard to the battlefield. That creature gains haste until end of "
+        + "turn. Exile it at the beginning of the next end step.")]
+    public void Classify_TheDecember19Rulings_AreBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // Ruled 2026-12-19 (only damage aimed at somebody else is Burn when
+    // redirected): damage aimed at the card itself or at you and sent on to any
+    // target is a shield, as Tephraderm's is.
+    [InlineData("Glarecaster", "Creature — Bird Cleric",
+        "Flying\n{5}{W}: The next time damage would be dealt to this creature and/or you this turn, that "
+        + "damage is dealt to any target instead.")]
+    [InlineData("Mirrorwood Treefolk", "Creature — Treefolk",
+        "{2}{R}{W}: The next time damage would be dealt to this creature this turn, that damage is dealt to "
+        + "any target instead.")]
+    [InlineData("Zhalfirin Crusader", "Creature — Human Knight",
+        "Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets "
+        + "-1/-1 until end of turn.)\n{1}{W}: The next 1 damage that would be dealt to this creature this turn "
+        + "is dealt to any target instead.")]
+    public void Classify_TheDecember19Ruling_DamageAimedAtTheCardRedirected_IsNotBurn(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
 }

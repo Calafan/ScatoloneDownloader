@@ -43,7 +43,8 @@ the two combat shapes.
   whole board; 2026-11-12), or while "permanents can't phase in" holds it there (The City on the
   Edge of Forever's chapter I, Disciple of Caelus Nin, which leaves each player five permanents as
   Cataclysm leaves four; 2026-11-29). Not for a turn: Teferi, Timeless Voyager's −8, "until the end
-  of your next turn, they can't phase in", is Bounce and CardAdvantage (2026-11-29).
+  of your next turn, they can't phase in", is Bounce and CardAdvantage (2026-11-29); nor is a
+  board exiled and returned at the next end step (Planar Guide, Protection; 2026-12-15).
 - OVERLOAD read as cast for its overload cost too, "target" changed to "each", so a creature kill
   overloaded is a sweeper (Damn, Winds of Abandon; Cyclonic Rift, Electrickery, Mizzium Mortars,
   Street Spasm; 2026-11-29). Removal stays from the printed text. Only this tag reads the overload:
@@ -93,6 +94,9 @@ the two combat shapes.
   instalments, even where the words say "target" for the victim's choice (Dystopia, this tag alone;
   The Abyss; Woebringer Demon, Magus of the Abyss, Smokestack; 2026-12-15). One permanent a round,
   at your upkeep only, the cheapest of anybody's, is not (Culling Scales, RemovePermanent alone).
+- The same edict at each player's END STEP on a turn with no attack is this tag alone (Keldon
+  Twilight; 2026-12-19): it asks whether the player attacked, not which creatures stayed home, the
+  combat shape below.
 - An edict that only ever lands on the OPPONENTS is Removal however often it comes back (Sothera,
   the Supervoid's, on every creature of yours that dies; 2026-09-28), and so is one player's edict
   every turn (2026-11-29).

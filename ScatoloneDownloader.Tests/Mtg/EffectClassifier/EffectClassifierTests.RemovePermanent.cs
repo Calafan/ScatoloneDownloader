@@ -179,4 +179,31 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.RemovePermanent));
     }
+
+    [Theory]
+    // Ruled 2026-12-19. The O-ring on up to one other nonland permanent held by
+    // the creature (Constable of the Realm, the 2026-11-29 rule) and the Aura for
+    // any permanent that taxes it every upkeep (Essence Leak, the 2026-11-24 rule)
+    // are RemovePermanent alone.
+    [InlineData("Constable of the Realm", "Creature — Giant Soldier",
+        "Renown 2 (When this creature deals combat damage to a player, if it isn't renowned, put two +1/+1 "
+        + "counters on it and it becomes renowned.)\nWhenever one or more +1/+1 counters are put on this "
+        + "creature, exile up to one other target nonland permanent until this creature leaves the battlefield.")]
+    [InlineData("Essence Leak", "Enchantment — Aura",
+        "Enchant permanent\nAs long as enchanted permanent is red or green, it has \"At the beginning of your "
+        + "upkeep, sacrifice this permanent unless you pay its mana cost.\"")]
+    // Ruled 2026-12-19 under the same O-ring rule: the enchantment's own 'up to
+    // one other' O-ring (Aang's Iceberg, Filter alone by hand 09-10).
+    [InlineData("Aang's Iceberg", "Enchantment",
+        "Flash\nWhen this enchantment enters, exile up to one other target nonland permanent until this "
+        + "enchantment leaves the battlefield.\nWaterbend {3}: Sacrifice this enchantment. If you do, scry 2. "
+        + "(While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for "
+        + "{1}.)")]
+    public void Classify_TheDecember19Rulings_AreRemovePermanentNotRemoval(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.RemovePermanent));
+        Assert.False(result.HasFlag(CardEffect.Removal));
+    }
 }
