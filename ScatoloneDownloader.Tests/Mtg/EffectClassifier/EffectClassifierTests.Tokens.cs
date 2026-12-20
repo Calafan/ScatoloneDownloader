@@ -1241,4 +1241,55 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
+
+    [Theory]
+    // Lands animated by a basic land type are lands all the same, and so are the
+    // lands of a target player, who may be you.
+    [InlineData("Ambush Commander", "Creature — Elf",
+        "Forests you control are 1/1 green Elf creatures that are still lands.\n{1}{G}, Sacrifice an Elf: "
+        + "Target creature gets +3/+3 until end of turn.")]
+    [InlineData("Living Lands", "Enchantment",
+        "All Forests are 1/1 creatures that are still lands.")]
+    [InlineData("Jolrael, Empress of Beasts", "Legendary Creature — Human Spellshaper",
+        "{2}{G}, {T}, Discard two cards: All lands target player controls become 3/3 creatures until end of "
+        + "turn. They're still lands.")]
+    // The controller of any creature is each player, you included, and the
+    // creature an Aura enchants is put on your own.
+    [InlineData("Dual Nature", "Enchantment",
+        "Whenever a nontoken creature enters, its controller creates a token that's a copy of that "
+        + "creature.\nWhenever a nontoken creature leaves the battlefield, exile all tokens with the same name "
+        + "as that creature.\nWhen this enchantment leaves the battlefield, exile all tokens created with this "
+        + "enchantment.")]
+    [InlineData("Parallel Evolution", "Sorcery",
+        "For each creature token on the battlefield, its controller creates a token that's a copy of that "
+        + "creature.\nFlashback {4}{G}{G}{G} (You may cast this card from your graveyard for its flashback cost. "
+        + "Then exile it.)")]
+    [InlineData("Druid's Call", "Enchantment — Aura",
+        "Enchant creature\nWhenever enchanted creature is dealt damage, its controller creates that many 1/1 "
+        + "green Squirrel creature tokens.")]
+    // A creature spell or another kind still asks for a creature, as Nahiri's
+    // creature or Equipment card does.
+    [InlineData("The Everforger", "Legendary Artifact Creature — Construct",
+        "Rulebreaker — A deck with this commander can have artifact creature and Equipment cards of any color "
+        + "identity and any basic land cards.\nWhenever you cast an artifact creature or Equipment spell, you "
+        + "may copy that spell. Do this only once each turn. (The copy becomes a token.)")]
+    // Populate beside a fog is one body from a noncreature card, which is enough.
+    [InlineData("Druid's Deliverance", "Instant",
+        "Prevent all combat damage that would be dealt to you this turn. Populate. (Create a token that's a "
+        + "copy of a creature token you control.)")]
+    public void Classify_TheDecember20Readings_IsTokens(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
+    }
+
+    [Theory]
+    // A creature that animates one target Forest as it enters makes one body once,
+    // like one target land.
+    [InlineData("Awakener Druid", "Creature — Human Druid",
+        "When this creature enters, target Forest becomes a 4/5 green Treefolk creature for as long as this "
+        + "creature remains on the battlefield. It's still a land.")]
+    public void Classify_TheDecember20Readings_ACreatureAnimatingOneForestOnce_IsNotTokens(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
+    }
 }

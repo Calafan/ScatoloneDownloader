@@ -64,6 +64,9 @@ trigger the card cannot set off by itself.
   Riddleform, Testament of Faith; 2026-11-05), Crawling Barrens's "become an X/X Elemental creature"
   after its counters (2026-11-24). Lands that ARE or become X/X creatures (Jolrael, Voice of
   Zhalfir, Sage of the Maze; 2026-10-15).
+- A basic land TYPE is lands all the same: "Forests you control are 1/1 green Elf creatures"
+  (Ambush Commander), "All Forests are 1/1 creatures" (Living Lands), a Genju's enchanted Forest;
+  and so are the lands of a TARGET PLAYER, who may be you (Jolrael, Empress of Beasts; 2026-12-20).
 - A permanent ANOTHER card animates is a body as well (2026-12-08): a target artifact (Majestic
   Metamorphosis, Katsumasa, Tezzeret, Betrayer of Flesh, Depthshaker Titan, Mightstone's Animation,
   Zoetic Glyph, Relic's Roar), a "target nontoken artifact" (The Blackstaff of Waterdeep), and every
@@ -101,6 +104,9 @@ trigger the card cannot set off by itself.
   Bleeding Edge, untagged; Myojin of Cryptic Dreams's "copy target permanent spell you control three
   times", Redirect alone by hand; 2026-12-13). Demonstrate's reminder is left out (Silverquill
   Lecturer; 2026-11-10). Copying any other spell of yours is Redirect (2026-09-28).
+- A creature spell OR another kind still asks for a creature, as Nahiri's card does: The
+  Everforger's "artifact creature or Equipment spell" (2026-12-20).
+- POPULATE copies a creature token and counts, beside a fog too (Druid's Deliverance; 2026-12-20).
 - A copy of a TRIBE's spell is no body the card makes by itself (Thurid, Mare of Destiny, Archmage
   of Echoes, Double Down's outlaw spell, Tawnos, the Toymaker; 2026-11-10); a creature spell that
   "doesn't share a creature type" is no tribe (Volo, Guide to Monsters; 2026-11-24).
@@ -121,8 +127,8 @@ trigger the card cannot set off by itself.
   paid with the card itself (Leering Onlooker exiles itself from the graveyard) (2026-09-24); an
   Incubator on death (Furnace Gremlin; 2026-09-29); one amass as the creature enters (2026-10-13);
   one decayed Zombie (Falcon Abomination, Hobbling Zombie), while a decayed maker on a repeating
-  trigger keeps the tag (Poppet Stitcher, Jadar; 2026-11-05); an artifact animated once on entry
-  (Unctus's Retrofitter; 2026-10-15).
+  trigger keeps the tag (Poppet Stitcher, Jadar; 2026-11-05); an artifact or a land animated once
+  on entry, a basic land type too (Unctus's Retrofitter, Awakener Druid's Forest; 2026-12-20).
 - REPEATS: dash makes an enters trigger repeat (Riders of Rohan; 2026-10-13); a die's table rows
   ("1—14 | Create …") belong to the roll above them, so a body made on an attack trigger is made on
   every attack (Delina, Wild Mage, Swarming Goblins; 2026-11-12); encore GRANTED to every card of a
@@ -150,6 +156,10 @@ trigger the card cannot set off by itself.
   Phasing of Zhalfir's chapter III, March of Souls; 2026-11-28), and a trigger on EVERY player's
   upkeep or spell that hands its bodies to "that player" or "they" (Infernal Genesis, Nantuko
   Shrine, Pure Reflection, Dovescape, Rite of the Raging Storm; 2026-12-12).
+- The controller of ANY creature is every player again: "Whenever a nontoken creature enters, its
+  controller creates a token that's a copy" (Dual Nature), "For each creature token on the
+  battlefield, its controller creates" (Parallel Evolution); so is the controller of the creature
+  an Aura enchants, put on your own (Druid's Call's Squirrels) (2026-12-20).
 - The victim's body is not yours: "its controller creates" after a TARGETED destroy or exile, with
   one target or several (Afterlife, Rowan, Scholar of Sparks's −7, Soul of Emancipation, The Curse
   of Fenric, Terastodon, Hour of Need, Descent of the Dragons, Curse of the Swine; 2026-11-28);

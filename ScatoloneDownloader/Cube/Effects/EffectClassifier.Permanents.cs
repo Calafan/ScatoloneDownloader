@@ -1022,8 +1022,11 @@ namespace ScatoloneDownloader.Cube
         // Asked without reminder text too: demonstrate's reminder says "you
         // may copy it" and hands an opponent a copy (Silverquill Lecturer,
         // untagged; Redirect's demonstrate ruling of 2026-11-09).
+        // A creature spell OR another kind still asks for a creature, as
+        // Nahiri's "creature or Equipment card" does: The Everforger's "artifact
+        // creature or Equipment spell", Tokens by hand, read 2026-12-20.
         private static readonly Regex CopiesYourCreatureSpell = Rx(
-            @"(?:whenever|when) you (?:next )?cast [^.\n]{0,60}\bcreature spells?\b[^.\n]{0,60}, "
+            @"(?:whenever|when) you (?:next )?cast [^.\n]{0,60}\bcreature (?:or \w+ )?spells?\b[^.\n]{0,60}, "
             + @"(?:you may )?copy (?:it|that spell)\b"
             // "…that doesn't share a creature type with a creature you control or a
             // creature card in your graveyard, copy that spell" (Volo, Guide to
@@ -1082,9 +1085,11 @@ namespace ScatoloneDownloader.Cube
             // untagged), 2026-10-13.
             + @"|\bamass(?: \w+)? (?:\d+|x)\b"
             // A manifest, and a land or an artifact animated — ONE target
-            // (Unctus's Retrofitter as it enters), 2026-10-15.
+            // (Unctus's Retrofitter as it enters), 2026-10-15; a basic land type
+            // is one land too (Awakener Druid's target Forest), 2026-12-20.
             + @"|\bmanifests? (?:the top card|a card|one)\b"
-            + @"|\b(?:up to one )?target (?:noncreature )?(?:land|artifact)(?: token| or creature)?(?: you control)? becomes\b");
+            + @"|\b(?:up to one )?target (?:noncreature )?(?:land|artifact|forest|island|mountain|plains|swamp)"
+            + @"(?: token| or creature)?(?: you control)? becomes\b");
 
         // …but an incubate REPEATED is as many bodies as it says, read
         // 2026-10-13: Progenitor Exarch incubates "X times" and Elesh Norn's

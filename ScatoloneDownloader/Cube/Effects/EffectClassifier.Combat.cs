@@ -788,8 +788,13 @@ namespace ScatoloneDownloader.Cube
         // Invoker), and lands becoming a copy of a creature (March from Velis
         // Vel). Not an X sized by your COMMANDERS, which a cube has none of
         // (Cactus Preserve, untagged; the Lieutenant ruling of the same day).
+        // A basic land TYPE is lands all the same (Ambush Commander's "Forests
+        // you control are 1/1 green Elf creatures", Living Lands' "All
+        // Forests"), and so are the lands of a TARGET PLAYER, who may be you
+        // (Jolrael, Empress of Beasts), read 2026-12-20.
         private static readonly Regex LandsBecomeCreatures = Rx(
-            @"lands? (?:you control )?(?:are|is|become)[\w ]{0,20}(?:\d+|x)/(?:\d+|x)[\w ]{0,30}creatures?(?![^.\n]*\bcommanders?\b)"
+            @"(?:lands?|forests?|islands?|mountains?|plains|swamps?) (?:you control |target player controls )?(?:are|is|become)"
+            + @"[\w ]{0,20}(?:\d+|x)/(?:\d+|x)[\w ]{0,30}creatures?(?![^.\n]*\bcommanders?\b)"
             + @"|target land you control\. it becomes an? (?:\d+|x)/(?:\d+|x)"
             + @"|lands? you control[\w ]{0,20} becomes? a copy of target creature");
 
@@ -827,8 +832,17 @@ namespace ScatoloneDownloader.Cube
         // Emancipation, The Curse of Fenric: 0 of 3 reviewed tagged), and so
         // does a board of ONE target player, whose bodies all go to "that
         // player" (Mogg Infestation, unreviewed).
+        //
+        // The controller of ANY creature, read 2026-12-20, is each player again:
+        // "Whenever a nontoken creature enters, its controller creates a token
+        // that's a copy" (Dual Nature) and "For each creature token on the
+        // battlefield, its controller creates" (Parallel Evolution), both
+        // Tokens by hand. So is the controller of the creature an Aura
+        // enchants, put on your own (Druid's Call's Squirrels).
         private const string SomebodyElseCreatesWording =
             @"(?<!\byou and )(?:(?<!\b(?:destroy|exile) (?:all|each)\b[^\n]{0,80}\.\s+for each [\w ]{1,30} this way,\s)"
+            + @"(?<!\b(?:whenever an? (?:nontoken )?creature enters|for each [\w ]{1,40} on the battlefield"
+            + @"|whenever enchanted creature [\w ]{1,40}),\s)"
             + @"its controller|that player|each opponent|target opponent|an opponent"
             + @"|the exiled card's owner|they|opponents?)\s+(?:may have you |each )?creates?\b"
             + @"|(?<=(?:destroy|exile)[^\n]{0,120}\.\s)that (?:creature|permanent)'s controller creates\b"
