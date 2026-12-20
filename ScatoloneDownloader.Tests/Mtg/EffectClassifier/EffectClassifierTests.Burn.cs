@@ -1338,4 +1338,33 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
     }
+
+    [Theory]
+    // Ruled 2026-12-20: an Aura that makes its creature's controller lose the
+    // damage dealt to it or by it is a punisher, like Backfire.
+    [InlineData("Ragged Veins", "Enchantment — Aura",
+        "Flash\nEnchant creature\nWhenever enchanted creature is dealt damage, its controller loses that much "
+        + "life.")]
+    [InlineData("Visions of Brutality", "Enchantment — Aura",
+        "Devoid (This card has no color.)\nEnchant creature\nEnchanted creature can't block.\nWhenever enchanted "
+        + "creature deals damage, its controller loses that much life.")]
+    public void Classify_TheDecember20Ruling_AnAuraChargingItsCreaturesController_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // Ruled 2026-12-20: the damage this creature is dealt, charged to an opponent
+    // as life, is Mogg Maniac's damage with the verb of life.
+    [InlineData("Barbed Servitor", "Artifact Creature — Construct",
+        "Indestructible\nWhen this creature enters, suspect it. (It has menace and can't block.)\nWhenever this "
+        + "creature deals combat damage to a player, you draw a card and you lose 1 life.\nWhenever this "
+        + "creature is dealt damage, target opponent loses that much life.")]
+    [InlineData("Mogg Maniac", "Creature — Goblin",
+        "Whenever this creature is dealt damage, it deals that much damage to target opponent or "
+        + "planeswalker.")]
+    public void Classify_TheDecember20Ruling_LifeLostForTheDamageThisCreatureIsDealt_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
 }

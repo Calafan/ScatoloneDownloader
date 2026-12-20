@@ -124,11 +124,17 @@ target"), beside Wipe when a sweeper catches the players too.
   2026-09-20), "enchanted artifact's controller" on an Aura (Gremlin Infestation; 2026-12-17), and
   "that source's controller" another, active or passive (New Way Forward, Deflecting Palm, Eye for
   an Eye, Reflect Damage's "is dealt to that source's controller instead"; 2026-12-13).
+- An AURA THAT CHARGES ITS CREATURE'S CONTROLLER for the damage that creature is dealt or deals,
+  "its controller loses that much life" (Ragged Veins, Visions of Brutality; 2026-12-20), is
+  Backfire's punisher with the verb of life: the Aura goes on an opponent's creature.
 - A SHIELD ON THE CARD ITSELF is no punisher: "whenever a spell deals damage to this creature, this
   creature deals that much damage to that spell's controller" only answers whoever aims at the
   card, a protection that discourages targeting it (Tephraderm; 2026-12-17). Damage sent on to any
   target stays this tag (Brash Taunter, Screaming Nemesis), and so does the shield that protects
   the player, Eye for an Eye's.
+- The damage this creature is dealt, charged to an opponent as LIFE, is Mogg Maniac's damage with
+  the verb of life: "whenever this creature is dealt damage, target opponent loses that much life"
+  (Barbed Servitor; 2026-12-20). "You lose that much life" stays a price.
 - A REDIRECTION, damage "dealt to another target creature, planeswalker, or player instead", is
   this tag when the damage was aimed at somebody else (Captain's Maneuver; 2026-12-19). Damage
   aimed at the card itself or at you and dealt to any target instead is a shield, as Tephraderm's
@@ -260,8 +266,8 @@ target"), beside Wipe when a sweeper catches the players too.
 
 Recorded so that they are not measured again.
 
-- The broad "loses that much life" after any trigger: 1 tagged of 3, so only the answer to a life
-  gain is read (2026-10-16).
+- The broad "loses that much life" after any trigger: only the answer to a life gain is read
+  (2026-10-16), and the damage dealt to a creature or by it in the shapes above (2026-12-20).
 - For the punisher on a creature's combat, "only when the punisher is the whole card" and "never on
   a creature": Carnage Gladiator and Gimli are Burn (2026-11-29).
 - "To that permanent or player" on its own for damage to an any-target chosen earlier: 6 tagged of

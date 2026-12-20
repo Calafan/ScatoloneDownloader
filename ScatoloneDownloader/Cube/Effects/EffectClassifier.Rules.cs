@@ -2291,11 +2291,20 @@ namespace ScatoloneDownloader.Cube
                     Rx(LosesLifeSubject + @" ?loses? life equal to"),
                     // …and sized by the life just gained: "whenever you gain life,
                     // target opponent loses THAT MUCH life" (Enduring Tenacity;
-                    // the gain-life family is 2 of 2 reviewed, 2026-10-16). Only
-                    // after a life GAIN: "that much" sized by anything else was
-                    // measured the same day at 1 tagged of 3 — Barbed Servitor's
-                    // damage dealt to it, Caustic Bronco's revealed card.
+                    // 2026-10-16). "That much" is read only here and in the
+                    // damage-sized shapes below, not after any trigger.
                     Rx(@"whenever you gain life\b[^\n]*?" + LosesLifeSubject + @" ?loses? that much life"),
+                    // …and sized by the damage of the creature an Aura is on,
+                    // ruled 2026-12-20: the Aura goes on an opponent's creature
+                    // and charges its controller every time, a punisher like
+                    // Backfire's. Dealt to it (Ragged Veins) or dealt by it
+                    // (Visions of Brutality).
+                    Rx(@"\bwhenever enchanted creature (?:is dealt|deals) damage, its controller loses that much life"),
+                    // …and sized by the damage this creature is dealt, charged to
+                    // an opponent: Mogg Maniac's "deals that much damage to target
+                    // opponent" with the verb of life, ruled 2026-12-20 (Barbed
+                    // Servitor). "You lose that much life" stays a price.
+                    Rx(@"\bwhenever this creature is dealt damage, (?:target|each) opponent loses that much life"),
                     // HALF their life, aimed at an opponent, is always Burn —
                     // ruled 2026-10-16 ("sempre Burn") on Aphelia, Rush of Dread,
                     // Unstoppable Slasher and Grievous Wound against Alpharael and
