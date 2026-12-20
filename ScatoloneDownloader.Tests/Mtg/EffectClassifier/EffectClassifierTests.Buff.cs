@@ -1411,7 +1411,7 @@ public sealed partial class EffectClassifierTests
         + "toughness 5/5.\nFuse (You may cast one or both halves of this card from your hand.)\nTarget creature "
         + "you control deals damage equal to its power to target creature an opponent controls.\nFuse (You may "
         + "cast one or both halves of this card from your hand.)")]
-    public void Classify_TheDecember12R3_AFusedHalfThatSetsABaseOnOneOfYours_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Reading_AFusedHalfThatSetsABaseOnOneOfYours_IsBuff(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1436,7 +1436,7 @@ public sealed partial class EffectClassifierTests
         + "long as this creature is enchanted by exactly two Auras, it has base power and toughness 5/5 and "
         + "vigilance.\nAs long as this creature is enchanted by three or more Auras, it has base power and "
         + "toughness 10/10, vigilance, and trample.")]
-    public void Classify_TheDecember12R3_OtherBasesOfFiveFive_AreNotBuff(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Reading_OtherBasesOfFiveFive_AreNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
@@ -1450,7 +1450,7 @@ public sealed partial class EffectClassifierTests
         "Enchant creature\n{U}: Untap enchanted creature.\n{U}: Enchanted creature gains flying until end of "
         + "turn.\n{U}: Enchanted creature gains shroud until end of turn. (It can't be the target of spells or "
         + "abilities.)\n{1}: Enchanted creature gets +1/-1 or -1/+1 until end of turn.")]
-    public void Classify_TheDecember12R3_AnAuraThatPumpsEitherWay_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Reading_AnAuraThatPumpsEitherWay_IsBuff(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1467,7 +1467,7 @@ public sealed partial class EffectClassifierTests
         + "turn.\n{B}: This creature gains undying until end of turn. (When this creature dies, if it had no "
         + "+1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on "
         + "it.)\n{1}: This creature gets +1/-1 or -1/+1 until end of turn.")]
-    public void Classify_TheDecember12R3_ACreaturePumpingItselfEitherWay_IsNotBuff(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Reading_ACreaturePumpingItselfEitherWay_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
@@ -1482,7 +1482,7 @@ public sealed partial class EffectClassifierTests
         "Flying\nWhenever Sauron enters or attacks, choose one —\n• Cure Cancer — You gain 3 life.\n• Turn "
         + "People into Dinosaurs — Put a saurian counter on another target creature. It's a green Dinosaur with "
         + "base power and toughness 5/5 for as long as it has a saurian counter on it.")]
-    public void Classify_TheDecember12R3_ACounterThatMakesABigBase_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Reading_ACounterThatMakesABigBase_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
@@ -1493,7 +1493,7 @@ public sealed partial class EffectClassifierTests
     // the defender picks, not to a creature of yours (Buff.md, 2026-12-12).
     [InlineData("Erithizon", "Creature — Beast",
         "Whenever this creature attacks, put a +1/+1 counter on target creature of defending player's choice.")]
-    public void Classify_TheDecember12R3_TheCounterOfTheDefendersChoice_IsNotBuff(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Reading_TheCounterOfTheDefendersChoice_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }

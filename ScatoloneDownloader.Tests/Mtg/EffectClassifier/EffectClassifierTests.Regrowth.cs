@@ -500,7 +500,7 @@ public sealed partial class EffectClassifierTests
         + "this creature to its owner's hand.")]
     [InlineData("Harness Infinity", "Instant",
         "Exchange your hand and graveyard.\nExile Harness Infinity.")]
-    public void Classify_TheNovember24Row10_AGraveyardCardBackToTheHand_IsRegrowth(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_AGraveyardCardBackToTheHand_IsRegrowth(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
@@ -533,7 +533,7 @@ public sealed partial class EffectClassifierTests
         "When this creature enters, exile all artifact and enchantment cards from all graveyards.\nWhen this "
         + "creature leaves the battlefield, return all artifact and enchantment cards from all graveyards to "
         + "their owners' hands.")]
-    public void Classify_TheDecember12Q8_AllCardsOfAKindFromAllGraveyardsToTheirOwnersHands_IsRegrowth(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Ruling_AllCardsOfAKindFromAllGraveyardsToTheirOwnersHands_IsRegrowth(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
@@ -547,7 +547,7 @@ public sealed partial class EffectClassifierTests
         "Morph {3}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time "
         + "for its morph cost.)\nWhen this creature is turned face up, return all Zombie cards from all "
         + "graveyards to their owners' hands.")]
-    public void Classify_TheDecember12Q8_ATribeOnlyFromAllGraveyards_IsNotRegrowth(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Ruling_ATribeOnlyFromAllGraveyards_IsNotRegrowth(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
@@ -568,7 +568,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Shieldmage Advocate", "Creature — Human Cleric",
         "{T}: Return target card from an opponent's graveyard to their hand. Prevent all damage that would be "
         + "dealt to any target this turn by a source of your choice.")]
-    public void Classify_TheDecember12Q10_AnOpponentsGraveyardToTheirHand_IsNotRegrowth(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Ruling_AnOpponentsGraveyardToTheirHand_IsNotRegrowth(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
@@ -580,7 +580,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Pulsemage Advocate", "Creature — Human Cleric",
         "{T}: Return three target cards from an opponent's graveyard to their hand. Return target creature "
         + "card from your graveyard to the battlefield.")]
-    public void Classify_TheDecember12Q10_PulsemageAdvocateKeepsItsReanimate(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Ruling_PulsemageAdvocateKeepsItsReanimate(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
     }
@@ -591,7 +591,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Shieldmage Advocate", "Creature — Human Cleric",
         "{T}: Return target card from an opponent's graveyard to their hand. Prevent all damage that would be "
         + "dealt to any target this turn by a source of your choice.")]
-    public void Classify_TheDecember12Q10_ShieldmageAdvocateKeepsItsProtection(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Ruling_ShieldmageAdvocateKeepsItsProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }

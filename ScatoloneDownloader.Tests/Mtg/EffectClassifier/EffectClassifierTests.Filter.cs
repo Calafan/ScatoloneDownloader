@@ -1403,7 +1403,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Study Break", "Instant",
         "Tap up to two target creatures.\nLearn. (You may reveal a Lesson card you own from outside the game "
         + "and put it into your hand, or discard a card to draw a card.)")]
-    public void Classify_TheNovember24Q1_LearnBesideAnotherEffect_IsNotFilter(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_LearnBesideAnotherEffect_IsNotFilter(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
     }
@@ -1459,7 +1459,7 @@ public sealed partial class EffectClassifierTests
         "If you would draw a card, you may instead choose land or nonland and reveal cards from the top of "
         + "your library until you reveal a card of the chosen kind. Put that card into your hand and put all "
         + "other cards revealed this way on the bottom of your library in any order.")]
-    public void Classify_TheNovember24Q2_ARevealUntilAtZeroNet_IsFilter(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_ARevealUntilAtZeroNet_IsFilter(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
     }
@@ -1482,7 +1482,7 @@ public sealed partial class EffectClassifierTests
         "Survival — At the beginning of your second main phase, if this creature is tapped, reveal cards from "
         + "the top of your library until you reveal a land card. Put that card into your hand and the rest on "
         + "the bottom of your library in a random order.")]
-    public void Classify_TheNovember24Q2_ARevealUntilThatGainsForNothing_IsNotFilter(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_ARevealUntilThatGainsForNothing_IsNotFilter(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
     }
@@ -1498,7 +1498,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Into the Fire", "Sorcery",
         "Choose one —\n• Into the Fire deals 2 damage to each creature, planeswalker, and battle.\n• Put any "
         + "number of cards from your hand on the bottom of your library, then draw that many cards plus one.")]
-    public void Classify_TheNovember24Row3_APutBackAndDrawPlusOne_IsFilter(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_APutBackAndDrawPlusOne_IsFilter(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
     }
@@ -1513,7 +1513,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Visionary's Dance", "Sorcery",
         "Create two 3/3 blue and red Elemental creature tokens with flying.\n{2}, Discard this card: Look at "
         + "the top two cards of your library. Put one of them into your hand and the other into your graveyard.")]
-    public void Classify_TheNovember24Row7_ADiscardOfItselfToLook_IsFilterNotCardAdvantage(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_ADiscardOfItselfToLook_IsFilterNotCardAdvantage(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1533,7 +1533,7 @@ public sealed partial class EffectClassifierTests
         "Exploit (When this creature enters, you may sacrifice a creature.)\nWhen this creature exploits a "
         + "creature, scry 1, then draw a card. (To scry 1, look at the top card of your library, then you may "
         + "put that card on the bottom.)")]
-    public void Classify_TheNovember24A1_ASacrificeOnceForOneCard_IsFilterNotCardAdvantage(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_ASacrificeOnceForOneCard_IsFilterNotCardAdvantage(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1567,7 +1567,7 @@ public sealed partial class EffectClassifierTests
         "First strike, deathtouch\nYou may play an additional land on each of your turns.\nCreatures and "
         + "nonbasic lands your opponents control enter tapped.\nWhenever Thalia and The Gitrog Monster attacks, "
         + "sacrifice a creature or land, then draw a card.")]
-    public void Classify_TheNovember24A1_TwoCardsOrARepeatedSacrifice_StaysCardAdvantage(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_TwoCardsOrARepeatedSacrifice_StaysCardAdvantage(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1585,7 +1585,7 @@ public sealed partial class EffectClassifierTests
         + "and indestructible.\nWhenever the final chapter ability of a Saga you control resolves, reveal cards "
         + "from the top of your library until you reveal a Saga card. Put that card onto the battlefield and "
         + "the rest on the bottom of your library in a random order. This ability triggers only once each turn.")]
-    public void Classify_TheNovember24A3_ADigForASagaOnTheFinalChapter_IsFilter(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_ADigForASagaOnTheFinalChapter_IsFilter(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1606,7 +1606,7 @@ public sealed partial class EffectClassifierTests
         + "do, reveal cards from the top of your library until you reveal a creature card. Put that card onto "
         + "the battlefield, then shuffle the rest into your library. If that creature is a Demon, it deals "
         + "damage equal to its power to each opponent.")]
-    public void Classify_TheNovember24A4_ASelfSacrificeBeforeTheDig_IsFilter(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_ASelfSacrificeBeforeTheDig_IsFilter(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
     }

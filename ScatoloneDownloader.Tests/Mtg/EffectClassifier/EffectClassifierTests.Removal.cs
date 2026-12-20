@@ -1176,7 +1176,7 @@ public sealed partial class EffectClassifierTests
         "Multikicker {2} (You may pay an additional {2} any number of times as you cast this spell.)\nBatroc "
         + "enters with a +1/+1 counter on him for each time he was kicked.\nWhen Batroc enters, he deals damage "
         + "equal to his power to each of up to X targets, where X is the number of times he was kicked.")]
-    public void Classify_TheDecember12R4_DamageEqualToEachOfUpToXTargets_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Reading_DamageEqualToEachOfUpToXTargets_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
@@ -1189,7 +1189,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Goblin Assassin", "Creature — Goblin Assassin",
         "Whenever this creature or another Goblin enters, each player flips a coin. Each player whose coin "
         + "comes up tails sacrifices a creature of their choice.")]
-    public void Classify_TheDecember12R4_TheCoinThatPicksWhoSacrifices_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Reading_TheCoinThatPicksWhoSacrifices_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
@@ -1203,7 +1203,7 @@ public sealed partial class EffectClassifierTests
         + "put a -1/-1 counter on a creature they control.)\nTap three untapped Elves you control: Proliferate. "
         + "Activate only as a sorcery. (Choose any number of permanents and/or players, then give each another "
         + "counter of each kind already there.)")]
-    public void Classify_TheDecember12R4_EachOpponentBlights_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Reading_EachOpponentBlights_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
@@ -1216,7 +1216,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Lingering Death", "Enchantment — Aura",
         "Enchant creature\nAt the beginning of the end step of enchanted creature's controller, that player "
         + "sacrifices that creature.")]
-    public void Classify_TheDecember12R4_AnAuraThatSacrificesItsCreatureAtTheEndStep_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Reading_AnAuraThatSacrificesItsCreatureAtTheEndStep_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }

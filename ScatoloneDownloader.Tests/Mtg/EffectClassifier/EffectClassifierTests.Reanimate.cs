@@ -755,7 +755,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Shade's Form", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature has \"{B}: This creature gets +1/+1 until end of turn.\"\nWhen "
         + "enchanted creature dies, return that card to the battlefield under your control.")]
-    public void Classify_TheDecember12Q5_EnchantedCreatureDiesReturnedUnderYourControl_IsReanimate(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Ruling_EnchantedCreatureDiesReturnedUnderYourControl_IsReanimate(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
     }

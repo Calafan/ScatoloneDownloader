@@ -3238,7 +3238,7 @@ public sealed partial class EffectClassifierTests
         + "first strike, and so on for double strike, deathtouch, haste, hexproof, indestructible, lifelink, "
         + "menace, reach, trample, and vigilance. Put one of the chosen cards onto the battlefield, the other "
         + "chosen cards into your hand, and the rest into your graveyard.")]
-    public void Classify_TheNovember24Q3_OneOfEachKeywordFromTheTop_IsBothTags(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_OneOfEachKeywordFromTheTop_IsBothTags(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -3253,7 +3253,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Expressive Iteration", "Sorcery",
         "Look at the top three cards of your library. Put one of them into your hand, put one of them on the "
         + "bottom of your library, and exile one of them. You may play the exiled card this turn.")]
-    public void Classify_TheNovember24Row6_ALookAndTakeTwo_IsCardAdvantageNotFilter(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_ALookAndTakeTwo_IsCardAdvantageNotFilter(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -3282,7 +3282,7 @@ public sealed partial class EffectClassifierTests
         "Trample\nCultivator Colossus's power and toughness are each equal to the number of lands you "
         + "control.\nWhen this creature enters, you may put a land card from your hand onto the battlefield "
         + "tapped. If you do, draw a card and repeat this process.")]
-    public void Classify_TheNovember24Row9_ANetPositiveCount_IsCardAdvantage(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_ANetPositiveCount_IsCardAdvantage(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
     }
@@ -3296,7 +3296,7 @@ public sealed partial class EffectClassifierTests
         + "hand, then shuffle.\n{2}{W}{U}{B}{R}{G}, Sacrifice this enchantment: You gain 2 life and draw two "
         + "cards. Target opponent loses 2 life. This enchantment deals 2 damage to up to one target creature. "
         + "You create a 2/2 green Bear creature token.")]
-    public void Classify_TheNovember24Row9_ALifeGainBesideTheDraw_IsNotCardAdvantage(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_ALifeGainBesideTheDraw_IsNotCardAdvantage(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
     }
@@ -3307,7 +3307,7 @@ public sealed partial class EffectClassifierTests
     // bigger than the hand.
     [InlineData("Harness Infinity", "Instant",
         "Exchange your hand and graveyard.\nExile Harness Infinity.")]
-    public void Classify_TheNovember24A2_ExchangeYourHandAndGraveyard_IsCardAdvantageAndRegrowth(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_ExchangeYourHandAndGraveyard_IsCardAdvantageAndRegrowth(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -3337,7 +3337,7 @@ public sealed partial class EffectClassifierTests
         + "creatures than they do and is their opponent. The first player may reveal cards from the top of "
         + "their library until they reveal a creature card. If the first player does, that player puts that "
         + "card onto the battlefield and all other cards revealed this way into their graveyard.")]
-    public void Classify_TheNovember24A3_ARepeatedDigAtNoCost_IsCardAdvantage(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_ARepeatedDigAtNoCost_IsCardAdvantage(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
     }
@@ -3355,7 +3355,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Hermit Druid", "Creature — Human Druid",
         "{G}, {T}: Reveal cards from the top of your library until you reveal a basic land card. Put that "
         + "card into your hand and all other cards revealed this way into your graveyard.")]
-    public void Classify_TheNovember24A3_ARepeatedLandDig_IsCardAdvantageAndManaFixing(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_ARepeatedLandDig_IsCardAdvantageAndManaFixing(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -3372,7 +3372,7 @@ public sealed partial class EffectClassifierTests
         + "time this ability has resolved this turn, reveal cards from the top of your library until you reveal "
         + "an Elf or Elemental card. Put that card into your hand and the rest on the bottom of your library in "
         + "a random order.")]
-    public void Classify_TheNovember24A3_ATribalDig_IsNotCardAdvantage(string name, string typeLine, string oracle)
+    public void Classify_TheNovember24Ruling_ATribalDig_IsNotCardAdvantage(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
     }

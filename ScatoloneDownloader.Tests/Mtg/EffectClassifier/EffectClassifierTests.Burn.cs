@@ -1105,7 +1105,7 @@ public sealed partial class EffectClassifierTests
         + "paired for as long as you control both of them.)\nAs long as Mirage Phalanx is paired with another "
         + "creature, each of those creatures has \"At the beginning of combat on your turn, create a token "
         + "that's a copy of this creature, except it has haste and loses soulbond. Exile it at end of combat.\"")]
-    public void Classify_TheQ11TokenCopyGoneInTheQuotes_IsBurn(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Ruling_TokenCopyGoneInTheQuotes_IsBurn(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
     }
@@ -1117,7 +1117,7 @@ public sealed partial class EffectClassifierTests
         "Choose a nonbasic land type. Each land you control of that type becomes a copy of target creature "
         + "you control until end of turn and gains haste until end of turn.\nFlashback {4}{U} (You may cast this "
         + "card from your graveyard for its flashback cost. Then exile it.)")]
-    public void Classify_TheQ11CopiesThatAreNoToken_IsNotBurn(string name, string typeLine, string oracle)
+    public void Classify_TheDecember12Ruling_CopiesThatAreNoToken_IsNotBurn(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
     }

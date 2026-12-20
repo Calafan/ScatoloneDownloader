@@ -3834,7 +3834,7 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex CantripThatReturnsToTheHand = Rx(
             @"\. draw (?:a|one) card\.\n[^\n]*return this card from your graveyard to your hand");
 
-        private static bool ReadsOfTheDecember12Sitting(string text) =>
+        private static bool MatchesTheDecember12Readings(string text) =>
             Abilities(text).Any(a =>
                 (DrawBehindAHandCount.IsMatch(a) || GuessedDrawOfTheOpponentsHand.IsMatch(a)
                     || OpponentsTopUntilAHistoricOne.IsMatch(a) || PermanentsOffTheTopEveryUpkeep.IsMatch(a)

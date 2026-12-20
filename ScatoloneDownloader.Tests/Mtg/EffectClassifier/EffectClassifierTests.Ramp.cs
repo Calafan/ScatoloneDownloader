@@ -1255,7 +1255,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Piracy", "Sorcery",
         "Until end of turn, you may tap lands you don't control for mana. Spend this mana only to cast "
         + "spells.")]
-    public void Classify_TheDecember6Sitting_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_TheDecember6Readings_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
@@ -1277,7 +1277,7 @@ public sealed partial class EffectClassifierTests
         + "your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other "
         + "cards from your graveyard. (You may cast cards from your graveyard for their escape cost.)\n{T}: Add "
         + "{G} for each Dinosaur you control.")]
-    public void Classify_TheDecember6Sitting_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_TheDecember6Readings_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }

@@ -1277,8 +1277,8 @@ namespace ScatoloneDownloader.Cube
                 || (MilledCreaturesBackToHand.IsMatch(text) && !SacrificedAtTheEndStep.IsMatch(text))
                 || FaceDownCardDiesAndIsCast.IsMatch(text)
                 || DrawBeforeEachConnive.IsMatch(text)
-                // The readings of 2026-12-12 — see ReadsOfTheDecember12Sitting.
-                || ReadsOfTheDecember12Sitting(text))
+                // The readings of 2026-12-12 — see MatchesTheDecember12Readings.
+                || MatchesTheDecember12Readings(text))
             {
                 result |= CardEffect.CardAdvantage;
             }
