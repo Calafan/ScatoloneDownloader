@@ -605,8 +605,8 @@ namespace ScatoloneDownloader.Cube
                         // "It deals THAT damage to target creature INSTEAD" (Soltari
                         // Guerrillas), read 2026-10-16.
                         + @"|deals? that damage to target [\w ]{0,20}(?<!non)creature instead"
-                        // Damage REDIRECTED onto a target creature, read 2026-12-08
-                        // (R12): Kor Chant's "All damage that would be dealt this turn
+                        // Damage REDIRECTED onto a target creature, read 2026-12-08:
+                        // Kor Chant's "All damage that would be dealt this turn
                         // to target creature you control by a source of your choice is
                         // dealt to another target creature instead" (Removal and
                         // Protection by hand 12-06, the one reviewed card written so).
@@ -649,7 +649,7 @@ namespace ScatoloneDownloader.Cube
                     // by hand, the one reviewed Aura written so). One player's
                     // edict, so not the every-player edict of Wipe Q1 (2026-11-08).
                     // …and the one that makes it pay its MANA COST every upkeep,
-                    // read 2026-12-08 (R12): Pendrell Flux's "Enchanted creature
+                    // read 2026-12-08: Pendrell Flux's "Enchanted creature
                     // has 'At the beginning of your upkeep, sacrifice this creature
                     // unless you pay its mana cost.'" (Removal by hand 12-06, the one
                     // card written so), Mana Chains' tax in another coin.
@@ -720,7 +720,7 @@ namespace ScatoloneDownloader.Cube
                     // Impostor's chapter III, "Exile a creature with the greatest
                     // power among creatures target opponent controls", Removal
                     // and Buff by hand, read 2026-11-05, 1 of 1 reviewed).
-                    // DAMAGE is the same edict, read 2026-12-08 (R12): Purging
+                    // DAMAGE is the same edict, read 2026-12-08: Purging
                     // Scythe's "deals 2 damage to the creature with the least
                     // toughness" every upkeep (Removal by hand 12-06; 4 of 4
                     // reviewed "creature with the least" tagged).
@@ -756,7 +756,7 @@ namespace ScatoloneDownloader.Cube
                     // opponent named by its power and "destroy those creatures"
                     // (Highcliff Felidar, Removal and not Wipe by hand). The
                     // per-opponent target hit "to each of THOSE creatures" is
-                    // Mega Flare's again, read 2026-11-29 (R8; Shellshock's X
+                    // Mega Flare's again, read 2026-11-29 (Shellshock's X
                     // damage, Removal by hand, 2 of 2 with Mega Flare).
                     Rx(@"choose (?:any number of )?target [\w ]{0,40}creatures?(?! that's)[^\n]*?(?:exile|destroy) the chosen (?:creature|permanent)s?"
                         + @"|each player chooses a creature you don't control\. destroy the chosen creatures"
@@ -764,7 +764,7 @@ namespace ScatoloneDownloader.Cube
                         + @"|each player chooses a creature\. destroy each creature chosen this way"
                         + @"|for each opponent, choose a creature [^.\n]{0,80}\. destroy those creatures"
                         // A creature of theirs you choose, killed on a coin flip,
-                        // read 2026-12-08 (R12): Mogg Assassin's "You choose target
+                        // read 2026-12-08: Mogg Assassin's "You choose target
                         // creature an opponent controls, and that opponent chooses
                         // target creature. Flip a coin. If you win the flip, destroy
                         // the creature you chose." (Removal by hand 12-06, the one
@@ -806,7 +806,7 @@ namespace ScatoloneDownloader.Cube
                     // A hyphen may stand in the type, 2026-11-24: Pharika's Spawn's
                     // "each opponent sacrifices a NON-GORGON creature of their choice"
                     // (Removal by hand).
-                    // EACH OTHER PLAYER is each opponent, read 2026-12-08 (R12):
+                    // EACH OTHER PLAYER is each opponent, read 2026-12-08:
                     // Grave Pact's "Whenever a creature you control dies, each other
                     // player sacrifices a creature of their choice" (Removal by hand
                     // 12-06), Sothera's edict on the same trigger. On a TRIBE's death
@@ -856,7 +856,7 @@ namespace ScatoloneDownloader.Cube
                         // 7 reviewed cards untagged, Nazgûl Battle-Mace corrected
                         // by name.
                         // …and the same pair when YOU exile one of them, read
-                        // 2026-12-08 (R12): Cannibalize's "Exile one of those
+                        // 2026-12-08: Cannibalize's "Exile one of those
                         // creatures and put two +1/+1 counters on the other"
                         // (Removal by hand 12-06); "THEIR CONTROLLER chooses and
                         // sacrifices one of them" is Retribution's again (Barrin's
@@ -875,10 +875,9 @@ namespace ScatoloneDownloader.Cube
                         // also reaches the upkeep edicts that are Wipe's (Ruthless
                         // Winnower) and 12 unreviewed cards nobody asked about.
                         + @"|deals combat damage to (?:a player|an opponent), that player sacrifices (?:a|an|one) [\w -]{0,25}(?<!non)(?<!non-)creature"
-                        // Three more edicts, read 2026-12-12 (R4 of the sitting of
-                        // 12-09), each Removal by hand and the one reviewed card
-                        // written so, each by the definition (ONE creature per
-                        // player taken by a rule):
+                        // Three more edicts, read 2026-12-12, each Removal by hand and
+                        // the one reviewed card written so, each by the definition
+                        // (ONE creature per player taken by a rule):
                         // the coin that picks WHO sacrifices, Goblin Assassin's
                         // "each player flips a coin. Each player whose coin comes
                         // up tails sacrifices a creature of their choice", the
@@ -1096,7 +1095,7 @@ namespace ScatoloneDownloader.Cube
                 // Reverberate and Twincast. The DELAYED COPY of a spell of your own,
                 // ruled out the same day, is this tag since 2026-09-28 (below).
                 // Not when only what targets the CARD ITSELF can be changed, ruled
-                // 2026-12-06 (R17, "solo la carta stessa", Silver Wyvern: "Change the
+                // 2026-12-06 ("solo la carta stessa", Silver Wyvern: "Change the
                 // target of target spell or ability that targets only this creature.
                 // The new target must be a creature", untagged by hand, a veto: 0 of
                 // 1 reviewed with this wording): the card protects itself, which is
@@ -1129,7 +1128,7 @@ namespace ScatoloneDownloader.Cube
                     // chosen one is an opponent's. A copy that can only target the
                     // card itself is the self rule (Q3, "Fuori, regola di sé": Ivy,
                     // Gleeful Spellthief's "The copy targets Ivy", untagged).
-                    // RULED 2026-11-10 evening (R2), overturning the reading of
+                    // RULED 2026-11-10 evening, overturning the reading of
                     // 11-09 that handed them back with +Redirect: a copy of your
                     // spell on your own creature, aimed at "THAT creature / token"
                     // the trigger picked, is not this — the copy can only land on
@@ -1145,7 +1144,7 @@ namespace ScatoloneDownloader.Cube
                     // permanent or player".
                     Rx(@"\bchoose target [\w ]{0,40}\bspell\b[^.\n]{0,100}\.[^\n]{0,200}?\bcop(?:y|ies) that spell\b"),
                     // NOT every spell of yours copied at once, RULED 2026-11-10
-                    // evening (R3, "Sia 1 che 2"), overturning the reading of 11-09:
+                    // evening ("Sia 1 che 2"), overturning the reading of 11-09:
                     // Ulalek, Fused Atrocity's "Whenever you cast an Eldrazi spell,
                     // … copy all spells you control, then copy all other activated
                     // and triggered abilities you control" is -Redirect for both
@@ -2344,9 +2343,9 @@ namespace ScatoloneDownloader.Cube
                     // defending player controls", untagged by the human on
                     // 2026-09-29), hence the lookahead.
                     // The verb may be the bare infinitive a card HANDS to a
-                    // creature, read 2026-12-08 (R15 of the 12-06 sitting):
-                    // Pandemonium's "that creature's controller may have it DEAL
-                    // damage equal to its power to any target", Removal and Burn
+                    // creature, read 2026-12-08: Pandemonium's "that creature's
+                    // controller may have it DEAL damage equal to its power to any
+                    // target", Removal and Burn
                     // by hand on 12-06. Family: 1 reviewed card, tagged; Goblin
                     // Razerunners ("to target player or planeswalker"),
                     // unreviewed, gains the tag.
@@ -2371,14 +2370,13 @@ namespace ScatoloneDownloader.Cube
                     Rx(@"(?<!counter (?:it|that spell(?: or ability)?) )unless (?:that player|they|any player|its controller) pays? (?:[2-9]|\d\d+|x) life"
                         + @"|for each[^\n.]{0,70}unless (?:that player|they|any player|its controller) pays? [\dX]+ life"
                         // The same charge written as a choice, "MAY PAY N life. IF
-                        // THEY DON'T", ruled 2026-12-08 ("Burn, = unless", R15 of
-                        // the 12-06 sitting): Umbilicus' "that player may pay 2
-                        // life. If they don't, they return a permanent", Burn by
-                        // hand on 12-06, named; Meathook Massacre II (09-23, Wipe),
-                        // reviewed without Burn before the 2026-11-06 definition,
-                        // handed back with it. 3 reviewed cards say it; the third,
-                        // Tempest Efreet, is an ANTE card and keeps no tag (the
-                        // veto at the top of Classify, confirmed the same day).
+                        // THEY DON'T", ruled 2026-12-08 ("Burn, = unless"):
+                        // Umbilicus' "that player may pay 2 life. If they don't, they
+                        // return a permanent", Burn by hand on 12-06, named; Meathook
+                        // Massacre II (09-23, Wipe), reviewed without Burn before the
+                        // 2026-11-06 definition, handed back with it. 3 reviewed cards
+                        // say it; the third, Tempest Efreet, is an ANTE card and keeps no
+                        // tag (the veto at the top of Classify, confirmed the same day).
                         // Not the "If they DO … Otherwise" form: Zur's Weirding pays
                         // to mill somebody else's draw, a price, and Bronze Tablet
                         // and Dash Hopes were not asked.
@@ -2394,9 +2392,9 @@ namespace ScatoloneDownloader.Cube
                     Rx(@"enchanted (?:creature|permanent|artifact|land)\b[^""\n]{0,40}\bhas ""[^""\n]*"
                         + @"\b(?:unless you pay (?:[2-9]|\d\d+|x) life)"),
                     // …and the same upkeep drain handed to creatures that are not
-                    // enchanted, read 2026-12-12 (R2 of the 12-09 sitting): Olinda
-                    // the Oblivious' "Each of those creatures has 'At the beginning
-                    // of your upkeep, you lose 2 life'", Burn by hand. The family
+                    // enchanted, read 2026-12-12: Olinda the Oblivious' "Each of those
+                    // creatures has 'At the beginning of your upkeep, you lose 2
+                    // life'", Burn by hand. The family
                     // "has/have 'at the beginning of your upkeep, you lose N life'"
                     // is 4 reviewed cards, all tagged (Olinda, Clawing Torment, Relic
                     // Bane, Withercrown), and 1 unreviewed that is proposed already
@@ -3306,7 +3304,7 @@ namespace ScatoloneDownloader.Cube
         //   Wayfarer, Ostrich-Horse and Town Greeter mill a few and keep a land,
         //   the land fetched to hand the ManaFixing ruling already names.
         //   The keep said "THIS WAY" with no "from among" was not read until
-        //   2026-12-08 (R16 of the 2026-12-06 sitting, "MF a tutte"): Mulch's
+        //   2026-12-08 ("MF a tutte"): Mulch's
         //   "put all land cards revealed this way into your hand", tagged, said
         //   word for word by Wrenn and Seven's +1, untagged on 11-06, and Sparring
         //   Dummy's repeating "put a land card milled this way into your hand",

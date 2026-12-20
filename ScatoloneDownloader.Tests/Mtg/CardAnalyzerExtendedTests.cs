@@ -3,7 +3,7 @@ using ScatoloneDownloader.Mtg;
 namespace ScatoloneDownloader.Tests.Mtg;
 
 /// <summary>
-/// Phase 1 TDD: extended CardAnalyzer metrics (R2). Pins the new metric
+/// extended CardAnalyzer metrics. Pins the new metric
 /// outputs — MacroType ratios, Guild/Shard density, Rating tier distribution,
 /// pip density, and the mana curve by macro type — so refactors of the analyzer
 /// regress loudly. The payload and the Markdown output are pinned by CardAnalyzerTests.

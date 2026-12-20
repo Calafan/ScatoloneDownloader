@@ -50,8 +50,7 @@ namespace ScatoloneDownloader.Cli.Cube
         /// The bulk with the printings the library rules pick moved to the front, so
         /// the first-wins indexes of <see cref="Match"/> give a library file the
         /// printing that was downloaded for it, not whichever printing of that set
-        /// the bulk lists first: a showcase or a star promo went into the store's
-        /// <c>scryfallId</c> for 3501 library files (measured 2026-10-26).
+        /// the bulk lists first, which can be a showcase or a star promo.
         /// </summary>
         internal static IEnumerable<Card> LibraryPicksFirst(IReadOnlyCollection<Card> bulk)
         {
@@ -70,8 +69,7 @@ namespace ScatoloneDownloader.Cli.Cube
         /// file's folder is named after wins first: a library file sits in
         /// <c>&lt;year&gt;\&lt;set&gt;</c>, and the bulk lists tokens, front cards and
         /// planes of the same name before the card itself (the Coruscation Mage token,
-        /// the Inferno front card — 26 library files went to the wrong object,
-        /// measured 2026-10-20). When <paramref name="warnUnmatched"/> is set, files
+        /// the Inferno front card). When <paramref name="warnUnmatched"/> is set, files
         /// with no match are reported to the console (otherwise silently skipped).
         /// </summary>
         internal static List<(Card Card, string FilePath)> Match(

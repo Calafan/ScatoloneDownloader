@@ -5,7 +5,7 @@ namespace ScatoloneDownloader.Tests.Metadata;
 
 /// <summary>
 /// Round-trip, ordering, and rating-tier-partition coverage for
-/// <see cref="CubeMetadataStore"/> (Phase 1 + Plan Part B). The store is a
+/// <see cref="CubeMetadataStore"/>. The store is a
 /// DIRECTORY of four files — <c>pool.json</c> (rating 3-5), <c>bench.json</c>
 /// (rating 2), <c>fringe.json</c> (rating 1), <c>unrated.json</c> (rating 0) — so besides the original
 /// round-trip/ordering guarantees, <see cref="CubeMetadataStore.Save"/> must route every entry to

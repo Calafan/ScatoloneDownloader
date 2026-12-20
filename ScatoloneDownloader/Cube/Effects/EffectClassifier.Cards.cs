@@ -388,7 +388,7 @@ namespace ScatoloneDownloader.Cube
         //   paid ("then discard N cards unless"), and a discard split across two
         //   sentences (Green Goblin, Alpharael). Added 2026-09-16.
         //   Not the card put on top as the COST of an activation, read
-        //   2026-12-08 (R9 of the 2026-12-06 sitting): Hidden Retreat's and
+        //   2026-12-08: Hidden Retreat's and
         //   Penance's "Put a card from your hand on top of your library:" pay
         //   for a prevention and select nothing (Protection alone by hand, 2 of
         //   2; Leashling, unreviewed, loses the Filter it had from it).
@@ -715,7 +715,7 @@ namespace ScatoloneDownloader.Cube
                 // …"the chosen cards" read 2026-12-12 on Victimize ("Choose two
                 // target creature cards in your graveyard. Sacrifice a creature.
                 // If you do, return the chosen cards to the battlefield tapped",
-                // Reanimate by hand 12-06, R16, 1 of 1; counted broad, "return
+                // Reanimate by hand 12-06, 1 of 1; counted broad, "return
                 // the chosen cards to the battlefield": the same one card).
                 + @"|creature cards? (?:in|from) your graveyard[^\n]{0,160}\breturn (?:each card chosen this way|the other|the chosen cards) to the battlefield"),
             // A creature card PUT INTO a graveyard and then put onto the
@@ -1163,7 +1163,7 @@ namespace ScatoloneDownloader.Cube
         // The other players' own creatures too, read 2026-12-12 on Enslaved
         // Horror ("When this creature enters, each other player may return a
         // creature card from their graveyard to the battlefield", untagged by
-        // hand 12-06, R17): the creature goes to THEM. "Each other player"
+        // hand 12-06): the creature goes to THEM. "Each other player"
         // only: "each player" puts one back for you as well (Exhume, All
         // Hallow's Eve, tagged), counted broad 1 untagged of 1 reviewed.
         // Aether Rift's random discard, returned "unless any player pays 5
@@ -3565,7 +3565,7 @@ namespace ScatoloneDownloader.Cube
         // Filter): the kind may be CHOSEN first, Abundant Harvest's "Choose land
         // or nonland. Reveal cards … until you reveal a card of the chosen kind",
         // Filter by hand (1 of 1, a spell, once).
-        // Read 2026-12-08 (R16 of the 2026-12-06 sitting): the rest may be "ALL
+        // Read 2026-12-08: the rest may be "ALL
         // OTHER CARDS REVEALED THIS WAY" put on the bottom, Abundance's draw
         // replaced by the dig (Filter by hand, 1 of 1; Pavel Chekov, First
         // Posting, unreviewed, says the same).
@@ -3684,7 +3684,7 @@ namespace ScatoloneDownloader.Cube
             @"\bwould connive, instead you draw a card, then that creature connives");
 
         // The readings of 2026-12-12: the CardAdvantage cards tagged by hand in
-        // the 2026-12-09/10 sitting (and Keeper of the Mind, R16 of 2026-12-06)
+        // the 2026-12-09/10 sitting (and Keeper of the Mind)
         // that no rule read, and the answers of 2026-12-12 (Q1, Q6, Q7, Q9). Each
         // is the wording of the one reviewed card that says it (1 of 1, no
         // reviewed card untagged), under a ruling this record already holds, so

@@ -41,7 +41,7 @@ public sealed class RatingTierTests
         string expectedFromTier = RatingTierClassifier.Classify(rating).ToString() switch
         {
             "Pool" => "pool.json",
-            // Since 2026-11-12 Fringe and Bench each have their own file.
+            // Fringe and Bench each have their own file.
             "Bench" => "bench.json",
             "Fringe" => "fringe.json",
             _ => "unrated.json",

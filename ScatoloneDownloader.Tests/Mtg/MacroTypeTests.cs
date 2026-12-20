@@ -3,7 +3,7 @@ using ScatoloneDownloader.Mtg;
 namespace ScatoloneDownloader.Tests.Mtg;
 
 /// <summary>
-/// Phase 0 TDD: MacroType priority resolver — Creature > Land > OtherPermanent
+/// MacroType priority resolver — Creature > Land > OtherPermanent
 /// > Spell. Maps Scryfall TypeLine to one of four cube-design categories.
 /// </summary>
 public sealed class MacroTypeTests

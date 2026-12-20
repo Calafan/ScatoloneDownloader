@@ -413,7 +413,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // RULED 2026-11-10 evening (R1, "L'ho tenuto sulle carte che prendono anche
+    // RULED 2026-11-10 evening ("L'ho tenuto sulle carte che prendono anche
     // terre base"), overturning the reading of that morning: a search for a land
     // SUBTYPE alone is not Ramp (Colossal Rattlewurm, Cosmium Confluence
     // untagged in the sitting; Sand Scout reached and handed back). And a land
@@ -568,7 +568,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-29 (R7, 1 of 1): a token whose own mana is more than one is the
+    // Read 2026-11-29 (1 of 1): a token whose own mana is more than one is the
     // mana itself, however it is made. Kwia Vigorbloom's Lotus adds three, once a
     // turn on a trigger, and is Ramp by hand; the one Treasure per trigger of
     // 09-29 is one mana that fixes. Arzakon's Black Lotus token follows,
@@ -1214,7 +1214,7 @@ public sealed partial class EffectClassifierTests
 
     [Theory]
     // Read 2026-12-08 from the 2026-12-06 sitting, each a reviewed card tagged
-    // Ramp and never proposed. R4: a land that counts the board for its mana
+    // Ramp and never proposed. A land that counts the board for its mana
     // (Gaea's Cradle, Serra's Sanctum, Tolarian Academy), paid as well, where {B}
     // for each is X written another way (Cabal Coffers, Magus of the Coffers).
     [InlineData("Gaea's Cradle", "Legendary Land",
@@ -1239,15 +1239,15 @@ public sealed partial class EffectClassifierTests
         "{T}: Add {C}.\n{1}, {T}: Put a storage counter on this land.\n{T}, Remove X storage counters from this "
         + "land: Add X mana in any combination of colors. Spend this mana only to cast Dragon spells or "
         + "activate abilities of Dragons.")]
-    // R5: two target lands untapped, and Turnabout's untap of the chosen type when
+    // Two target lands untapped, and Turnabout's untap of the chosen type when
     // land is one of the types.
     [InlineData("Argothian Elder", "Creature — Elf Druid",
         "{T}: Untap two target lands.")]
     [InlineData("Turnabout", "Instant",
         "Choose artifact, creature, or land. Tap all untapped permanents of the chosen type target player "
         + "controls, or untap all tapped permanents of that type that player controls.")]
-    // R6: a land revealed and put onto the battlefield behind If you do, on damage
-    // to an opponent. R7: their lands tapped for your mana.
+    // A land revealed and put onto the battlefield behind If you do, on damage
+    // to an opponent; their lands tapped for your mana.
     [InlineData("Avenging Druid", "Creature — Human Druid",
         "Whenever this creature deals damage to an opponent, you may reveal cards from the top of your "
         + "library until you reveal a land card. If you do, put that card onto the battlefield and put all "
@@ -1261,7 +1261,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The two reviewed lines of R4's family without Ramp by hand: the count behind
+    // The two reviewed lines of the family of a land that counts the board for
+    // its mana, without Ramp by hand: the count behind
     // an ability word and a condition (Urza's Workshop, 10-16), and a transformed
     // land face counting a tribe (Jurassic Park, 10-26), which is not asked.
     [InlineData("Urza's Workshop", "Land — Urza's",

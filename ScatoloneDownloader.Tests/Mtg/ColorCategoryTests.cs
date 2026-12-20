@@ -3,7 +3,7 @@ using ScatoloneDownloader.Mtg;
 namespace ScatoloneDownloader.Tests.Mtg;
 
 /// <summary>
-/// Phase 0 TDD: ColorCategory classifier — maps color_identity to cube-design
+/// ColorCategory classifier — maps color_identity to cube-design
 /// buckets: monocolor (W/U/B/R/G), Colorless, Lands, 10 Guilds, 10 Shards/Wedges,
 /// 4-5 Colors.
 /// </summary>

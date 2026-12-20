@@ -840,7 +840,7 @@ public sealed partial class EffectClassifierTests
         + "end step, return each of them to the battlefield under its owner's control. Each of them enters with "
         + "an additional +1/+1 counter on it if it's a creature and an additional loyalty counter on it if it's "
         + "a planeswalker.")]
-    // Read 2026-11-29 (R5, R6; 2 of 2 reviewed tagged): a NUMBER before target is
+    // Read 2026-11-29 (2 of 2 reviewed tagged): a NUMBER before target is
     // the same blink of your own, returned at the end step (Temporal Tribulation)
     // or on the spot (Gone Fishing).
     [InlineData("Temporal Tribulation", "Instant",
@@ -1127,7 +1127,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // R8-R11 of the 2026-12-06 sitting, read 2026-12-08 (Protection.md): all
+    // Read 2026-12-08 (Protection.md): all
     // creatures given a shield statically (Absolute Grace, Absolute Law, the area
     // of everybody like Dense Foliage); a prevention with no recipient, the source
     // first or a target spell's damage, behind a card put on top as an activation

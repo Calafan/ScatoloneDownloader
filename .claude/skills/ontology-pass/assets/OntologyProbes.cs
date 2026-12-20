@@ -554,8 +554,7 @@ public sealed class OntologyProbes
     /// says NOW, and whether a human reviewed it. For the questions the reports
     /// above were not shaped for — joining against review-log.jsonl, comparing
     /// the store with the current rules, counting across tags — without paying a
-    /// build for every question. Written 2026-09-24, the day this found the store
-    /// holding proposals from a classifier five days old.</summary>
+    /// build for every question.</summary>
     [Fact]
     public async Task Dump()
     {

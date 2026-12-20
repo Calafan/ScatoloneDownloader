@@ -1187,7 +1187,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-12-12 (R8): an enchantment that animates itself with no printed
+    // Read 2026-12-12: an enchantment that animates itself with no printed
     // size (Beorn's Hospitality, under the 2026-10-15 enchantment ruling, 5 of 5
     // reviewed tagged), and a trigger on every player's turn or spell that hands
     // its bodies to 'that player' or 'they', who is you as well (Infernal Genesis,

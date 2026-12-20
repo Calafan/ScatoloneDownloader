@@ -162,7 +162,7 @@ public sealed class CardAnalyzerTests
     public void LandType_GoesToColorless()
     {
         // A non-basic land with no colors is bucketed as "Colorless" via
-        // ColorCategory (Phase 0), not via the old Colors=0 heuristic.
+        // ColorCategory, not via the old Colors=0 heuristic.
         Card dualPathLand = Card("Burst Habitat", colorIdentity: [], typeLine: "Land", cmc: 0);
 
         StatsOverview o = Overview(dualPathLand);

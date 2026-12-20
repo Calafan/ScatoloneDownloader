@@ -709,7 +709,7 @@ namespace ScatoloneDownloader.Cli.Cube
         // one is free (bUff, tOkens, cArdAdvantage, remoVal, protectIon, burn E,
         // regrowtH); the rest take leftover keys that spell nothing. The page's
         // filters and shuffle have no keys, so no letter is spent on them.
-        // Cheat (added 2026-09-18) gets "7": every letter in its name is gone —
+        // Cheat gets "7": every letter in its name is gone —
         // h, e and a are spent, and c and t are the reserved ones — so it takes
         // a leftover, which is exactly what the paragraph above predicted would
         // happen to the next effect added.

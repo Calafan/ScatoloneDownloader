@@ -4,7 +4,7 @@ namespace ScatoloneDownloader.Imaging
 {
     /// <summary>
     /// Builds the final printable PNG for a card. This is the only component that
-    /// references the image library (R5). The pipeline order is load-bearing:
+    /// references the image library. The pipeline order is load-bearing:
     /// for a double-faced card it is <c>merge → Siege rotation → outer border</c>;
     /// a single face is border-measured and band-painted, then given the outer border.
     /// </summary>

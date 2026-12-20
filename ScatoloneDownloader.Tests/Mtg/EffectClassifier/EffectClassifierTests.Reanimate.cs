@@ -761,7 +761,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-12-12 (R16 of the sitting of 12-06): two creature cards chosen in
+    // Read 2026-12-12: two creature cards chosen in
     // your graveyard, a creature sacrificed, and 'return the chosen cards to the
     // battlefield tapped' (Victimize, Reanimate by hand, 1 of 1).
     [InlineData("Victimize", "Sorcery",
@@ -779,7 +779,7 @@ public sealed partial class EffectClassifierTests
     // owner's graveyard (Removal alone; a card bringing itself back is never
     // Reanimate, ruled 2026-10-13), and Enslaved Horror, whose creature goes to
     // the OTHER players ('each other player may return a creature card from their
-    // graveyard to the battlefield', R17 of 12-06, untagged; 'each player' as in
+    // graveyard to the battlefield', untagged; 'each player' as in
     // Exhume and All Hallow's Eve stays Reanimate).
     [InlineData("Aether Rift", "Enchantment",
         "At the beginning of your upkeep, discard a card at random. If you discard a creature card this way, "

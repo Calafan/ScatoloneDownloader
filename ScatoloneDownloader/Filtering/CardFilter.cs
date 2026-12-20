@@ -6,7 +6,7 @@ namespace ScatoloneDownloader.Filtering
     /// Decides whether a card should be downloaded. Each rule is a named predicate;
     /// <see cref="IsDownloadable"/> is the ordered conjunction of them. The
     /// reprints/tokens flags toggle the two rules that depend on them. All filter
-    /// data lives here, so there is one place to change what gets excluded (R1-R3).
+    /// data lives here, so there is one place to change what gets excluded.
     /// </summary>
     internal static class CardFilter
     {

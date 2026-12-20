@@ -154,11 +154,11 @@ public sealed partial class EffectClassifierTests
 
     [Theory]
     // Ruled 2026-11-10 evening, overturning the readings of 11-09 that the
-    // three cards were pinned by above. R2: a copy aimed at "that creature /
+    // three cards were pinned by above. A copy aimed at "that creature /
     // token" the trigger picked off your own spell on your own creature can
-    // only land on one of yours (Feather, Frontline Heroism, named). R3 ("Sia
-    // 1 che 2"): a tribal trigger is never Redirect, and copying everything
-    // you control is a doubler (Ulalek, named).
+    // only land on one of yours (Feather, Frontline Heroism, named). "Sia 1
+    // che 2": a tribal trigger is never Redirect, and copying everything you
+    // control is a doubler (Ulalek, named).
     [InlineData("Feather, Radiant Arbiter", "Legendary Creature — Angel",
         "Flying, lifelink\nWhenever you cast a noncreature spell that targets only Feather, you may choose any "
         + "number of other creatures that spell could target and pay {2} for each of those creatures. If you "
@@ -252,7 +252,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // 2026-12-12 (R17 of 2026-12-06, solo la carta stessa): 'Change the target of
+    // 2026-12-12 (solo la carta stessa): 'Change the target of
     // target spell or ability that targets only this creature' protects the card
     // itself (Silver Wyvern, untagged by hand).
     [InlineData("Silver Wyvern", "Creature — Drake",

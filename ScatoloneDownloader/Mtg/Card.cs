@@ -275,9 +275,7 @@ namespace ScatoloneDownloader.Mtg
 
         /// <summary>The top-level <c>mana_cost</c> when present, otherwise the per-face
         /// costs joined with " // ", the way Scryfall writes a split card's. Transform
-        /// and modal double-faced cards carry their cost only on the faces, so 482
-        /// library cards with a non-land front read as costless, with no coloured
-        /// pips, until 2026-12-02. A face with
+        /// and modal double-faced cards carry their cost only on the faces. A face with
         /// no cost (a transformed back, a land face) adds nothing: Delver of Secrets
         /// reads {U}.</summary>
         private static string ResolveManaCost(JsonCard jsonCard)

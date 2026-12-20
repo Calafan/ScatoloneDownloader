@@ -87,9 +87,8 @@ def apply(data_by_file, rulings, reviewed_only=False):
 
             # op "unreview" hands the card BACK to the human: its tags stay as
             # they are, and dropping reviewedAt puts it in the tagger's pending
-            # queue. Asked for on 2026-09-25, for a ruling the human had only
-            # settled on in the last part of a sitting and wanted to see applied
-            # card by card. NB a later `classify --overwrite` will replace these
+            # queue. Used when the human wants to see a ruling applied card by
+            # card. NB a later `classify --overwrite` will replace these
             # tags with proposals, so run it BEFORE unreviewing, not after.
             if edit.get("op") == "unreview":
                 if entry.pop("reviewedAt", None) is not None:
@@ -128,8 +127,7 @@ def main():
 
     # --mode head REWRITES the working tree as HEAD + rulings, so the human's
     # uncommitted pass is gone from the files unless somebody put it back.
-    # Run by hand "to check" on 2026-09-29, it wiped a 180-card sitting that had
-    # to be rebuilt from a Dump. Only store_pass.py may run it, and it proves the
+    # Only store_pass.py may run it, and it proves the
     # backup it restores from afterwards exists and matches the tree.
     if args.mode == "head":
         backup = Path(args.backed_up_to) if args.backed_up_to else None

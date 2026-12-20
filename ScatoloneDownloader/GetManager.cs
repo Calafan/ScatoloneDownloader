@@ -431,7 +431,6 @@ namespace ScatoloneDownloader
         /// Abrade", "Scavenger Regent // Exude Toxin // Scavenger Regent"), and a list
         /// does not mean a token or an emblem. A front shared by two different cards
         /// ("Start // Finish" and "Start // Fire") is ambiguous and left out too.
-        /// Measured on Default Cards of 2026-11-01: 891 fronts, 3 of them ambiguous.
         /// </para>
         /// </summary>
         internal static Dictionary<string, string> BuildFullNamesByFront(IEnumerable<Card> cards)

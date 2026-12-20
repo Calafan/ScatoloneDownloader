@@ -471,12 +471,12 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The Removal pass of 2026-10-16. R1 PUNISHER: an opponent or each player
+    // The Removal pass of 2026-10-16. PUNISHER: an opponent or each player
     // choosing between a creature and something else is an edict (Fandaniel, Fatal
     // Lore, Bellowing Mauler; Mogis, Tomb Blade, Unnatural Hunger, Demanding
-    // Dragon; Pillar Tombs of Aku). R3: Chandra's emblem. R4: a removal ability
-    // granted for one turn (Dead Before Sunrise, Vorinclex, Gaze of Pain). R2
-    // keeps Chaos Charm and Reign of Chaos on their other clause. The majority
+    // Dragon; Pillar Tombs of Aku). Chandra's emblem. A removal ability
+    // granted for one turn (Dead Before Sunrise, Vorinclex, Gaze of Pain). Chaos
+    // Charm and Reign of Chaos stay on their other clause. The majority
     // outliers the code already proposed, and the twenty readings F3-F20.
     [InlineData("Fandaniel, Telophoroi Ascian", "Legendary Creature — Elder Wizard",
         "Whenever you cast an instant or sorcery spell, surveil 1.\nAt the beginning of your end step, each "
@@ -667,7 +667,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The Removal pass of 2026-10-16, what stays out. R2: a target limited to a
+    // The Removal pass of 2026-10-16, what stays out. A target limited to a
     // creature type is never Removal (Rashida Scalebane, Phoenix Down, Tunnel,
     // Word of Blasting, King Suleiman, Human Frailty; Thraben Exorcism was here
     // until 2026-11-24 and is in the theory for that ruling). F1:
@@ -966,10 +966,10 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-24 (overturns R2 of 2026-10-16 for this card): Thraben
-    // Exorcism's list goes on past the Spirit into a plain creature with disturb
-    // and an enchantment, so it is not limited to a creature type. Removal and
-    // Disenchant by hand.
+    // Ruled 2026-11-24 (overturns the Removal pass of 2026-10-16 for this card):
+    // Thraben Exorcism's list goes on past the Spirit into a plain creature with
+    // disturb and an enchantment, so it is not limited to a creature type.
+    // Removal and Disenchant by hand.
     [InlineData("Thraben Exorcism", "Instant",
         "Exile target Spirit, creature with disturb, or enchantment.")]
     public void Classify_TheNovember24Ruling_AListThatContinuesIntoAnyCreature_IsRemovalAndDisenchant(string name, string typeLine, string oracle)
@@ -1104,7 +1104,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-29 (R8; 2 of 2 with Mega Flare): one target per opponent hit
+    // Read 2026-11-29 (2 of 2 with Mega Flare): one target per opponent hit
     // 'to each of THOSE creatures' is Mega Flare's 'each of the chosen creatures'
     // again (Shellshock's X damage, Removal by hand).
     [InlineData("Shellshock", "Instant",
@@ -1121,7 +1121,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-12-08 (R12 of the 12-06 sitting), each card Removal by hand on
+    // Read 2026-12-08, each card Removal by hand on
     // 12-06 and none proposed before: the opponent who chooses the victim and then
     // sees it destroyed (Imperial Edict), 'each other player' as each opponent on
     // Sothera's trigger (Grave Pact; Rampage of the Valkyries handed back with the
@@ -1168,7 +1168,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // R4 of the sitting of 12-09 (Removal by hand, 1 of 1): Batroc the Leaper's
+    // Removal by hand, 1 of 1: Batroc the Leaper's
     // multikicker bite 'deals damage equal to his power to each of up to X
     // targets' is a bite at any target, like 'to any target' (Removal.md,
     // 2026-12-12).
@@ -1182,7 +1182,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // R4 of the sitting of 12-09 (Removal by hand, 1 of 1): Goblin Assassin's
+    // Removal by hand, 1 of 1: Goblin Assassin's
     // 'each player whose coin comes up tails sacrifices a creature of their
     // choice' is ONE creature per player taken by a rule, the edict of Mogg
     // Assassin's flip (Removal.md, 2026-12-12).
@@ -1195,7 +1195,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // R4 of the sitting of 12-09 (Removal by hand, 1 of 1): High Perfect Morcant's
+    // Removal by hand, 1 of 1: High Perfect Morcant's
     // 'each opponent blights 1' puts a -1/-1 counter on a creature the opponent
     // controls, the shrink of 2026-09-15 aimed by a rule (Removal.md, 2026-12-12).
     [InlineData("High Perfect Morcant", "Legendary Creature — Elf Noble",
@@ -1209,7 +1209,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // R4 of the sitting of 12-09 (Removal by hand, 1 of 1): Lingering Death's 'At
+    // Removal by hand, 1 of 1: Lingering Death's 'At
     // the beginning of the end step of enchanted creature's controller, that
     // player sacrifices that creature.' is Mana Chains' and Inevitable End's Aura
     // of 2026-10-16 and 11-29 with no price (Removal.md, 2026-12-12).

@@ -39,7 +39,7 @@ namespace ScatoloneDownloader.Cube
 
         // A land that COUNTS the board for its mana is the amount counted of
         // Three Tree City and Nykthos above, written "for each": read 2026-12-08
-        // (R4 of the 2026-12-06 sitting) off Gaea's Cradle, Serra's Sanctum and
+        // off Gaea's Cradle, Serra's Sanctum and
         // Tolarian Academy, Ramp by hand and never proposed; 10 of 11 reviewed
         // "{T}: Add {G} for each" lines are Ramp. Paid as well ("{2}, {T}: Add
         // {B} for each Swamp you control"), as the station lands Evendo and
@@ -641,12 +641,12 @@ namespace ScatoloneDownloader.Cube
         // for the removal a spell GRANTS for one turn (Gaze of Pain: "Until
         // end of turn, whenever a creature you control attacks and isn't
         // blocked, you may choose to have it deal damage equal to its power
-        // to a target creature"), ruled Removal under R4.
+        // to a target creature"), ruled Removal.
         // Read 2026-12-08 in the Burn session ("+Burn e +Removal"): "to YOU AND
         // any target" (Ian the Reckless, reviewed 09-12 without tags, before
         // the 09-15 "any target" ruling, handed back with both). The damage to
         // you is the price. Family of one.
-        // Read 2026-12-12 (R4 of the sitting of 12-09): "to EACH OF UP TO X
+        // Read 2026-12-12: "to EACH OF UP TO X
         // targets", the destination of a multikicker bite (Batroc the Leaper,
         // "he deals damage equal to his power to each of up to X targets",
         // Removal and Burn by hand, 1 of 1). Counted broad, "deals damage equal
@@ -909,11 +909,10 @@ namespace ScatoloneDownloader.Cube
 
         // Scale Up's form again, spelled "it has": Double Jump's "Put a flying
         // counter on target creature you control. Until end of turn, it has base
-        // power and toughness 5/5." (Buff and Removal by hand, 2026-12-12, R3 of
-        // the sitting of 12-09). Not a broad rule on "base power and toughness
-        // 5/5": the family is 4 tagged / 5 untagged (Allosaurus Shepherd,
-        // Brokers Initiate, Risen Riptide, Timber Paladin, Tenth District Hero are
-        // self-animations or the Elves, none of them "target creature you
+        // power and toughness 5/5." (Buff and Removal by hand, 2026-12-12). Not a
+        // broad rule on "base power and toughness 5/5": the family is 4 tagged /
+        // 5 untagged (Allosaurus Shepherd, Brokers Initiate, Risen Riptide, Timber
+        // Paladin, Tenth District Hero are self-animations or the Elves, none of them "target creature you
         // control … until end of turn"). Double Jump is a FUSED card, whose other
         // half is a bite (Flying Kick, Removal), so the whole-card question of
         // BaseForOneOfYours is asked of the half and not of the card: see
@@ -1152,7 +1151,7 @@ namespace ScatoloneDownloader.Cube
 
         // Same question Buff always asks, in the one place this wording can point
         // the wrong way: a counter on THEIR creatures helps them, not you.
-        // Read 2026-12-12 (R3 of the sitting of 12-09): the creature the
+        // Read 2026-12-12: the creature the
         // DEFENDING PLAYER chooses is theirs, not yours (Erithizon's "put a +1/+1
         // counter on target creature of defending player's choice", untagged by
         // hand after a Buff proposal, 0 of 1; the only card written so).
@@ -1160,7 +1159,7 @@ namespace ScatoloneDownloader.Cube
             @"\+1/\+1 counters? on [\w ]{0,30}(?:each |an |target )?opponent"
             + @"|\+1/\+1 counters? on target creature of defending player's choice");
 
-        // The Aura that pumps its creature either way, read 2026-12-12 (R3):
+        // The Aura that pumps its creature either way, read 2026-12-12:
         // Pemmin's Aura's "{1}: Enchanted creature gets +1/-1 or -1/+1 until end of
         // turn" (Buff and Removal by hand, the one card written so). The Aura's
         // +N/-M alone stays out (Grave Servitude, Removal alone, 2026-10-16): it
@@ -1171,7 +1170,7 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex PlusMinusEitherWayOnTheEnchanted = Rx(
             @"enchanted creature gets \+[1-9]\d*/-[1-9]\d* or -[1-9]\d*/\+[1-9]\d*");
 
-        // A counter that MAKES another creature a big base, read 2026-12-12 (R3):
+        // A counter that MAKES another creature a big base, read 2026-12-12:
         // Sauron, Dino Devotee's "Put a saurian counter on another target
         // creature. It's a green Dinosaur with base power and toughness 5/5 for as
         // long as it has a saurian counter on it" (Buff by hand, the one card
@@ -1413,12 +1412,11 @@ namespace ScatoloneDownloader.Cube
             // Coil) and "to THIS creature" a self-shield (Phantom Nantuko).
             + @"|damage would be dealt to (?:that|target) creature[\w ,/]{0,25}prevent (?:that|all)"
             // …and with NO recipient at all, so to anything, yours included,
-            // read 2026-12-08 (R9 of the 2026-12-06 sitting): Penance's "The
-            // next time a black or red source of your choice would deal damage
-            // this turn, prevent that damage" (Protection alone by hand, 1 of
-            // 1; the player alone with "to you" is Pacify, 12-06 Q1). Desperate
-            // Gambit's "the next time IT would deal damage", a source of your
-            // own, is no shield and does not fit. Pilgrim of Justice and
+            // read 2026-12-08: Penance's "The next time a black or red source of
+            // your choice would deal damage this turn, prevent that damage"
+            // (Protection alone by hand, 1 of 1; the player alone with "to you" is
+            // Pacify, 12-06 Q1). Desperate Gambit's "the next time IT would deal
+            // damage", a source of your own, is no shield and does not fit. Pilgrim of Justice and
             // Pilgrim of Virtue, unreviewed, follow.
             + @"|\bthe next time an? [\w ]{0,20}source of your choice would deal damage this turn, prevent that damage"
             // …and the damage of a target SPELL, read the same day: Hidden
@@ -1529,7 +1527,7 @@ namespace ScatoloneDownloader.Cube
             // creature you own and the top two cards of your library in a
             // face-down pile, shuffle that pile, then cloak those cards" (an
             // instant, Tokens and Protection by hand; read 2026-11-10, 1 of 1).
-            // A NUMBER may stand before "target", read 2026-11-29 (R5, R6; 2
+            // A NUMBER may stand before "target", read 2026-11-29 (2
             // of 2 reviewed tagged): Temporal Tribulation's "Exile two target
             // permanents you control. Return those cards … at the beginning of
             // the next end step" and Gone Fishing's "Exile two target creatures
@@ -1570,7 +1568,7 @@ namespace ScatoloneDownloader.Cube
             // colours too, Fleetfoot Panther's flash "return a green or white
             // creature you control" (unreviewed), the shape of Whitemane Lion's.
             // ANY NUMBER of them, and this creature WITH one, read 2026-12-08
-            // (R10 of the 2026-12-06 sitting, Protection alone by hand, 1 of 1
+            // (Protection alone by hand, 1 of 1
             // each, no unreviewed card): Scapegoat's instant "Return any number
             // of target creatures you control to their owner's hand" and Wizard
             // Mentor's "{T}: Return this creature and target creature you
@@ -1654,7 +1652,7 @@ namespace ScatoloneDownloader.Cube
             + @"|is dealt to that spell's controller instead"
             + @"|damage that would be dealt to target creature[^.\n]{0,60}is dealt to this creature instead"
             // …and to ANOTHER TARGET creature, or to you, said "damage THAT would
-            // be dealt", read 2026-12-08 (R11 of the 2026-12-06 sitting): Kor
+            // be dealt", read 2026-12-08: Kor
             // Chant's "All damage that would be dealt this turn to target
             // creature you control by a source of your choice is dealt to another
             // target creature instead" (Removal and Protection by hand, 1 of 1).
@@ -1805,10 +1803,9 @@ namespace ScatoloneDownloader.Cube
             + @"(?:creatures|permanents|artifacts|lands|enchantments|planeswalkers) you control (?:have|has)\b[^.\n]{0,60}"
             + @"\b(?:hexproof|shroud|indestructible|protection from|ward)"
             + @"|^each (?:other )?creature you control has\b[^.\n]{0,40}\b(?:hexproof|shroud|indestructible|protection from|ward)"
-            // …and ALL creatures, yours among them, read 2026-12-08 (R8 of the
-            // 2026-12-06 sitting): Absolute Grace's "All creatures have
-            // protection from black" and Absolute Law's red, Protection alone
-            // by hand, the area of everybody that Dense Foliage's targeting ban
+            // …and ALL creatures, yours among them, read 2026-12-08: Absolute
+            // Grace's "All creatures have protection from black" and Absolute
+            // Law's red, Protection alone by hand, the area of everybody that Dense Foliage's targeting ban
             // already is. 4 of 4 reviewed cards that hand all creatures a
             // shield are tagged (Smoke Bomb and Everybody Lives!, held up, were
             // already read); no unreviewed card says it.
@@ -1884,14 +1881,14 @@ namespace ScatoloneDownloader.Cube
             @"^whenever (?:[^,.\n]{1,40} or )?(?:a|another) (?:(?:nontoken|non-[\w']+),? )*creature you control (?:without \w+ )?dies, (?:you may )?return (?:it|that card) to the battlefield(?! face down)"
             + @"|^(?:each )?(?:other )?(?:(?:nontoken|non-[\w']+) )*creatures? you control (?:get [^.\n]{1,20} and )?(?:have|has) (?:persist|undying)\b"
             // …and EVERY creature returned to its OWNER, yours among them, read
-            // 2026-12-08 (R11 of the 2026-12-06 sitting): Lifeline's "Whenever a
-            // creature dies, if another creature is on the battlefield, return
-            // the first card to the battlefield under its owner's control at the
-            // beginning of the next end step" (Protection alone by hand, 1 of
-            // 1; no unreviewed card), the area of everybody read for Absolute
-            // Grace the same day. Its board check is the card's one condition
-            // and is read by name. Not Missy's, which takes anybody's under YOUR
-            // control and face down (2026-11-10), nor Dawn Evangel's Regrowth.
+            // 2026-12-08: Lifeline's "Whenever a creature dies, if another
+            // creature is on the battlefield, return the first card to the
+            // battlefield under its owner's control at the beginning of the next
+            // end step" (Protection alone by hand, 1 of 1; no unreviewed card), the
+            // area of everybody read for Absolute Grace the same day. Its board
+            // check is the card's one condition and is read by name. Not Missy's,
+            // which takes anybody's under YOUR control and face down (2026-11-10),
+            // nor Dawn Evangel's Regrowth.
             + @"|^whenever a creature dies, (?:if another creature is on the battlefield, )?return (?:it|that card|the first card) to the battlefield under its owner's control"
             // …and a return to the HAND that costs mana, read 2026-12-12 (Sigil of the
             // New Dawn, "Whenever a creature is put into your graveyard from the
@@ -3016,7 +3013,7 @@ namespace ScatoloneDownloader.Cube
         // A token whose own mana is MORE than one is the mana itself, however
         // it is made: Kwia Vigorbloom's Lotus, "{T}, Sacrifice this token: Add
         // three mana of any one color", made once a turn on a trigger, is Ramp
-        // by hand (read 2026-11-29, R7, 1 of 1). The one Treasure per trigger
+        // by hand (read 2026-11-29, 1 of 1). The one Treasure per trigger
         // of 2026-09-29 is one mana that fixes; Black Lotus is Ramp.
         private static readonly Regex ManaRichToken = Rx(
             @"\btoken[^\n""]{0,60} with ""\{t\}, sacrifice this token: add (?:(?:two|three|four|five|x) mana\b|\{[^}]+\}\{)");
@@ -3157,12 +3154,12 @@ namespace ScatoloneDownloader.Cube
         // trigger "untap target creature or land" is untagged by hand, and so
         // is every reviewed "creature or land" (read 2026-10-30, 0 of 8 with
         // "target permanent"). A bare "untap target land" stays, 6 of 9.
-        // "Untap TWO target lands" is the same, read 2026-12-08 (R5 of the
-        // 2026-12-06 sitting): Argothian Elder, Ramp by hand and never proposed,
-        // the one reviewed card so worded; Garruk Wildspeaker's +1 and Ley
-        // Weaver follow among the unreviewed. And so is Turnabout's "untap all
-        // tapped permanents of that type" when land is one of the types to
-        // choose (Ramp and Pacify by hand, the one card in the store).
+        // "Untap TWO target lands" is the same, read 2026-12-08: Argothian Elder,
+        // Ramp by hand and never proposed, the one reviewed card so worded;
+        // Garruk Wildspeaker's +1 and Ley Weaver follow among the unreviewed. And
+        // so is Turnabout's "untap all tapped permanents of that type" when land
+        // is one of the types to choose (Ramp and Pacify by hand, the one card in
+        // the store).
         private static readonly Regex UntapsLands = Rx(
             @"untap (?:target|all|x target|up to \w+ target|(?:two|three|four|five) target)"
             + @"(?! (?:creature or land|land or creature)\b)[\w ]{0,20}(?<!non)"
@@ -3172,9 +3169,8 @@ namespace ScatoloneDownloader.Cube
             + @"|\bchoose [^.\n]{0,30}\bland\.[^\n]{0,120}\buntap all tapped permanents of (?:that|the chosen) type");
 
         // THEIR lands tapped for your mana is a burst of mana that is the
-        // card's point (the 2026-11-09 definition), read 2026-12-08 (R7 of the
-        // 2026-12-06 sitting): Piracy, Ramp by hand and never proposed, the one
-        // card in the store worded so.
+        // card's point (the 2026-11-09 definition), read 2026-12-08: Piracy, Ramp
+        // by hand and never proposed, the one card in the store worded so.
         private static readonly Regex TheirLandsTappedForYou = Rx(@"\byou may tap lands you don't control for mana");
 
         // A land out of an OPPONENT'S HAND is not Ramp, read 2026-11-10 (the
@@ -3232,11 +3228,10 @@ namespace ScatoloneDownloader.Cube
             // the exception on 2026-10-13: a card that FILLS the graveyard
             // first is Ramp — see LandsBackAfterFillingTheGraveyard.
             // "Until you EXILE a land card" too (Venture Forth, Ramp by hand,
-            // read 2026-10-24). And the put behind "If you do", read 2026-12-08
-            // (R6 of the 2026-12-06 sitting): Avenging Druid's land on damage to
-            // an opponent stays, as 9 of 9 reviewed lands put onto the
-            // battlefield on a hit are Ramp (the 2026-11-12 ruling); it was the
-            // one never proposed.
+            // read 2026-10-24). And the put behind "If you do", read 2026-12-08:
+            // Avenging Druid's land on damage to an opponent stays, as 9 of 9
+            // reviewed lands put onto the battlefield on a hit are Ramp (the
+            // 2026-11-12 ruling); it was the one never proposed.
             + @"|until you (?:reveal|exile) a land card\. (?:if you do, )?put that card onto the battlefield"
             // Lands searched, the opponent's pick binned, and "the REST onto the
             // battlefield tapped" (Elemental Teachings, +Ramp ruled 2026-11-10 on
@@ -4108,7 +4103,7 @@ namespace ScatoloneDownloader.Cube
 
             // A creature PREPARED again on every trigger casts its spell face
             // again each time, so a counter there is the repeated one B3 counts
-            // for a creature (Galadriel). Read 2026-11-29 (R4, 1 of 1):
+            // for a creature (Galadriel). Read 2026-11-29 (1 of 1):
             // Abigale, Poet Laureate's "Whenever you cast a creature spell,
             // Abigale becomes prepared" with Heroic Stanza's one counter, Buff
             // by hand. Prepared once as it enters, the same counter stays a

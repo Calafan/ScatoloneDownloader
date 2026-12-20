@@ -89,8 +89,7 @@ def main():
         anchor = "    public void %s(" % args.into
         i = text.index(anchor)
         # A [Fact] takes no data: InlineData spliced above it compiles and is
-        # never run, so its neutralisation turns nothing red (2026-11-10,
-        # Classify_ADrainOnSomebodyElseOfTheTribe_IsNotBurn). Refuse instead.
+        # never run, so its neutralisation turns nothing red. Refuse instead.
         if text[i:text.find("\n", i)].rstrip().endswith("()"):
             sys.exit("%s takes no parameters (a [Fact]): make it a [Theory] first, or use new" % args.into)
         text = text[:i] + comment_lines(args.comment) + cases + text[i:]

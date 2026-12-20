@@ -1044,7 +1044,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-12-08 (R15 of the 12-06 sitting), each card Burn by hand on 12-06
+    // Read 2026-12-08, each card Burn by hand on 12-06
     // and none proposed before: the bare infinitive a card hands to a creature,
     // 'have it deal damage equal to its power to any target' (Pandemonium; Goblin
     // Razerunners, unreviewed, follows), the one point that comes every upkeep at
@@ -1123,7 +1123,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-12-12 (R2): Biorhythm, Burn by hand, like Captive Audience.
+    // Read 2026-12-12: Biorhythm, Burn by hand, like Captive Audience.
     [InlineData("Biorhythm", "Sorcery",
         "Each player's life total becomes the number of creatures they control.")]
     public void Classify_TheDecember12Readings_ALifeTotalSetToACount_IsBurn(string name, string typeLine, string oracle)
@@ -1132,7 +1132,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-12-12 (R2): New Way Forward, Burn by hand; the face is the
+    // Read 2026-12-12: New Way Forward, Burn by hand; the face is the
     // controller of the source.
     [InlineData("New Way Forward", "Instant",
         "The next time a source of your choice would deal damage to you this turn, prevent that damage. When "
@@ -1150,7 +1150,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-12-12 (R2): Olinda the Oblivious hands an odor-counter creature
+    // Read 2026-12-12: Olinda the Oblivious hands an odor-counter creature
     // the upkeep drain, Burn by hand.
     [InlineData("Olinda the Oblivious", "Legendary Creature — Skunk Rogue",
         "Whenever Olinda enters or attacks, for each opponent, put an odor counter on up to one target "

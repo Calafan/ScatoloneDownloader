@@ -1264,7 +1264,7 @@ namespace ScatoloneDownloader.Cube
             // an indestructible counter from Arwen:" is 45 characters past the
             // brace.
             Rx(@"\{[^}\n]+\}[^:\n]{0,60}:"),
-            // "put" joined 2026-12-08 (R9 of the 2026-12-06 sitting): Hidden
+            // "put" joined 2026-12-08: Hidden
             // Retreat's and Penance's "Put a card from your hand on top of your
             // library:" is held up like any cost (Protection by hand, 2 of 2).
             // Every line of the store that opens with it before a colon is a

@@ -3,7 +3,7 @@ using ScatoloneDownloader.Mtg;
 namespace ScatoloneDownloader.Tests.Mtg;
 
 /// <summary>
-/// Phase 0 TDD: ManaPips parser — extracts colored pip count from Scryfall
+/// ManaPips parser — extracts colored pip count from Scryfall
 /// mana_cost strings like "{2}{R}{R}" → 2 colored pips (R, R), ignoring generic
 /// {N} and {X}. Used for pip density (colored commitment vs total CMC).
 /// </summary>

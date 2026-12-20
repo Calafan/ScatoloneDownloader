@@ -70,8 +70,7 @@ public sealed partial class EffectClassifierTests
         + "from among them and put it into your hand. Put the rest on the bottom of your library in a random "
         + "order. If you didn't put a card into your hand this way, proliferate. (Choose any number of "
         + "permanents and/or players, then give each another counter of each kind already there.)")]
-    // …and the keep said THIS WAY, ruled 2026-12-08 (R16 of the 2026-12-06
-    // sitting, "MF a tutte"): all the lands revealed (Mulch, Wrenn and Seven's +1
+    // …and the keep said THIS WAY, ruled 2026-12-08 ("MF a tutte"): all the lands revealed (Mulch, Wrenn and Seven's +1
     // word for word), one land milled again and again (Sparring Dummy,
     // CardAdvantage too), or a basic type (Merfolk Wayfinder).
     [InlineData("Mulch", "Sorcery",
@@ -582,7 +581,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-12-12 (R7): the Time Spiral storage lands pay for X mana in any
+    // Read 2026-12-12: the Time Spiral storage lands pay for X mana in any
     // combination of TWO named colours, which is the colour a land fixes:
     // ManaFixing and Ramp by hand on 12-09, 5 of 5 reviewed. The same wording off
     // a storage land was measured and rejected (Burnt Offering, Vivi Ornitier:

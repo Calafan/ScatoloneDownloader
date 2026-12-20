@@ -629,7 +629,7 @@ public sealed partial class EffectClassifierTests
     [Theory]
     // Read 2026-11-29, both Buff by hand. Q4: a lord whose tribe the card itself
     // hands to any creature, again and again, is no tribe (Beorn the Fierce makes
-    // a Bear each combat). R4: a creature prepared again on every trigger casts
+    // a Bear each combat). A creature prepared again on every trigger casts
     // its spell face each time, so its one counter is a repeated pump (Abigale,
     // Poet Laureate).
     [InlineData("Beorn the Fierce", "Legendary Creature — Bear Shapeshifter Warrior",
@@ -1401,7 +1401,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // R3 of the sitting of 12-09 (Buff and Removal by hand, 1 of 1): Double Jump's
+    // Buff and Removal by hand, 1 of 1: Double Jump's
     // 'Put a flying counter on target creature you control. Until end of turn, it
     // has base power and toughness 5/5.' is Scale Up's form (Buff.md, 2026-10-27);
     // the fused half Flying Kick is the bite, so the Removal stays beside it
@@ -1420,10 +1420,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // R3 of the sitting of 12-09: 'base power and toughness 5/5' is 4 tagged / 5
-    // untagged and is NOT a broad rule. These five (self-animations, the Elves, a
-    // tiered Aura state and a transformation) are untagged by hand and stay so
-    // (Buff.md, 2026-12-12).
+    // 'base power and toughness 5/5' is 4 tagged / 5 untagged and is NOT a broad
+    // rule. These five (self-animations, the Elves, a tiered Aura state and a
+    // transformation) are untagged by hand and stay so (Buff.md, 2026-12-12).
     [InlineData("Allosaurus Shepherd", "Creature — Elf Shaman",
         "This spell can't be countered.\nGreen spells you control can't be countered.\n{4}{G}{G}: Until end of "
         + "turn, each Elf creature you control has base power and toughness 5/5 and becomes a Dinosaur in "
@@ -1443,7 +1442,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // R3 of the sitting of 12-09 (Buff and Removal by hand, 1 of 1): Pemmin's
+    // Buff and Removal by hand, 1 of 1: Pemmin's
     // Aura's '{1}: Enchanted creature gets +1/-1 or -1/+1 until end of turn' is
     // repeated and picked by the Aura's controller, Buff beside the shrink
     // (Buff.md, 2026-12-12).
@@ -1460,9 +1459,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // R3 of the sitting of 12-09: Endling's own '{1}: This creature gets +1/-1 or
-    // -1/+1 until end of turn' pumps itself, untagged by hand; the Aura reading
-    // names the ENCHANTED creature only (Buff.md, 2026-12-12).
+    // Endling's own '{1}: This creature gets +1/-1 or -1/+1 until end of turn'
+    // pumps itself, untagged by hand; the Aura reading names the ENCHANTED
+    // creature only (Buff.md, 2026-12-12).
     [InlineData("Endling", "Creature — Zombie Shapeshifter",
         "{B}: This creature gains menace until end of turn.\n{B}: This creature gains deathtouch until end of "
         + "turn.\n{B}: This creature gains undying until end of turn. (When this creature dies, if it had no "
@@ -1474,7 +1473,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // R3 of the sitting of 12-09 (Buff by hand, 1 of 1): Sauron, Dino Devotee's
+    // Buff by hand, 1 of 1: Sauron, Dino Devotee's
     // 'Put a saurian counter on another target creature. It's a green Dinosaur
     // with base power and toughness 5/5 for as long as it has a saurian counter on
     // it', on enters and attacks, is the big base of 2026-11-05 written as a
@@ -1489,10 +1488,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // R3 of the sitting of 12-09 (veto, untagged by hand after a Buff proposal, 0
-    // of 1): Erithizon's 'put a +1/+1 counter on target creature of defending
-    // player's choice' goes where the defender picks, not to a creature of yours
-    // (Buff.md, 2026-12-12).
+    // Veto, untagged by hand after a Buff proposal, 0 of 1: Erithizon's 'put a
+    // +1/+1 counter on target creature of defending player's choice' goes where
+    // the defender picks, not to a creature of yours (Buff.md, 2026-12-12).
     [InlineData("Erithizon", "Creature — Beast",
         "Whenever this creature attacks, put a +1/+1 counter on target creature of defending player's choice.")]
     public void Classify_TheDecember12R3_TheCounterOfTheDefendersChoice_IsNotBuff(string name, string typeLine, string oracle)
