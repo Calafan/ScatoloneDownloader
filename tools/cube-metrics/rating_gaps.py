@@ -88,6 +88,10 @@ def abilities(card):
     result = set()
     for line in text.split("\n"):
         line = line.strip()
+        # What a leveler gains under "LEVEL n" it has only after paying the level up: the
+        # card as cast ends at the first level line.
+        if line.startswith("LEVEL "):
+            break
         if not line:
             continue
         bits = [bit.strip() for bit in line.split(",")]
