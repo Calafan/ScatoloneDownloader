@@ -595,4 +595,59 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
+
+    [Theory]
+    // Read 2026-12-20: the hand named before the card (Desecrator Hag; Storrev,
+    // Devkarin Lich, ruled the same day), a card an opponent chooses in your
+    // graveyard and returned later (Shrouded Lore, O-Kagachi Made Manifest), and a
+    // cast from among the cards you own exiled out of a graveyard (Dawnhand
+    // Dissident).
+    [InlineData("Desecrator Hag", "Creature — Hag",
+        "When this creature enters, return to your hand the creature card in your graveyard with the greatest "
+        + "power. If two or more cards are tied for greatest power, you choose one of them.")]
+    [InlineData("Storrev, Devkarin Lich", "Legendary Creature — Zombie Elf Wizard",
+        "Trample\nWhenever Storrev deals combat damage to a player or planeswalker, return to your hand target "
+        + "creature or planeswalker card in your graveyard that wasn't put there this combat.")]
+    [InlineData("Shrouded Lore", "Sorcery",
+        "Target opponent chooses a card in your graveyard. You may pay {B}. If you do, repeat this process "
+        + "except that opponent can't choose a card already chosen for Shrouded Lore. Then put the last chosen "
+        + "card into your hand.")]
+    [InlineData("The Kami War // O-Kagachi Made Manifest", "Enchantment — Saga // Enchantment Creature — Dragon Spirit",
+        "(As this Saga enters and after your draw step, add a lore counter.)\nI — Exile target nonland "
+        + "permanent an opponent controls.\nII — Return up to one other target nonland permanent to its owner's "
+        + "hand. Then each opponent discards a card.\nIII — Exile this Saga, then return it to the battlefield "
+        + "transformed under your control.\nO-Kagachi Made Manifest is all colors.\nFlying, trample\nWhenever this "
+        + "creature attacks, defending player chooses a nonland card in your graveyard. Return that card to "
+        + "your hand. This creature gets +X/+0 until end of turn, where X is the mana value of that card.")]
+    [InlineData("Dawnhand Dissident", "Creature — Elf Warlock",
+        "{T}, Blight 1: Surveil 1.\n{T}, Blight 2: Exile target card from a graveyard.\nDuring your turn, you "
+        + "may cast creature spells from among cards you own exiled with this creature by removing three "
+        + "counters from among creatures you control in addition to paying their other costs.")]
+    public void Classify_TheDecember20Readings_IsRegrowth(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
+    }
+
+    [Theory]
+    // Read 2026-12-20, the borders of those readings: a card put into your
+    // graveyard this turn and returned to the hand is a save (No Rest for the
+    // Wicked), and the cast from among the cards you own exiled with it stays out
+    // when only a tribe may be cast (Intrepid Paleontologist's Dinosaurs, Boiling
+    // Rock Rioter's Allies).
+    [InlineData("No Rest for the Wicked", "Enchantment",
+        "Sacrifice this enchantment: Return to your hand all creature cards in your graveyard that were put "
+        + "there from the battlefield this turn.")]
+    [InlineData("Intrepid Paleontologist", "Creature — Human Druid",
+        "{T}: Add one mana of any color.\n{2}: Exile target card from a graveyard.\nYou may cast Dinosaur "
+        + "creature spells from among cards you own exiled with this creature. If you cast a spell this way, "
+        + "that creature enters with a finality counter on it. (If a creature with a finality counter on it "
+        + "would die, exile it instead.)")]
+    [InlineData("Boiling Rock Rioter", "Creature — Human Rogue Ally",
+        "Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)\nTap an "
+        + "untapped Ally you control: Exile target card from a graveyard.\nWhenever this creature attacks, you "
+        + "may cast an Ally spell from among cards you own exiled with this creature.")]
+    public void Classify_TheDecember20Readings_IsNotRegrowth(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
+    }
 }

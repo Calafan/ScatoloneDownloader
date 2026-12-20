@@ -12,7 +12,7 @@ the card moved it to, or as a copy. Regrowth is the card. It hands back a card y
 for, where Reanimate cheats the cost: different speeds, different decks. Out, each with its why
 below: the card itself; the bottom of a library; an opponent's graveyard alone; a land played; a
 return only a creature type can use; a return that is a price; a card that only counts, exiles or
-watches; a copy of what was put there this turn.
+watches; what was put there this turn, as a copy or back to the hand.
 
 ## Where it comes back
 
@@ -40,7 +40,8 @@ watches; a copy of what was put there this turn.
   Auras; 2026-10-30), one card at random of those it exiled from your graveyard put into its owner's
   hand (Gorex, the Tombshell; 2026-11-12), the card a delve exiled returned later (Ethereal
   Forager's "return an instant or sorcery card exiled with this creature to its owner's hand";
-  2026-11-24).
+  2026-11-24), a card exiled from any graveyard and cast later "from among cards you own exiled
+  with this creature", your own cards back (Dawnhand Dissident; 2026-12-20).
 - As a COPY: the copy of a nonland card cast out of the graveyard is this tag whatever it lands, and
   Reanimate as well when it lands a permanent free (Shiko, Paragon of the Way; Counterpoint;
   2026-11-08). An exile out of any graveyard whose copy is cast in a sentence of its own counts
@@ -81,6 +82,9 @@ watches; a copy of what was put there this turn.
 - A copy of a card put into a graveyard THIS TURN, cast at once, "Exile target nonland card in a
   graveyard that was put there from anywhere this turn. Copy it. You may cast the copy": an answer
   of the moment, not a card bought back (Reenact the Crime; 2026-12-13).
+- A card put into your graveyard THIS TURN and returned to the hand: bringing back what just died
+  is a save (No Rest for the Wicked, Salvager of Ruin, Night Nurse, Healer of Heroes; 2026-12-20).
+  A card that was NOT put there this combat is a rebuy (Storrev, Devkarin Lich; 2026-12-20).
 
 ## Wordings
 
@@ -95,7 +99,13 @@ Each read on the reviewed cards that say it, all tagged by hand:
   (Harness Infinity; 2026-11-24);
 - target cards chosen in your graveyard and returned to the hand a sentence or two later, with no
   d20 between, even when an opponent picks which one comes back and the other is reanimated (Wake to
-  Slaughter, Deliver Unto Evil, Back for Seconds, Blood for Bones; 2026-11-29).
+  Slaughter, Deliver Unto Evil, Back for Seconds, Blood for Bones; 2026-11-29);
+- a card an opponent chooses in your graveyard, with no target, put into your hand a sentence or
+  more later (Shrouded Lore and Forgotten Lore's "Then put the last chosen card into your hand",
+  O-Kagachi Made Manifest's "defending player chooses a nonland card in your graveyard. Return that
+  card to your hand"; 2026-12-20);
+- the hand named before the card, "return to your hand the creature card in your graveyard with
+  the greatest power" (Desecrator Hag, Storrev, Devkarin Lich; 2026-12-20).
 
 ## Tribes
 
@@ -105,7 +115,8 @@ Each read on the reviewed cards that say it, all tagged by hand:
   list of them (Mudflat Village's "Bat, Lizard, Rat, or Squirrel"), Soulshift's Spirit, all the
   cards of a type from all graveyards (Infernal Caretaker's Zombies; 2026-12-12); to the top of the
   library (Aphetto Vulture, Unholy Grotto); and a tribal CAST (Zul Ashur, Lich Lord; Rivaz of the
-  Claw; Zask, Skittering Swarmlord; Jacob Frye).
+  Claw; Zask, Skittering Swarmlord; Jacob Frye), from among the cards you own exiled with it too
+  (Intrepid Paleontologist's Dinosaurs, Boiling Rock Rioter's Allies; 2026-12-20).
 - Not a tribe: a card type, a supertype and the like (Aura, Equipment, Vehicle, Saga: Satsuki, the
   Living Lore; Dogmeat, Ever Loyal; Imperial Recovery Unit; 2026-11-06), and a tribe joined to a
   type any card can be (Arcade Gannon's "an artifact or Human spell", Nashi, Moon's Legacy's

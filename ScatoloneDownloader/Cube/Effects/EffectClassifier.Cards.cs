@@ -828,6 +828,12 @@ namespace ScatoloneDownloader.Cube
             // tagged, none unreviewed. Infernal Caretaker's "all Zombie cards"
             // stays out through the tribal guard (WithoutTribalRegrowth).
             Rx(@"(?<!unless you )return[\w ,'\-/]{0,180}from[\w ,'\-/]{0,30}graveyards?(?: or [\w ]{0,40})? to[\w ',]{0,20}hand"),
+            // The hand named BEFORE the card, read 2026-12-20: Desecrator Hag's
+            // "return to your hand the creature card in your graveyard with the
+            // greatest power", Storrev, Devkarin Lich's card "that wasn't put
+            // there this combat". Not a card put there THIS TURN: bringing back
+            // what just died is a save (No Rest for the Wicked, Protection).
+            Rx(@"\breturn to your hand [\w ,'\-/]{0,80}cards? (?:in|from) your graveyard(?! that (?:was|were) put there\b[^.\n]{0,30}this turn)"),
             // Cards exiled out of a GRAVEYARD and later returned to their owners'
             // HANDS (Aurelia's Vindicator, The Spot — ruled Regrowth and Bounce
             // on 2026-09-29). Read 2026-10-13 for one card returned: "the
@@ -896,6 +902,12 @@ namespace ScatoloneDownloader.Cube
                 // Counted broad, "it" and "them" too: the same 2 reviewed cards,
                 // none unreviewed.
                 + @"|target [\w ,'\-/]{0,50}cards? in your graveyard\.[^\n]{0,200}\breturn (?:that card|those cards) to your hand"
+                // …and the card an OPPONENT chooses in your graveyard, returned
+                // a sentence or more later, read 2026-12-20 as Wake to Slaughter:
+                // Shrouded Lore's "Then put the last chosen card into your hand",
+                // O-Kagachi Made Manifest's "defending player chooses a nonland
+                // card in your graveyard. Return that card to your hand".
+                + @"|\bchooses (?:a|an) [\w ,'\-/]{0,40}card in your graveyard\.[^\n]{0,250}?\b(?:return that card to your hand|put the last chosen card into your hand)"
                 // A permanent card PLAYED from your graveyard this turn, read
                 // 2026-11-12 on Kaldring, the Rimestaff ("{T}: You may play
                 // target snow permanent card from your graveyard this turn",
@@ -922,10 +934,12 @@ namespace ScatoloneDownloader.Cube
             // Paragon of the Way, named as the exception that day (its copy is a
             // Reanimate), is Regrowth AND Reanimate since 2026-11-08 ("+Regrowth,
             // come Counterpoint"): its copy of a nonland card is a cast out of
-            // the graveyard whatever lands. Out of "A graveyard" only when the card is copied there
-            // and then (Narset, Enlightened Exile, Psionic Ritual): Intrepid
-            // Paleontologist and Boiling Rock Rioter exile from any graveyard as
-            // hate, and cast from among what they exiled only later.
+            // the graveyard whatever lands. Out of "A graveyard" when the card is
+            // copied there and then (Narset, Enlightened Exile, Psionic Ritual),
+            // or cast later from among the cards YOU OWN exiled with it, which
+            // are your own cards back (Dawnhand Dissident, read 2026-12-20).
+            // Intrepid Paleontologist and Boiling Rock Rioter cast that way only
+            // a tribe (Dinosaur, Ally) and stay out (WithoutTribalRegrowth).
             //
             // The exile has to be OF the graveyard card: no colon between it and
             // the card, because "Exile a creature you control: Return target
@@ -961,7 +975,8 @@ namespace ScatoloneDownloader.Cube
                 + @"|exile[^.\n]{0,80}\bcards?\b[^.\n]{0,80}from a graveyard\b(?:[^.\n]{0,10}|\.[\s\S]{0,120}?)(?:and )?copy (?:it|them|that card)\b"
                 // …and the card exiled as it reaches your graveyard: Mazzy,
                 // Truesword Paladin's Auras (read 2026-10-30, 1 of 1).
-                + @"|is put into your graveyard from the battlefield, exile it\.[^\n]{0,60}you may cast that card"),
+                + @"|is put into your graveyard from the battlefield, exile it\.[^\n]{0,60}you may cast that card"
+                + @"|exile[^.\n:]{0,80}\bcards?\b[^.\n]{0,80}from a graveyard\b[\s\S]{0,200}?\bcast [^.\n]{0,60}\bfrom among cards you own exiled with\b"),
             // A token COPY of a NONCREATURE card exiled out of your graveyard,
             // ruled 2026-10-30 on Anikthea, Hand of Erebos's "non-Aura
             // enchantment card" (Regrowth kept by name), OVERTURNED for every
@@ -1351,8 +1366,10 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex APlainTypeBesidesTheTribe = new(
             @"\b(?:creature|land|planeswalker|artifact|legendary) (?:cards?\b|or\b)", RegexOptions.CultureInvariant);
 
+        // …and the cast from among the cards you own exiled out of a graveyard
+        // (Intrepid Paleontologist's Dinosaur spells), 2026-12-20.
         private static readonly Regex IntoYourHandOrAGraveyard = new(
-            @"\b(?:to|into) (?:your|its owner's|their owner's) hand\b|\bgraveyards?\b", RegexOptions.CultureInvariant);
+            @"\b(?:to|into) (?:your|its owner's|their owner's) hand\b|\bgraveyards?\b|\bcards you own exiled with\b", RegexOptions.CultureInvariant);
 
         /// <summary>The text without the sentences that return a tribal card
         /// to the hand or cast one out of a graveyard. See TribalCardForRegrowth.</summary>
