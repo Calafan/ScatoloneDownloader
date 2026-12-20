@@ -35,6 +35,9 @@ attack or combat damage only what outlasts the combat counts (2026-12-13).
   ManaFixing; 2026-09-30).
 - A land that sacrifices itself for more is Ramp (Crystal Vein's {C}{C}), unless it ENTERS TAPPED:
   that costs the turn the extra mana was meant to buy (Dwarven Ruins, Ebon Stronghold; 2026-09-15).
+  One that sacrifices itself for TWO lands onto the battlefield is Ramp even entering tapped, one
+  land for two as Harrow is: the lands outlast the turn (Myriad Landscape, Krosan Verge;
+  2026-12-20).
 - A STORAGE land is Ramp: the burst it saves up is the card's point, though it does not make more
   than it costs every turn (Mercadian Bazaar, Rushwood Grove, Bottomless Vault, Sand Silos, City of
   Shadows, Calciform Pools, Mage-Ring Network, Fountain of Cho; 2026-12-06). So is Crucible of the
@@ -142,11 +145,14 @@ attack or combat damage only what outlasts the combat counts (2026-12-13).
 ## Spells
 
 - A spell's mana is Ramp when it is the spell's point, read after a comma or counted before its
-  symbol (Energy Tap, Channel, Spoils of Evil, Burnt Offering, Metamorphosis; 2026-09-30), and a
-  spell's MODE that adds mana (Jeska's Will; 2026-10-24).
+  symbol (Energy Tap, Channel, Spoils of Evil, Burnt Offering, Metamorphosis; 2026-09-30), after
+  ", then" (Mana Seism's lands sacrificed for that much {C}; 2026-12-20), and a spell's MODE that
+  adds mana (Jeska's Will; 2026-10-24).
 - Mana riding on a kill, a counter, a sweep, a regrowth or a steal is not Ramp (Narset's Rebuke,
   Mana Drain, Reckless Blaze, Sorceress's Schemes; The Last Agni Kai's excess damage as {R}, Removal
-  alone; 2026-11-09; Traitorous Greed's mana riding on the threaten; 2026-11-29).
+  alone; 2026-11-09; Traitorous Greed's mana riding on the threaten; 2026-11-29). The kill is of
+  any permanent, the mana in the sentence after it: Deconstruct's artifact, Turn to Dust's
+  Equipment, Seismic Spike's land (2026-12-20).
 - Extra mana spent only on cumulative upkeep is not Ramp (Snowfall; 2026-10-16).
 
 ## Cost reductions
@@ -201,9 +207,12 @@ attack or combat damage only what outlasts the combat counts (2026-12-13).
   the Forest grants mana to tokens it never makes; Nicanzil puts a land onto the battlefield on
   somebody else's explore; 2026-10-13), nor are land tokens counted by commander casts (Jyoti, Moag
   Ancient; 2026-10-15).
-- ONE land sacrificed for ONE land is a swap (Renewal; Elvish Reclaimer's activation; 2026-10-24),
-  one for TWO is Ramp (Harrow; 2026-09-18). Lands sacrificed for the lands revealed are not Ramp
-  (Hew the Entwood; 2026-10-15).
+- ONE land sacrificed for ONE land is a swap, whatever land is searched (Renewal, Elvish
+  Reclaimer's activation, Crop Rotation), and so are lands sacrificed for as many (Gaea's Balance's
+  five for one of each basic type, Scapeshift's "up to that many"), for the lands revealed (Hew the
+  Entwood) and a land of yours destroyed for one land token (Genesis Effect; 2026-12-20). One for
+  TWO is Ramp (Harrow; 2026-09-18), a land that sacrifices itself for two included (under Lands).
+  Genesis Device's lands for as many keep the Ramp of the land it fetches as it enters.
 - The fallback of a put on top is ManaFixing alone (Embermouth Sentinel's "put that card onto the
   battlefield tapped instead"; 2026-11-05).
 
@@ -242,8 +251,9 @@ attack or combat damage only what outlasts the combat counts (2026-12-13).
   land the owner of a shuffled permanent finds on top (Audacious Swap; 2026-10-24), a Treasure
   handed to somebody else (An Offer You Can't Refuse; 2026-10-15), Treasures a TARGET OPPONENT or an
   opponent creates (Vazi, Keen Negotiator; Ingenious Mastery; neither Ramp nor ManaFixing;
-  2026-11-12), and a Powerstone handed to the controller of what was destroyed (Cityscape Leveler;
-  2026-10-13).
+  2026-11-12), a Powerstone handed to the controller of what was destroyed (Cityscape Leveler;
+  2026-10-13), and lands an opponent alone may put from their hand (Metamorphose, Tempting Wurm;
+  2026-12-20). "Each player" includes you and stays (Show and Tell).
 
 ## Other borders
 

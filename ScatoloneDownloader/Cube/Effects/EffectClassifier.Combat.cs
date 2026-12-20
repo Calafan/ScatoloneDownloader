@@ -143,6 +143,20 @@ namespace ScatoloneDownloader.Cube
             + @"|^when this land enters, sacrifice it\. when you do, search your library for [^.\n]{0,60}\bcard[^.\n]{0,40}put it onto the battlefield",
             RegexOptions.Multiline);
 
+        // …but a land that sacrifices itself for TWO lands is Ramp, one land for
+        // two like Harrow, even when it enters tapped: the two lands outlast the
+        // turn it loses (Myriad Landscape, Krosan Verge; 2026-12-20).
+        private static readonly Regex LandFetchesTwoLands = Rx(
+            @"^[^\n:]{0,40}\{t\}, sacrifice this land: search your library for "
+            + @"(?:up to two|two|an? \w+ card and an? \w+ card)\b[^.\n]{0,60}put them onto the battlefield",
+            RegexOptions.Multiline);
+
+        // One land of yours destroyed for one land token is a swap, as one land
+        // sacrificed for one land is (Genesis Effect, 2026-12-20). Asked late,
+        // because the token's own mana line would grant the tag again.
+        private static readonly Regex LandTokenForYourLand = Rx(
+            @"\bdestroy target land you control\. create a tapped [^.\n]{0,40}\bland token\b");
+
         // A LAND that makes the colour — or is the basic land type — chosen as
         // it enters is a land that fixes: Crossroads Village, Mirage Mesa,
         // Night Market, Tarnation Vista, Valgavoth's Lair and Multiversal
@@ -203,8 +217,10 @@ namespace ScatoloneDownloader.Cube
         // opponent's hand" (Jeska's Will, Ramp by hand, read 2026-10-24). Of a
         // spell only: Zuko, Conflicted's one-time "• Add {R}." on a permanent's
         // trigger is untagged.
+        // After "then" as well (Mana Seism's "Sacrifice any number of lands, then
+        // add that much {C}", 2026-12-20).
         private static readonly Regex SpellAddsMana = Rx(
-            @", (?:you )?add (?:\{|x mana|an amount of|that much|one mana|two mana|three mana)"
+            @", (?:then )?(?:you )?add (?:\{|x mana|an amount of|that much|one mana|two mana|three mana)"
             + @"|\badd (?:x|\w+) mana (?:in any combination|of any)"
             + @"|(?:^|\n)• add [\w ]{0,20}\{[wubrgc]");
 
@@ -220,6 +236,12 @@ namespace ScatoloneDownloader.Cube
         private const CardEffect AnswersARitualRidesOn =
             CardEffect.Removal | CardEffect.Counter | CardEffect.Wipe | CardEffect.Regrowth
             | CardEffect.RemovePermanent | CardEffect.Burn | CardEffect.Steal;
+
+        // …and so is the mana a spell adds in the sentence after it destroys a
+        // permanent, whatever the permanent: an artifact, an Equipment or a land
+        // is a kill too (Deconstruct, Turn to Dust, Seismic Spike; 2026-12-20).
+        private static readonly Regex ManaAfterADestroy = Rx(
+            @"(?:^|\n)destroy target [^.\n]*\. add ");
 
         // The table's Ramp rule, named so the land-face strip can ask it again.
         private static readonly Regex TapAddsMana = Rx(@"\{t\}: add ");
@@ -3286,10 +3308,14 @@ namespace ScatoloneDownloader.Cube
         // read here on 2026-10-24, overturned 2026-11-09 ("+Ramp"), Natural
         // Balance is Ramp — whoever casts it is usually the one under five
         // lands, and the lands are theirs, as Veteran Explorer's are.
+        // Nor the lands an OPPONENT alone may put from their hand (Metamorphose,
+        // Tempting Wurm, 2026-12-20); "each player" includes you and stays
+        // (Show and Tell).
         private static readonly Regex LandForSomebodyElse = Rx(
             @"its controller (?:creates|may search|searches|puts)"
             + @"|(?:that|defending) player (?:creates|may search|searches|puts)"
-            + @"|\bif it's a land card, they put it onto the battlefield");
+            + @"|\bif it's a land card, they put it onto the battlefield"
+            + @"|\b(?:that|each) opponent may put [^.\n]{0,80}\bland cards? from their hand onto the battlefield");
 
         // A Treasure is a Lotus Petal in token form, so it always FIXES. Whether
         // it also RAMPS is a question of how many you get: one, once, is a rider
@@ -3486,8 +3512,17 @@ namespace ScatoloneDownloader.Cube
         // …and lands sacrificed for the lands among the cards they reveal is
         // the same swap, X for at most X: Hew the Entwood, Cheat alone by
         // hand, read 2026-10-15.
+        // So are lands sacrificed for as many lands searched: Crop Rotation's
+        // one for any land card, Scapeshift's "up to that many", Gaea's
+        // Balance's five for one of each basic type (2026-12-20). Crop Rotation
+        // is here and not under PaysALandForTheLand, which fixes as well: it is
+        // Tutor alone by hand. Genesis Device says it after a colon and keeps
+        // the Ramp of the land it fetches as it enters.
         private static readonly Regex SwapsLandsForLands = Rx(
-            @"^sacrifice any number of lands\.[^\n]*\bland cards chosen this way onto the battlefield",
+            @"^sacrifice any number of lands\.[^\n]*\bland cards chosen this way onto the battlefield"
+            + @"|\bsacrifice a land\.\s*search your library for a land card, put that card onto the battlefield"
+            + @"|^sacrifice any number of lands\. search your library for up to that many land cards"
+            + @"|\bsacrifice five lands\.\s*search your library for a land card of each basic land type",
             RegexOptions.Multiline);
 
         // See the ManaFixing rule-table entry for the ruling these two carry.

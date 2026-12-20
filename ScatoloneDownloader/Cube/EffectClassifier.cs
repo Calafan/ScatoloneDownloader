@@ -366,6 +366,12 @@ namespace ScatoloneDownloader.Cube
                 {
                     result |= CardEffect.Ramp;
                 }
+
+                // …or sacrifices itself for two lands. See LandFetchesTwoLands.
+                if (LandFetchesTwoLands.IsMatch(text))
+                {
+                    result |= CardEffect.Ramp;
+                }
             }
 
             // …and so is the LAND FACE of a modal double-faced card. See
@@ -379,7 +385,8 @@ namespace ScatoloneDownloader.Cube
             // Added AFTER the land strip, because Crystal Vein is a land and is
             // exactly the card this rule is for. See SacrificesForMana (Combat.cs).
             // A spell's mana counts when it is the spell's point, not when it
-            // rides on an answer. See SpellAddsMana and AnswersARitualRidesOn.
+            // rides on an answer. See SpellAddsMana, AnswersARitualRidesOn and
+            // ManaAfterADestroy.
             // A land sacrificing something else for one mana is not asked. See
             // LandSacrificesAnotherForOne.
             bool spell = card.MacroType == MacroType.Spell;
@@ -387,7 +394,7 @@ namespace ScatoloneDownloader.Cube
             if ((SacrificesForMana.IsMatch(sacrificedFor) || RitualAddsMana.IsMatch(SagaChapterLine.Replace(text, " "))
                     || (spell && SpellAddsMana.IsMatch(Quoted.Replace(Parenthetical.Replace(text, " "), " "))))
                 && !LandEntersTapped.IsMatch(text)
-                && !(spell && (result & AnswersARitualRidesOn) != CardEffect.None))
+                && !(spell && ((result & AnswersARitualRidesOn) != CardEffect.None || ManaAfterADestroy.IsMatch(text))))
             {
                 result |= CardEffect.Ramp;
             }
@@ -449,6 +456,12 @@ namespace ScatoloneDownloader.Cube
             // the card is asked again without that line.
             if (result.HasFlag(CardEffect.Ramp) && IsATreasure(card) && TreasureItself.IsMatch(text)
                 && !Classify(new OneAbility(card, TreasureItself.Replace(text, " "))).HasFlag(CardEffect.Ramp))
+            {
+                result &= ~CardEffect.Ramp;
+            }
+
+            // …nor a land of yours traded for one land token. See LandTokenForYourLand.
+            if (LandTokenForYourLand.IsMatch(text))
             {
                 result &= ~CardEffect.Ramp;
             }

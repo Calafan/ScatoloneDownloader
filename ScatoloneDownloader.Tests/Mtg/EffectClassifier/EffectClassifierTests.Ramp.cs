@@ -1294,4 +1294,72 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
+
+    [Theory]
+    // Readings of 2026-12-20: a land that sacrifices itself for two lands is one
+    // land for two, like Harrow, even entering tapped; a spell's mana after
+    // ", then" (Mana Seism); lands sacrificed for as many searched keep the Ramp
+    // of a land fetched elsewhere on the card (Genesis Device); lands from hand
+    // for each player include yours (Show and Tell).
+    [InlineData("Krosan Verge", "Land",
+        "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for a "
+        + "Forest card and a Plains card, put them onto the battlefield tapped, then shuffle.")]
+    [InlineData("Myriad Landscape", "Land",
+        "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for up to "
+        + "two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle.")]
+    [InlineData("Mana Seism", "Sorcery",
+        "Sacrifice any number of lands, then add that much {C}.")]
+    [InlineData("Genesis Device", "Legendary Artifact",
+        "When Genesis Device enters, search your library for a basic land card or Planet card, put it onto "
+        + "the battlefield tapped, then shuffle.\n{3}{G}{G}, {T}, Sacrifice Genesis Device: Sacrifice any number "
+        + "of lands you control, then search your library for up to that many land cards, put them onto the "
+        + "battlefield tapped, then shuffle. Activate only as a sorcery.")]
+    [InlineData("Show and Tell", "Sorcery",
+        "Each player may put an artifact, creature, enchantment, or land card from their hand onto the "
+        + "battlefield.")]
+    public void Classify_TheDecember20Readings_IsRamp(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
+    }
+
+    [Theory]
+    // Readings of 2026-12-20: lands paid for as many lands are a swap (Crop
+    // Rotation, Gaea's Balance), and so is a land of yours destroyed for one land
+    // token (Genesis Effect); lands an opponent alone puts from their hand are
+    // theirs (Metamorphose, Tempting Wurm).
+    [InlineData("Crop Rotation", "Instant",
+        "As an additional cost to cast this spell, sacrifice a land.\nSearch your library for a land card, put "
+        + "that card onto the battlefield, then shuffle.")]
+    [InlineData("Gaea's Balance", "Sorcery",
+        "As an additional cost to cast this spell, sacrifice five lands.\nSearch your library for a land card "
+        + "of each basic land type, put those cards onto the battlefield, then shuffle.")]
+    [InlineData("Genesis Effect", "Instant",
+        "Genesis Effect deals 6 damage to target creature. Destroy target land you control. Create a tapped "
+        + "Planet land token named New Planet with \"{T}: Add one mana of any color.\"")]
+    [InlineData("Metamorphose", "Instant",
+        "Put target permanent an opponent controls on top of its owner's library. That opponent may put an "
+        + "artifact, creature, enchantment, or land card from their hand onto the battlefield.")]
+    [InlineData("Tempting Wurm", "Creature — Wurm",
+        "When this creature enters, each opponent may put any number of artifact, creature, enchantment, "
+        + "and/or land cards from their hand onto the battlefield.")]
+    // Lands sacrificed for up to that many lands searched are the same swap.
+    [InlineData("Scapeshift", "Sorcery",
+        "Sacrifice any number of lands. Search your library for up to that many land cards, put them onto the "
+        + "battlefield tapped, then shuffle.")]
+    public void Classify_TheDecember20Readings_IsNotRamp(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
+    }
+
+    [Theory]
+    // Ruled 2026-12-20: a spell's mana in the sentence after it destroys a
+    // permanent rides on the kill, whatever the permanent.
+    [InlineData("Deconstruct", "Sorcery",
+        "Destroy target artifact. Add {G}{G}{G}.")]
+    [InlineData("Turn to Dust", "Instant",
+        "Destroy target Equipment. Add {G}.")]
+    public void Classify_TheDecember20Ruling_ManaAfterADestroy_IsNotRamp(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
+    }
 }
