@@ -45,9 +45,11 @@ namespace ScatoloneDownloader.Cube
             + @"|discards? a card or sacrifice (?:a|an) \w+\. if you do, draws?"
             + "|" + DrawThatManyHandedBack);
 
-        // N for N, in Loot above and in the Filter table (Rules.cs).
+        // N for N, in Loot above and in the Filter table (Rules.cs), the wheel
+        // of a hand into as many cards included (Laquatus's Creativity).
         private const string DrawThatManyHandedBack =
-            @"draw cards equal to [^.\n]{1,40}\. if you do, discard that many cards";
+            @"(?:draw cards equal to [^.\n]{1,40}\. if you do, discard that many cards"
+            + @"|draws? cards equal to [^.\n]{1,60}, then discards? that many cards)";
 
         //   Cycling pays a card to replace itself: exactly parity. It fired only
         //   because its REMINDER text spells out an activated ability that draws.
@@ -392,8 +394,12 @@ namespace ScatoloneDownloader.Cube
         //   Penance's "Put a card from your hand on top of your library:" pay
         //   for a prevention and select nothing (Protection alone by hand, 2 of
         //   2; Leashling, unreviewed, loses the Filter it had from it).
+        //   The bottom of the library is the same price as the top after a draw
+        //   (Sawtooth Loon); put there first, before the draw, it is a rider of
+        //   the removal spell and not Filter (Fire Prophecy, Volcanic Spite).
         private static readonly Regex DrawPaidForWithACard = Rx(
             @"put \w+ cards? from your hand[^\n]{0,30}on top(?! of your library:)"
+            + @"|draws? \w+ cards?, then put \w+ cards? from your hand on the bottom of your library"
             + @"|shuffle (?:a|\w+) cards? from your hand into your library\. if you do, draw"
             + @"|discard the last card you drew"
             + @"|then discard \w+ cards? unless"
@@ -567,7 +573,7 @@ namespace ScatoloneDownloader.Cube
             @"draws? (\w+) cards?[.,]? (?:then |and |if you do, )?(?:you may )?discards? (\w+)(?: of them| cards?)");
 
         private static readonly Regex DrawsThenPutsBack = Rx(
-            @"draws? (\w+) cards?, then put (\w+) cards? from your hand on top of your library");
+            @"draws? (\w+) cards?, then put (\w+) cards? from your hand on (?:top|the bottom) of your library");
 
         private static readonly Regex DiscardsThenDraws = Rx(
             @"discards? (\w+) cards?[.,]?(?: if you do,)?[^\n.]{0,30}draws? (\w+) cards?");
@@ -1597,6 +1603,8 @@ namespace ScatoloneDownloader.Cube
             // The player whose permanent was exiled shuffles and draws for what
             // it lost (The End, Deadly Cover-Up), untagged by hand 2026-10-14.
             + @"|that player shuffles, then draws"
+            // …and the owner of the permanent shuffled away (Oblation).
+            + @"|\bowner of target [^.\n]{0,60} shuffles it into their library, then draws"
             // "THAT PLAYER" is an opponent when the sentence before has just
             // named one: Red Death, Shipwrecker goads a creature "an opponent
             // controls. That player draws a card", and you add the mana. Read
@@ -2338,6 +2346,15 @@ namespace ScatoloneDownloader.Cube
             Abilities(Parenthetical.Replace(text, " ")).Any(a =>
                 TopCardKeptOnlyIfAKind.Match(a) is { Success: true } m && m.Value.Contains(" may ", StringComparison.OrdinalIgnoreCase)
                 || SelectionWithACardOnACondition.IsMatch(a));
+
+        // The surveil that hands back the card it binned when it fits, on a
+        // trigger that comes back, decides the card by itself: no other rule
+        // calls it a card (Enlightened Confidant's end step).
+        private static readonly Regex SurveilKeepsWhatFits = Rx(
+            @"\bsurveil (?:\d+|x)\. if you put [^.\n]{0,120} into your graveyard this way, (?:you may )?put (?:that card|it) into your hand");
+
+        private static bool SurveilsEveryTimeKeepsWhatFits(string text) =>
+            Abilities(text).Any(a => SurveilKeepsWhatFits.IsMatch(a) && RepeatsWithoutPayingACard(a));
 
         // The same two abilities when the parity guard has already taken the
         // draw away: a loot on one ability and a draw that is a card on its own
@@ -3663,7 +3680,11 @@ namespace ScatoloneDownloader.Cube
         // Narset, Smellerbee, Jackdaw (9 of 9 reviewed tagged).
         private static readonly Regex DrawsForWhatItDiscarded = Rx(
             @"discard any number of [^.\n]{0,40}cards\b[\s\S]{0,400}\bdraw a card for each counter on it"
-            + @"|\bdiscard your hand\. draw x cards, where x is the number of cards discarded this way");
+            + @"|\bdiscard your hand\. draw x cards, where x is the number of cards discarded this way"
+            // The hand turned into counters as the card enters and back into
+            // as many cards as it leaves (Thought Gorger).
+            + @"|\bput a \+1/\+1 counter on it for each card in your hand\. if you do, discard your hand\."
+            + @"[\s\S]{0,200}\bdraw a card for each \+1/\+1 counter on it");
 
         // A card IN ADDITION to every connive, when the card connives every turn:
         // Leader, Super-Genius's "if a creature you control would connive,
@@ -3847,5 +3868,58 @@ namespace ScatoloneDownloader.Cube
             || TheyDrawTwoYouDrawUpToFour.IsMatch(text) || SliverDamageDraw.IsMatch(text)
             || StormSearchesALandIntoTheHand.IsMatch(text) || PlayLandsAndCastSpellsFromTheGraveyard.IsMatch(text)
             || CantripThatReturnsToTheHand.IsMatch(text);
+
+        // Readings of rules already written in CardAdvantage.md that no
+        // wording reached:
+        //  - the impulse on an ability that repeats (Ark of Hunger's "{T}: Mill
+        //    a card. You may play that card this turn"); Tablet of Discovery
+        //    says it once, as it enters, and stays out;
+        private static readonly Regex MillsOneToPlay = Rx(@"\bmill a card\. you may play that card this turn");
+
+        //  - a copy of an exiled card cast again and again (Isochron Scepter,
+        //    Zethi, Arcane Blademaster's attack), the impulse cast free; a
+        //    spell's window of one turn is not asked (Surge to Victory);
+        private static readonly Regex CastsACopyOfTheExiledCard = Rx(
+            @"\bcopy (?:the|each) exiled card[^.\n]{0,40}\. (?:if you do, )?you may cast the cop(?:y|ies)");
+
+        //  - the guessed draw in Liar's Pendulum's words (2026-12-12);
+        private static readonly Regex OpponentGuessesWhatIsInYourHand = Rx(
+            @"\btarget opponent guesses whether a card with that name is in your hand\.[^\n]{0,80}\bdraw a card");
+
+        //  - a draw of two or more out of the graveyard: the card spent itself
+        //    already and costs nothing more there (Seasoned Cryomancer); a draw
+        //    of one is the card back and no gain;
+        private static readonly Regex DrawsSeveralExilingItselfFromTheGraveyard = Rx(
+            @"^[^\n:]{0,40}exile this card from your graveyard: draw (?:two|three|four) cards\.?$", RegexOptions.Multiline);
+
+        //  - every card of a card type kept out of a mill (Glamdring, Foe-hammer's
+        //    Adventure), the reveal of 2026-11-28; a tribe and lands stay out;
+        private static readonly Regex KeepsEveryCardOfATypeFromAMill = Rx(
+            @"\bmill \w+ cards, then put all (?!land cards)([\w ,]{0,40}) cards from among them into your hand");
+
+        //  - a creature card milled and put onto the battlefield by the card
+        //    that mills, on a trigger that comes back: the permanents off the
+        //    top (Colossal Grave-Reaver), the opponent's top included, ruled
+        //    2026-12-20 (Captain N'ghathrod, The Weaver King). Taking what other
+        //    cards milled stays Reanimate (The Master, Transcendent's "milled
+        //    this turn", which these words do not say).
+        private static readonly Regex MilledCardOntoTheBattlefield = Rx(
+            @"\bcreature cards? (?:are put into your graveyard from your library, put one of them onto the battlefield"
+            + @"|(?:in an opponent's|from that player's) graveyard that was put there from their library this turn"
+            + @"(?:\. put it)? onto the battlefield)");
+
+        private static bool MatchesTheDecember20Readings(Card card, string text)
+        {
+            bool aSpell = card.MacroType == MacroType.Spell;
+
+            return Abilities(text).Any(a => MillsOneToPlay.IsMatch(a) && RepeatsWithoutPayingACard(a))
+                || (!aSpell && Abilities(text).Concat(GrantedAbilities(text))
+                    .Any(a => CastsACopyOfTheExiledCard.IsMatch(a) && RepeatsWithoutPayingACard(a)))
+                || Abilities(text).Any(a => OpponentGuessesWhatIsInYourHand.IsMatch(a) && RepeatsWithoutPayingACard(a))
+                || DrawsSeveralExilingItselfFromTheGraveyard.IsMatch(text)
+                || (KeepsEveryCardOfATypeFromAMill.Match(text) is { Success: true } kept
+                    && !TribalCard.IsMatch(kept.Value))
+                || MilledCardOntoTheBattlefield.IsMatch(text);
+        }
     }
 }

@@ -3798,4 +3798,148 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
     }
+
+    [Theory]
+    // Rules already in CardAdvantage.md in words no rule read: a mill-and-play
+    // impulse that repeats, a copy of an exiled card cast again and again, the
+    // guess on your hand, a draw of two out of the graveyard, every card of a type
+    // kept from a mill.
+    [InlineData("Ark of Hunger", "Artifact",
+        "Whenever one or more cards leave your graveyard, this artifact deals 1 damage to each opponent and "
+        + "you gain 1 life.\n{T}: Mill a card. You may play that card this turn.")]
+    [InlineData("Isochron Scepter", "Artifact",
+        "Imprint — When this artifact enters, you may exile an instant card with mana value 2 or less from "
+        + "your hand.\n{2}, {T}: You may copy the exiled card. If you do, you may cast the copy without paying "
+        + "its mana cost.")]
+    [InlineData("Zethi, Arcane Blademaster", "Legendary Creature — Human Soldier",
+        "Multikicker {W/U}\nWhen Zethi, Arcane Blademaster enters, exile up to X target instant cards from "
+        + "your graveyard, where X is the number of times Zethi was kicked. Put a kick counter on each of "
+        + "them.\nWhenever Zethi attacks, copy each exiled card you own with a kick counter on it. You may cast "
+        + "the copies.")]
+    [InlineData("Liar's Pendulum", "Artifact",
+        "{2}, {T}: Choose a card name. Target opponent guesses whether a card with that name is in your hand. "
+        + "You may reveal your hand. If you do and your opponent guessed wrong, draw a card.")]
+    [InlineData("Seasoned Cryomancer", "Creature — Human Wizard",
+        "When this creature enters, draw two cards, then discard two cards. When you discard one or more "
+        + "nonland cards this way, tap up to that many target creatures and put a stun counter on each of "
+        + "them.\n{3}{U}{U}, Exile this card from your graveyard: Draw two cards.")]
+    [InlineData("Glamdring, Foe-hammer // Gleam of Death", "Legendary Artifact — Equipment // Sorcery — Adventure",
+        "Instant and sorcery spells you cast cost {X} less to cast, where X is equipped creature's "
+        + "power.\nEquip {2}\nMill six cards, then put all instant and sorcery cards from among them into your "
+        + "hand. (Then exile this card. You may cast the artifact later from exile.)")]
+    public void Classify_TheDecember20Readings_ACardEveryTime_IsCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // A creature card milled and put onto the battlefield by the card that mills,
+    // on a trigger that comes back, is the permanents off the top, the opponent's
+    // top included.
+    [InlineData("Colossal Grave-Reaver", "Creature — Dragon",
+        "Flying\nWhenever this creature enters or attacks, mill three cards.\nWhenever one or more creature "
+        + "cards are put into your graveyard from your library, put one of them onto the battlefield.")]
+    [InlineData("Captain N'ghathrod", "Legendary Creature — Horror Pirate",
+        "Horrors you control have menace.\nWhenever a Horror you control deals combat damage to a player, that "
+        + "player mills that many cards.\nAt the beginning of your end step, choose target artifact or creature "
+        + "card in an opponent's graveyard that was put there from their library this turn. Put it onto the "
+        + "battlefield under your control.")]
+    [InlineData("The Weaver King", "Legendary Creature — Horror Wizard",
+        "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever The Weaver "
+        + "King deals combat damage to a player, they mill that many cards. Then for each opponent, put a "
+        + "creature card from that player's graveyard that was put there from their library this turn onto the "
+        + "battlefield under your control.")]
+    public void Classify_TheDecember20Ruling_AMillThatPutsTheMilledCardOntoTheBattlefield_IsCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // As many cards back as were paid: a wheel of the hand, two drawn and two put
+    // on the bottom, the hand turned into counters and the counters into cards.
+    [InlineData("Laquatus's Creativity", "Sorcery",
+        "Target player draws cards equal to the number of cards in their hand, then discards that many cards.")]
+    [InlineData("Sawtooth Loon", "Creature — Bird",
+        "Flying\nWhen this creature enters, return a white or blue creature you control to its owner's "
+        + "hand.\nWhen this creature enters, draw two cards, then put two cards from your hand on the bottom of "
+        + "your library.")]
+    [InlineData("Thought Gorger", "Creature — Horror",
+        "Trample\nWhen this creature enters, put a +1/+1 counter on it for each card in your hand. If you do, "
+        + "discard your hand.\nWhen this creature leaves the battlefield, draw a card for each +1/+1 counter on "
+        + "it.")]
+    public void Classify_TheDecember20Readings_AnExchangeAtParity_IsFilterNotCardAdvantage(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.False(result.HasFlag(CardEffect.CardAdvantage));
+        Assert.True(result.HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // A selection every time and the card only when it fits, on a trigger that
+    // comes back.
+    [InlineData("Enlightened Confidant", "Creature — Kor Cleric",
+        "Lifelink\nAt the beginning of your end step, if you gained life this turn, surveil 1. If you put a "
+        + "card with mana value less than or equal to the amount of life you gained this turn into your "
+        + "graveyard this way, put that card into your hand.")]
+    public void Classify_TheDecember20Reading_ASurveilThatKeepsWhatFits_IsBothTags(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.CardAdvantage));
+        Assert.True(result.HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // Taking what other cards milled is Reanimate; the impulse said once as it
+    // enters; a spell's window of one turn; a draw of one out of the graveyard; a
+    // tribe kept from a mill; the owner's draw after the shuffle.
+    [InlineData("The Master, Transcendent", "Legendary Artifact Creature — Mutant",
+        "When The Master enters, target player gets two rad counters.\n{T}: Put target creature card in a "
+        + "graveyard that was milled this turn onto the battlefield under your control. It's a green Mutant "
+        + "with base power and toughness 3/3. (It loses its other colors and creature types.)")]
+    [InlineData("Tablet of Discovery", "Artifact",
+        "When this artifact enters, mill a card. You may play that card this turn. (To mill a card, put the "
+        + "top card of your library into your graveyard.)\n{T}: Add {R}.\n{T}: Add {R}{R}. Spend this mana only "
+        + "to cast instant and sorcery spells.")]
+    [InlineData("Surge to Victory", "Sorcery",
+        "Exile target instant or sorcery card from your graveyard. Creatures you control get +X/+0 until end "
+        + "of turn, where X is that card's mana value. Whenever a creature you control deals combat damage to a "
+        + "player this turn, copy the exiled card. You may cast the copy without paying its mana cost.")]
+    [InlineData("Goblin Surveyor", "Creature — Goblin Scout",
+        "Trample\nStart your engines! (If you have no speed, it starts at 1. It increases once on each of your "
+        + "turns when an opponent loses life. Max speed is 4.)\nMax speed — {3}, Exile this card from your "
+        + "graveyard: Draw a card.")]
+    [InlineData("Cantankerous Keepers", "Creature — Elf Soldier",
+        "Affinity for Elves (This spell costs {1} less to cast for each Elf you control.)\nWhen this creature "
+        + "enters, mill four cards, then put all Elf cards from among them into your hand.")]
+    [InlineData("Oblation", "Instant",
+        "The owner of target nonland permanent shuffles it into their library, then draws two cards.")]
+    public void Classify_TheDecember20Readings_TheEdges_AreNotCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // Put on the bottom before the draw, the card is a rider of the removal spell.
+    [InlineData("Fire Prophecy", "Instant",
+        "Fire Prophecy deals 3 damage to target creature. You may put a card from your hand on the bottom of "
+        + "your library. If you do, draw a card.")]
+    [InlineData("Volcanic Spite", "Instant",
+        "Volcanic Spite deals 3 damage to target creature, planeswalker, or battle. You may put a card from "
+        + "your hand on the bottom of your library. If you do, draw a card.")]
+    public void Classify_TheDecember20Reading_ACardPutOnTheBottomBeforeTheDraw_IsNotFilter(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // The bottom of the library is counted like the top: three drawn and one put
+    // back nets one with the spell paid.
+    [InlineData("Amass the Components", "Sorcery",
+        "Draw three cards, then put a card from your hand on the bottom of your library.")]
+    public void Classify_TheDecember20Reading_MoreDrawnThanPutOnTheBottom_IsCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
 }

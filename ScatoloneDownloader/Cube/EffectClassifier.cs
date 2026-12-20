@@ -1278,7 +1278,8 @@ namespace ScatoloneDownloader.Cube
                 || FaceDownCardDiesAndIsCast.IsMatch(text)
                 || DrawBeforeEachConnive.IsMatch(text)
                 // The readings of 2026-12-12 — see MatchesTheDecember12Readings.
-                || MatchesTheDecember12Readings(text))
+                || MatchesTheDecember12Readings(text)
+                || MatchesTheDecember20Readings(card, text))
             {
                 result |= CardEffect.CardAdvantage;
             }
@@ -1580,6 +1581,7 @@ namespace ScatoloneDownloader.Cube
             // 2026-11-07: see PaysAPermanentOrACardForTheDraw.
             if (DrawThenDiscardUnlessGainsWhenMet(card, text) || LootInsteadDrawsMore.IsMatch(text)
                 || (result.HasFlag(CardEffect.CardAdvantage) && SelectsEveryTimeGainsSometimes(text))
+                || SurveilsEveryTimeKeepsWhatFits(text)
                 || PaysAPermanentOrACardForTheDraw(card, text)
                 || OneOfEachKeywordFromTheTop.IsMatch(text))
             {

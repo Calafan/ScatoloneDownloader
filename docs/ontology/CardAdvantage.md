@@ -28,12 +28,15 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
 - A PERMANENT PAID is no card of the hand: Soldevi Sage nets one, Falkenrath Pit Fighter discards
   one for two (2026-11-07).
 - Cards paid out of the GRAVEYARD cost nothing: forage (Osteomancer Adept), escape (The Grim
-  Captain's Locker) (2026-11-07).
+  Captain's Locker) (2026-11-07). A card that exiles itself from the graveyard to draw two nets one
+  (Seasoned Cryomancer); to draw one it only comes back (Goblin Surveyor).
 - A discard charged as an ADDITIONAL COST is counted like any other: Grab the Prize is minus one,
   minus one, plus two, parity, and so are Laughing Mad and Sazacap's Brew, Filter alone
   (2026-09-22).
-- A card HANDED BACK is paid however it goes: put on top (Dream Cache, Brainstorm, Conch Horn),
-  shuffled in (Lat-Nam's Legacy), or the card just drawn (Jandor's Ring). Brainsurge draws four and
+- A card HANDED BACK is paid however it goes: put on top (Dream Cache, Brainstorm, Conch Horn), on
+  the bottom after the draw (Sawtooth Loon, Amass the Components), shuffled in (Lat-Nam's Legacy),
+  or the card just drawn (Jandor's Ring). Put on the bottom BEFORE the draw it is a rider of a
+  removal spell and not Filter (Fire Prophecy, Volcanic Spite). Brainsurge draws four and
   puts back two and nets one (2026-10-16). A card paid that the same card brings back is not lost:
   Soul of Windgrace discards a land card to draw and returns lands (2026-10-23).
 - An ADDITIONAL card is a card: Howling Mine, Sylvan Library, and Leader, Super-Genius's card drawn
@@ -54,7 +57,8 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
   minus one, plus three, minus one and comes out ahead even when the waterbend goes unpaid
   (2026-09-22).
 - A WHEEL that draws as many as were discarded is parity, Filter: Change of Fortune, Mishra's
-  Command, Balin, Loremaster's "Draw X cards, where X is the number of cards discarded this way",
+  Command, Laquatus's Creativity, Thought Gorger's hand turned into counters and the counters into
+  cards, Balin, Loremaster's "Draw X cards, where X is the number of cards discarded this way",
   and a rummage of any number even on a trigger that comes back (Neheb, Dreadhorde Champion)
   (2026-11-29). Syphon Mind's draw for the OTHER players' discards stays, and so does Brass's
   Tunnel-Grinder's "that many plus one". EMPTYING the hand and drawing a FIXED number is not a loot,
@@ -77,9 +81,10 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
   then discard unless" that gains when the condition holds (Shoreline Looter, Wonderscape Sage,
   Chakra Meditation, Arm-Mounted Anchor, Tainted Indulgence, Kaito Shizuki); a selection made every
   time with the card gained only sometimes (Territory Culler, Palantír of Orthanc, Selective
-  Adaptation); a loot that draws three "instead" under a condition (Rix Maadi Reveler, The Destined
-  Thief); a choice between paying a permanent or a card (Highway Robbery, Demand Answers, Reckless
-  Detective, Chandra, Spark Hunter; 2026-11-07).
+  Adaptation, Enlightened Confidant's surveil that keeps the card when it fits); a loot that draws
+  three "instead" under a condition (Rix Maadi Reveler, The Destined Thief); a choice between paying
+  a permanent or a card (Highway Robbery, Demand Answers, Reckless Detective, Chandra, Spark Hunter;
+  2026-11-07).
 - A selection and a gain on SEPARATE abilities are both tags: a repeatable loot beside a draw
   (Qiqirn Merchant, Suspicious Stowaway, Conspiracy Theorist, Kianne, Dean of Substance, Plargg,
   Dean of Chaos, Alrund's scry beside its reveal). ONE ability that looks and keeps is this tag
@@ -142,8 +147,9 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
 - A GUESSED draw, unlike a coin flip, is this tag: the card is counted, the chance is not
   (2026-12-12). Scrying Glass's number and colour, Diviner's Lockbox's card name, and the guesses
   read before (Gollum, Scheming Guide, The Toymaker's Trap, The Celestial Toymaker, The Seventh
-  Doctor). Only those wordings: the broad "choose a card name" is 2 tagged to 14 untagged among the
-  reviewed, so The Clone Saga, whose creature has to connect, and Demonic Consultation stay out.
+  Doctor, Liar's Pendulum's opponent guessing what is in your hand). Only those wordings: the broad
+  "choose a card name" is 2 tagged to 14 untagged among the reviewed, so The Clone Saga, whose
+  creature has to connect, and Demonic Consultation stay out.
 
 ## Off the library
 
@@ -157,9 +163,11 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
   repeats and Filter when it does not (Browse, Beastrider Vanguard, Darkstar Augur, Traveling
   Botanist, Bison Whistle, Phyrexian Portal; 2026-09-21).
 - The IMPULSE, the top card exiled and yours to play, is one card once and a rider; it is this tag
-  when it repeats (Elkin Bottle, Bruse Tarl, Cait Sith; cast free: Temporal Aperture, Urza, Lord
-  High Artificer) or takes more than one card (2026-11-03). Equilibrium Adept's enters trigger,
-  Waltz of Rage and Tablet of Discovery are one card once.
+  when it repeats (Elkin Bottle, Bruse Tarl, Cait Sith, Ark of Hunger's milled card; cast free:
+  Temporal Aperture, Urza, Lord High Artificer) or takes more than one card (2026-11-03).
+  Equilibrium Adept's enters trigger, Waltz of Rage and Tablet of Discovery are one card once. A
+  COPY of an exiled card cast again and again is the same impulse cast free (Isochron Scepter,
+  Zethi, Arcane Blademaster's attack); a spell's window of one turn is not (Surge to Victory).
 - A GROWING PILE of exiled cards you may play, or that goes to your hand, is this tag: Necropotence,
   Duplicity, Knowledge Vault, Evendo Brushrazer, Urianger, Triple Triad, Draugr Necromancer, Grolnok
   (2026-11-13).
@@ -187,15 +195,19 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
   and so is one, random or chosen, on an ability that repeats (Call of the Wild, Atla Palani, Web of
   Life and Destiny, Owlbear Cub, Armored Skyhunter, Rohirrim Chargers, Oath of Druids, Gate to the
   Aether, Deep Space 9, Jhoira, Weatherlight Corsair, Guild Feud's "you do the same"), several under
-  a cap included (Ayesha Tanaka, Armorer; 2026-11-06). Not lands, which are Ramp (Freestrider
-  Lookout); not under a cap once, which is Filter; not a mass swap of your own permanents (Mass
-  Polymorph, Synthetic Destiny, Glimpse of Tomorrow) or one in exchange for one of yours (Identity
-  Echo, Fireflux Squad, Jace, Multiverse Architect's −3); not once (Aspiring Champion, Gamekeeper,
-  Madcap Experiment), after a sacrifice (Industrial Advancement), or sacrificed at the next end step
-  (Killer Instinct).
-- EVERY CARD OF A CARD TYPE revealed and put into your hand is this tag, however few are revealed
-  (Winding Way, Marina Vendrell, Alrund, God of the Cosmos, For the Ancestors, Forging the Anchor);
-  LANDS alone are not (Wrenn and Seven's +1, Mulch) (2026-11-28).
+  a cap included (Ayesha Tanaka, Armorer; 2026-11-06). A creature card MILLED and put onto the
+  battlefield by the card that mills, on a trigger that comes back, is the same, the opponent's
+  top included (Colossal Grave-Reaver; Captain N'ghathrod, The Weaver King; 2026-12-20); taking
+  what other cards milled is Reanimate (The Master, Transcendent). Not lands, which are Ramp
+  (Freestrider Lookout); not under a cap once, which is Filter; not a mass swap of your own
+  permanents (Mass Polymorph, Synthetic Destiny, Glimpse of Tomorrow) or one in exchange for one of
+  yours (Identity Echo, Fireflux Squad, Jace, Multiverse Architect's −3); not once (Aspiring
+  Champion, Gamekeeper, Madcap Experiment), after a sacrifice (Industrial Advancement), or
+  sacrificed at the next end step (Killer Instinct).
+- EVERY CARD OF A CARD TYPE revealed or milled and put into your hand is this tag, however few
+  come (Winding Way, Marina Vendrell, Alrund, God of the Cosmos, For the Ancestors, Forging the
+  Anchor, Glamdring, Foe-hammer's Adventure); LANDS alone are not (Wrenn and Seven's +1, Mulch,
+  Thranduil, Sindarin Liege's Adventure) (2026-11-28).
 - A MANIFEST is a body, not a card; only the cast that follows counts (Cryptic Pursuit; 2026-11-07).
 - A SEARCH into the hand that repeats is this tag, which is what separates Land Tax from Gift of
   Estates, a land included: Weathered Wayfarer, Hunting Cheetah's damage, Gloryheath Lynx's attack,
@@ -226,7 +238,8 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
   chapter, Backdraft Hellkite, Past in Flames, Yawgmoth's Will, Mizzix's Mastery, Shaman's Trance;
   2026-11-07), and so is flashback granted to a whole graveyard (Iroh).
 - A CREATURE CARD put onto the battlefield from a graveyard, even every turn, is Reanimate alone
-  (Nautiloid Ship, Virtue of Persistence, Portal to Phyrexia: 0 of 8 reviewed; 2026-11-10).
+  (Nautiloid Ship, Virtue of Persistence, Portal to Phyrexia: 0 of 8 reviewed; 2026-11-10), unless
+  the card milled it there itself (permanents off the top, 2026-12-20).
 - "Exchange your hand and graveyard" is this tag and Regrowth (Harness Infinity; 2026-11-24). A
   Regrowth of several cards stays Regrowth alone (Wisdom of Ages; 2026-11-28). Killian's
   Confidence's cantrip that returns to the hand is this tag; the broad "return this card from your
@@ -250,7 +263,8 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
   a draw they pay for (Hold for Ransom). A draw each player may take on their own step is Howling
   Mine's reading, its drawback included (Peace in Our Time, Academy Loremaster, Ludevic); Soldevi
   Sentry's chosen opponent stays theirs; "its controller", when that is you, keeps the tag (Gix,
-  Yawgmoth Praetor, Synapse Sliver) (2026-11-29).
+  Yawgmoth Praetor, Synapse Sliver); the owner's draw after the shuffle is theirs (Oblation)
+  (2026-11-29).
 - SYMMETRY is not parity when everybody gains: Howling Mine, Sylvan Library, Parker Luck, Keen
   Duelist, Master of Ceremonies (2026-11-13).
 - The loot is read with somebody else's discard blanked out: "each opponent discards a card and you
@@ -311,5 +325,5 @@ Recorded so that they are not measured again.
 ## Open
 
 Reached by the readings of 2026-12-12 and 2026-12-13 and not read, all unreviewed: Conundrum Sphinx,
-Liar's Pendulum (a guess made by the opponent), Iterative Analysis (already proposed), Trail of
-Mystery's face-down creature entering, Notion Thief (Plagiarize's words, standing).
+Iterative Analysis (already proposed), Trail of Mystery's face-down creature entering, Notion Thief
+(Plagiarize's words, standing).
