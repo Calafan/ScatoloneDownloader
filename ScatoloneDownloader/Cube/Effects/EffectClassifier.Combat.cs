@@ -986,6 +986,23 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex BaseHandedByActivation = Rx(
             @"^[^\n""]{0,60}:\s*(?:until end of turn, )?(?:up to one )?target creature(?: or vehicle)? (?:becomes|has) [^.\n]{0,60}?base power and toughness");
 
+        // The big base said in one MODE, asked in BigBaseInAMode.
+        private static readonly Regex BigBaseSaidInAMode = Rx(
+            @"^\s*•[^\n]*\btarget creature(?: you control)? (?:has|becomes [^.\n]{0,60}with) base power and toughness (?:[3-9]|\d{2,})/\d+",
+            RegexOptions.Multiline);
+
+        // A creature that fills itself with +1/+1 counters again and again and
+        // moves them onto other creatures hands out counters every turn, ruled
+        // Buff 2026-12-20: Forgotten Ancient's counter at every spell, moved at
+        // upkeep, and Tester of the Tangential's increment, moved at combat. A
+        // fixed stock moved away stays out (Steel Dromedary's two counters,
+        // Scrounging Bandar's). Asked late in Classify, because the pump
+        // reading blanks the refill as a pump on itself.
+        private static readonly Regex MovesCountersItRefills = Rx(
+            @"(?:^increment\b|whenever [^\n]*put an? \+1/\+1 counter on this creature)[\s\S]*"
+            + @"\bmove (?:any number of|x) \+1/\+1 counters from this creature onto (?:other|another target) creatures?",
+            RegexOptions.Multiline);
+
         // The counters a card puts on what it has just ANIMATED are that body's
         // size, not a pump, read 2026-11-12: Rise and Shine's "becomes a 0/0
         // artifact creature. Put four +1/+1 counters on each artifact that
@@ -1138,8 +1155,10 @@ namespace ScatoloneDownloader.Cube
             // creature you control. Put a +1/+1 counter on that creature").
             // "You control" may be missing: Anointer of Valor pays {3} for a
             // counter on ANY attacking creature (tagged 2026-10-20). A token is
-            // still a tribe (Securitron Squadron, untagged).
-            + @"|whenever (?:a|another) (?:nontoken )?creature(?! token)(?: you control)? [^\n]{0,80}put (?:a|an|one|two|three) \+1/\+1 counters? on (?:it|that creature)\b"
+            // still a tribe (Securitron Squadron, untagged). "Either of those
+            // creatures" is the pair the trigger before named (Love on the
+            // Battlefield's two attackers, read 2026-12-20).
+            + @"|whenever (?:(?:a|another) (?:nontoken )?creature(?! token)(?: you control)?|either of those creatures) [^\n]{0,80}put (?:a|an|one|two|three) \+1/\+1 counters? on (?:it|that creature)\b"
             // The creature CHOSEN in the sentence before, mill or keyword
             // counters in between (Dig Deep, Elspeth Resplendent's +1, both
             // tagged 2026-10-16/23).

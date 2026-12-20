@@ -26,6 +26,10 @@ does; a small pump said beside a shield (Protection); a team base, which sets ra
 - MOVING a +1/+1 counter off an artifact or enchantment onto a creature (Explorer's Cache, Agent's
   Toolkit, Costume Closet, Afiya Grove; 2026-10-14), and counters COPIED from this card onto the
   creature that enters (Denry Klin, Editor in Chief; 2026-10-30).
+- A creature that REFILLS its own +1/+1 counters again and again and moves them onto other creatures
+  hands out counters every turn (Forgotten Ancient's counter at every spell, Tester of the
+  Tangential's increment). A fixed stock moved away is no engine (Steel Dromedary, Scrounging
+  Bandar) (2026-12-20).
 - A ROLE is a pump with no numbers (Become Brutes, Ellivere of the Wild Court, Spellbook Vendor).
   The Cursed Role sets a 1/1 and is Pacify's, and a printed Role token card carries no tags, like
   ante (2026-10-14).
@@ -72,7 +76,8 @@ does; a small pump said beside a shield (Protection); a team base, which sets ra
   2026-09-29).
 - OPPONENTS' creatures stay out: counters aimed at them (2026-09-15), on the creature the DEFENDING
   PLAYER chooses (Erithizon; 2026-12-12), on the one the card has just handed to an opponent (Jon
-  Irenicus, Shattered One; 2026-10-16).
+  Irenicus, Shattered One; 2026-10-16). A creature that changes hands at every upkeep pumps for
+  whoever holds it that turn (Karona, False God's +3/+3, Steal alone; 2026-12-20).
 - A pump in quotes HANDED to the equipped or enchanted creature or to the team is the card's own,
   one step removed (Idolized, Well Rested, Conformer Shuriken, Astrologian's Planisphere, Red Mage's
   Rapier, Tale of Katara and Toph; 2026-10-14). So is the target pump handed to an enchanted LAND,
@@ -87,7 +92,8 @@ does; a small pump said beside a shield (Protection); a team base, which sets ra
   Thune and the other upkeep Rings), after the Equipment's own trigger (Greatsword of Tyr) or in a
   mode (Lost Jitte) (2026-10-27).
 - The creature a sentence points at: the one a trigger names (Sphere Grid, Experimental Lab) or the
-  sentence before targeted (The Aetherspark) (2026-10-16); the one CHOSEN the sentence before
+  sentence before targeted (The Aetherspark) (2026-10-16), either of the pair a trigger names (Love
+  on the Battlefield's two attackers; 2026-12-20); the one CHOSEN the sentence before
   (Colossal Badger's Dig Deep, Elspeth Resplendent's +1) and any attacking creature the card pays
   for (Anointer of Valor) (2026-10-27); "it" after an activation that named its target (Tyrite
   Sanctum; 2026-11-12); "those creatures" the card TARGETED rather than made (Biogenic Upgrade,
@@ -149,6 +155,9 @@ does; a small pump said beside a shield (Protection); a team base, which sets ra
   (Sauron, Dino Devotee's saurian counter, "base power and toughness 5/5 for as long as it has a
   saurian counter on it"; 2026-12-12). A FUSED card is two cards, so the whole-card question is
   asked of its half (Double Jump, Buff beside Flying Kick's bite; 2026-12-12).
+- A big base in one MODE needs no whole card: it is a big pump, Buff beside the other modes' tags
+  (Quandrix Charm's 5/5 beside its counter and its Disenchant, Perfected Theory's 4/5 beside its
+  1/1, Pacify), except on a card that is Protection (2026-12-20).
 - Out: a base power under three, the creature taken down (Metamorphic Blast's 0/1, Eccentric
   Apprentice's 1/1 Bird; 2026-11-05); a base that is one mode of a Protection spell (Secret
   Identity; 2026-10-27); a base with defender or the loss of every ability, which is Pacify (Stasis
@@ -202,7 +211,8 @@ does; a small pump said beside a shield (Protection); a team base, which sets ra
   Toph, Greatest Earthbender's double strike) (2026-12-13).
 - A type CHOSEN as the card enters or is cast is no tribe, for every tag: its anthem is Buff like
   any other (Patchwork Banner, Banner of Kinship, Etchings of the Chosen, Icon of Ancestry,
-  Morophon, the Boundless, Renewed Solidarity, Lifecraft Engine; 2026-10-30). Nor is a type the card
+  Morophon, the Boundless, Renewed Solidarity, Lifecraft Engine; 2026-10-30), nor one "of your
+  choice" as a morph is turned face up (Tribal Forcemage; 2026-12-20). Nor is a type the card
   itself hands to any creature again and again, by a trigger or an activation, without needing the
   tribe first (Beorn the Fierce's "Other Bears you control get +2/+2" beside the combat trigger that
   makes a creature "a Bear in addition to its other types"; Chainer, Dementia Master's reanimated
@@ -225,6 +235,10 @@ does; a small pump said beside a shield (Protection); a team base, which sets ra
 
 ## Beside other tags
 
+- PACIFY: an Aura's pump said together with "can't attack" is how it pacifies, Pacify alone
+  (Cagemail's "+2/+2 and can't attack"), as a base with defender is (Stasis Field). "Can't attack
+  you", "can't attack alone" and "can't block" leave the creature attacking and keep Buff (Vow of
+  Lightning, Sightless Brawler, Maniacal Rage) (2026-12-20).
 - REMOVAL: a BITE is Removal alone at any size, the pump being how the removal is aimed (Felling
   Blow, Bite Down on Crime; 2026-09-25). The name of a mode is no fight: You're Ambushed on the
   Road's "Stand and Fight" is a +1/+3 pump (Buff and Protection), Summon: Magus Sisters keeps its

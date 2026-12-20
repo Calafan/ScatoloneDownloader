@@ -1497,4 +1497,79 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
+
+    [Theory]
+    // Ruled 2026-12-20. A base of power three or more in one mode of a spell is a
+    // big pump, Buff beside the other modes (Quandrix Charm, Perfected Theory). A
+    // creature that refills its +1/+1 counters and moves them onto other creatures
+    // hands out counters every turn (Forgotten Ancient, Tester of the Tangential).
+    // The pair a trigger names gets the counter (Love on the Battlefield), and a
+    // type of your choice is the chosen type, no tribe (Tribal Forcemage). An
+    // Aura's pump beside can't block or can't attack alone keeps Buff (Maniacal
+    // Rage, Sightless Brawler).
+    [InlineData("Quandrix Charm", "Instant",
+        "Choose one —\n• Counter target spell unless its controller pays {2}.\n• Destroy target enchantment.\n• "
+        + "Target creature has base power and toughness 5/5 until end of turn.")]
+    [InlineData("Perfected Theory", "Instant",
+        "Choose one —\n• Target creature has base power and toughness 1/1 until end of turn.\n• Target creature "
+        + "has base power and toughness 4/5 until end of turn.")]
+    [InlineData("Forgotten Ancient", "Creature — Elemental",
+        "Whenever a player casts a spell, you may put a +1/+1 counter on this creature.\nAt the beginning of "
+        + "your upkeep, you may move any number of +1/+1 counters from this creature onto other creatures.")]
+    [InlineData("Tester of the Tangential", "Creature — Djinn Wizard",
+        "Increment (Whenever you cast a spell, if the amount of mana you spent is greater than this "
+        + "creature's power or toughness, put a +1/+1 counter on this creature.)\nAt the beginning of combat on "
+        + "your turn, you may pay {X}. When you do, move X +1/+1 counters from this creature onto another "
+        + "target creature.")]
+    [InlineData("Love on the Battlefield", "Enchantment",
+        "Whenever you attack with exactly two creatures, those creatures gain first strike until end of turn, "
+        + "then draw a card. Whenever either of those creatures deals combat damage to a player this combat, "
+        + "put a +1/+1 counter on it.")]
+    [InlineData("Tribal Forcemage", "Creature — Elf Wizard",
+        "Morph {1}{G} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time "
+        + "for its morph cost.)\nWhen this creature is turned face up, creatures of the creature type of your "
+        + "choice get +2/+2 and gain trample until end of turn.")]
+    [InlineData("Maniacal Rage", "Enchantment — Aura",
+        "Enchant creature\nEnchanted creature gets +2/+2 and can't block.")]
+    [InlineData("Sightless Brawler", "Enchantment Creature — Human Warrior",
+        "Bestow {4}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. "
+        + "It becomes a creature again if it's not attached.)\nThis creature can't attack alone.\nEnchanted "
+        + "creature gets +3/+2 and can't attack alone.")]
+    public void Classify_TheDecember20Rulings_IsBuff(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
+    }
+
+    [Theory]
+    // Ruled 2026-12-20. An Aura's pump said with can't attack is how it pacifies
+    // (Cagemail), and a creature that changes hands every upkeep pumps for whoever
+    // holds it (Karona, False God). A base in a mode stays out on a card that is
+    // Protection (Secret Identity, Storvald, Frost Giant Jarl beside its ward), and
+    // a fixed stock of counters moved away is no engine (Steel Dromedary,
+    // Scrounging Bandar).
+    [InlineData("Cagemail", "Enchantment — Aura",
+        "Enchant creature\nEnchanted creature gets +2/+2 and can't attack.")]
+    [InlineData("Karona, False God", "Legendary Creature — Avatar",
+        "Haste\nAt the beginning of each player's upkeep, that player untaps Karona and gains control of "
+        + "it.\nWhenever Karona attacks, creatures of the creature type of your choice get +3/+3 until end of "
+        + "turn.")]
+    [InlineData("Secret Identity", "Instant",
+        "Choose one —\n• Conceal — Until end of turn, target creature you control becomes a Citizen with base "
+        + "power and toughness 1/1 and gains hexproof.\n• Reveal — Until end of turn, target creature you "
+        + "control becomes a Hero with base power and toughness 3/4 and gains flying and vigilance.")]
+    [InlineData("Storvald, Frost Giant Jarl", "Legendary Creature — Giant",
+        "Ward {3}\nOther creatures you control have ward {3}.\nWhenever Storvald enters or attacks, choose one "
+        + "or both —\n• Target creature has base power and toughness 7/7 until end of turn.\n• Target creature "
+        + "has base power and toughness 1/1 until end of turn.")]
+    [InlineData("Steel Dromedary", "Artifact Creature — Camel",
+        "This creature enters tapped with two +1/+1 counters on it.\nThis creature doesn't untap during your "
+        + "untap step if it has a +1/+1 counter on it.\nAt the beginning of combat on your turn, you may move a "
+        + "+1/+1 counter from this creature onto target creature.")]
+    [InlineData("Scrounging Bandar", "Creature — Cat Monkey",
+        "This creature enters with two +1/+1 counters on it.\nAt the beginning of your upkeep, you may move "
+        + "any number of +1/+1 counters from this creature onto another target creature.")]
+    public void Classify_TheDecember20Rulings_IsNotBuff(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
+    }
 }

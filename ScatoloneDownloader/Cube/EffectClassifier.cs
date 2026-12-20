@@ -156,8 +156,12 @@ namespace ScatoloneDownloader.Cube
         // "Loses ALL ABILITIES" names nobody: Monument to Perfection "becomes a
         // 9/9 … loses all abilities, and gains indestructible" shields itself
         // (2026-10-16).
+        // A type "of your choice" is the chosen type said the other way, no
+        // tribe since 2026-10-30: Tribal Forcemage's "When this creature is
+        // turned face up, creatures of the creature type of your choice get
+        // +2/+2" pumps them, not itself (read 2026-12-20).
         private static readonly Regex Beneficiary = Rx(
-            @"\b(?:target|another|other|each|all(?! abilities\b)|enchanted|equipped|chosen|"
+            @"\b(?:target|another|other|each|all(?! abilities\b)|enchanted|equipped|chosen|type of your choice|"
             // "that creature" is the beneficiary a second sentence refers back to:
             // "Gain control of target creature ... that creature gets +2/+0".
             // …and the TYPE the card just named, which the four nouns above do
@@ -1370,7 +1374,8 @@ namespace ScatoloneDownloader.Cube
             // TribalPump (Combat.cs); the "only" is why the tribal phrases are blanked and
             // the question asked again rather than tested in place.
             if (result.HasFlag(CardEffect.Buff)
-                && (OnlyPumpsATribe(text) || OnlyPumpsInsideQuotes(text) || OnlyPumpsItsOwnCopies(card, text)))
+                && (OnlyPumpsATribe(text) || OnlyPumpsInsideQuotes(text) || OnlyPumpsItsOwnCopies(card, text)
+                    || OnlyPumpsWhatItPacifies(text) || ControlPassesEveryUpkeep.IsMatch(text)))
             {
                 result &= ~CardEffect.Buff;
             }
@@ -1635,12 +1640,16 @@ namespace ScatoloneDownloader.Cube
             // target creature when the base power is three or more, 2026-11-05.
             // A FUSED card is two cards in one, so Double Jump's pump keeps the Buff
             // beside the bite of its other half, read 2026-12-12; see
-            // BaseItHasForOneOfYours.
+            // BaseItHasForOneOfYours. A big base in a MODE needs no whole card
+            // (BigBaseInAMode), and the counters a creature refills and
+            // moves are asked here too (MovesCountersItRefills), both 2026-12-20.
             if (!result.HasFlag(CardEffect.Buff)
                 && (((BaseForOneOfYours.IsMatch(text) || BigBaseForAnyCreature.IsMatch(text))
                         && (result & ~CardEffect.Filter) == CardEffect.None
                         && !(card.MacroType == MacroType.Creature && BaseHandedByActivation.IsMatch(text)))
-                    || (BaseItHasForOneOfYours.IsMatch(text) && FusedCard.IsMatch(text))))
+                    || (BaseItHasForOneOfYours.IsMatch(text) && FusedCard.IsMatch(text))
+                    || BigBaseInAMode(text, result)
+                    || MovesCountersItRefills.IsMatch(text)))
             {
                 result |= CardEffect.Buff;
             }

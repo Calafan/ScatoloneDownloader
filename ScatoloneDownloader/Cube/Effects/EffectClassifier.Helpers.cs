@@ -552,6 +552,37 @@ namespace ScatoloneDownloader.Cube
                 && !(CounterOnSomebodyElse.IsMatch(rest) && !CounterForAnOpponent.IsMatch(rest));
         }
 
+        /// <summary>True when the card's only pump is an Aura's said together
+        /// with "can't attack": the pump is how the Aura pacifies, ruled
+        /// 2026-12-20 on Cagemail's "+2/+2 and can't attack" (Pacify alone), as
+        /// Stasis Field's base with defender is. "Can't attack you", "can't
+        /// attack alone" and "can't block" leave the creature attacking and keep
+        /// Buff (Vow of Lightning, Sightless Brawler, Maniacal Rage).</summary>
+        private static bool OnlyPumpsWhatItPacifies(string text)
+        {
+            string rest = AuraPumpThatPacifies.Replace(text, " ");
+            return rest != text
+                && !BuffPatterns.Any(p => p.IsMatch(rest))
+                && !HandsSomebodyElseAPump(rest);
+        }
+
+        /// <summary>A big base in one MODE of a spell is a big pump, Buff beside
+        /// the other modes' tags, ruled 2026-12-20: Quandrix Charm's 5/5 beside
+        /// its counter and its Disenchant, Perfected Theory's 4/5 beside its 1/1.
+        /// A mode of a Protection spell stays the shield's (Secret Identity,
+        /// 2026-10-27).</summary>
+        private static bool BigBaseInAMode(string text, CardEffect otherTags) =>
+            !otherTags.HasFlag(CardEffect.Protection) && BigBaseSaidInAMode.IsMatch(text);
+
+        private static readonly Regex AuraPumpThatPacifies = Rx(
+            @"enchanted creature gets \+\d+/\+\d+ and can't attack\.");
+
+        // A creature that changes hands at every upkeep pumps for whoever holds
+        // it that turn, often an opponent: Karona, False God's +3/+3 on its
+        // attack is no Buff, ruled 2026-12-20 (Steal alone).
+        private static readonly Regex ControlPassesEveryUpkeep = Rx(
+            @"each player's upkeep, that player [^.\n]*gains control of");
+
         /// <summary>True when every Buff wording on the card sits inside a pump
         /// restricted to one creature type. Blank the tribal phrases out and ask
         /// again, so a lord that also pumps something unrestricted keeps the tag.
