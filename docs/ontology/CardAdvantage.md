@@ -176,7 +176,9 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
 - EXILE SEVERAL AND PLAY ONE is Filter (Riverwheel Sweep, Heroes' Hangout, Case of the Burning
   Masks, Vault 112: Sadistic Simulation, Feral Encounter) unless it repeats, which makes it this tag
   alone (Fireglass Mentor, Florian, Voldaren Scion, Journey to the Lost City, Tectonic Giant: 3 of 3
-  repeating ones tagged, 5 of 5 one-shots Filter; 2026-11-28).
+  repeating ones tagged, 5 of 5 one-shots Filter; 2026-11-28). So is a LOOK WITH ONE CARD CAST
+  FREE on an ability that repeats, a card each time (Velomachus Lorehold, Svella, Ice Shaper, Kiora,
+  Sovereign of the Deep, Perception Bobblehead, Aetherworks Marvel; 2026-12-20).
 - DISCOVER and CASCADE are one card once, this tag only when they come round again (2026-10-23): an
   ability that repeats (Long-Range Sensor, Monstrous Vortex, Caparocti Sunborn), cascade printed
   twice (Apex Devastator), beside a second cast (Into the Time Vortex, Bloodbraid Challenger),

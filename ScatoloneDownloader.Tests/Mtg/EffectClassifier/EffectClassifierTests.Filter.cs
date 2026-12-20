@@ -260,9 +260,8 @@ public sealed partial class EffectClassifierTests
         + "face down, then put the rest on the bottom of their library in a random order. You may play the "
         + "exiled cards for as long as they remain exiled. Mana of any type can be spent to cast spells this "
         + "way.")]
-    // Perception Bobblehead stood here from 2026-09-23 ("cheated in, not chosen
-    // between") until 2026-10-16: the 10-13 ruling made Kiora Cheat AND Filter,
-    // so a look-and-cast-free is both, and the veto was withdrawn.
+    // A look and a free cast on an ability that repeats is CardAdvantage and not
+    // this: see Classify_TheDecember20Ruling_AFreeCastFromALookThatRepeats_IsCardAdvantageNotFilter.
     // A SORCERER ROLE's scry was the Role's from 2026-10-13 (Unassuming Sage,
     // Spellbook Vendor here) until 2026-11-06, ruled the other way: see
     // Classify_TheNovember6Filter_ASorcererRolesScry_IsFilter.
@@ -846,14 +845,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Readings of 2026-10-16: a look and a free cast is Filter beside its Cheat,
-    // since the 10-13 ruling made Kiora both; a milled card put into your hand,
-    // cast free or put onto the battlefield from among the milled; and a revealed
-    // card put onto the battlefield from among them.
-    [InlineData("Perception Bobblehead", "Artifact — Bobblehead",
-        "{T}: Add one mana of any color.\n{3}, {T}: Look at the top X cards of your library, where X is the "
-        + "number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them "
-        + "without paying its mana cost. Put the rest on the bottom of your library in a random order.")]
+    // Readings of 2026-10-16: a milled card put into your hand, cast free or put
+    // onto the battlefield from among the milled; and a revealed card put onto
+    // the battlefield from among them.
     [InlineData("Terra, Magical Adept // Esper Terra", "Legendary Creature — Human Wizard Warrior // Legendary Enchantment Creature — Saga Wizard",
         "When Terra enters, mill five cards. Put up to one enchantment card milled this way into your "
         + "hand.\nTrance — {4}{R}{G}, {T}: Exile Terra, then return it to the battlefield transformed under its "
@@ -1742,5 +1736,156 @@ public sealed partial class EffectClassifierTests
     public void Classify_TheDecember13Answer_AnOpponentsPickOutOfTheTop_IsNotFilter(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // Readings of 2026-12-20: a reveal of N that keeps one of them, and a dig that
+    // offers each card in turn until you keep one.
+    [InlineData("Reviving Vapors", "Instant",
+        "Reveal the top three cards of your library and put one of them into your hand. You gain life equal "
+        + "to that card's mana value. Put all other cards revealed this way into your graveyard.")]
+    [InlineData("Tainted Pact", "Instant",
+        "Exile the top card of your library. You may put that card into your hand unless it has the same name "
+        + "as another card exiled this way. Repeat this process until you put a card into your hand or you "
+        + "exile two cards with the same name, whichever comes first.")]
+    public void Classify_TheDecember20Readings_OneCardKeptOutOfSeveral_IsFilter(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // Read 2026-12-20: a spell's mode is an effect of its own, so the wheel of
+    // your hand in one mode is Filter beside the draw counted on an opponent's
+    // hand in the other.
+    [InlineData("Borrowed Knowledge", "Sorcery",
+        "Choose one —\n• Discard your hand, then draw cards equal to the number of cards in target opponent's "
+        + "hand.\n• Discard your hand, then draw cards equal to the number of cards discarded this way.")]
+    public void Classify_TheDecember20Reading_AWheelModeBesideADrawMode_IsCardAdvantageAndFilter(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.CardAdvantage));
+        Assert.True(result.HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // Ruled 2026-12-20: an artifact's polymorph is the dig paid with a sacrifice,
+    // the artifact almost always your own.
+    [InlineData("Shape Anew", "Sorcery",
+        "The controller of target artifact sacrifices it, then reveals cards from the top of their library "
+        + "until they reveal an artifact card. That player puts that card onto the battlefield, then shuffles "
+        + "all other cards revealed this way into their library.")]
+    public void Classify_TheDecember20Ruling_AnArtifactPolymorph_IsFilter(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // Ruled 2026-12-20: a creature's polymorph stays Removal.
+    [InlineData("Proteus Staff", "Artifact",
+        "{2}{U}, {T}: Put target creature on the bottom of its owner's library. That creature's controller "
+        + "reveals cards from the top of their library until they reveal a creature card. The player puts that "
+        + "card onto the battlefield and the rest on the bottom of their library in any order. Activate only as "
+        + "a sorcery.")]
+    [InlineData("Polymorph", "Sorcery",
+        "Destroy target creature. It can't be regenerated. Its controller reveals cards from the top of their "
+        + "library until they reveal a creature card. The player puts that card onto the battlefield, then "
+        + "shuffles all other cards revealed this way into their library.")]
+    public void Classify_TheDecember20Ruling_ACreaturePolymorph_IsNotFilter(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // Ruled 2026-12-20: a clash is a scry 1 of your own top card, and on an
+    // ability that repeats it is Filter, beside the card a won clash draws
+    // (Marvo).
+    [InlineData("Sentry Oak", "Creature — Treefolk Warrior",
+        "Defender\nAt the beginning of combat on your turn, you may clash with an opponent. If you win, this "
+        + "creature gets +2/+0 and loses defender until end of turn. (Each clashing player reveals the top card "
+        + "of their library, then puts that card on their choice of the top or bottom. A player wins if their "
+        + "card had a greater mana value.)")]
+    [InlineData("Springjack Knight", "Creature — Kithkin Knight",
+        "Whenever this creature attacks, clash with an opponent. If you win, target creature gains double "
+        + "strike until end of turn. (Each clashing player reveals the top card of their library, then puts "
+        + "that card on their choice of the top or bottom. A player wins if their card had a greater mana "
+        + "value.)")]
+    [InlineData("Marvo, Deep Operative", "Legendary Creature — Octopus Rogue",
+        "Whenever Marvo attacks, clash with defending player. (Each clashing player reveals the top card of "
+        + "their library, then puts that card on their choice of the top or bottom. A player wins if their card "
+        + "had a greater mana value.)\nWhenever you win a clash, draw a card. Then you may cast a spell from "
+        + "your hand with mana value 8 or less without paying its mana cost.")]
+    public void Classify_TheDecember20Ruling_AClashThatComesAgain_IsFilter(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // Ruled 2026-12-20: a clash made once, beside what the spell is for, is the
+    // rider.
+    [InlineData("Woodland Guidance", "Sorcery",
+        "Return target card from your graveyard to your hand. Clash with an opponent. If you win, untap all "
+        + "Forests you control. (Each clashing player reveals the top card of their library, then puts that "
+        + "card on their choice of the top or bottom. A player wins if their card had a greater mana "
+        + "value.)\nExile Woodland Guidance.")]
+    public void Classify_TheDecember20Ruling_AClashMadeOnce_IsNotFilter(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // Ruled 2026-12-20: a look at the top with one card cast free, on an ability
+    // that repeats, is a card each time and CardAdvantage alone.
+    [InlineData("Velomachus Lorehold", "Legendary Creature — Elder Dragon",
+        "Flying, vigilance, haste\nWhenever Velomachus Lorehold attacks, look at the top seven cards of your "
+        + "library. You may cast an instant or sorcery spell with mana value less than or equal to Velomachus "
+        + "Lorehold's power from among them without paying its mana cost. Put the rest on the bottom of your "
+        + "library in a random order.")]
+    [InlineData("Svella, Ice Shaper", "Legendary Snow Creature — Troll Warrior",
+        "{3}, {T}: Create a colorless snow artifact token named Icy Manalith with \"{T}: Add one mana of any "
+        + "color.\"\n{6}{R}{G}, {T}: Look at the top four cards of your library. You may cast a spell from among "
+        + "them without paying its mana cost. Put the rest on the bottom of your library in a random order.")]
+    [InlineData("Perception Bobblehead", "Artifact — Bobblehead",
+        "{T}: Add one mana of any color.\n{3}, {T}: Look at the top X cards of your library, where X is the "
+        + "number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them "
+        + "without paying its mana cost. Put the rest on the bottom of your library in a random order.")]
+    [InlineData("Kiora, Sovereign of the Deep", "Legendary Creature — Merfolk Noble",
+        "Vigilance, ward {3}\nWhenever you cast a Kraken, Leviathan, Octopus, or Serpent spell from your hand, "
+        + "look at the top X cards of your library, where X is that spell's mana value. You may cast a spell "
+        + "with mana value less than X from among them without paying its mana cost. Put the rest on the bottom "
+        + "of your library in a random order.")]
+    public void Classify_TheDecember20Ruling_AFreeCastFromALookThatRepeats_IsCardAdvantageNotFilter(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.CardAdvantage));
+        Assert.False(result.HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // Ruled 2026-12-20: an enters trigger that discards lands and draws as many is
+    // the rider, like Kiora, the Rising Tide's draw two and discard two.
+    [InlineData("Nantuko Cultivator", "Creature — Insect Druid",
+        "When this creature enters, you may discard any number of land cards. Put that many +1/+1 counters on "
+        + "this creature and draw that many cards.")]
+    public void Classify_TheDecember20Ruling_AnEntersExchangeOfLands_IsNotFilter(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // Read 2026-12-20: any number of cards onto the battlefield with mana value X
+    // or less is under a cap, so Filter once.
+    [InlineData("Genesis Wave", "Sorcery",
+        "Reveal the top X cards of your library. You may put any number of permanent cards with mana value X "
+        + "or less from among them onto the battlefield. Then put all cards revealed this way that weren't put "
+        + "onto the battlefield into your graveyard.")]
+    [InlineData("Kamahl's Druidic Vow", "Legendary Sorcery",
+        "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nLook at "
+        + "the top X cards of your library. You may put any number of land and/or legendary permanent cards "
+        + "with mana value X or less from among them onto the battlefield. Put the rest into your graveyard.")]
+    public void Classify_TheDecember20Reading_AManaValueCapOnAnyNumber_IsFilter(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
     }
 }

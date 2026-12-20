@@ -1128,6 +1128,12 @@ namespace ScatoloneDownloader.Cube
                 result |= CardEffect.CardAdvantage;
             }
 
+            // A look with one card cast free, again and again: see LooksAndCastsOneFree.
+            if (Abilities(text).Any(a => LooksAndCastsOneFree.IsMatch(a) && AbilityRepeatsAtNoCostToItself(a)))
+            {
+                result |= CardEffect.CardAdvantage;
+            }
+
             // A stream of cards out of the graveyard or exile, and only when you
             // can go back to it. Added here rather than in the table so a loot
             // elsewhere on the card cannot withdraw it — the cards are coming
@@ -1556,6 +1562,12 @@ namespace ScatoloneDownloader.Cube
                 result |= CardEffect.Filter;
             }
 
+            // A clash that comes again, after the in-passing gate: see ClashesWith.
+            if (Abilities(text).Any(a => ClashesWith.IsMatch(a) && AbilityRepeats(Parenthetical.Replace(a, " "))))
+            {
+                result |= CardEffect.Filter;
+            }
+
             // The two tags are EXCLUSIVE, ruled 2026-09-27 — "se ha CardAdvantage
             // non ha Filter" — overturning 2026-09-19, which had a card that
             // selects AND comes out ahead carry both. The hand tags had split on
@@ -1567,6 +1579,7 @@ namespace ScatoloneDownloader.Cube
             // 2026-09-29, see SelectsAndGainsOnDifferentAbilities.
             if (result.HasFlag(CardEffect.CardAdvantage) && result.HasFlag(CardEffect.Filter)
                 && !SelectsAndGainsOnDifferentAbilities(card, text)
+                && !SelectsAndGainsOnDifferentModes(card, text)
                 && !Hideaway.IsMatch(text))
             {
                 result &= ~CardEffect.Filter;

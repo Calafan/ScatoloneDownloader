@@ -23,6 +23,9 @@ selects nothing for you (2026-12-13).
 - SCRY and SURVEIL in every printed form: "scry X", "surveil X", and "scries" or "surveils" when the
   subject is a player. The count is required, so that "whenever you scry or surveil", a trigger that
   watches one happen, stays out (2026-09-19).
+- A CLASH is a scry 1 of your own top card: on an ability that repeats it is this tag (Sentry Oak,
+  Springjack Knight, and Marvo, Deep Operative beside the card a won clash draws); made once it is
+  the rider (Woodland Guidance) (2026-12-20).
 - EMPOWER JACE N: the Jace token it makes exists to "[-1]: Surveil 1" and "[-3]: Draw a card", so
   the keyword filters by itself. The token is a planeswalker and earns nothing from Tokens
   (2026-09-19).
@@ -38,9 +41,9 @@ selects nothing for you (2026-12-13).
 - A WHEEL of your own hand, a draw for each card discarded, hands back as many as it takes: Change
   of Fortune, Mishra's Command's mode, Winds of Change, Decaying Time Loop, Path of the Pyromancer,
   and Balin, Loremaster's "Draw X cards, where X is the number of cards discarded this way" on a
-  trigger that comes back (2026-11-29). A draw counted on anything else is a card (Narset, Jeskai
-  Waymaster, Jackdaw: 9 of 9 reviewed CardAdvantage), and so is a draw for the cards ANOTHER player
-  discarded (Syphon Mind).
+  trigger that comes back, and Borrowed Knowledge's mode (2026-11-29). A draw counted on anything
+  else is a card (Narset, Jeskai Waymaster, Jackdaw: 9 of 9 reviewed CardAdvantage), and so is a
+  draw for the cards ANOTHER player discarded (Syphon Mind).
 - An EXCHANGE with the hand at a level count: Valakut Awakening's "put any number of cards from your
   hand on the bottom of your library, then draw that many cards plus one", the spell itself spent,
   and Into the Fire's mode with the same words (2026-11-24); Credit Voucher's "Shuffle any number of
@@ -102,14 +105,16 @@ selects nothing for you (2026-12-13).
   Scribe, Glarb, Calamity's Augur, Arcade Gannon, Conspiracy Theorist, Suspicious Stowaway, Kianne,
   Dean of Substance, Plargg, Dean of Chaos), a hideaway beside a draw (Wiretapping). ONE ability
   that looks and keeps more than one is CardAdvantage alone (Tapping at the Window) (2026-11-24).
+  So are a selection and a gain on separate MODES of a spell, each an effect of its own: Borrowed
+  Knowledge's wheel beside its draw counted on an opponent's hand (2026-12-20).
 
 ## What the card is for
 
 - THE RIDER is a selection with NO CARD in it — scry, surveil, loot, rummage, connive, explore,
-  learn — made ONCE beside what the card is for, and it is not this tag (2026-11-06): a creature's
+  learn — made ONCE beside what the card is for, and it is not this tag (2026-12-20): a creature's
   or an artifact's enters trigger, at any count (Kiora, the Rising Tide's draw two and discard two;
-  Merfolk Traders, Owl Familiar, Revel Ruiner, Echo Inspector, Merfolk Branchwalker); a
-  noncreature's enters scry (Candy Trail, Invasion of Pyrulea, Lembas: 1 of 6 such reviewed cards
+  Nantuko Cultivator's lands discarded for as many cards; Merfolk Traders, Owl Familiar, Revel
+  Ruiner, Echo Inspector, Merfolk Branchwalker); a noncreature's enters scry (Candy Trail, Invasion of Pyrulea, Lembas: 1 of 6 such reviewed cards
   was tagged); a spell's sentence beside its effect (Refute, Deny Entry, Broadside Barrage,
   Transpose); a connive beside a bounced spell (Obscura Interceptor) or handed out by a spell's
   convoke (Lethal Scheme). An enters loot at parity draws no card either, so it is neither tag
@@ -142,7 +147,8 @@ selects nothing for you (2026-12-13).
 - ONE CARD TAKEN out of several is what the card does, so it is this tag even once: a look at N that
   keeps one, a dig until a type (11 of 11 reviewed creatures with such an enters trigger carried
   it): Hei Bai, Forest Guardian's Shrine, Anzrag's Rampage's creature card, Sidequest: Catch a
-  Fish's upkeep look (2026-11-06).
+  Fish's upkeep look, Reviving Vapors, and Tainted Pact's top card offered again until you keep one
+  (2026-11-06).
 
 ## Off the library
 
@@ -159,14 +165,17 @@ selects nothing for you (2026-12-13).
   picked (Curator Beastie, Hide in Plain Sight, Tokens alone) (2026-09-20).
 - SEVERAL UNDER A CAP off the top onto the battlefield once is still this tag (United Battlefront's
   "up to two", Aurora Awakener, and a loyalty ultimate, which is once: Ajani, Outland Chaperone); on
-  an ability that repeats it is CardAdvantage (Ayesha Tanaka, Armorer) (2026-11-06). Into the hand,
+  an ability that repeats it is CardAdvantage (Ayesha Tanaka, Armorer) (2026-11-06). A mana value
+  cap on each card is a cap (Knickknack Ouphe, Kamahl's Druidic Vow, Genesis Wave). Into the hand,
   "up to two" is CardAdvantage (Shadow Prophecy), and so is more than one card onto the battlefield
   without a cap (Gilgamesh, Master-at-Arms, Doors of Durin; 2026-11-03).
 - ONE CARD CHOSEN BY AN ABILITY THAT REPEATS is CardAdvantage, which keeps it out of this tag
   (2026-11-03): Browse, Owlbear Cub, Web of Life and Destiny, Armored Skyhunter, Kinnan, Mole
   Module, Guild Feud's "you do the same" every upkeep, and an enters trigger fired twice by
   offspring (Thundertrap Trainer). EXILE SEVERAL AND PLAY ONE is this tag once (Riverwheel Sweep,
-  Heroes' Hangout, Case of the Burning Masks) and CardAdvantage when it repeats (2026-11-28).
+  Heroes' Hangout, Case of the Burning Masks) and CardAdvantage when it repeats (2026-11-28). So is
+  a LOOK WITH ONE CARD CAST FREE that repeats (Velomachus Lorehold, Svella, Ice Shaper, Kiora,
+  Sovereign of the Deep, Perception Bobblehead, Aetherworks Marvel; 2026-12-20).
 - A DIG UNTIL A CARD TYPE made once, its card to hand and the rest to the bottom, is this tag
   (Yuna's Whistle, and Artificer Class's level 2, which is what the card is for beside its Ramp)
   (2026-11-24). The same dig made again at no cost is CardAdvantage (Vivien, Nature's Avenger,
@@ -180,7 +189,9 @@ selects nothing for you (2026-12-13).
   Harvest), the dig in place of every draw (Abundance, Pavel Chekov, First Posting), the dig cast
   free in place of a cycling draw (Unpredictable Cyclone), a mutate dig with one card in for each
   card out (Illuna, Apex of Wishes; 2026-11-28), and Tom Bombadil's Saga for the Saga that has just
-  left (2026-11-24).
+  left (2026-11-24). An ARTIFACT's polymorph is this dig too, its controller sacrificing the
+  target, which is almost always yours (Shape Anew); a creature's polymorph stays Removal
+  (Polymorph, Proteus Staff, Transmogrify) (2026-12-20).
 - A REPLACEMENT draw adds nothing; the card is tagged for what it swaps the draw for (Aladdin's
   Lamp; 2026-09-21).
 
@@ -214,11 +225,3 @@ selects nothing for you (2026-12-13).
 - A trigger ON A DISCARD that draws or impulses is CardAdvantage (Inti, Seneschal of the Sun,
   Monument to Endurance; 2026-10-13).
 - A scry only a TRIBE's spell pays out is not this tag (Lapis Orb of Dragonkind; 2026-10-24).
-
-## Open
-
-- A look at N with ONE CARD CAST FREE on an ability that repeats is Filter in the code and by hand
-  (Perception Bobblehead, Svella, Ice Shaper, Aetherworks Marvel), against "one card chosen by an
-  ability that repeats is CardAdvantage". Genesis Wave, unreviewed, puts any number of permanent
-  cards onto the battlefield and is Filter in the code, against "more than one card is
-  CardAdvantage" (2026-12-13).

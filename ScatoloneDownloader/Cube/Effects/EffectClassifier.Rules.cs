@@ -1708,7 +1708,9 @@ namespace ScatoloneDownloader.Cube
                     // card for each card discarded this way" by the others stays.
                     // A "they draw a card for each" of anything else was tried
                     // and moved no card: none is printed.
-                    Rx(@"(?<!\bthey )draws? a card for each(?! card you've discarded)|draws? cards equal to"),
+                    Rx(@"(?<!\bthey )draws? a card for each(?! card you've discarded)"
+                        // …nor "equal to" the cards discarded this way (Borrowed Knowledge's wheel, 2026-12-20).
+                        + @"|draws? cards equal to(?! the number of cards discarded this way)"),
                     // Mill a few and put ALL of a kind from among them into your
                     // hand: more than one card kept, a card even once (the
                     // "take more than one" reading). Tazri and Beluna Grandsquall,
@@ -1962,6 +1964,11 @@ namespace ScatoloneDownloader.Cube
                     // (2026-11-24, "… definizione 1: il permanente pagato"), REACHED
                     // (untagged by hand), 1 of 1: no other card says it.
                     Rx(@"whenever the final chapter ability of a saga you control resolves, reveal cards from the top of your library until you reveal a saga card\. put that card onto the battlefield"),
+                    // …and an ARTIFACT's polymorph, the dig paid with the target's
+                    // sacrifice: the artifact is almost always your own (2026-12-20,
+                    // Shape Anew). A creature's polymorph stays Removal (Polymorph,
+                    // Proteus Staff, Transmogrify).
+                    Rx(@"the controller of target artifact sacrifices it, then reveals cards from the top of their library until they reveal an artifact card"),
                     // A creature that ONCE (it enters, it exploits) sacrifices "a
                     // creature" — itself included — to draw ONE card is -1 +1, zero
                     // balance, Filter and no CardAdvantage (ruled 2026-11-24,
@@ -2049,7 +2056,9 @@ namespace ScatoloneDownloader.Cube
                     // may discard up to X cards. Then they draw a card for each
                     // card discarded this way" (Filter by hand, 11-05 and 11-03).
                     Rx(@"\bdiscard (?:your hand|up to \w+ cards)[.,] then (?:they |you )?draws? a card for each card "
-                        + @"(?:you've |they've )?discarded"),
+                        + @"(?:you've |they've )?discarded"
+                        // The same wheel counted "equal to": Borrowed Knowledge's mode (2026-12-20).
+                        + @"|\bdiscard your hand, then draw cards equal to the number of cards discarded this way"),
                     DrawPaidForWithACard,
                     // A discard charged as an ADDITIONAL COST is still a card
                     // changing places — Grab the Prize pays one to draw two, which
@@ -2127,6 +2136,12 @@ namespace ScatoloneDownloader.Cube
                     // and/or a land (Filter by hand, 2026-10-14).
                     Rx(@"reveal the top (?:\w+|x)(?: plus one)? cards? of your library\. choose [^.\n]{0,60}from among them\. "
                         + @"put (?:it|that card|those cards) into your hand"),
+                    // …and said as "put one of them" (Reviving Vapors, 2026-12-20).
+                    Rx(@"reveal the top (?:\w+|x) cards? of your library and put one of them into your hand"),
+                    // A DIG that offers each card in turn until you keep one: you see
+                    // more than you keep (Tainted Pact, 2026-12-20).
+                    Rx(@"exile the top card of your library\. you may put that card into your hand unless[^.\n]{0,80}\. "
+                        + @"repeat this process until you put a card into your hand"),
                     // Four more shapes named Filter by the human on 2026-09-27, one
                     // card each in the reviewed set: a WHEEL that gives back what
                     // it took (Winds of Change), a search that EXILES what it finds

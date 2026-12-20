@@ -7,8 +7,8 @@ public sealed partial class EffectClassifierTests
 {
     [Theory]
     // A free cast under a FIXED mana-value cap is no Cheat, ruled 2026-10-16 on
-    // Perception Bobblehead ("è 3 o meno il costo che ti regala"): Filter alone
-    // after a look, CardAdvantage out of an exiled pile.
+    // Perception Bobblehead ("è 3 o meno il costo che ti regala"): CardAdvantage
+    // after a look that repeats and out of an exiled pile.
     [InlineData("Perception Bobblehead", "Artifact — Bobblehead",
         "{T}: Add one mana of any color.\n{3}, {T}: Look at the top X cards of your library, where X is the "
         + "number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them "

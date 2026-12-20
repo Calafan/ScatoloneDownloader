@@ -2410,6 +2410,30 @@ namespace ScatoloneDownloader.Cube
                 && each.Any(e => e.HasFlag(CardEffect.CardAdvantage));
         }
 
+        // A spell's MODE is an effect of its own, so a mode that selects beside a
+        // mode that gains is both tags (Borrowed Knowledge's wheel beside its
+        // draw, 2026-12-20). Abilities() keeps the bullets on their "Choose one"
+        // line, so the modes are read here one by one.
+        private static bool SelectsAndGainsOnDifferentModes(Card card, string text)
+        {
+            if (card.MacroType != MacroType.Spell)
+            {
+                return false;
+            }
+
+            // Two modes at least, which also keeps a mode read alone from asking itself.
+            List<string> modes = [.. text.Split('\n').Where(line => line.TrimStart().StartsWith('•'))];
+            if (modes.Count < 2)
+            {
+                return false;
+            }
+
+            CardEffect[] each = [.. modes.Select(mode => Classify(new OneAbility(card, mode)))];
+
+            return each.Any(e => e.HasFlag(CardEffect.Filter) && !e.HasFlag(CardEffect.CardAdvantage))
+                && each.Any(e => e.HasFlag(CardEffect.CardAdvantage));
+        }
+
         /// <summary>The card with the text of ONE of its abilities, for
         /// <see cref="SelectsAndGainsOnDifferentAbilities"/>, or of its spell face
         /// with that face's type line, for <see cref="SelectingSpellFace"/>.</summary>
@@ -2865,7 +2889,20 @@ namespace ScatoloneDownloader.Cube
         // read 2026-10-16; 9 of 9 cards in the family tagged).
         private static readonly Regex DiscardYourHandThenDrawSeveral = Rx(
             @"discard your hand, then draws? (?:two|three|four|five|six|seven|x|\d+) cards"
-            + @"|discard your hand, then draws? cards equal to");
+            // Not the cards discarded counted back, which is a wheel (Filter).
+            + @"|discard your hand, then draws? cards equal to(?! the number of cards discarded this way)");
+
+        // A look at the top with ONE card CAST FREE from among them, asked of an
+        // ability that repeats: a card each time, CardAdvantage alone, as the
+        // exiled card played again and again (2026-12-20: Velomachus Lorehold,
+        // Svella, Perception Bobblehead).
+        private static readonly Regex LooksAndCastsOneFree = Rx(
+            @"look at the top [^.\n]{0,60}cards? of your library[^.\n]{0,60}\. you may cast [^.\n]{0,120}from among them without paying");
+
+        // A CLASH is a scry 1 of your own top card; on an ability that repeats it
+        // is this tag, once it is the rider (2026-12-20: Sentry Oak, Springjack
+        // Knight, Marvo).
+        private static readonly Regex ClashesWith = Rx(@"\bclash with\b");
 
         // Read 2026-10-16, five shapes the human tagged CardAdvantage by hand
         // and that no rule read:
