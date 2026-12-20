@@ -346,4 +346,52 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
     }
+
+    [Theory]
+    // 2026-12-20: every other player's hand (Syphon Mind), the mandatory 'each
+    // player ..., then discards' past a long clause (Noxious Vapors, Pox), a list
+    // past a long first item (Archon of Cruelty), and a loot whose discard is at
+    // random (Burning Inquiry, Noggle Ransacker).
+    [InlineData("Syphon Mind", "Sorcery",
+        "Each other player discards a card. You draw a card for each card discarded this way.")]
+    [InlineData("Noxious Vapors", "Sorcery",
+        "Each player reveals their hand, chooses one card of each color from it, then discards all other "
+        + "nonland cards.")]
+    [InlineData("Pox", "Sorcery",
+        "Each player loses a third of their life, then discards a third of the cards in their hand, then "
+        + "sacrifices a third of the creatures they control of their choice, then sacrifices a third of the "
+        + "lands they control of their choice. Round up each time.")]
+    [InlineData("Archon of Cruelty", "Creature — Archon",
+        "Flying\nWhenever this creature enters or attacks, target opponent sacrifices a creature or "
+        + "planeswalker of their choice, discards a card, and loses 3 life. You draw a card and gain 3 life.")]
+    [InlineData("Burning Inquiry", "Sorcery",
+        "Each player draws three cards, then discards three cards at random.")]
+    [InlineData("Noggle Ransacker", "Creature — Noggle Rogue",
+        "When this creature enters, each player draws two cards, then discards a card at random.")]
+    public void Classify_TheDecember20Readings_EveryOtherHandOrAHandPastALongClause_IsDiscard(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
+    }
+
+    [Theory]
+    // 2026-12-20: a loot handed to a player that discards as many as it drew
+    // (Cephalid Coliseum), connive's 'its controller draws a card, then discards a
+    // card' (Security Bypass), and your own loot after a trigger that names an
+    // opponent (Looter il-Kor).
+    [InlineData("Cephalid Coliseum", "Land",
+        "{T}: Add {U}. This land deals 1 damage to you.\nThreshold — {U}, {T}, Sacrifice this land: Target "
+        + "player draws three cards, then discards three cards. Activate only if there are seven or more cards "
+        + "in your graveyard.")]
+    [InlineData("Security Bypass", "Enchantment — Aura",
+        "Enchant creature\nAs long as enchanted creature is attacking alone, it can't be blocked.\nEnchanted "
+        + "creature has \"Whenever this creature deals combat damage to a player, it connives.\" (Its controller "
+        + "draws a card, then discards a card. If they discarded a nonland card, they put a +1/+1 counter on "
+        + "this creature.)")]
+    [InlineData("Looter il-Kor", "Creature — Kor Rogue",
+        "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever this creature "
+        + "deals damage to an opponent, draw a card, then discard a card.")]
+    public void Classify_TheDecember20Readings_ALootOfAsManyAsItDrewOrYourOwn_IsNotDiscard(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
+    }
 }

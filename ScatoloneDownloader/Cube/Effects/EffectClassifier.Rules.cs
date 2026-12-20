@@ -1476,6 +1476,15 @@ namespace ScatoloneDownloader.Cube
                 // blanked and the question asked again in Classify.
                 (CardEffect.Discard, [
                     Rx(OtherPlayer + @"[\w ,]{0,30}discards?\b"),
+                    // "Each OTHER player discards a card" attacks every hand but
+                    // yours (Syphon Mind, read 2026-12-20).
+                    Rx(@"\beach other player[\w ,]{0,30}discards?\b"),
+                    // The mandatory "each player discards" past a long first clause,
+                    // "each player reveals their hand, chooses one card of each color
+                    // from it, then discards all other nonland cards" (Noxious
+                    // Vapors) and Pox's "loses a third of their life, then discards a
+                    // third of the cards in their hand" (2026-12-20).
+                    Rx(@"\beach player\b[^.\n]{0,120}, then discards?\b"),
                     // …and the card chosen from their GRAVEYARD OR HAND, read
                     // 2026-11-29: Memory Leak and Covetous
                     // Urge, "you choose a nonland card from that player's graveyard
@@ -1491,7 +1500,10 @@ namespace ScatoloneDownloader.Cube
                         + @"|(?:each|target) opponent may [^.\n]{0,80}\bor discard (?:a|two) cards?"),
                     Rx(@"choose (?:a|an|one|two|up to \w+)[^.\n]{0,60}from it[^\n]{0,60}\b(?:they|the player) discards?\b"
                         + @"|\bthey discard (?:a|two|three|that|their)\b"),
-                    Rx(@"(?:target opponent|each opponent|target player)[^.\n]{0,50}, discards? a card"),
+                    // The list reaches past a long first item, "target opponent
+                    // sacrifices a creature or planeswalker of their choice, discards
+                    // a card" (Archon of Cruelty, 2026-12-20).
+                    Rx(@"(?:target opponent|each opponent|target player)[^.\n]{0,80}, discards? a card"),
                     // Not when the name comes from a card in a GRAVEYARD, read
                     // 2026-11-10: Kotose, the Silent Spider's
                     // "exile target card … from an opponent's graveyard. Search

@@ -31,11 +31,12 @@ that only watches a discard; a card they lose and may still play; a hand reset b
   discard it": Binding Negotiation, Leshrac's Sigil; 2026-09-28), and the card chosen from their
   GRAVEYARD OR HAND after they reveal it, "you choose a nonland card from that player's graveyard or
   hand and exile it" (Memory Leak, Covetous Urge, Never Happened, Psychic Intrusion; 2026-11-29).
-- THEY do, once the card names them: "they discard a card" after a player is named (Sonic Shrieker),
-  a discard in a LIST ("sacrifices a creature, discards a card": Scarring Memories) (2026-09-28); a
-  card of their hand PUT BACK on their library, which leaves their hand by force and costs them the
-  next draw (Chittering Rats, Chimney Imp, Volrath's Dungeon, Prying Questions, Sadistic Augermage's
-  "each player puts a card"; 2026-11-10).
+- THEY do, once the card names them: "they discard a card" after a player is named (Sonic Shrieker;
+  2026-09-28), a discard in a LIST however long its first item ("sacrifices a creature, discards a
+  card": Scarring Memories; "sacrifices a creature or planeswalker of their choice, discards a
+  card": Archon of Cruelty; 2026-12-20); a card of their hand PUT BACK on their library, which
+  leaves their hand by force and costs them the next draw (Chittering Rats, Chimney Imp, Volrath's
+  Dungeon, Prying Questions, Sadistic Augermage's "each player puts a card"; 2026-11-10).
 - AT RANDOM: Hymn to Tourach, a card exiled at random (Crabomination), and a card revealed at random
   and exiled when it is an instant or sorcery, which you may cast and which goes back to its owner's
   hand if you do not (Planeswalker's Mischief; 2026-12-13).
@@ -59,6 +60,10 @@ that only watches a discard; a card they lose and may still play; a hand reset b
 - The mandatory "each player discards" is this tag (Wheel of Fortune; 2026-09-28), and so is a
   symmetric REPLACEMENT of the draw, whose cards are lost (Chains of Mephistopheles, Breathstealer's
   Crypt; 2026-11-10).
+- So is a mandatory discard behind a long first clause, "each player reveals their hand, chooses
+  one card of each color from it, then discards all other nonland cards" (Noxious Vapors), "loses a
+  third of their life, then discards a third of the cards in their hand" (Pox), and "each OTHER
+  player discards a card" (Syphon Mind) (2026-12-20).
 - "Each player MAY discard" is a choice everybody makes and is not (Mind Bomb, Snort, Mog, Moogle
   Warrior, The Death of Gwen Stacy; 2026-09-28), nor "discards ANY NUMBER of cards, then draws that
   many", a loot given away (Flux, Steal the Show, Fervent Mastery; 2026-11-10). Last Rites keeps the
@@ -101,6 +106,12 @@ that only watches a discard; a card they lose and may still play; a hand reset b
   YOU TO DISCARD THIS CARD" (Guerrilla Tactics, Sand Golem); a LOOT handed to a player (Depth
   Defiler, Cait, Cage Brawler); a CONDITION that only watches a discard (Lo and Li, Royal Advisors,
   Megrim, Waste Not); an ALTERNATIVE COST (Dream Halls).
+- The loot is one that discards one or two cards, or as many as it drew: "target player draws three
+  cards, then discards three cards" (Cephalid Coliseum, Filter alone), connive's "its controller
+  draws a card, then discards a card" (Security Bypass), and your own loot after a trigger that
+  names a player, "deals damage to an opponent, draw a card, then discard a card" (Looter il-Kor).
+  One that discards MORE than it drew (Wistful Thinking, Urza's Guilt) or AT RANDOM (Burning
+  Inquiry, Noggle Ransacker) attacks the hand (2026-12-20).
 - A loot handed to a player and the sentence that watches its discard, "If that player discards an
   artifact card this way, untap this creature", are one Filter ability (Lumengrid Augur, Reckless
   Scholar; 2026-12-12). A discard that attacks keeps the tag through its own words (Tainted

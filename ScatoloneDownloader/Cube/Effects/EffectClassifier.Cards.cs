@@ -1542,8 +1542,18 @@ namespace ScatoloneDownloader.Cube
             // blank). Counted: "loot, then if that player discards" 0 of 1 reviewed
             // tagged Discard; the same words after a discard that attacks (Tainted
             // Specter) keep the tag through that discard, which is not blanked.
-            + @"|(?:target player|defending player|each player|that player)[^.\n]{0,30}draws? [^.\n]{0,20}cards?,? then discards? (?:a|two) cards?"
+            // The loot discards one or two cards, or as many as it drew, "draws
+            // three cards, then discards three cards" (Cephalid Coliseum), connive's
+            // "its controller draws a card, then discards a card" included
+            // (2026-12-20). One that discards MORE (Wistful Thinking, Urza's Guilt)
+            // or AT RANDOM (Burning Inquiry, Balor) attacks the hand and stays.
+            + @"|(?:target player|defending player|each player|that player|its controller)[^.\n]{0,30}"
+            + @"draws? (?:(?<drawn>\w+) cards?|[^.\n]{0,20}cards?),? then discards? (?:a|two|\k<drawn>) cards?\b(?! at random)"
             + @"(?:\. if that player discards [^.\n]*)?"
+            // Your OWN loot after a trigger that names a player, "deals damage to
+            // an opponent, draw a card, then discard a card" (Looter il-Kor; 0 of
+            // 8 reviewed so worded are tagged, 2026-12-20).
+            + @"|, (?:you may )?draw (?:a|two|three) cards?, then discard (?:a|two) cards?"
             + @"|whenever (?:an opponent|a player|one or more (?:of your )?opponents?) discards? [^,\n]*,"
             + @"|its controller may discard[^.\n]*"
             + @"|each player may discard[^.\n]*"
