@@ -2713,10 +2713,30 @@ namespace ScatoloneDownloader.Cube
                     // your hand" (House Cartographer, 2026-10-16), or "a BASIC land
                     // card" (Hermit Druid, 2026-12-06) — see LandDugUpIntoHand.
                     LandDugUpIntoHand,
+                    // Lands sacrificed for as many lands searched are the swap of
+                    // PaysALandForTheLand, multiplied (Scapeshift, Genesis Device;
+                    // 2026-12-20). Here and not there, because that one also
+                    // withdraws Ramp, which Genesis Device keeps for its first land.
+                    Rx(@"\bsacrifice any number of lands(?: you control)?(?:\.|, then) search your library for up to that many land cards"),
                     // A land made the BASIC TYPE you choose is the colour you are
                     // short of, ruled 2026-10-16 ("MF a entrambe") on Mystic
-                    // Compass, which repeats it, and Jinx, which does it once.
-                    Rx(@"\btarget land becomes the basic land type of your choice"),
+                    // Compass, which repeats it, and Jinx, which does it once;
+                    // a land of yours alike (Unstable Frontier, 2026-12-18).
+                    Rx(@"\btarget land (?:you control )?becomes the basic land type of your choice"),
+                    // …and so does an Aura that makes its land the type chosen, or
+                    // several basic types at once (Phantasmal Terrain, Lush Growth;
+                    // 2026-12-20). One fixed type replaces and stays out (Evil
+                    // Presence).
+                    Rx(@"\benchanted land is the chosen type"),
+                    Rx(@"\benchanted land is an? (?:plains|island|swamp|mountain|forest)"
+                        + @"(?:, (?:an? )?(?:plains|island|swamp|mountain|forest))+,? and "),
+                    // A land tapped for mana that makes the colour of your choice
+                    // instead (Harvest Mage, Pulse of Llanowar; 2026-12-17). A fixed
+                    // colour instead replaces, like Deep Water, and stays out.
+                    Rx(@"produces (?:one )?mana of a colou?r of your choice instead"),
+                    // A land of an opponent's chosen out of their exiled cards and
+                    // played (Ensign Pavel Chekov, 2026-12-13).
+                    Rx(@"choose a land card [^.\n]{0,40}exiled this way\. you may play the chosen cards"),
                     // A colour filter: you feed it mana and it hands back a colour
                     // you did not have. Ruled 2026-09-18, the mirror of the Ramp
                     // ruling — the same ability that adds no mana converts colour,

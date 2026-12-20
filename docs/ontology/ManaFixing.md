@@ -30,6 +30,8 @@ land; a land is never asked whether its mana is free.
 - A LAND THAT FETCHES A LAND onto the battlefield, sacrificing itself or paying for it (Evolving
   Wilds, the Landscapes, Thawing Glaciers; 2026-09-29), and the Capenna lands that sacrifice
   themselves as they enter and fetch (Brokers Hideout; 2026-10-15).
+- A land that sacrifices itself for TWO lands of different types fixes and ramps (Krosan Verge's
+  Forest and Plains; 2026-12-17); two that share a type ramp alone (Myriad Landscape).
 - Restricted mana on a land is never asked (Great Hall of the Citadel; the restricted lands 8 of 8
   reviewed tagged; 2026-10-13).
 - A STORAGE land that pays X mana "in any combination of {W} and/or {U}" fixes the two colours it
@@ -43,8 +45,8 @@ land; a land is never asked whether its mana is free.
   has to be played off your one land drop (28 of 30 reviewed tagged); put onto the BATTLEFIELD it is
   the extra mana and Ramp (8 of 51 tagged) (2026-09-18). Lands searched, revealed and put into your
   hand (Gift of Estates, Tithe, Land Tax, Aang's Journey; 2026-10-16), the count set by "where X is
-  …" (Oreskos Explorer, Prismatic Undercurrents; 2026-11-10), and a basic land put on TOP (Silver
-  Deputy; 2026-10-15).
+  …" (Oreskos Explorer, Prismatic Undercurrents; 2026-11-10), and basic lands put on TOP, one or any
+  number (Silver Deputy, Scouting Trek; 2026-12-15).
 - On the other branch of a condition: "search your library for a Plains card and reveal it. If an
   opponent controls more lands than you, put it onto the battlefield tapped. Otherwise, put it into
   your hand", a basic land or a "Plains card" alike (Stoic Farmer, Scholar of New Horizons, Ruin in
@@ -60,9 +62,13 @@ land; a land is never asked whether its mana is free.
 - A reveal until a land card goes to the hand (House Cartographer; 2026-10-16), or a BASIC land card
   (Hermit Druid, CardAdvantage too; 2026-12-08).
 - Only a LAND search: "a creature or land card" is a tutor (Archdruid's Charm; 2026-11-05), and the
-  cards Nissa, Nature's Artisan sends to the hand are the ones that are not lands (2026-11-10).
-- One land swapped for ONE land is this tag and ramps nothing, by a spell or an activation (Renewal;
-  Elvish Reclaimer, Tutor too; 2026-10-24).
+  cards Nissa, Nature's Artisan sends to the hand are the ones that are not lands (2026-11-10). A
+  NONLAND card searched is a tutor (Night Dealings; 2026-12-17).
+- One land swapped for ONE land, a basic or any land card, is this tag and ramps nothing, by a
+  spell or an activation (Renewal; Elvish Reclaimer and Crop Rotation, Tutor too; 2026-12-20). So
+  are five lands paid for a land of each basic type (Gaea's Balance; 2026-12-13), and any number of
+  lands paid for as many land cards (Scapeshift; Genesis Device, which keeps the Ramp of its first
+  land; 2026-12-20).
 
 ## Cycling
 
@@ -79,6 +85,8 @@ land; a land is never asked whether its mana is free.
   land card milled this way into your hand" (CardAdvantage too). A basic type counts, as it does in
   the search (Merfolk Wayfinder's "Island cards"). "All creature and land cards" is a tutor and
   stays out (Lair Delve).
+- A land card of an opponent's, chosen out of the cards exiled from their library, that you may
+  play (Ensign Pavel Chekov; 2026-12-13).
 
 ## Paid mana
 
@@ -140,13 +148,20 @@ property of the source rather than a service.
   Preston Garvey, Minuteman; 2026-09-29), and so does a choice of colours granted to a target land
   (Spara's Adjudicators; 2026-10-15). Three of one colour is Ramp (Tectonic Split).
 - Lands made EVERY basic land type (Leyline of the Guildpact, Energybending, Omo, Queen of Vesuva;
-  2026-10-15); a target land made the basic land type OF YOUR CHOICE (Mystic Compass, Jinx;
-  2026-10-16); ONE basic land type ADDED to every land, "Each land is a Swamp in addition to its
-  other land types", symmetric or yours alone (Yavimaya, Cradle of Growth; Blanket of Night;
-  Swampbenders; Urborg, Tomb of Yawgmoth; Stormtide Leviathan; 2026-11-10).
+  2026-10-15); a target land made the basic land type OF YOUR CHOICE, any land or one of yours
+  (Mystic Compass, Jinx, Unstable Frontier; 2026-12-18); ONE basic land type ADDED to every land,
+  "Each land is a Swamp in addition to its other land types", symmetric or yours alone (Yavimaya,
+  Cradle of Growth; Blanket of Night; Swampbenders; Urborg, Tomb of Yawgmoth; Stormtide Leviathan;
+  2026-11-10).
+- An Aura that makes its land the basic type chosen as it enters (Phantasmal Terrain, Convincing
+  Mirage; 2026-12-20), or several basic types at once (Lush Growth's "Mountain, Forest, and
+  Plains"; 2026-12-17).
+- A land tapped for mana that produces the colour OF YOUR CHOICE instead (Harvest Mage, Pulse of
+  Llanowar; 2026-12-17).
 - Not a type that REPLACES, which takes colours away (Blood Moon's "Nonbasic lands are Mountains",
-  Celestial Dawn's "Lands you control are Plains"), nor ONE target land made a fixed type
-  (Xolatoyac, the Smiling Flood; The Flood of Mars; 0 of 2 reviewed tagged) (2026-11-10).
+  Celestial Dawn's "Lands you control are Plains"), nor ONE land made a fixed type, by a target or
+  an Aura (Xolatoyac, the Smiling Flood; The Flood of Mars; Evil Presence), nor one fixed colour
+  produced instead (Deep Water) (2026-12-20).
 
 ## Permissions
 

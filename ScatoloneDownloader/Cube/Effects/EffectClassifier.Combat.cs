@@ -138,9 +138,14 @@ namespace ScatoloneDownloader.Cube
         // The Capenna lands that sacrifice themselves AS THEY ENTER and fetch
         // on the reflexive trigger are the same, read 2026-10-15 (Brokers
         // Hideout, Obscura Storefront, Riveteers Overlook, 3 of 3).
+        // Two lands of DIFFERENT types fetched at once fix as well (Krosan
+        // Verge's Forest and Plains, 2026-12-17); two that share a type fix
+        // nothing (Myriad Landscape, Ramp alone).
         private static readonly Regex LandFetchesALand = Rx(
             @"^[^\n:]{0,70}\{t\}[^\n:]{0,40}: search your library for [^.\n]{0,60}\bcard[^.\n]{0,40}put (?:it|that card) onto the battlefield"
-            + @"|^when this land enters, sacrifice it\. when you do, search your library for [^.\n]{0,60}\bcard[^.\n]{0,40}put it onto the battlefield",
+            + @"|^when this land enters, sacrifice it\. when you do, search your library for [^.\n]{0,60}\bcard[^.\n]{0,40}put it onto the battlefield"
+            + @"|^[^\n:]{0,40}\{t\}, sacrifice this land: search your library for an? \w+ card and an? \w+ card\b"
+            + @"[^.\n]{0,60}put them onto the battlefield",
             RegexOptions.Multiline);
 
         // …but a land that sacrifices itself for TWO lands is Ramp, one land for
@@ -3504,25 +3509,25 @@ namespace ScatoloneDownloader.Cube
         // ManaFixing, read as such 2026-10-15.
         // …and a land sacrificed by an ACTIVATION for one land (Elvish Reclaimer,
         // Tutor and ManaFixing by hand, read 2026-10-24).
+        // Any land card, by a spell as by an activation (Crop Rotation, keeping
+        // Tutor; 2026-12-20), and five lands for one of each basic type
+        // (Gaea's Balance, 2026-12-13) fix the same way.
         private static readonly Regex PaysALandForTheLand = Rx(
             @"as an additional cost to cast this spell, sacrifice a land"
-            + @"[\s\S]{0,140}search your library for an? basic land card"
-            + @"|\bsacrifice an? land: search your library for an? (?:basic )?land card, put it onto the battlefield");
+            + @"[\s\S]{0,140}search your library for an? (?:basic )?land card"
+            + @"|\bsacrifice an? land: search your library for an? (?:basic )?land card, put it onto the battlefield"
+            + @"|\bsacrifice five lands\.\s*search your library for a land card of each basic land type");
 
         // …and lands sacrificed for the lands among the cards they reveal is
         // the same swap, X for at most X: Hew the Entwood, Cheat alone by
         // hand, read 2026-10-15.
-        // So are lands sacrificed for as many lands searched: Crop Rotation's
-        // one for any land card, Scapeshift's "up to that many", Gaea's
-        // Balance's five for one of each basic type (2026-12-20). Crop Rotation
-        // is here and not under PaysALandForTheLand, which fixes as well: it is
-        // Tutor alone by hand. Genesis Device says it after a colon and keeps
-        // the Ramp of the land it fetches as it enters.
+        // So are lands sacrificed for as many lands searched, Scapeshift's "up
+        // to that many" (2026-12-20), which fixes as well (the ManaFixing
+        // table). Genesis Device says it after a colon and keeps the Ramp of
+        // the land it fetches as it enters.
         private static readonly Regex SwapsLandsForLands = Rx(
             @"^sacrifice any number of lands\.[^\n]*\bland cards chosen this way onto the battlefield"
-            + @"|\bsacrifice a land\.\s*search your library for a land card, put that card onto the battlefield"
-            + @"|^sacrifice any number of lands\. search your library for up to that many land cards"
-            + @"|\bsacrifice five lands\.\s*search your library for a land card of each basic land type",
+            + @"|^sacrifice any number of lands\. search your library for up to that many land cards",
             RegexOptions.Multiline);
 
         // See the ManaFixing rule-table entry for the ruling these two carry.
@@ -3542,8 +3547,10 @@ namespace ScatoloneDownloader.Cube
         // it keeps Tutor): the last alternative below reads it. Measured
         // 2026-12-14: the wording "a basic land card. If …, instead search your
         // library for …" matches Analyze the Pollen alone, 0 of 1 tagged.
+        // A NONLAND card searched is a tutor, never a land (Night Dealings,
+        // 2026-12-17).
         private static readonly Regex LandSearchToHand = Rx(
-            @"search your library for[\w ,'-]{0,60}(?:land|plains|island|swamp|mountain|forest)"
+            @"search your library for[\w ,'-]{0,60}(?:(?<!non)land|plains|island|swamp|mountain|forest)"
             + @"[\w ,'-]{0,40}card[\w ,'-]{0,40}put (?:it|that card|those cards|them) into your hand"
             + @"|search your library for[\w ,'-]{0,60}(?:land|plains|island|swamp|mountain|forest)"
             + @"[\w ,'-]{0,40}cards?\. reveal those cards, put them into your hand"
@@ -3562,9 +3569,10 @@ namespace ScatoloneDownloader.Cube
             // search that also ends in the hand (Analyze the Pollen, 2026-12-13).
             + @"|search your library for an? basic land card\. [^.\n]{0,60}, instead search your library for [^.\n]{0,60}\."
             + @" reveal that card, put it into your hand");
+        // Several basic lands put on top fix as one does (Scouting Trek, 2026-12-15).
         private static readonly Regex LandSearchToTop = Rx(
             @"search your library for[\w ,'-]{0,60}(?:land|plains|island|swamp|mountain|forest)"
-            + @"[\w ,'-]{0,60}put (?:that card|it) on top");
+            + @"[\w ,'-]{0,60}put (?:that card|it|them) on top");
 
         // The CULTIVATE split, ruled 2026-11-10 ("Ramp+MF a tutte"): "put one
         // onto the battlefield tapped and the other into your hand" is Ramp for

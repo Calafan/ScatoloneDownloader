@@ -637,4 +637,82 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
+
+    [Theory]
+    // Readings of rulings already made. Several basic lands put on top fix as one
+    // does (2026-12-15).
+    [InlineData("Scouting Trek", "Sorcery",
+        "Search your library for any number of basic land cards, reveal those cards, then shuffle and put "
+        + "them on top.")]
+    // A land of yours made the basic type of your choice (2026-12-18).
+    [InlineData("Unstable Frontier", "Land",
+        "{T}: Add {C}.\n{T}: Target land you control becomes the basic land type of your choice until end of "
+        + "turn.")]
+    // A land that fetches two lands of different types fixes, and ramps as well
+    // (2026-12-17).
+    [InlineData("Krosan Verge", "Land",
+        "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for a "
+        + "Forest card and a Plains card, put them onto the battlefield tapped, then shuffle.")]
+    // Five lands paid for one of each basic type (2026-12-13).
+    [InlineData("Gaea's Balance", "Sorcery",
+        "As an additional cost to cast this spell, sacrifice five lands.\nSearch your library for a land card "
+        + "of each basic land type, put those cards onto the battlefield, then shuffle.")]
+    // A land tapped for mana makes the colour of your choice instead (2026-12-17).
+    [InlineData("Harvest Mage", "Creature — Human Spellshaper",
+        "{G}, {T}, Discard a card: Until end of turn, if you tap a land for mana, it produces one mana of a "
+        + "color of your choice instead of any other type and amount.")]
+    [InlineData("Pulse of Llanowar", "Enchantment",
+        "If a basic land you control is tapped for mana, it produces mana of a color of your choice instead "
+        + "of any other type.")]
+    // An Aura making its land several basic types at once (2026-12-17).
+    [InlineData("Lush Growth", "Enchantment — Aura",
+        "Enchant land\nEnchanted land is a Mountain, Forest, and Plains.")]
+    // A land card chosen out of an opponent's exiled cards and played
+    // (2026-12-13).
+    [InlineData("Ensign Pavel Chekov", "Legendary Creature — Human Pilot",
+        "Strange new worlds — When Ensign Chekov enters, each opponent exiles the top X cards of their "
+        + "library, where X is the number of differently named lands you control. For each opponent, choose a "
+        + "land card that player owns exiled this way. You may play the chosen cards for as long as they remain "
+        + "exiled.")]
+    public void Classify_TheDecember20Readings_IsManaFixing(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
+    }
+
+    [Theory]
+    // Ruled 2026-12-20: one land swapped for any land card fixes, by a spell as by
+    // an activation, and the card keeps Tutor.
+    [InlineData("Crop Rotation", "Instant",
+        "As an additional cost to cast this spell, sacrifice a land.\nSearch your library for a land card, put "
+        + "that card onto the battlefield, then shuffle.")]
+    // An Aura that makes its land the basic type chosen fixes, as a target land
+    // made the type of your choice does.
+    [InlineData("Phantasmal Terrain", "Enchantment — Aura",
+        "Enchant land\nAs this Aura enters, choose a basic land type.\nEnchanted land is the chosen type.")]
+    // Any number of lands paid for as many land cards is the same swap,
+    // multiplied; Genesis Device keeps the Ramp of the land it fetches as it
+    // enters.
+    [InlineData("Scapeshift", "Sorcery",
+        "Sacrifice any number of lands. Search your library for up to that many land cards, put them onto the "
+        + "battlefield tapped, then shuffle.")]
+    [InlineData("Genesis Device", "Legendary Artifact",
+        "When Genesis Device enters, search your library for a basic land card or Planet card, put it onto "
+        + "the battlefield tapped, then shuffle.\n{3}{G}{G}, {T}, Sacrifice Genesis Device: Sacrifice any number "
+        + "of lands you control, then search your library for up to that many land cards, put them onto the "
+        + "battlefield tapped, then shuffle. Activate only as a sorcery.")]
+    public void Classify_TheDecember20Ruling_IsManaFixing(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
+    }
+
+    [Theory]
+    // A nonland card searched to the hand is a tutor, not a land.
+    [InlineData("Night Dealings", "Enchantment",
+        "Whenever a source you control deals damage to another player, put that many theft counters on this "
+        + "enchantment.\n{2}{B}{B}, Remove X theft counters from this enchantment: Search your library for a "
+        + "nonland card with mana value X, reveal it, put it into your hand, then shuffle.")]
+    public void Classify_TheDecember20Readings_IsNotManaFixing(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
+    }
 }
