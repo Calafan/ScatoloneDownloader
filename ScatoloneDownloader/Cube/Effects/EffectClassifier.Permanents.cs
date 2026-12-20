@@ -263,8 +263,8 @@ namespace ScatoloneDownloader.Cube
             // Lesson and stay, as Tutor.md records the sideboard. Measured as a
             // family on 2026-11-05: learn 1 tagged of 2 reviewed, and the Lesson
             // reminder is on exactly the cards that say learn.
-            // Kept on 2026-11-08 as the one exception to the redefinition (Q2,
-            // "learn fuori, eccezione"), with a new reason, since the Wishes
+            // Kept on 2026-11-08 as the one exception to the redefinition ("learn
+            // fuori, eccezione"), with a new reason, since the Wishes
             // search no library either: learn is a rider with a fallback, the
             // rummage, and it fetches only a Lesson, a pool the cube has only
             // if somebody drafted it on purpose.
@@ -313,16 +313,16 @@ namespace ScatoloneDownloader.Cube
         /// Balance) stay Ramp or ManaFixing: they fix, and the choice is the
         /// colour. Measured before the code: 69 cards say it, 65 of them without
         /// the tag, 32 reviewed.
-        /// <para>Narrowed the same day, from the human's sitting. A nonbasic
+        /// <para>Narrowed the same day. A nonbasic
         /// SUBTYPE ("a Desert / Cave / Gate card") is OUT, ruled "escludere i tipi
         /// di terra definiti": the subtype is a pool as narrow as a basic type
-        /// (4 reviewed untagged in the sitting, Map the Frontier, Sand Scout; The
+        /// (4 reviewed untagged, Map the Frontier, Sand Scout; The
         /// Cave of Two Lovers, confirmed before the ruling, realigned). And a land
-        /// the search EXILES is gained by nobody (Mana Severance, untagged in the
-        /// sitting; Strata Scythe and Trench Gorger say the same). Only for a
+        /// the search EXILES is gained by nobody (Mana Severance, untagged;
+        /// Strata Scythe and Trench Gorger say the same). Only for a
         /// land: a card tutored into exile stays Tutor (Beseech the Mirror,
         /// Foresight: 6 reviewed searches of your own library, all 6 tagged).</para>
-        /// <para>Read 2026-11-10 (second sitting): "land cards THAT EACH HAVE a
+        /// <para>Read 2026-11-10: "land cards THAT EACH HAVE a
         /// basic land type" is the same pool as "with a basic land type"
         /// (Slimefoot's Survey, Ramp and Filter by hand; the one card that says
         /// it).</para></summary>
@@ -557,9 +557,9 @@ namespace ScatoloneDownloader.Cube
 
         /// <summary>The player who reveals their top KEEPS part of it: the
         /// revealed permanents onto their own battlefield (Over the Top, Guild
-        /// Feud, Pyxis of Pandemonium). Ruled 2026-11-10 Q3 "Fuori" for Mill. A
+        /// Feud, Pyxis of Pandemonium). Ruled 2026-11-10 "Fuori" for Mill. A
         /// card put "under your control" is yours, not theirs (Curse of
-        /// Unbinding, Telemin Performance). The other half of Q3, the named card
+        /// Unbinding, Telemin Performance). The other half of that ruling, the named card
         /// into their hand (Petra Sphinx, Vexing Arcanix), needs no branch here:
         /// "Target player chooses a card name, then reveals" puts the player too
         /// far from the verb for the Mill rule to read it. Tried as a branch on
@@ -569,8 +569,8 @@ namespace ScatoloneDownloader.Cube
 
         /// <summary>The exiled cards nobody played go back to their library
         /// (Lieutenant Nyota Uhura: "Then that player puts the rest on the bottom
-        /// of their library"), so they are not lost. Read 2026-11-28 with Mill's
-        /// Q11; the one card the rule after it reaches that says so. The other
+        /// of their library"), so they are not lost. Read 2026-11-28;
+        /// the one card the rule after it reaches that says so. The other
         /// wordings (Gríma's "the exiled cards that weren't cast", Wand of
         /// Wonder's "shuffles the rest into") are on reveals until a card, which
         /// that rule does not read.</summary>
@@ -621,15 +621,15 @@ namespace ScatoloneDownloader.Cube
             // five reviewed cards that say it (Memory Vessel, Triple Triad,
             // Rocco, Etali, Plargg and Nassari) all play the cards, so the veto
             // keeps them out, as it did when "each player" was left off for them.
-            // A TOKEN's quoted ability counted from 2026-11-10 (Q2 "Conta, come
+            // A TOKEN's quoted ability counted from 2026-11-10 ("Conta, come
             // Burn", Ashiok, Nightmare Muse, the one card). OVERTURNED 2026-12-13
             // (Mill.md, Tokens: what a token does is the token's, as for Burn and
             // Steal): the quote is blanked before MillPatterns is asked, see
             // TokenMills.
-            // Nor when the players keep part of what they exiled, Q3 below
+            // Nor when the players keep part of what they exiled, the rule below
             // (Pyxis of Pandemonium's permanents, unreviewed).
-            // Nor when the exile only FEEDS another effect, ruled 2026-12-12 (Q3,
-            // "lasciare senza Mill", overturning "each player exiles the top" as
+            // Nor when the exile only FEEDS another effect, ruled 2026-12-12 ("lasciare
+            // senza Mill", overturning "each player exiles the top" as
             // Mill): Timesifter's "each player exiles the top card of their
             // library. The player who exiled the card with the greatest mana value
             // takes an extra turn" is a comparison, not an attack on a library
@@ -651,14 +651,14 @@ namespace ScatoloneDownloader.Cube
                 + @"[\w ,]{0,40}exiles? (?:the top [\w ]{0,30}|cards from the top )of their library",
                 RegexOptions.Multiline),
             // …unless THREE cards or more are exiled and YOU may play them, ruled
-            // 2026-11-28 Q11 "Mill quando sono più carte" (Dragon's Smile, Mill by
+            // 2026-11-28 "Mill quando sono più carte" (Dragon's Smile, Mill by
             // hand) and "Da 3": the cards you do not play stay exiled, lost as the
             // rest of Thief of Sanity's top is. A count, not a card found: the top
             // three or more, X, "that many", "a number of". One card stays
             // CardAdvantage alone (The Madcap Jester), and so do two (Fallen
             // Shinobi; Sifa Grent and Maralen, unreviewed), and a reveal until a
             // nonland card, which plays the one card it finds (The Caretaker,
-            // CardAdvantage alone in the same sitting). Read with it: lands only
+            // CardAdvantage alone). Read with it: lands only
             // (Cosima, Oblivion Sower) and one chosen out of several (Ensign Pavel
             // Chekov, You Find Some Prisoners, Lord of the Void), the rest lost all
             // the same; and the verb in front, "exile the top X cards of target
@@ -694,7 +694,7 @@ namespace ScatoloneDownloader.Cube
                 RegexOptions.Multiline),
             // A library SEARCHED and the cards EXILED, three or more at a time:
             // "search target player's library for up to seven cards and exile them"
-            // (Denying Wind, Mill by hand), ruled 2026-12-13 Q6 "Mill da 3 carte
+            // (Denying Wind, Mill by hand), ruled 2026-12-13 "Mill da 3 carte
             // cercate", reversing the Exiled tops line that the cards you do not play
             // are lost only when YOU may play some. Read with the count of the
             // rule above, and "X" as the definition counts an amount not fixed
@@ -721,13 +721,13 @@ namespace ScatoloneDownloader.Cube
             //   card you take (Telemin Performance's "all noncreature cards"):
             //   read 2026-11-10 with the definition, 0 reviewed cards say it.
             // - A top LOOKED AT or revealed and the cards for the graveyard
-            //   CHOSEN by you: ruled 2026-11-10 Q1 "Mill" (Cruel Fate, Eye Spy,
+            //   CHOSEN by you: ruled 2026-11-10 "Mill" (Cruel Fate, Eye Spy,
             //   Wand of Denial named; Wu Spy, Dimir Charm, Thief of Sanity,
             //   Bamboozle, Balshan Beguiler follow, unreviewed). A card chosen out
             //   of their top is still a card they lose, as Ray of Erasure's blind
             //   one is.
             // Not when the player KEEPS part of the reveal, into their hand or
-            // onto their battlefield: ruled 2026-11-10 Q3 "Fuori", 0 of 3
+            // onto their battlefield: ruled 2026-11-10 "Fuori", 0 of 3
             // reviewed (Over the Top, Petra Sphinx, Vexing Arcanix; Guild Feud,
             // unreviewed, follows): the card hands them something, so it is no
             // attack on their library. The card taken "under your control" is
@@ -1016,9 +1016,9 @@ namespace ScatoloneDownloader.Cube
         // 2026-11-10 (Donal, Herald of Wings).
         // A TRIBE's spell copied is the 2026-10-27 tribal rule, ruled
         // 2026-11-10 ("Fuori, come 10-27"): the card does not make the body by
-        // itself. Thurid, Archmage of Echoes and Double Down untagged by name,
-        // Tawnos, the Toymaker already was; so the rule is asked of the text
-        // BlankTribalBodyTriggers leaves, and "outlaw" is no longer read here.
+        // itself (Thurid, Archmage of Echoes, Double Down, Tawnos, the
+        // Toymaker), so the rule is asked of the text BlankTribalBodyTriggers
+        // leaves, and "outlaw" is not read here.
         // Asked without reminder text too: demonstrate's reminder says "you
         // may copy it" and hands an opponent a copy (Silverquill Lecturer,
         // untagged; Redirect's demonstrate ruling of 2026-11-09).

@@ -141,7 +141,7 @@ namespace ScatoloneDownloader.Cube
                     // O-ring phasing of Removal.md over the whole board (Out of
                     // Time), and every creature dealing its power to itself (Solar
                     // Blaze; Repentance's TARGET creature stays Removal, and
-                    // DamageEqualTo no longer reads "each creature" for it).
+                    // DamageEqualTo does not read "each creature" for it).
                     Rx(@"\bexile this \w+, all creatures\b(?! you control)"
                         + @"|\ball creatures\b[^.\n]{0,40}\bphase out until this \w+ leaves the battlefield"
                         // …and the same board held out by whatever says
@@ -194,7 +194,7 @@ namespace ScatoloneDownloader.Cube
                     // 2026-12-08: Denizen of the Deep's "return each other
                     // creature you control to its owner's hand" (untagged by hand,
                     // 1 of 1 with "you control" there; Bounce already left it out).
-                    // The hand may come FIRST, ruled 2026-12-06 (Q8, "= Evacuation"):
+                    // The hand may come FIRST, ruled 2026-12-06 ("= Evacuation"):
                     // Noetic Scales' "return to its owner's hand each creature that
                     // player controls with power greater than …" (Wipe and Bounce by
                     // hand, 1 of 1; Engulf the Shore and Profaner of the Dead, the
@@ -210,7 +210,7 @@ namespace ScatoloneDownloader.Cube
                     // library" (Wipe by hand, 1 of 1). A guard against creature
                     // CARDS shuffled back was tried and dropped: no card in the
                     // store is written so, a dead alternative.
-                    // RULED 2026-11-08 (Q4, "-Wipe, resta Pacify"): "any number of
+                    // RULED 2026-11-08 ("-Wipe, resta Pacify"): "any number of
                     // TARGET tapped creatures turned face down" (Illithid Harvester,
                     // Wipe here from 2026-10-14) is targets picked one by one, like
                     // Phyrexian Purge's "destroy any number of target creatures"
@@ -228,7 +228,7 @@ namespace ScatoloneDownloader.Cube
                     // Balance's line the other way round ("sacrifice creatures and
                     // discard cards the same way"), and Death Cloud's "sacrifices X
                     // creatures" closes a list of what each player loses.
-                    // RULED 2026-11-08 (Q5, "Wipe da solo"): two or more creatures, or
+                    // RULED 2026-11-08 ("Wipe da solo"): two or more creatures, or
                     // half of them, from ONE side is the same Wrath as from every
                     // side — Portal to Phyrexia's "each opponent sacrifices three
                     // creatures" (Wipe by hand), Jecht's two, Rush of Dread's half
@@ -347,7 +347,7 @@ namespace ScatoloneDownloader.Cube
                         + @"(?!s? you (?:own|control)\b)(?!s? cards?\b)"
                         + @"(?![\w ,]{0,30}(?:,? then return it|\. return (?:it|that card)) to the battlefield)"
                         // " and the top card of your library" may stand before the
-                        // period (Suspend Aggression, Bounce, Q2 of 2026-11-08).
+                        // period (Suspend Aggression, Bounce, 2026-11-08).
                         + @"(?!s?(?: and [^.\n]{0,40})?\.[^.\n]{0,60}\bits owner may (?:play|cast) it\b)"
                         + @"(?![\s\S]*\breturn the exiled cards? to (?:their|its) owners?'? hands?)"
                         + @"|destroy up to \w+ other target nonland permanents"
@@ -367,8 +367,8 @@ namespace ScatoloneDownloader.Cube
                     // permanent). The one card written so (1 of 1 reviewed).
                     Rx(@"enchanted permanent [\w ]{0,30}, it has ""at the beginning of your upkeep, sacrifice this permanent unless you pay its mana cost\."""),
                     // NB a bare "destroy target token" is NOT here since 2026-12-13
-                    // ("Togliamo RemovePermanent a 'target token'", Q5 of the
-                    // sitting, reversing 2026-10-15): the family measured 2 cards
+                    // ("Togliamo RemovePermanent a 'target token'",
+                    // reversing 2026-10-15): the family measured 2 cards
                     // of 2 (Kraul Whipcracker, RemovePermanent since 2026-09-25;
                     // The Ruinous Wrecking Crew, Removal and Burn by hand, no
                     // RemovePermanent), no unreviewed one. "Target creature token"
@@ -647,7 +647,7 @@ namespace ScatoloneDownloader.Cube
                     // 2026-11-29: Inevitable End's "Enchanted creature has 'At the
                     // beginning of your upkeep, sacrifice a creature.'" (Removal
                     // by hand, the one reviewed Aura written so). One player's
-                    // edict, so not the every-player edict of Wipe Q1 (2026-11-08).
+                    // edict, so not the every-player edict of Wipe (2026-11-08).
                     // …and the one that makes it pay its MANA COST every upkeep,
                     // read 2026-12-08: Pendrell Flux's "Enchanted creature
                     // has 'At the beginning of your upkeep, sacrifice this creature
@@ -746,7 +746,7 @@ namespace ScatoloneDownloader.Cube
                     // you don't control. Destroy the chosen creatures" (Sadistic
                     // Shell Game). Not Plasma Caster, whose "chosen creature" is
                     // only the one blocking its wearer.
-                    // Read 2026-10-27 from the sitting of 10-20..10-26, one card
+                    // Read 2026-10-27, one card
                     // each, all tagged: "destroy the chosen PERMANENT" after
                     // "choose target creature, planeswalker, or Vehicle" (Quag
                     // Feast); one target per opponent hit "to each of the chosen
@@ -785,7 +785,7 @@ namespace ScatoloneDownloader.Cube
                     // human on 2026-09-29. "UNLESS defending player sacrifices"
                     // is the opponent's choice of a price (Ogre Marauder), not
                     // an edict, and stays out.
-                    // Read 2026-10-14 from the sitting of 10-06..10-10: the edict
+                    // Read 2026-10-14: the edict
                     // that EXILES ("target opponent exiles a creature they
                     // control" — Blot Out, Debt to the Kami), the one offered as
                     // a VILLAINOUS CHOICE (Midnight Crusader Shuttle, The Dalek
@@ -797,7 +797,7 @@ namespace ScatoloneDownloader.Cube
                     // exile edict — the one card it reaches (Valki's "for each
                     // opponent, exile a creature card") is Removal by its back
                     // face anyway.
-                    // RULED 2026-11-08 (Wipe, Q5 "Wipe da solo"): TWO or more
+                    // RULED 2026-11-08 (Wipe, "Wipe da solo"): TWO or more
                     // creatures, or half of them, from one side are Wipe's and not
                     // this tag's, like two or more from every side since
                     // 2026-09-27 — Jecht's "each opponent sacrifices two
@@ -867,8 +867,8 @@ namespace ScatoloneDownloader.Cube
                         + @"|secretly choose a creature that player controls\.[^\n]*?that player sacrifices those creatures"
                         + @"|\bunless (?:they|that player) sacrifices? (?:a|an|another) (?:nontoken )?creature\b(?!,)"
                         + @"|that player may sacrifice a [\w ]{0,25}(?<!non)creature of their choice\. if that player doesn't"
-                        // The edict on COMBAT DAMAGE, ruled 2026-11-24 (Q2 of the
-                        // Removal definition, "Removal"): the trigger is only the
+                        // The edict on COMBAT DAMAGE, ruled 2026-11-24 ("Removal"):
+                        // the trigger is only the
                         // moment, as Witch-king's attack is (3 of 3 attack edicts
                         // tagged). Demon of Loathing named. Kept to "deals combat
                         // damage": the broad "that player sacrifices a creature"
@@ -949,8 +949,8 @@ namespace ScatoloneDownloader.Cube
                     Rx(@"shuffle this creature and target [\w ,-]{0,40}(?<!non)creature[\w ,-]{0,40} into their owners' libraries"
                         + @"|shuffles? enchanted creature into[\w ']{0,25}library"
                         + @"|enchanted creature'?s owner shuffles it into"
-                        // …and from a spell or an ability, read 2026-10-14 (4 of 4 in
-                        // the sitting of 10-09): "target creature's owner shuffles it
+                        // …and from a spell or an ability, read 2026-10-14 (4 of 4 on
+                        // 10-09): "target creature's owner shuffles it
                         // into" (This Is How It Ends, Ominous Cemetery), "the owner of
                         // target artifact or creature … shuffles it" (Zoyowa's
                         // Justice), "choose target creature. Its owner shuffles it"
@@ -1014,8 +1014,8 @@ namespace ScatoloneDownloader.Cube
                 // tag, the one of 10 such cards reviewed that had it (Invoke
                 // Prejudice, Swindler's Scheme, Nether Void, Void Mirror untagged).
                 //
-                // The stack answer, whatever it answers. Read 2026-10-13 from the
-                // sitting of 10-06..10-11: an ABILITY countered is the same
+                // The stack answer, whatever it answers. Read 2026-10-13:
+                // an ABILITY countered is the same
                 // answer ("Sì, tutti Counter" — Tishana's Tidebinder, Emerald
                 // Dragon, Brown Ouphe, Rust, Interdict, with Adric and Ayesha
                 // Tanaka's "unless that ability's controller pays" among them);
@@ -1025,7 +1025,7 @@ namespace ScatoloneDownloader.Cube
                 // Spellscorn Coven, Obscura Interceptor, and beside the Bounce of
                 // their permanent half Press the Enemy, Sink into Stupor, Jeskai
                 // Revelation). Krark's "return THAT spell" is a coin flip on its
-                // own and stays out. The same sitting reads the other ways a
+                // own and stays out. The same reading covers the other ways a
                 // spell leaves the stack, every one tagged by hand: a spell CHOSEN
                 // first and countered later in the text (Aether Spike, Swallowed
                 // by Leviathan, Invert Polarity), EXILED (Smirking Spelljacker,
@@ -1080,9 +1080,9 @@ namespace ScatoloneDownloader.Cube
                 // only itself, a copy of a CREATURE spell (Tokens; a copied
                 // artifact spell IS this, ruled 2026-12-13 — see the "ARTIFACT
                 // spell" comment below), a trigger that "triggers an additional time",
-                // an ability copied on every activation (Q1), a copy handed to an
-                // opponent as well (demonstrate, Q2), and a copy that can only
-                // target the card itself (Q3).
+                // an ability copied on every activation, a copy handed to an
+                // opponent as well (demonstrate), and a copy that can only
+                // target the card itself.
                 //
                 // The other way to answer something on the stack. "copy target" is
                 // required rather than the bare word "copy": a token that enters "as a
@@ -1107,7 +1107,7 @@ namespace ScatoloneDownloader.Cube
                     // (Display of Power), read 2026-10-15. An ABILITY of your own
                     // copied on every activation is not this, "whenever you
                     // activate …, you may copy that ability" (Ertha Jo, Rowan's
-                    // Talent, Verrak, Firebender Ascension, Ashnod; Q1 below); the
+                    // Talent, Verrak, Firebender Ascension, Ashnod; see below); the
                     // NEXT ability you activate is (Dynaheir, Pit Automaton).
                     Rx(@"cop(?:y|ies) (?:any number of )?target[\w /]*(?:spell|ability)"),
                     // Two more ways to act on a spell already on the stack, both
@@ -1126,7 +1126,7 @@ namespace ScatoloneDownloader.Cube
                     // card: "Copy that spell. The copy targets the chosen permanent"
                     // (Exterminator Magmarch, Zevlor, 2 of 2 by hand), where the
                     // chosen one is an opponent's. A copy that can only target the
-                    // card itself is the self rule (Q3, "Fuori, regola di sé": Ivy,
+                    // card itself is the self rule ("Fuori, regola di sé": Ivy,
                     // Gleeful Spellthief's "The copy targets Ivy", untagged).
                     // RULED 2026-11-10 evening, overturning the reading of
                     // 11-09 that handed them back with +Redirect: a copy of your
@@ -1149,7 +1149,7 @@ namespace ScatoloneDownloader.Cube
                     // … copy all spells you control, then copy all other activated
                     // and triggered abilities you control" is -Redirect for both
                     // reasons — a TRIBAL trigger is never this tag, and copying all
-                    // you control is a doubler, as Q1's ability copied on every
+                    // you control is a doubler, like an ability copied on every
                     // activation. The rule "copy all spells you control" read
                     // Ulalek alone and is removed. Chancellor of Tales, Gorion and
                     // Jeong Jeong name Adventure and Lesson, not a tribe. The other
@@ -1178,7 +1178,7 @@ namespace ScatoloneDownloader.Cube
                     // CREATURE spell is a token and is Tokens, not this — see
                     // CopiesYourCreatureSpell.
                     // An ability copied on EVERY activation stays out, ruled
-                    // 2026-11-09 (Q1, "Fuori"): doubling your own abilities each
+                    // 2026-11-09 ("Fuori"): doubling your own abilities each
                     // time is a doubler like Panharmonicon's "triggers an
                     // additional time", not a play on the stack. 11 of 12 reviewed
                     // were untagged (Rowan's Talent, Leori, Ertha Jo, Ashnod,
@@ -1199,8 +1199,7 @@ namespace ScatoloneDownloader.Cube
                         // the next ABILITY named "that ability" (Dynaheir, Invoker
                         // Adept, as Pit Automaton's "copy it" — 2 of 2). A TRIGGER on
                         // every activation, "whenever you activate …, copy that
-                        // ability", stays out (0 of 10, Leori, Sparktouched Hunter
-                        // in the same sitting).
+                        // ability", stays out (0 of 10, Leori, Sparktouched Hunter).
                         + @"|\bcopy the next [\w ]{0,40}spell you cast this turn when you cast it\. you may choose new targets for the copy"
                         + @"|\bwhen you next activate [^.\n]{0,120}, copy that ability\. you may choose new targets for the copy"),
                     // "…, YOU MAY copy it" is the same copy, read 2026-11-09:
@@ -1208,7 +1207,7 @@ namespace ScatoloneDownloader.Cube
                     // handed back) and three reviewed cards already tagged. Not
                     // when an opponent copies it as well: demonstrate's reminder
                     // "When you cast that spell, you may copy it. If you do,
-                    // choose an opponent to also copy it" (Q2, "Fuori": The
+                    // choose an opponent to also copy it" ("Fuori": The
                     // Twelfth Doctor, untagged). Historic and colorless spells are
                     // not always permanents (The Sixth Doctor, Echoes of Eternity,
                     // Redirect by hand).
@@ -1281,7 +1280,7 @@ namespace ScatoloneDownloader.Cube
                         // Hurkyl's Recall names the owner as the TARGET instead.
                         + @"|return all [\w ]{0,30}target player owns to their hand"
                         // The hand may come first (Noetic Scales, Engulf the Shore,
-                        // Profaner of the Dead), read 2026-12-08 with Wipe's Q8.
+                        // Profaner of the Dead), read 2026-12-08 with Wipe's ruling of 2026-12-06.
                         + @"|return to (?:its owner's|their owners') hands? (?:each|all)(?: [\w-]+){0,2} (?:creature|permanent)s?\b"),
                     // The owner's choice of TOP OR BOTTOM of the library is the
                     // same tempo answer as a return to hand: 9 of 9 reviewed
@@ -1397,31 +1396,23 @@ namespace ScatoloneDownloader.Cube
                     // ruled 2026-11-08 under the RemovePermanent definition: Soul
                     // Partition (RemovePermanent by hand, corrected by name) and
                     // Aerial Extortionist (Bounce by hand), like airbend.
-                    // Ruled 2026-11-08 (Q2): one its owner may play only UNTIL THE
+                    // Ruled 2026-11-08: one its owner may play only UNTIL THE
                     // END OF THEIR NEXT TURN is this too, played again at once
                     // (Suspend Aggression, proposed RemovePermanent before).
                     Rx(@"exile (?:up to (?:\w+|x) )?target [\w ]{0,30}creatures?\.[^.\n]{0,30}\bits owner may play it for as long as it remains exiled"
                         + @"|exile (?:up to (?:\w+|x) )?(?:other )?target [\w ]{0,30}(?:creatures?(?: or vehicles?)?|permanents?)(?: and [^.\n]{0,40})?\. "
                         + @"(?:for as long as that card remains exiled|for each of those cards), its owner may (?:play|cast) it")]),
 
-                // The old rule was two lines of `destroy target[\w ]*(artifact|
-                // enchantment)`, and that `[\w ]*` was free to run the length of the
-                // sentence. It is where 11 of the 15 false positives came from, in two
-                // shapes: "destroy target NONartifact, nonblack creature" (Terror,
-                // Nekrataal, The Abyss) reaches the noun straight through "non", and
-                // "exile target nonland permanent an opponent controls until this
-                // ENCHANTMENT leaves the battlefield" (Web Up, Seam Rip, White
-                // Auracite) reaches it through the reminder of where the card comes
-                // back from. The filler is bounded now, and "non"/"non-" cannot be
-                // crossed to get to the noun.
+                // The filler before the noun is bounded and cannot cross "non" or
+                // "non-": "destroy target NONartifact, nonblack creature" (Terror,
+                // Nekrataal, The Abyss) and "exile target nonland permanent … until
+                // this ENCHANTMENT leaves the battlefield" (Web Up, Seam Rip, White
+                // Auracite) do not reach the noun.
                 //
-                // The misses were counting words. The rule wanted "destroy target
-                // <noun>" and nothing else, so "destroy UP TO ONE target artifact",
-                // "destroy X target artifacts", "exile TWO target artifacts",
-                // "destroy ANOTHER target artifact" and every mass "destroy all
-                // enchantments" walked past it — 20 of the 28 misses between them.
-                // AURA is the third noun: Serene Heart and Hope Charm answer the same
-                // cards this tag exists for.
+                // A counting word in front of the noun does not change the tag
+                // ("UP TO ONE target", "X target", "TWO target", "ANOTHER target",
+                // "destroy all enchantments"). AURA is the third noun: Serene Heart
+                // and Hope Charm answer the same cards this tag exists for.
                 //
                 // An ARTIFACT CREATURE is a creature, and the human tags it Removal:
                 // Chandler and Hearth Charm both read "destroy target artifact
@@ -1470,7 +1461,7 @@ namespace ScatoloneDownloader.Cube
                 (CardEffect.Discard, [
                     Rx(OtherPlayer + @"[\w ,]{0,30}discards?\b"),
                     // …and the card chosen from their GRAVEYARD OR HAND, read
-                    // 2026-11-29 (the 11-27/28 sitting): Memory Leak and Covetous
+                    // 2026-11-29: Memory Leak and Covetous
                     // Urge, "you choose a nonland card from that player's graveyard
                     // or hand and exile it", Discard by hand, 2 of 2 reviewed.
                     Rx(@"reveals? their hand[^\n]{0,60}choose [^\n]{0,60}"
@@ -1486,7 +1477,7 @@ namespace ScatoloneDownloader.Cube
                         + @"|\bthey discard (?:a|two|three|that|their)\b"),
                     Rx(@"(?:target opponent|each opponent|target player)[^.\n]{0,50}, discards? a card"),
                     // Not when the name comes from a card in a GRAVEYARD, read
-                    // 2026-11-10 (the second sitting): Kotose, the Silent Spider's
+                    // 2026-11-10: Kotose, the Silent Spider's
                     // "exile target card … from an opponent's graveyard. Search
                     // that player's graveyard, hand, and library for any number of
                     // cards with the same name" is untagged by hand, as Deadly
@@ -1506,8 +1497,8 @@ namespace ScatoloneDownloader.Cube
                     // 2026-10-15).
                     Rx(@"(?:target opponent|each opponent|target player|that player|\bthey) exiles? [^.\n]{0,100}?\bcards?(?: at random)? "
                         + @"from their hand(?![^\n]{0,60}\bmay play)"
-                        // …and the same exile written as YOURS, read 2026-11-10
-                        // (the second sitting): Elder Brain's "exile all cards from
+                        // …and the same exile written as YOURS, read 2026-11-10:
+                        // Elder Brain's "exile all cards from
                         // that player's hand, then they draw that many cards" and
                         // Thought Distortion's "Exile all noncreature, nonland
                         // cards from that player's hand and graveyard", Discard by
@@ -1628,7 +1619,7 @@ namespace ScatoloneDownloader.Cube
                     Rx(@"[.,] whenever\b[^.\n]{0,120}\bthis turn, (?:you )?draws? (?:a|one) card"
                         + @"|\buntil (?:end of turn|your next turn), whenever\b[^.\n]{0,120}, (?:you )?draws? (?:a|one) card"),
                     // The window can be a REPLACEMENT that moves the draw to you,
-                    // ruled 2026-12-13 (sitting question 3, left against the
+                    // ruled 2026-12-13 (left against the
                     // recommendation): Plagiarize, "Until end of turn, if target
                     // player would draw a card, instead that player skips that
                     // draw and you draw a card", steals every draw of the turn and
@@ -1883,14 +1874,14 @@ namespace ScatoloneDownloader.Cube
                 // The token is a PLANESWALKER, so Tokens stays out of it.
                 (CardEffect.Filter, [Rx(@"\bempowers? jace\b"),
                     Rx(@"\b(?:scry|scries|surveil|surveils) (?:\d+|x)\b"),
-                    // LEARN is this tag, ruled 2026-11-12 (F1, "Learn = Filter"):
+                    // LEARN is this tag, ruled 2026-11-12 ("Learn = Filter"):
                     // the rummage it offers is a loot. Pop Quiz, tagged by hand;
                     // the other 14 reviewed learn cards (Divide by Zero, Cram
                     // Session, Field Trip, Study Break …) handed back. None of
                     // them is CardAdvantage, which would exclude it (09-27). Not
                     // You Find the Villains' Lair's mode NAMED "Learn Their
                     // Secrets", whose loot is read by its own words.
-                    // OVERTURNED IN PART 2026-11-24 (Q1, "Learn è Filter ma con le
+                    // OVERTURNED IN PART 2026-11-24 ("Learn è Filter ma con le
                     // stesse regole. Se assieme ad altro no, se è su un permanente
                     // solo se ripetuto"): beside another effect it is a rider and
                     // loses the tag: of the 21 reviewed learn cards of the store, 14
@@ -1928,9 +1919,9 @@ namespace ScatoloneDownloader.Cube
                     // 2026-10-30). Not widened to a printed type: Hei Bai's
                     // "Shrine card" is Filter by hand and Tom Bombadil's "Saga
                     // card" untagged, 1 to 1 (until 2026-11-24: Tom Bombadil is
-                    // Filter since then, by its own pattern below, A3).
+                    // Filter since then, by its own pattern below).
                     //
-                    // GENERALISED 2026-11-24 (Q2, "la definizione 1 è corretta":
+                    // GENERALISED 2026-11-24 ("la definizione 1 è corretta":
                     // reveal or exile from the top until a hit, the rest to the
                     // bottom, at zero net balance is Filter): what makes it level
                     // is the PERMANENT sacrificed to pay for it, whatever the card
@@ -1944,7 +1935,7 @@ namespace ScatoloneDownloader.Cube
                     // a/an/another/one of … reveal cards … until … onto the
                     // battlefield … the rest on the bottom": 4 reviewed cards, 3
                     // tagged Filter and Kethek the reached one.
-                    // WIDENED THE SAME DAY (A4, "Filter a entrambe"): the
+                    // WIDENED THE SAME DAY ("Filter a entrambe"): the
                     // definition counts only the zero balance, so WHERE THE REST
                     // GOES (exiled, shuffled, the bottom) and WHERE THE CARD GOES
                     // (the battlefield or the hand) do not matter, and the
@@ -1956,17 +1947,17 @@ namespace ScatoloneDownloader.Cube
                     // +Filter. This replaces the note that kept Aspiring Champion
                     // out for shuffling. Spinner of Souls, Rohirrim Chargers and
                     // House Cartographer pay nothing and repeat, which is
-                    // CardAdvantage (A3): none of them says "sacrifice" before the dig.
+                    // CardAdvantage: none of them says "sacrifice" before the dig.
                     Rx(@"\bsacrifice (?:a|an|another|one of|this \w+|it)\b[^\n]{0,150}?\breveal cards from the top of your library until you reveal [^.\n]{0,100}[.,]"
                         + @"[^\n.]{0,40}\b(?:onto the battlefield|into your hand)\b"),
                     // …and Tom Bombadil's dig for a Saga on the final chapter of one:
-                    // that Saga then leaves, one out and one in, zero balance (A3,
-                    // 2026-11-24, "Q2 definizione 1: il permanente pagato"), REACHED
+                    // that Saga then leaves, one out and one in, zero balance
+                    // (2026-11-24, "… definizione 1: il permanente pagato"), REACHED
                     // (untagged by hand), 1 of 1: no other card says it.
                     Rx(@"whenever the final chapter ability of a saga you control resolves, reveal cards from the top of your library until you reveal a saga card\. put that card onto the battlefield"),
                     // A creature that ONCE (it enters, it exploits) sacrifices "a
                     // creature" — itself included — to draw ONE card is -1 +1, zero
-                    // balance, Filter and no CardAdvantage (A1, ruled 2026-11-24,
+                    // balance, Filter and no CardAdvantage (ruled 2026-11-24,
                     // "Filter"): Crypt Lurker's "you may sacrifice a creature or
                     // discard a creature card. If you do, draw a card" (the discard
                     // is parity anyway) and Stitched Assistant's "when this creature
@@ -1985,7 +1976,7 @@ namespace ScatoloneDownloader.Cube
                     // Cyclone makes a cycling ability exile cards "until you exile a
                     // card that shares a card type with the cycled card", cast it
                     // free and put the rest on the bottom — the draw it replaces
-                    // for a card (Filter by hand, read 2026-11-24 under Q2, 1 of 1:
+                    // for a card (Filter by hand, read 2026-11-24, 1 of 1:
                     // no other card says "shares a card type with the cycled card").
                     Rx(@"exile cards from the top of your library until you exile a card that shares a card type with the cycled card\."
                         + @"[^\n]{0,80}\bthen put the exiled cards that weren't cast this way on the bottom of your library"),
@@ -2042,7 +2033,7 @@ namespace ScatoloneDownloader.Cube
                     // is the count of 2026-11-07 ("the card itself is a card", -1
                     // +1 for the spell) and the put-back-and-draw of Brainstorm
                     // and Dream Cache (DrawPaidForWithACard): Filter by hand,
-                    // 2026-11-24 row 3, 1 of 1. Into the Fire's second mode says
+                    // 2026-11-24, 1 of 1. Into the Fire's second mode says
                     // the same words (Wipe by hand, 10-09) and is REACHED, +Filter.
                     Rx(@"put any number of cards from your hand on the bottom of your library, then draw that many cards plus one"),
                     // …and the other way round, a card back FOR EACH card
@@ -2084,7 +2075,7 @@ namespace ScatoloneDownloader.Cube
                         + @"|exile (?:one|any number) of (?:them|those cards)|puts? one of them back)"),
                     // The top card looked at every upkeep until ONE of a kind is
                     // taken, and then the card transforms: one card chosen, even
-                    // once (Filter Q1, 2026-11-06). Sidequest: Catch a Fish,
+                    // once (Filter, 2026-11-06). Sidequest: Catch a Fish,
                     // Filter by hand since 2026-09-25 with no rule reading it.
                     Rx(@"look at the top card of your library\. if it's an? [\w ]{0,30}card, you may reveal it and put it "
                         + @"into your hand\. if you put a card into your hand this way, [^.\n]{0,60}\btransform"),
@@ -2142,7 +2133,7 @@ namespace ScatoloneDownloader.Cube
                     // 1 of 1 reviewed with this wording).
                     Rx(@"shuffle any number of cards from your hand into your library, then draw that many cards"),
                     // NOT a top revealed with the OPPONENT choosing the card that
-                    // goes onto the battlefield, ruled 2026-12-13 (Q10, "perde
+                    // goes onto the battlefield, ruled 2026-12-13 ("perde
                     // Filter"): Animal Magnetism's "An opponent chooses a creature
                     // card from among them" selects nothing for you, as the
                     // definition says (you choose). Read 2026-12-12 on its hand tag
@@ -2495,19 +2486,20 @@ namespace ScatoloneDownloader.Cube
                     // step", Reanimate and Burn by hand, 1 of 1).
                     Rx(@"\btarget creature cards? in your graveyard\.[^\n]{0,120}\breturn the other to the battlefield\b[^\n]{0,40}\bhaste\b[^\n]{0,20}\bexile it at the beginning of the next end step"),
                     // …one put TAPPED AND ATTACKING from a hand and returned at the
-                    // next end step, ruled 2026-11-28: Q6 ("Burn: Q2 per le carte",
-                    // Ilharg, the Raze-Boar) and Q7 ("Burn: vale ogni mano", Zara,
+                    // next end step, ruled 2026-11-28 ("Burn: … per le carte",
+                    // Ilharg, the Raze-Boar; "Burn: vale ogni mano", Zara,
                     // Renegade Recruiter's "creature card from it", the defending
                     // player's hand). It attacks once and is gone, as Sneak Attack's
-                    // does. Q3 stands for the bodies a card creates and for Arthur,
-                    // Marigold Knight (off the library, gone at end of combat). 2 of
-                    // 2 by hand; the tribal guard of the rule above holds.
+                    // does. Another ruling of that day stands for the bodies a card
+                    // creates and for Arthur, Marigold Knight (off the library, gone at
+                    // end of combat). 2 of 2 by hand; the tribal guard of the rule above
+                    // holds.
                     Rx(@"\b(?<!(?-i:\b[A-Z][a-z]+) )creature card from (?:[\w' ]{0,30}\bhand|it)\b[^.\n]{0,80}\bonto the battlefield\b"
                         + @"[^.\n]{0,80}\btapped and attacking\b[^.\n]{0,80}\.\s?return (?:it|that creature|the creature) to [\w' ]{0,20}\bhand"
                         + @" at the beginning of the next end step"),
                     // …and the haste granted on another line: Purphoros, Bronze-
                     // Blooded's "Other creatures you control have haste" beside its
-                    // Sneak Attack, read 2026-11-29 under Q2 (Burn and Cheat by
+                    // Sneak Attack, read 2026-11-29 (Burn and Cheat by
                     // hand, 1 of 1).
                     Rx(@"\bcreatures you control have haste\b[\s\S]*\bput [^.\n]{0,60}\bcreature cards?\b[^.\n]{0,80}\bhand\b"
                         + @"[^.\n]{0,40}\bonto the battlefield\b[^.\n]{0,60}\.\s?sacrifice it at the beginning of the next end step"),
@@ -2517,7 +2509,7 @@ namespace ScatoloneDownloader.Cube
                     // 2026-11-28, 1 of 1).
                     Rx(@"\bcopy target creature spell\b[^\n]{0,60}\bhaste\b[^\n]{0,80}\bsacrifice this token\b"),
                     // …and the token copy whose going-away sits INSIDE the quotes
-                    // it is given, ruled 2026-12-12 (Q11, "Burn a tutte e tre",
+                    // it is given, ruled 2026-12-12 ("Burn a tutte e tre",
                     // asked on Kindle the Inner Flame against Electroduplicate and
                     // Chandra, Flameshaper): "a token that's a copy of target
                     // creature you control, except it has haste and 'At the
@@ -2697,7 +2689,7 @@ namespace ScatoloneDownloader.Cube
                     // …and dug up to hand, "reveal cards from the top of your
                     // library until you reveal a land card. Put that card into
                     // your hand" (House Cartographer, 2026-10-16), or "a BASIC land
-                    // card" (Hermit Druid, Q6 of 2026-12-06) — see LandDugUpIntoHand.
+                    // card" (Hermit Druid, 2026-12-06) — see LandDugUpIntoHand.
                     LandDugUpIntoHand,
                     // A land made the BASIC TYPE you choose is the colour you are
                     // short of, ruled 2026-10-16 ("MF a entrambe") on Mystic
@@ -3040,7 +3032,7 @@ namespace ScatoloneDownloader.Cube
             + @"[\w ,'-]{0,40}to (?:that|the) (?:creature|land|artifact|permanent|spell)'s controller");
 
         // EXCESS DAMAGE DEALT TO THE CONTROLLER is never Burn, ruled 2026-11-12
-        // (B1, "L'eccesso non è mai Burn"), overturning the 2026-10-14 reading
+        // ("L'eccesso non è mai Burn"), overturning the 2026-10-14 reading
         // of Gandalf's Sanction: Pigment Storm, Removal alone by hand;
         // Gandalf's Sanction and Ravenous Tyrannosaurus, Removal and Burn
         // before, handed back; Flame Spill and Ram Through lose the proposal.
@@ -3051,9 +3043,9 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex ExcessDamageToTheController = Rx(
             @"(?:if [^.\n]{0,60}, )?excess damage is dealt to (?:that|the) (?:creature|permanent|planeswalker)'s controller instead\.?");
 
-        // A CHARGE ON A PLAYER BESIDE A KILL is a rider on the kill, the Q1 rule
+        // A CHARGE ON A PLAYER BESIDE A KILL is a rider on the kill, the rule
         // of 2026-11-06 ("Mai Burn, terre comprese") read in the two shapes
-        // ChargesForAKillItJustMade does not. Ruled 2026-11-28 (Q9, "Rider anche a
+        // ChargesForAKillItJustMade does not. Ruled 2026-11-28 ("Rider anche a
         // parte", asked on Bedeck // Bedazzle): DAMAGE to a player on a separate
         // target of the same spell — Bedazzle's "Destroy target nonbasic land.
         // Bedazzle deals 2 damage to target opponent or planeswalker" (named),
@@ -3171,7 +3163,7 @@ namespace ScatoloneDownloader.Cube
         // the ruling (Aatchik's Insects, Boggart Mischief's Goblins), and so
         // does one that IS of the tribe and says "a", not "another" — it
         // fires on itself (Leeching Sliver, Sanctum Seeker).
-        // A VILLAIN is a tribe like any other, ruled 2026-12-13 (Q7, "Villain =
+        // A VILLAIN is a tribe like any other, ruled 2026-12-13 ("Villain =
         // tribù"): Doom Reigns Supreme's "Whenever a Villain you control enters,
         // each opponent loses 1 life" is untagged by the answer, like Elderfang
         // Venom's Elf and Knights' Charge's Knight (3 of 3 reviewed untagged).
@@ -3185,7 +3177,7 @@ namespace ScatoloneDownloader.Cube
             + @"(?:creatures? )?you control (?:enters?|attacks?|dies|die)[^\n]*\bloses? [\dX]+ life[^\n]*",
             RegexOptions.Multiline);
 
-        // The same wait in another wording, read 2026-11-10 under Q7 ("Tribale
+        // The same wait in another wording, read 2026-11-10 ("Tribale
         // fuori, come Reanimate"): damage that needs a card OF A TRIBE revealed
         // from the hand is fed only by a tribal deck. Invasion of the Giants'
         // "you may reveal a Giant card from your hand. When you do, this Saga
@@ -3205,7 +3197,7 @@ namespace ScatoloneDownloader.Cube
         /// target player + X = Burn", asked on Eldritch Pact against Pact of the
         /// Serpent and Monumental Corruption): "TARGET PLAYER draws X cards and
         /// loses X life" can be large and can be an opponent, so it is Burn.
-        /// B1 still holds for a fixed N (Sign in Blood, Blood Pact, Insatiable
+        /// "Mai Burn" (2026-10-16) still holds for a fixed N (Sign in Blood, Blood Pact, Insatiable
         /// Avarice, Vault Plunderer) and for YOU drawing X and losing X (Cut of
         /// the Profits, Estinien Varlineau, The Speed Demon, Painful Truths).
         /// Family measured: 4 cards say "target player draws X cards and loses X

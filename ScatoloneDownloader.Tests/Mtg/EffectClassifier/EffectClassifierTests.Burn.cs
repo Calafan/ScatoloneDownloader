@@ -210,7 +210,7 @@ public sealed partial class EffectClassifierTests
     // 2026-10-13 ("dipendono da condizioni esterne").
     [InlineData("Obyra, Dreaming Duelist", "Legendary Creature — Faerie Warrior",
         "Flash\nFlying\nWhenever another Faerie you control enters, each opponent loses 1 life.")]
-    // Read 2026-11-10 under Q7: damage behind a card OF A TRIBE revealed from the
+    // Read 2026-11-10: damage behind a card OF A TRIBE revealed from the
     // hand waits on a tribal deck (Filter alone by hand, 11-06). A Fact until
     // that day, when it became a Theory to take the second card.
     [InlineData("Invasion of the Giants", "Enchantment — Saga",
@@ -245,7 +245,7 @@ public sealed partial class EffectClassifierTests
         + "step, each opponent dealt combat damage this game by a creature named Gollum, Obsessed Stalker loses "
         + "life equal to the amount of life you gained this turn.")]
     // Gandalf's Sanction (excess damage as the burn past the kill) was pinned
-    // here until 2026-11-12, when B1 moved it — see
+    // here until 2026-11-12, when the excess-damage ruling moved it — see
     // TheNovember12Ruling_ExcessDamage_IsNeverBurn.
     // The life the enchanted creature's controller pays every upkeep.
     [InlineData("Morgul-Knife Wound", "Enchantment — Aura",
@@ -276,7 +276,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-12 (B1, "L'eccesso non è mai Burn"): excess damage dealt to
+    // Ruled 2026-11-12 ("L'eccesso non è mai Burn"): excess damage dealt to
     // the creature's controller is never Burn — Pigment Storm, Removal alone by
     // hand; Gandalf's Sanction and Ravenous Tyrannosaurus, handed back; Ram
     // Through, unreviewed, the same words behind trample.
@@ -316,11 +316,11 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-10-16 (B2): an opponent or a target player losing half their life
+    // Ruled 2026-10-16: an opponent or a target player losing half their life
     // is always Burn ("Sempre Burn"). Readings of the same pass: damage to each of
     // your opponents, a life gain answered with that much life lost, a drain on
     // entering that returns itself to hand, damage divided among up to N targets,
-    // and Ob Nixilis's +1 drain, which B1 leaves standing.
+    // and Ob Nixilis's +1 drain, which "Mai Burn" leaves standing.
     [InlineData("Alpharael, Stonechosen", "Legendary Creature — Human Cleric",
         "Ward—Discard a card at random.\nVoid — Whenever Alpharael attacks, if a nonland permanent left the "
         + "battlefield this turn or a spell was warped this turn, defending player loses half their life, "
@@ -359,13 +359,13 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-10-16: a player who draws N and loses N life is never burnt (B1,
-    // "Mai Burn"), and Blooming Blast's gift is no Burn (B3). Monumental
+    // Ruled 2026-10-16: a player who draws N and loses N life is never burnt
+    // ("Mai Burn"), and Blooming Blast's gift is no Burn. Monumental
     // Corruption was pinned here until 2026-11-05, when "target player draws X
     // cards and loses X life" with a VARIABLE X was ruled Burn ("Sì: target
     // player + X = Burn"); it moved to
     // Classify_TheNovember5Ruling_TargetPlayerDrawsXAndLosesX_IsBurn. Half the
-    // life of its owner or of each player stays out of B2. A ward paid in life
+    // life of its owner or of each player stays out of "Sempre Burn". A ward paid in life
     // taxes their spell (0 of the 6 reviewed). Vengeful Tracker, a drain that
     // punishes an opponent's sacrifice, was pinned here until 2026-11-06, when it
     // was ruled Burn like every punisher; it moved to
@@ -671,7 +671,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // B1 (2026-10-16, "Mai Burn") still holds for a fixed N pointed at a player
+    // "Mai Burn" (2026-10-16) still holds for a fixed N pointed at a player
     // (Sign in Blood, Blood Pact, Insatiable Avarice, Vault Plunderer) and for YOU
     // drawing X and losing X (Estinien Varlineau, The Speed Demon, Painful
     // Truths).
@@ -878,9 +878,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-28/29, each named in its question or read under one. Q6 and
-    // Q7: a creature card put tapped and attacking from any hand and returned at
-    // the next end step (Ilharg, Zara). Under Q2: the haste granted on another
+    // Ruled 2026-11-28/29. A
+    // creature card put tapped and attacking from any hand and returned at
+    // the next end step (Ilharg, Zara). The haste granted on another
     // line (Purphoros) and the copy of a creature spell given haste and sacrificed
     // (Choreographed Sparks). A: the punisher on that creature's controller
     // (Revenge of Ravens), narrowed the same afternoon: Gloom Sower moved to
@@ -916,7 +916,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q9 (2026-11-28, 'Rider anche a parte') and C (2026-11-29, 'Rider sempre,
+    // Ruled 2026-11-28 ('Rider anche a parte') and 2026-11-29 ('Rider sempre,
     // vita e danno'): the charge on a player beside a kill on the same spell is a
     // rider, damage on a separate target (Bedeck // Bedazzle, named) or life the
     // controller loses (Bitter Downfall, handed back), one ability word away on
@@ -1081,7 +1081,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-12-12 (Q11, Burn a tutte e tre): a token that is a copy of a
+    // Ruled 2026-12-12 (Burn a tutte e tre): a token that is a copy of a
     // creature, with haste and a QUOTED sacrifice or exile at the end step or end
     // of combat, is the shot with legs. Kindle, Electroduplicate and Chandra,
     // Flameshaper give the quote after the haste; Mirage Phalanx is a token-maker
@@ -1111,8 +1111,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q11 stays narrow: March from Velis Vel turns lands into copies (no token)
-    // and is Tokens alone by hand.
+    // The 2026-12-12 ruling stays narrow: March from Velis Vel turns lands into
+    // copies (no token) and is Tokens alone by hand.
     [InlineData("March from Velis Vel", "Sorcery",
         "Choose a nonbasic land type. Each land you control of that type becomes a copy of target creature "
         + "you control until end of turn and gains haste until end of turn.\nFlashback {4}{U} (You may cast this "
@@ -1138,7 +1138,7 @@ public sealed partial class EffectClassifierTests
         "The next time a source of your choice would deal damage to you this turn, prevent that damage. When "
         + "damage is prevented this way, New Way Forward deals that much damage to that source's controller and "
         + "you draw that many cards.")]
-    // Q6 of 2026-12-13: Eye for an Eye says it word for word (untagged 09-02,
+    // Ruled 2026-12-13: Eye for an Eye says it word for word (untagged 09-02,
     // before the Burn definition of 2026-11-06), Burn by the answer and handed
     // back to the tagger.
     [InlineData("Eye for an Eye", "Instant",
@@ -1163,7 +1163,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q7 of 2026-12-13 ('Villain = tribu'): Doom Reigns Supreme's 'Whenever a
+    // Ruled 2026-12-13 ('Villain = tribu'): Doom Reigns Supreme's 'Whenever a
     // Villain you control enters, each opponent loses 1 life' is the drain on a
     // tribe of 2026-10-13, like Elderfang Venom's Elf and Knights' Charge's Knight
     // (Burn by hand 12-09, taken off by the answer).

@@ -281,14 +281,14 @@ public sealed partial class EffectClassifierTests
         + "the top four cards of their library and Ensnared by the Mara deals damage equal to the total mana "
         + "value of those exiled cards to that player.")]
     // Outrageous Robbery and Oblivion Sower were here until 2026-11-28, when
-    // Mill's Q11 "Mill quando sono più carte" ("Da 3") made three cards or more
+    // "Mill quando sono più carte" ("Da 3") made three cards or more
     // that you may play Mill; they are in EffectClassifierTests.Mill.cs now,
     // expected Mill.
     [InlineData("Nightveil Specter", "Creature — Specter", CardEffect.Mill,
         "Flying\nWhenever this creature deals combat damage to a player, that player exiles the top card of "
         + "their library.\nYou may play lands and cast spells from among cards exiled with this creature.")]
     // Ashiok, Nightmare Muse was here ("a token's quoted ability is the token's")
-    // until 2026-11-10, when Mill's Q2 "Conta, come Burn" overturned it; ruled back
+    // until 2026-11-10, when "Conta, come Burn" overturned it; ruled back
     // 2026-12-13 (Mill.md, Tokens: the token's, as for Burn and Steal), it is in
     // EffectClassifierTests.Mill.cs as
     // Classify_TheDecember13Ruling_WhatATokenMills_IsTheTokensAndNotMill.
@@ -756,7 +756,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q3 of 2026-11-08, for every tag: a CLEAVE card is read with the words in
+    // Ruled 2026-11-08, for every tag: a CLEAVE card is read with the words in
     // square brackets and without them, and keeps what either reading earns.
     // Fierce Retribution's '[attacking]' and Parasitic Grasp's '[Human]' go with
     // the cleave cost.

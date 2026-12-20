@@ -1243,7 +1243,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q5 of 2026-12-12 (Aure senza flash non sono Protection, solo Buff al
+    // Ruled 2026-12-12 (Aure senza flash non sono Protection, solo Buff al
     // massimo): Shade's Form, an Aura without flash that hands a +1/+1 activation
     // and a return from death, is Buff and Reanimate, no Protection. It confirms
     // Protection.md's definition (a recipient chosen at sorcery speed), and no
@@ -1257,7 +1257,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q5 of 2026-12-12: the same Aura with flash (Changing Loyalty, 'under your
+    // Ruled 2026-12-12: the same Aura with flash (Changing Loyalty, 'under your
     // control') is Protection (Reanimate too by hand, which the code does not
     // propose: Reanimate's own session), like Minion's Return of 2026-11-24.
     [InlineData("Changing Loyalty", "Enchantment — Aura",
@@ -1270,7 +1270,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q4 of 2026-12-13 ('Enduring Renewal +Protection'): the return of a creature
+    // Ruled 2026-12-13 ('Enduring Renewal +Protection'): the return of a creature
     // that dies to your hand is Sigil of the New Dawn's shield without the payment
     // (untagged 09-04, before the area ruling of 2026-11-10).
     [InlineData("Enduring Renewal", "Enchantment",
@@ -1297,7 +1297,7 @@ public sealed partial class EffectClassifierTests
     // in 'a red source of your choice' (Burrenton Forge-Tender). Auras and
     // Equipment: a flash Aura whose creature comes back under its OWNER's control,
     // tapped (Fungal Fortitude, moved here from the not-Protection theory of
-    // 2026-11-24, and Ferocity of the Hunt). Q4 of the sitting: Decaying Soil's
+    // 2026-11-24, and Ferocity of the Hunt). Decaying Soil's
     // return to the hand under a threshold of seven cards in the graveyard.
     [InlineData("Blessed Sanctuary", "Enchantment",
         "Prevent all noncombat damage that would be dealt to you and creatures you control.\nWhenever a "

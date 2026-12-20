@@ -894,14 +894,14 @@ public sealed partial class EffectClassifierTests
 
     [Theory]
     // The Pacify definition of 2026-11-24 ('Neutralizzata, non tolta'): a creature
-    // of somebody else's stops mattering without leaving for good. Q1 a bare tap
-    // on a cast trigger is instant speed (Devoted Grafkeeper); Q2 an Aura making
-    // it a noncreature Clue or Treasure (In Too Deep); Q3 an Aura that can also
-    // exile it is Removal and Pacify (Utter Insignificance); Q4 a tax that lasts,
-    // with planeswalkers (Sivitri, Nils); Q6 a stun bought with your own sacrifice
-    // (Vengeful Villagers); Q7 target permanent phased out (Unite the Coalition);
-    // Q8 a flicker of any creature at instant speed (Swift Spiral, Parting Gust,
-    // Astral Drift's cycling trigger); Q9 a base 0-2 for the turn at instant speed
+    // of somebody else's stops mattering without leaving for good. A bare tap
+    // on a cast trigger is instant speed (Devoted Grafkeeper); an Aura making
+    // it a noncreature Clue or Treasure (In Too Deep); an Aura that can also
+    // exile it is Removal and Pacify (Utter Insignificance); a tax that lasts,
+    // with planeswalkers (Sivitri, Nils); a stun bought with your own sacrifice
+    // (Vengeful Villagers); target permanent phased out (Unite the Coalition);
+    // a flicker of any creature at instant speed (Swift Spiral, Parting Gust,
+    // Astral Drift's cycling trigger); a base 0-2 for the turn at instant speed
     // (Obscura Confluence, Turn to Frog).
     [InlineData("Devoted Grafkeeper // Departed Soulkeeper", "Creature — Human Peasant // Creature — Spirit",
         "When this creature enters, mill two cards.\nWhenever you cast a spell from your graveyard, tap target "
@@ -954,7 +954,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Turn to Frog", "Instant",
         "Until end of turn, target creature loses all abilities and becomes a blue Frog with base power and "
         + "toughness 1/1.")]
-    // Q9 written 'target creature has base power and toughness 1/1 until end of
+    // Written 'target creature has base power and toughness 1/1 until end of
     // turn' on an instant (Diminish, unreviewed).
     [InlineData("Diminish", "Instant",
         "Target creature has base power and toughness 1/1 until end of turn.")]
@@ -964,11 +964,11 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // What the 2026-11-24 definition leaves out. Q8 the flicker at sorcery speed:
+    // What the 2026-11-24 definition leaves out. The flicker at sorcery speed:
     // a creature's own enter trigger without flash (Flickerwisp), a sorcery
     // (Voidwalk), an enchantment of yours entering (Skybind, as Rimefur Reindeer's
     // tap); on the card's own attack (Phelia) or as it becomes tapped (Mistmeadow
-    // Vanisher, 'Fuori, come Phelia'). Q9 a base 0-2 on its own attack trigger
+    // Vanisher, 'Fuori, come Phelia'). A base 0-2 on its own attack trigger
     // (Warkite Marauder) or on a trigger without flash (Storvald), and the card's
     // own shape (Skinshifter). The planeswalker clause without a tax, measured and
     // rejected at 0 of 5 reviewed (Vow of Torment).
@@ -1208,7 +1208,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q2 of 2026-12-12: Orim's Chant's kicker (creatures can't attack this turn)
+    // Ruled 2026-12-12: Orim's Chant's kicker (creatures can't attack this turn)
     // is no Pacify, like Festival's one-shot mass form (Pacify.md, 2026-12-06).
     // The code never proposed it.
     [InlineData("Orim's Chant", "Instant",

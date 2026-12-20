@@ -958,7 +958,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-06 (Q6, "solo le tue carte"): a look at target opponent's or
+    // Ruled 2026-11-06 ("solo le tue carte"): a look at target opponent's or
     // each opponent's top chooses THEIR cards, not yours, so it is not this tag.
     // Overturns the 2026-09-27 reading that took an opponent's top in.
     [InlineData("Cruel Fate", "Sorcery",
@@ -976,7 +976,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q6, 2026-11-06: target player's top can be your own, so it stays this tag.
+    // 2026-11-06: target player's top can be your own, so it stays this tag.
     [InlineData("Ashnod's Cylix", "Artifact",
         "{3}, {T}: Target player looks at the top three cards of their library, puts one of them back on top "
         + "of their library, then exiles the rest.")]
@@ -986,7 +986,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-06 (Q7, "Role = Filter come Equipment"): a Sorcerer Role
+    // Ruled 2026-11-06 ("Role = Filter come Equipment"): a Sorcerer Role
     // grants a scry on every attack, the way an Equipment does, and the card that
     // makes the Role is the one that selects. Overturns the 2026-10-13 ruling that
     // the scry was the Role's.
@@ -1012,7 +1012,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-06 (Q8, "Pagata con la carta = Filter"): a scry the card pays
+    // Ruled 2026-11-06 ("Pagata con la carta = Filter"): a scry the card pays
     // for by exiling itself out of the graveyard is what the card is for, not a
     // rider. Overturns the 2026-10-14 reading of a graveyard exile as once.
     [InlineData("Survivor of Korlis", "Creature — Human Soldier",
@@ -1023,7 +1023,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-06 (Q9, "Ovunque, come la Q5"): a draw and a discard unless a
+    // Ruled 2026-11-06 ("Ovunque, come …"): a draw and a discard unless a
     // condition is met gains a card when it is met and selects when it is not, so
     // it is both tags on any card, not only on a planeswalker (2026-10-13). The
     // planeswalkers keep both.
@@ -1071,7 +1071,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q9, 2026-11-06: when the failed condition still leaves more cards than it
+    // 2026-11-06: when the failed condition still leaves more cards than it
     // took (draw three, discard one), the discard is a cost on a gain, not a
     // selection.
     [InlineData("Waterbending Lesson", "Sorcery — Lesson",
@@ -1086,7 +1086,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-06 (Q9 bis, "Conta + rumore"): an enters loot whose met
+    // Ruled 2026-11-06 ("Conta + rumore"): an enters loot whose met
     // condition is draw two and discard one is parity on a creature (Racers'
     // Scoreboard, 2026-10-26), and the loot is a rider once, so neither tag.
     [InlineData("Steamcore Scholar", "Creature — Weird Detective",
@@ -1107,7 +1107,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-06 (Q5, "Guadagno condizionato = CA+Filter"): a selection made
+    // Ruled 2026-11-06 ("Guadagno condizionato = CA+Filter"): a selection made
     // every time and a card only sometimes is both tags, without naming the cards
     // (2026-10-13 named Kellan, Rumor Gatherer and the Sword).
     [InlineData("Kellan, Daring Traveler // Journey On", "Legendary Creature — Human Faerie Scout // Sorcery — Adventure",
@@ -1151,7 +1151,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q5, 2026-11-06: a top card that goes to the graveyard without a may chooses
+    // 2026-11-06: a top card that goes to the graveyard without a may chooses
     // nothing, and a scry then a draw on one activation is the draw's.
     [InlineData("Mirror of Galadriel", "Legendary Artifact",
         "{5}, {T}: Scry 1, then draw a card. This ability costs {1} less to activate for each legendary "
@@ -1262,7 +1262,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-06: the opponent's reveal is their choice (Q6), and "you do the
+    // Read 2026-11-06: the opponent's reveal is their choice, and "you do the
     // same" with your own top every upkeep puts a creature onto the battlefield
     // again and again, a card.
     [InlineData("Guild Feud", "Enchantment",
@@ -1312,8 +1312,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-12 (F1, "Learn = Filter"): learn's rummage is a loot. Narrowed
-    // 2026-11-24 (Q1, "Learn è Filter ma con le stesse regole"): the cases that
+    // Ruled 2026-11-12 ("Learn = Filter"): learn's rummage is a loot. Narrowed
+    // 2026-11-24 ("Learn è Filter ma con le stesse regole"): the cases that
     // pinned a learn beside another effect (Divide by Zero, Dream Strix) are
     // OVERTURNED and moved to the theory below. What stays is the spell that does
     // nothing else (Pop Quiz) and the ability paid with the card itself
@@ -1330,7 +1330,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-24 (Q1, overturning F1 of 2026-11-12): 'Learn è Filter ma con
+    // Ruled 2026-11-24 (overturning 2026-11-12): 'Learn è Filter ma con
     // le stesse regole. Se assieme ad altro no, se è su un permanente solo se
     // ripetuto.' A learn beside another effect (a sentence, a dies or enters
     // trigger, a modal spell) is a rider and not Filter: the seven cards of the
@@ -1409,11 +1409,11 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-24 (Q2, 'la definizione 1 è corretta'): reveal or exile from
+    // Ruled 2026-11-24 ('la definizione 1 è corretta'): reveal or exile from
     // the top until a hit, the rest to the bottom, at zero net balance is Filter.
     // Abundant Harvest chooses the kind first, Audacious Reshapers and Dreamshaper
     // Shaman pay a permanent, Unpredictable Cyclone replaces a cycling draw,
-    // Kethek is reached; Yuna's Whistle, Artificer Class (Q2 bis) and Descendants'
+    // Kethek is reached; Yuna's Whistle, Artificer Class and Descendants'
     // Fury keep the tag.
     [InlineData("Abundant Harvest", "Sorcery",
         "Choose land or nonland. Reveal cards from the top of your library until you reveal a card of the "
@@ -1465,9 +1465,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q2 of 2026-11-24, the other side: a reveal until that pays nothing and comes
+    // Ruled 2026-11-24, the other side: a reveal until that pays nothing and comes
     // again is a card every time, CardAdvantage and not Filter (Spinner of Souls,
-    // Rohirrim Chargers, House Cartographer; ruled CardAdvantage the same day, A3).
+    // Rohirrim Chargers, House Cartographer; ruled CardAdvantage the same day).
     // Tom Bombadil and Aspiring Champion moved to the Filter theories below.
     [InlineData("Spinner of Souls", "Creature — Spider Spirit",
         "Reach\nWhenever another nontoken creature you control dies, you may reveal cards from the top of your "
@@ -1488,7 +1488,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-24 (row 3): Valakut Awakening puts any number of cards on the
+    // Read 2026-11-24: Valakut Awakening puts any number of cards on the
     // bottom and draws that many plus one, level with the spell itself spent (the
     // net count of 2026-11-07, the put-back of Brainstorm). Into the Fire says the
     // same words in a mode and is reached.
@@ -1504,7 +1504,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-24 (row 7, Filter Q8 'Pagata con la carta = Filter'): Waker of
+    // Read 2026-11-24 ('Pagata con la carta = Filter'): Waker of
     // Waves discards itself to look at two and keep one, -1 +1, and runs once.
     // Visionary's Dance, unreviewed, says the same and moves with it.
     [InlineData("Waker of Waves", "Creature — Whale",
@@ -1522,7 +1522,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-24 (A1, 'Filter'): a creature that once (it enters, it
+    // Ruled 2026-11-24 ('Filter'): a creature that once (it enters, it
     // exploits) sacrifices a creature, itself included, to draw ONE card is -1 +1,
     // zero balance: Filter and no CardAdvantage. Crypt Lurker's 'or discard a
     // creature card' is parity anyway.
@@ -1542,7 +1542,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A1 of 2026-11-24, the limit: a sacrifice that draws TWO cards (Fell Stinger,
+    // Ruled 2026-11-24, the limit: a sacrifice that draws TWO cards (Fell Stinger,
     // Unscrupulous Contractor) or that can be paid again and again (Soulreaper of
     // Mogis, Gibbering Barricade, Spark Reaper, Kels, Thalia and The Gitrog
     // Monster) stays CardAdvantage.
@@ -1576,9 +1576,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-24 (A3, proposal accepted): Tom Bombadil digs for a Saga
+    // Ruled 2026-11-24 (proposal accepted): Tom Bombadil digs for a Saga
     // whenever a Saga's final chapter resolves, and that Saga then leaves: one
-    // out, one in, zero balance (the definition of Q2, the permanent paid), Filter
+    // out, one in, zero balance (the definition of 2026-11-24, the permanent paid), Filter
     // and no CardAdvantage.
     [InlineData("Tom Bombadil", "Legendary Creature — God Bard",
         "As long as there are four or more lore counters among Sagas you control, Tom Bombadil has hexproof "
@@ -1594,7 +1594,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-24 (A4, 'Filter a entrambe'): Q2 definition 1 counts only the
+    // Ruled 2026-11-24 ('Filter a entrambe'): definition 1 counts only the
     // zero balance, so where the rest goes (exiled, shuffled, the bottom) does not
     // matter, and the permanent sacrificed may be the card itself: Sacred Guide,
     // Aspiring Champion (which keeps Burn).
@@ -1612,10 +1612,10 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-28 from the sitting of 11-27/28. An Adventure's spell face that
+    // Read 2026-11-28. An Adventure's spell face that
     // only selects is a spell doing nothing else (Bilbo's Take a Glance,
     // "l'avventura conta a sé", 10-30), and an EVOKE creature is a spell whose
-    // enters loot is what it does (Q2, "Filter: evoke = spell"; Wistfulness,
+    // enters loot is what it does ("Filter: evoke = spell"; Wistfulness,
     // Filter and Disenchant). A dig until a type that takes its one card, said with
     // exile, on a mutate trigger that comes again only for a card cast onto it
     // (Illuna). Several under a cap, once, said as a dig until X permanent cards
@@ -1644,10 +1644,10 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The conditional gain of Q9 (2026-11-06, "Ovunque, come la Q5") said with
+    // The conditional gain of 2026-11-06 ("Ovunque, come …") said with
     // INSTEAD, read 2026-11-28: a loot when the condition fails, a card when it
     // holds. Rix Maadi Reveler's spectacle (CardAdvantage and Filter by hand) and
-    // The Destined Thief's full party (Filter alone by hand on 10-26, before Q5,
+    // The Destined Thief's full party (Filter alone by hand on 10-26, before 2026-11-06,
     // reached).
     [InlineData("Rix Maadi Reveler", "Creature — Human Shaman",
         "Spectacle {2}{B}{R} (You may cast this spell for its spectacle cost rather than its mana cost if an "
@@ -1733,7 +1733,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q10 of 2026-12-13 ('perde Filter'): Animal Magnetism's top revealed with the
+    // Ruled 2026-12-13 ('perde Filter'): Animal Magnetism's top revealed with the
     // OPPONENT choosing the creature that goes onto the battlefield selects
     // nothing for you (Filter by hand 12-10, read 12-12, taken off by the answer).
     [InlineData("Animal Magnetism", "Sorcery",

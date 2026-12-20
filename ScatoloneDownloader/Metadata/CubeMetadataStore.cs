@@ -26,7 +26,7 @@ namespace ScatoloneDownloader.Metadata
         /// deliberately kept out of the analysis pool (D7) but still
         /// lives here so it round-trips and can be bumped later. This is also
         /// the field <see cref="CubeMetadataStore.Save"/> reads to route the
-        /// entry to its tier file (B1/B2) — changing it moves the card.</summary>
+        /// entry to its tier file — changing it moves the card.</summary>
         [JsonPropertyName("rating")]
         public int Rating { get; set; }
 
@@ -86,7 +86,7 @@ namespace ScatoloneDownloader.Metadata
 
     /// <summary>
     /// Loads and saves <see cref="CubeMetadata"/> as a DIRECTORY of rating-tier
-    /// files rather than one monolithic JSON file (Plan Part B / B1-B2): the
+    /// files rather than one monolithic JSON file: the
     /// metadata doubles as the disaster-recovery manifest for the ENTIRE card
     /// library (~30k+ printings and growing, most of them never rated above 0-2),
     /// so a single file would be unwieldy to hand-edit and would churn on every
@@ -223,7 +223,7 @@ namespace ScatoloneDownloader.Metadata
         /// all four tier files from the full in-memory <paramref name="data"/>
         /// set — each entry is routed to <see cref="TierFileName"/> by its
         /// CURRENT rating, so a rating change moves it into a different file and
-        /// disappears from its old one (that is the whole point of B1/B2: no
+        /// disappears from its old one (that is the whole point of the tier files: no
         /// separate "move" step, just save). Within each tier file, entries are
         /// ordered by <c>(name, oracle_id)</c> ordinal — not by key — exactly as
         /// before, so an unchanged tier serializes byte-identically and produces

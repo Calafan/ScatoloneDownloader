@@ -477,7 +477,7 @@ public sealed partial class EffectClassifierTests
     // Dragon; Pillar Tombs of Aku). Chandra's emblem. A removal ability
     // granted for one turn (Dead Before Sunrise, Vorinclex, Gaze of Pain). Chaos
     // Charm and Reign of Chaos stay on their other clause. The majority
-    // outliers the code already proposed, and the twenty readings F3-F20.
+    // outliers the code already proposed, and the twenty readings.
     [InlineData("Fandaniel, Telophoroi Ascian", "Legendary Creature — Elder Wizard",
         "Whenever you cast an instant or sorcery spell, surveil 1.\nAt the beginning of your end step, each "
         + "opponent may sacrifice a nontoken creature of their choice. Each opponent who doesn't loses 2 life "
@@ -670,10 +670,10 @@ public sealed partial class EffectClassifierTests
     // The Removal pass of 2026-10-16, what stays out. A target limited to a
     // creature type is never Removal (Rashida Scalebane, Phoenix Down, Tunnel,
     // Word of Blasting, King Suleiman, Human Frailty; Thraben Exorcism was here
-    // until 2026-11-24 and is in the theory for that ruling). F1:
+    // until 2026-11-24 and is in the theory for that ruling).
     // Goblin Vandal's own creature is not a second victim (Floral Spuzzem as it
     // was). Tomb of Annihilation asks for a card or a creature, artifact or land.
-    // F4/F7/F18 neighbours: Mogg Cannon and Stone Giant sentence a creature YOU
+    // Neighbours: Mogg Cannon and Stone Giant sentence a creature YOU
     // control, Plasma Caster chooses only the creature blocking it, Sail into the
     // West votes on a mode. Misfortune and Withering Wisps are the pure Wipe pins.
     [InlineData("Rashida Scalebane", "Legendary Creature — Human Soldier",
@@ -726,7 +726,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-10-27 from the sitting of 10-20..10-26, every card tagged Removal
+    // Read 2026-10-27, every card tagged Removal
     // by hand: damage EQUAL TO something divided among targets (Captain America,
     // Orca); a target chosen first and hit after, 'damage to it' (Grisly Sigil),
     // 'the chosen permanent' (Quag Feast), 'each of the chosen creatures' (Mega
@@ -982,9 +982,9 @@ public sealed partial class EffectClassifierTests
 
     [Theory]
     // The Removal definition of 2026-11-24: one creature or planeswalker of theirs
-    // gone for good, aimed at or one each by a rule. Q1 'Removal a tutte': damage
+    // gone for good, aimed at or one each by a rule. 'Removal a tutte': damage
     // at a creature of the player your source has just hit, the condition only the
-    // trigger (Chandra's Incinerator named, The Sea Devils since 10-15). Q2
+    // trigger (Chandra's Incinerator named, The Sea Devils since 10-15).
     // 'Removal': the edict on combat damage, like Witch-king's on the attack
     // (Demon of Loathing named; Cabal Executioner follows). Fiend Hunter's O-Ring
     // returns 'the exiled card' when it leaves and stays Removal: the blink
@@ -1016,7 +1016,7 @@ public sealed partial class EffectClassifierTests
     [Theory]
     // The Removal definition of 2026-11-24, the other way. Read: Disorder in the
     // Court's X creatures come back at the next end step ('Return the exiled cards
-    // to the battlefield'), a blink, Removal never by hand. Q3 'Tieni
+    // to the battlefield'), a blink, Removal never by hand. 'Tieni
     // l'eccezione': a token's one-point ping stays out (0 of 10 reviewed tagged),
     // the token is the card's body and one point is not its answer.
     [InlineData("Disorder in the Court", "Instant",
@@ -1032,7 +1032,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-24, Q4 of the Removal definition ('Come il 10-16: Pacify'): a
+    // Ruled 2026-11-24 ('Come il 10-16: Pacify'): a
     // Saga that exiles a creature at chapter I and returns 'the exiled card' at a
     // later chapter gives it back within a few turns, the O-Ring on a Saga of
     // 2026-10-16. The Princess Takes Flight was Removal by hand since 10-08 and is
@@ -1095,7 +1095,7 @@ public sealed partial class EffectClassifierTests
     // Read 2026-11-29: an Aura that hands its creature 'At the beginning of your
     // upkeep, sacrifice a creature.' is one player's edict every turn, beside Mana
     // Chains' cumulative upkeep (Inevitable End, Removal by hand). Not the every-
-    // player edict Wipe keeps (Wipe Q1, 2026-11-08).
+    // player edict Wipe keeps (Wipe, 2026-11-08).
     [InlineData("Inevitable End", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature has \"At the beginning of your upkeep, sacrifice a creature.\"")]
     public void Classify_TheNovember29Reading_AnAuraHandingAnUpkeepEdict_IsRemoval(string name, string typeLine, string oracle)
@@ -1253,7 +1253,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q8 of 2026-12-13 ('Palazzo Archers e Sarkhan perdono Removal'): damage dealt
+    // Ruled 2026-12-13 ('Palazzo Archers e Sarkhan perdono Removal'): damage dealt
     // to the creature that attacks you answers only what came at you. Storm, Queen
     // of Wakanda (untagged 12-09), Palazzo Archers (Removal 09-23) and Sarkhan the
     // Masterless (Removal 11-28) lose it; a target ATTACKING creature (Femeref

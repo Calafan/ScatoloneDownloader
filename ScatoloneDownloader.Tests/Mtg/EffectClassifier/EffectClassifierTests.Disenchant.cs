@@ -6,8 +6,8 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Theory]
-    // Disenchant, ruled 2026-09-19. The old rule wanted "destroy target artifact"
-    // word for word, so every counting word in front of the noun walked past it.
+    // Disenchant, ruled 2026-09-19: a counting word in front of the noun (two, X,
+    // another, up to one) does not change the tag.
     [InlineData("Dust to Dust", "Sorcery", "Exile two target artifacts.")]
     [InlineData("Builder's Bane", "Sorcery",
         "Destroy X target artifacts. Builder's Bane deals damage to each player equal to the number of "

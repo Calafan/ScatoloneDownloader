@@ -490,7 +490,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-24 (row 10, the definition of 2026-11-08): the card a delve
+    // Read 2026-11-24 (the definition of 2026-11-08): the card a delve
     // exiled out of your graveyard returned to the hand later (Ethereal Forager),
     // and the hand and graveyard exchanged (Harness Infinity), each Regrowth by
     // hand.
@@ -525,7 +525,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q8 of 2026-12-12 (confirmed): Saprazzan Bailiff's 'return all artifact and
+    // Ruled 2026-12-12 (confirmed): Saprazzan Bailiff's 'return all artifact and
     // enchantment cards from all graveyards to their owners' hands' is Regrowth by
     // hand: any graveyard counts, yours being among them (Regrowth.md, definition
     // of 2026-11-08). The plural 'graveyards' was the whole miss.
@@ -539,7 +539,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q8 of 2026-12-12: Infernal Caretaker returns 'all Zombie cards' from all
+    // Ruled 2026-12-12: Infernal Caretaker returns 'all Zombie cards' from all
     // graveyards to their owners' hands, a creature TYPE only, and stays without
     // the tag (tribal is never Regrowth, ruled 2026-11-06 and 11-08). The plural
     // reading of Saprazzan Bailiff must not let it in.
@@ -553,7 +553,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q10 of 2026-12-12 and the sitting of 12-10: 'return target card from an
+    // Ruled 2026-12-12 and 12-10: 'return target card from an
     // opponent's graveyard to their hand' hands the opponent their cards back, an
     // opponent's graveyard alone is out of the definition (Regrowth.md). Forcemage
     // Advocate (Buff), Pulsemage Advocate (Reanimate) and Shieldmage Advocate
@@ -574,7 +574,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q10 of 2026-12-12: the veto blanks only the sentence that hands the
+    // Ruled 2026-12-12: the veto blanks only the sentence that hands the
     // opponent's cards back; Pulsemage Advocate's own 'return target creature card
     // from your graveyard to the battlefield' stays Reanimate.
     [InlineData("Pulsemage Advocate", "Creature — Human Cleric",
@@ -586,7 +586,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q10 of 2026-12-12: Shieldmage Advocate loses Regrowth and keeps Protection
+    // Ruled 2026-12-12: Shieldmage Advocate loses Regrowth and keeps Protection
     // ('resta Protection').
     [InlineData("Shieldmage Advocate", "Creature — Human Cleric",
         "{T}: Return target card from an opponent's graveyard to their hand. Prevent all damage that would be "

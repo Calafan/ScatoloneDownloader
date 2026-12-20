@@ -1256,12 +1256,12 @@ namespace ScatoloneDownloader.Cube
                 || ExilesOnePerTargetAndPlays.IsMatch(text) || TokenThatTapsToDraw.IsMatch(text)
                 || DeathDrawRepeatedByEncore.IsMatch(text) || LoyaltyRevealsUntilIntoHand.IsMatch(text)
                 // A dig that comes back at no cost, and the exchange of hand and
-                // graveyard (A3, A2 of 2026-11-24) — see RepeatedRevealUntilIntoHand.
+                // graveyard (2026-11-24) — see RepeatedRevealUntilIntoHand.
                 || ExchangesHandAndGraveyard.IsMatch(text)
                 || Abilities(text).Any(a => RepeatedRevealUntilIntoHand.IsMatch(a) && RevealsUntilATypeIntoHand.IsMatch(a)
                     && !TribalCard.IsMatch(a) && !SwapsYourOwn.IsMatch(a) && RepeatsWithoutPayingACard(a))
-                // …and a land dug up to the hand by one that pays no card (Q6,
-                // 2026-12-06) — see LandDugUpIntoHand.
+                // …and a land dug up to the hand by one that pays no card (2026-12-06)
+                // — see LandDugUpIntoHand.
                 || Abilities(text).Any(a => LandDugUpIntoHand.IsMatch(a) && RepeatsWithoutPayingACard(a))
                 // Unearth and encore sum the entries (ruled 2026-11-05) — see EntriesOf.
                 || OneDrawOnceIsSeveral(text)
@@ -1590,7 +1590,7 @@ namespace ScatoloneDownloader.Cube
             // a small pump at instant speed is Buff only when it IS the card.
             // Ruled 2026-09-25; see EveryPumpIsBesideThePoint.
             // B2 holds for a cantrip that comes back to the hand too, ruled
-            // 2026-12-13 (Q2, "perde Buff, B2 vale"): Killian's Confidence's
+            // 2026-12-13 ("perde Buff, B2 vale"): Killian's Confidence's
             // +1/+1 is a rider of its CardAdvantage, and the exemption of
             // 2026-12-12 that kept its Buff is gone.
             CardEffect besideThePump = result & ~CardEffect.Buff;

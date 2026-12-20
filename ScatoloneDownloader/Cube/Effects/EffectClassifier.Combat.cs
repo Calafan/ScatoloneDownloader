@@ -53,7 +53,7 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex LandCountsTheBoard = Rx(
             @"^(?:\{\d+\}, )?\{t\}: add \{[wubrgc]\} for each", RegexOptions.Multiline);
 
-        // A STORAGE land is Ramp, ruled 2026-12-06 (Q2, "Ramp a tutte le
+        // A STORAGE land is Ramp, ruled 2026-12-06 ("Ramp a tutte le
         // storage"): the burst of mana it saves up is the card's point, though it
         // does not make more than it costs EVERY turn as the 2026-09-15 land does.
         // The four Masques ones (Mercadian Bazaar, Rushwood Grove, Saprazzan Cove,
@@ -88,12 +88,10 @@ namespace ScatoloneDownloader.Cube
         // Balduvian Trading Post and Soldevi Excavations, 0 of 2 tagged — where
         // Scorched Ruins sacrifices two for four and is Ramp), nor one that
         // PHASES out every other turn (Teferi's Isle, untagged): neither makes
-        // more than it costs EVERY turn. Measured 2026-09-29. Nor, ruled
-        // 2026-09-30 ("togliamo Ramp ai Karoo") and coded 2026-10-13, a KAROO —
-        // a land that hands a land back as it enters: Karoo, Coral Atoll,
-        // Dormant Volcano, Everglades and Jungle Basin, Ramp by hand on 09-08,
-        // are no longer, and Arid Archway, left untagged on 09-23, stops being
-        // the exception.
+        // more than it costs EVERY turn. Nor a KAROO, a land that hands a land
+        // back as it enters (Karoo, Coral Atoll, Dormant Volcano, Everglades,
+        // Jungle Basin, Arid Archway), ruled 2026-09-30 ("togliamo Ramp ai
+        // Karoo").
         private static readonly Regex LandThatDoesNotGainEveryTurn = Rx(
             @"sacrifice an untapped [\w ]{1,20} instead|^phasing\b"
             + @"|enters, (?:sacrifice it unless you )?return (?:a land|an untapped \w+) you control to its owner's hand",
@@ -167,7 +165,7 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex LandsOfEveryType = Rx(
             @"\blands? you control (?:are|gain) (?:every|all) basic land types?\b|\bis every land type\b");
 
-        // ONE basic land type ADDED to every land, ruled 2026-11-10 (Q2, "MF a
+        // ONE basic land type ADDED to every land, ruled 2026-11-10 ("MF a
         // tutte"): the colour lands on all your lands, symmetric or not —
         // Yavimaya, Cradle of Growth (tagged), Blanket of Night and Swampbenders
         // (named), Urborg and Stormtide Leviathan unreviewed. "In addition" is
@@ -217,8 +215,8 @@ namespace ScatoloneDownloader.Cube
         // lost its hand Ramp on 2026-11-09 (the mana rides on the fight).
         // A THREATEN is another action the mana rides on (the 11-09
         // definition): Traitorous Greed's "Gain control of target creature
-        // until end of turn … Add two mana of any one color" lost Ramp by hand
-        // in the 11-27/28 sitting, the one reviewed spell that steals and adds.
+        // until end of turn … Add two mana of any one color" lost Ramp by hand,
+        // the one reviewed spell that steals and adds.
         private const CardEffect AnswersARitualRidesOn =
             CardEffect.Removal | CardEffect.Counter | CardEffect.Wipe | CardEffect.Regrowth
             | CardEffect.RemovePermanent | CardEffect.Burn | CardEffect.Steal;
@@ -254,8 +252,8 @@ namespace ScatoloneDownloader.Cube
         // The mana may come a sentence later, "IF YOU DO, add three mana in any
         // combination of its colors" (Omnath, Locus of All, Ramp by hand;
         // 2026-10-16), also behind another verb, "If you do, draw that many
-        // cards AND ADD THAT MUCH {R}" (Neheb, Dreadhorde Champion, Ramp by hand
-        // in the 11-27/28 sitting: its attack mana stays the turn, the 11-12
+        // cards AND ADD THAT MUCH {R}" (Neheb, Dreadhorde Champion, Ramp by hand:
+        // its attack mana stays the turn, the 11-12
         // ruling; the one reviewed card worded so).
         private static readonly Regex TriggeredMana = Rx(
             @"(?:\bwhenever\b|\bat the beginning of\b)[^.\n]*?,[^.\n]*?\b(?:you |that player |target player |each player )?adds? "
@@ -269,7 +267,7 @@ namespace ScatoloneDownloader.Cube
             // was rejected that day because no hand tag had read it beyond
             // Klothys. Widened 2026-11-29 once one did: Omnath, Locus of
             // Creation's "If it's the second time, add {R}{G}{W}{U}" on a landfall,
-            // Ramp by hand in the 11-27/28 sitting. 5 of 5 reviewed trigger lines
+            // Ramp by hand. 5 of 5 reviewed trigger lines
             // with the wording are Ramp (Klothys, Omnath twice, Ashling, Flame
             // Dancer, Megatron); Koth, the Geomancer and Exploratory Mission,
             // unreviewed, follow.
@@ -474,12 +472,11 @@ namespace ScatoloneDownloader.Cube
         // Read 2026-11-05: the tail crosses a "/" and reaches 40 characters, so
         // "exile any number of target creatures AND/OR planeswalkers YOU
         // CONTROL" (Semester's End, a blink of your own that saves, Protection
-        // alone by hand) shows its "you control" to AnswersNobody (the clause
-        // was cut at "you co"), under the 2026-09-28 rule that your own
-        // creature is no kill; and ", then return it" after a longer type list
-        // (Flicker of Fate's "creature or enchantment") is no longer cut at
-        // "return i": a blink of any creature is out of this tag, 3 of 3 on
-        // 2026-10-14.
+        // alone by hand) shows its "you control" to AnswersNobody, under the
+        // 2026-09-28 rule that your own creature is no kill; and ", then
+        // return it" is read after a longer type list too (Flicker of Fate's
+        // "creature or enchantment"): a blink of any creature is out of this
+        // tag.
         private static readonly Regex AimedAtACreature = Rx(
             @"(?:destroy|exile) (?:[\w -]{0,20})?target[\w ,'-]{0,45}(?<!non)creature[\w ,'/-]{0,40}"
             + @"(?:\. (?:if you do, )?(?:return (?:it|that card|them|those cards)\b"
@@ -490,7 +487,7 @@ namespace ScatoloneDownloader.Cube
         // Wrath — Cold Storage, Safe Haven, Niko and Y'shtola all exile one and
         // hand it back. And a creature CARD IN A GRAVEYARD is already dead, so
         // Eater of the Dead and Summoner's Sending are graveyard hate.
-        // Read again 2026-10-14 from the sitting of 10-06..10-10, three more:
+        // Read again 2026-10-14, three more:
         // the creature YOU OWN is yours too (Northampton Farm, Sword of Hearth
         // and Home; Slip On the Ring hands its back as well); a creature card
         // FROM a graveyard is one even when the tail is cut before the word
@@ -564,7 +561,7 @@ namespace ScatoloneDownloader.Cube
         // alone), both corrected by name. An O-Ring on any other permanent stays
         // Removal — 23 reviewed, none tagged Pacify.
         // The same Saga that gives the creature back at a LATER CHAPTER, ruled
-        // 2026-11-24 (Q4 of the Removal definition, "Come il 10-16: Pacify"): The
+        // 2026-11-24 ("Come il 10-16: Pacify"): The
         // Princess Takes Flight's "I — Exile up to one target creature. … III —
         // Return the exiled card to the battlefield under its owner's control"
         // (Removal by hand since 10-08, handed back); The Measure of a Man is the
@@ -1415,7 +1412,7 @@ namespace ScatoloneDownloader.Cube
             // read 2026-12-08: Penance's "The next time a black or red source of
             // your choice would deal damage this turn, prevent that damage"
             // (Protection alone by hand, 1 of 1; the player alone with "to you" is
-            // Pacify, 12-06 Q1). Desperate Gambit's "the next time IT would deal
+            // Pacify, 12-06). Desperate Gambit's "the next time IT would deal
             // damage", a source of your own, is no shield and does not fit. Pilgrim of Justice and
             // Pilgrim of Virtue, unreviewed, follow.
             + @"|\bthe next time an? [\w ]{0,20}source of your choice would deal damage this turn, prevent that damage"
@@ -1895,7 +1892,7 @@ namespace ScatoloneDownloader.Cube
             // battlefield, you may pay {1}{W}. If you do, return that card to your
             // hand", Protection by hand, 1 of 1). The payment is a price and no
             // condition. Without the payment it is the same shield, ruled
-            // 2026-12-13 (Q4, "Enduring Renewal +Protection"): Enduring Renewal's
+            // 2026-12-13 ("Enduring Renewal +Protection"): Enduring Renewal's
             // "Whenever a creature is put into your graveyard from the battlefield,
             // return it to your hand" (untagged 09-04, before the ruling above);
             // and in other words the same day ("Sì, +Protection"): Liesa,
@@ -1906,7 +1903,7 @@ namespace ScatoloneDownloader.Cube
             // Ares' attacking creature are conditions and do not fit.
             // Decaying Soil's gives the line to the card "as long as" seven cards
             // are in the graveyard, and that threshold is no condition that
-            // keeps the return out, ruled 2026-12-13 (Q4 of the sitting, Decaying
+            // keeps the return out, ruled 2026-12-13 (Decaying
             // Soil kept as Protection against the recommendation). It is read as
             // the one wording of the card, quoted trigger included, and
             // "nontoken" joined with it: 1 of 1 reviewed (Decaying Soil, tagged
@@ -1980,8 +1977,8 @@ namespace ScatoloneDownloader.Cube
 
         // …while phasing out EVERY permanent you control is a shield over an
         // area, held up in response: Teferi's Protection and Perch Protection
-        // keep the tag through it once their "you gain protection" no longer
-        // counts.
+        // keep the tag through it, since their "you gain protection" does not
+        // count.
         // Read again 2026-10-14 for the ones you CHOOSE: "any number of target
         // nonland permanents you control phase out" (Clever Concealment,
         // Gallifrey Falls // No More) and Ripples of Potential's "permanents you
@@ -2822,7 +2819,7 @@ namespace ScatoloneDownloader.Cube
 
         // Removal's side of the same combat, the other way round: damage dealt to
         // the creature that ATTACKS YOU answers only what chose to come at you,
-        // ruled 2026-12-13 (Q8, "Palazzo Archers e Sarkhan perdono Removal",
+        // ruled 2026-12-13 ("Palazzo Archers e Sarkhan perdono Removal",
         // after Storm, Queen of Wakanda's Removal came off by hand 12-09). Storm
         // and Palazzo Archers say "deals damage equal to its power to that
         // creature", Sarkhan the Masterless "each Dragon you control deals 1
@@ -2978,7 +2975,7 @@ namespace ScatoloneDownloader.Cube
             + @"|^\{t\}: put a charge counter on this \w+\. add (?:x|\w+) mana\b"
             // …and the mana after "IF YOU DO" in the ability, "0: You may
             // sacrifice a creature. If you do, add {B}{B}{B}" (Thomil, the
-            // Destroyer, Ramp by hand in the 11-27/28 sitting; the one store card
+            // Destroyer, Ramp by hand; the one store card
             // worded so). Not any mana a sentence later: Tamiyo, Seasoned
             // Scholar's "If it's a green card, add one mana" rides on a regrowth
             // and is untagged (a later "add" on an ability: 15 Ramp, 5 not, the
@@ -2987,7 +2984,7 @@ namespace ScatoloneDownloader.Cube
             RegexOptions.Multiline);
 
         // A NONLAND of yours that taps as a land is a mana source, read
-        // 2026-11-29 from two cards tagged Ramp by hand in the 11-27/28 sitting:
+        // 2026-11-29 from two cards tagged Ramp by hand:
         // creatures that ARE a basic land type, "Nontoken creatures you control
         // are Forest lands in addition to their other types" (Ashaya, Soul of the
         // Wild), and a permanent with the abilities of the lands ON THE
@@ -3173,8 +3170,8 @@ namespace ScatoloneDownloader.Cube
         // by hand and never proposed, the one card in the store worded so.
         private static readonly Regex TheirLandsTappedForYou = Rx(@"\byou may tap lands you don't control for mana");
 
-        // A land out of an OPPONENT'S HAND is not Ramp, read 2026-11-10 (the
-        // second sitting): Rona, Tolarian Obliterator's "that source's
+        // A land out of an OPPONENT'S HAND is not Ramp, read 2026-11-10:
+        // Rona, Tolarian Obliterator's "that source's
         // controller exiles a card from their hand at random. If it's a land
         // card, you may put it onto the battlefield under your control" is
         // Filter alone by hand — the card of theirs you get to play is a
@@ -3196,7 +3193,7 @@ namespace ScatoloneDownloader.Cube
             // evening ("L'ho tenuto sulle carte che prendono anche terre base"),
             // which overturns the reading of that morning that counted "a Desert
             // / Cave / Gate card" as the word land: Colossal Rattlewurm and
-            // Cosmium Confluence untagged in the sitting, Sand Scout reached and
+            // Cosmium Confluence untagged, Sand Scout reached and
             // handed back. The subtype BESIDE a land stays, through the word
             // land: "basic land card or a Desert card" (Dance of the Tumbleweeds,
             // Map the Frontier, Navigation Orb, Scampering Surveyor, Explore the
@@ -3534,7 +3531,7 @@ namespace ScatoloneDownloader.Cube
             @"search your library for[\w ,'-]{0,60}(?:land|plains|island|swamp|mountain|forest)"
             + @"[\w ,'-]{0,60}put (?:that card|it) on top");
 
-        // The CULTIVATE split, ruled 2026-11-10 (Q1, "Ramp+MF a tutte"): "put one
+        // The CULTIVATE split, ruled 2026-11-10 ("Ramp+MF a tutte"): "put one
         // onto the battlefield tapped and the other into your hand" is Ramp for
         // the land in play and ManaFixing for the land in hand, as the land to
         // hand has been since 2026-09-18. Before the ruling the reviewed cards

@@ -14,7 +14,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Intimidation Tactics", "Sorcery",
         "Target opponent reveals their hand. You choose an artifact or creature card from it. Exile that "
         + "card.\nCycling {3} ({3}, Discard this card: Draw a card.)")]
-    // Read 2026-11-29 (the 11-27/28 sitting): the card chosen from their graveyard
+    // Read 2026-11-29: the card chosen from their graveyard
     // OR hand, Discard by hand on 2 of 2 reviewed.
     [InlineData("Memory Leak", "Sorcery",
         "Target opponent reveals their hand. You choose a nonland card from that player's graveyard or hand "
@@ -136,7 +136,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Deep-Cavern Bat", "Creature — Bat",
         "Flying, lifelink\nWhen this creature enters, look at target opponent's hand. You may exile a nonland "
         + "card from it until this creature leaves the battlefield.")]
-    // Read 2026-11-10 (the second sitting): the exile from their hand written as
+    // Read 2026-11-10: the exile from their hand written as
     // YOURS, 'exile all cards from that player's hand' (Elder Brain, Thought
     // Distortion; 3 of 3 reviewed with Isildur's Fateful Strike).
     [InlineData("Elder Brain", "Creature — Horror",
@@ -200,7 +200,7 @@ public sealed partial class EffectClassifierTests
     // from a hand you looked at was ruled Discard even though its owner may
     // still play it (Invasion of Gobakhan, in
     // Classify_TheOctoberSmallGaps_CarryTheTag).
-    // Read 2026-11-10 (the second sitting): a name search that starts from a card
+    // Read 2026-11-10: a name search that starts from a card
     // in a GRAVEYARD (Kotose, untagged; Deadly Cover-Up the same).
     [InlineData("Kotose, the Silent Spider", "Legendary Creature — Human Ninja",
         "When Kotose enters, exile target card other than a basic land card from an opponent's graveyard. "

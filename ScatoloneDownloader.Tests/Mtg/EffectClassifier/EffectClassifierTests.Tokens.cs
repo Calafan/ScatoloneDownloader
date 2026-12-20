@@ -91,10 +91,8 @@ public sealed partial class EffectClassifierTests
         "Flying\nWhenever this Vehicle deals combat damage to a player, put the top two cards of that player's "
         + "library onto the battlefield face down under your control. They're 2/2 Cyberman artifact "
         + "creatures.\nCrew 4")]
-    // Archmage of Echoes' copied permanent spell moved 2026-11-10 to
-    // Classify_ATribesSpellCopied_IsNotTokens (the tribal rule). NB a copied
-    // PERMANENT spell is no body at all since 2026-12-13 ("No, come Tamiyo e
-    // Iron Man"), and CopiesYourCreatureSpell no longer reads it.
+    // A copied PERMANENT spell is no body (2026-12-13, "No, come Tamiyo e Iron
+    // Man"), so CopiesYourCreatureSpell does not read it.
     // Somebody else creating is blanked sentence by sentence, not for the whole
     // card: the Spirits of chapter III and the Samurai you make are yours.
     [InlineData("Oath of the Grey Host", "Enchantment — Saga",

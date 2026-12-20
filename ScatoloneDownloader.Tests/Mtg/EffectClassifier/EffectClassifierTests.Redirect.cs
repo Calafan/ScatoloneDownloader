@@ -109,8 +109,8 @@ public sealed partial class EffectClassifierTests
         + "replicate. The replicate cost is equal to its mana cost. (When you cast it, copy it for each time "
         + "you paid its replicate cost. You may choose new targets for the copies.)")]
     // Reached 2026-11-09 by the definition, reviewed before the ruling of
-    // 09-28 and handed back: "you may copy it" (Spider-Verse, confirmed in the
-    // sitting of 11-10). Ulalek, Feather and Frontline Heroism were here too
+    // 09-28 and handed back: "you may copy it" (Spider-Verse, confirmed on
+    // 11-10). Ulalek, Feather and Frontline Heroism were here too
     // and moved below with the ruling of 11-10 evening.
     [InlineData("Spider-Verse", "Enchantment",
         "The \"legend rule\" doesn't apply to Spiders you control.\nWhenever you cast a spell from anywhere "
@@ -203,10 +203,10 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-09 with the definition. Q1: an ability copied on EVERY
+    // Ruled 2026-11-09 with the definition. An ability copied on EVERY
     // activation is a doubler like Panharmonicon, not a play on the stack (The
-    // Enigma Jewel ruled -Redirect, Rowan's Talent untagged, 11 of 12). Q2:
-    // demonstrate hands an opponent a copy too (The Twelfth Doctor). Q3: a copy
+    // Enigma Jewel ruled -Redirect, Rowan's Talent untagged, 11 of 12). Demonstrate
+    // hands an opponent a copy too (The Twelfth Doctor). A copy
     // that can only target the card itself is the self rule (Ivy).
     [InlineData("The Enigma Jewel // Locus of Enlightenment", "Legendary Artifact // Legendary Artifact",
         "The Enigma Jewel enters tapped.\n{T}: Add {C}{C}. Spend this mana only to activate abilities.\nCraft "

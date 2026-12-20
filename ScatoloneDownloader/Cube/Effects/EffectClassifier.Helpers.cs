@@ -574,7 +574,7 @@ namespace ScatoloneDownloader.Cube
         }
 
         /// <summary>A lord whose tribe the card itself hands to any creature, again
-        /// and again, is no tribe: ruled 2026-11-29 (Q4, "Buff: la tribù se la fa",
+        /// and again, is no tribe: ruled 2026-11-29 ("Buff: la tribù se la fa",
         /// 1 of 1 reviewed) for Beorn the Fierce, whose "Other Bears you control
         /// get +2/+2" pumps whatever creature its combat trigger made "a Bear in
         /// addition to its other types". The grant must repeat (a trigger or an

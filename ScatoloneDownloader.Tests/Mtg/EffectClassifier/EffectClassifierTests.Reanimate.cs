@@ -69,7 +69,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The wordings of the 10-06..10-11 sitting and the older ones it brought
+    // The wordings of 10-06..10-11 and the older ones they brought
     // up, read 2026-10-13, every one tagged Reanimate by hand: a long list
     // before "from", "OF your graveyard", cards "that weren't put there this
     // way", the card described before its zone or a permanent card, a token
@@ -449,7 +449,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-10 (the second sitting), overturning the reading of 11-06:
+    // Read 2026-11-10, overturning the reading of 11-06:
     // a spell cast free from among cards an opponent exiled from three zones at
     // once is Discard alone by hand (Crabomination, the one card that says it).
     [InlineData("Crabomination", "Creature — Crab Demon",
@@ -742,7 +742,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q5 of 2026-12-12 ('Reanimate a tutta la famiglia'): every Aura with 'when
+    // Ruled 2026-12-12 ('Reanimate a tutta la famiglia'): every Aura with 'when
     // enchanted creature dies, return that card / it to the battlefield under your
     // control' is Reanimate (7 reviewed: False Demise, Minion's Return, Necrogen
     // Communion, Unhallowed Pact, Unholy Indenture, Shade's Form, Changing

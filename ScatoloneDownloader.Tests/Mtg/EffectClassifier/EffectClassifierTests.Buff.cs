@@ -627,7 +627,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-29, both Buff by hand. Q4: a lord whose tribe the card itself
+    // Read 2026-11-29, both Buff by hand. A lord whose tribe the card itself
     // hands to any creature, again and again, is no tribe (Beorn the Fierce makes
     // a Bear each combat). A creature prepared again on every trigger casts
     // its spell face each time, so its one counter is a repeated pump (Abigale,

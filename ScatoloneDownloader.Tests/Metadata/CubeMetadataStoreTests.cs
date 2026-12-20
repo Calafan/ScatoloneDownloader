@@ -136,7 +136,7 @@ public sealed class CubeMetadataStoreTests : IDisposable
         Assert.Equal(1, loaded.Version);
     }
 
-    // --- Plan Part B: rating-tier partition ---------------------------------
+    // --- rating-tier partition ----------------------------------------------
 
     [Theory]
     [InlineData(0, "unrated.json")]

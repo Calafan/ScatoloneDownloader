@@ -507,7 +507,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // RULED 2026-11-08 (Q5, 'Wipe da solo'): two or more creatures, or half of
+    // RULED 2026-11-08 ('Wipe da solo'): two or more creatures, or half of
     // them, sacrificed from ONE side is the Wrath that two or more from every side
     // has been since 2026-09-27, and Removal keeps the single creature. Portal to
     // Phyrexia was Wipe by hand; Jecht, Rush of Dread and Make an Example were
@@ -561,7 +561,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // RULED 2026-11-08 (Q4, '-Wipe, resta Pacify'): 'any number of TARGET tapped
+    // RULED 2026-11-08 ('-Wipe, resta Pacify'): 'any number of TARGET tapped
     // creatures turned face down' is targets picked one by one, like Phyrexian
     // Purge (Removal by hand), and the 2/2 left face down is Pacify's. Illithid
     // Harvester was Wipe from 2026-10-14 (pinned in EffectClassifierTests.cs until
@@ -664,7 +664,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q8 of 2026-12-06, "= Evacuation": the hand may come before the board it
+    // Ruled 2026-12-06, "= Evacuation": the hand may come before the board it
     // sweeps.
     [InlineData("Noetic Scales", "Artifact",
         "At the beginning of each player's upkeep, return to its owner's hand each creature that player "

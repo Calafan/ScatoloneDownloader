@@ -45,8 +45,8 @@ public sealed class EffectResolverTests
     [Fact]
     public void ToNames_ManaFixing_SerializesUnderItsNewCanonicalName()
     {
-        // The rename is what the tagger and the tier files show; the old "Fixing"
-        // spelling no longer parses and never comes back on write.
+        // The tagger and the tier files show "ManaFixing"; "Fixing" does not parse
+        // and is never written.
         Assert.Equal(["ManaFixing"], EffectResolver.ToNames(CardEffect.ManaFixing));
         Assert.Equal(
             CardEffect.ManaFixing,

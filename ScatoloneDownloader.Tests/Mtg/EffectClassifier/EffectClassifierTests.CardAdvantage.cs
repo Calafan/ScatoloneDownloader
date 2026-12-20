@@ -2099,7 +2099,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read and ruled 2026-10-23 from the sitting of 2026-10-20..23. Cascade is a
+    // Read and ruled 2026-10-23. Cascade is a
     // card only when it comes round again: granted to other spells (Abaddon), cast
     // twice (Bloodbraid Challenger's escape), or the same exile-until on every
     // legendary spell (Jodah); one cascade is a discover. Then one card per
@@ -2246,7 +2246,7 @@ public sealed partial class EffectClassifierTests
     // Denial, Sakashima's Protege, Heralds of Tzeentch; Bloodbraid Marauder's
     // 'this spell has cascade' is its own). Diviner's Lockbox guessing the top
     // card by name was pinned here as difficulty, not a card, and was OVERTURNED
-    // 2026-12-12 (Q1, "CA a entrambe"): it moved to the December 12 theory. Read
+    // 2026-12-12 ("CA a entrambe"): it moved to the December 12 theory. Read
     // with the cascades: a curse watching the
     // enchanted player draw (Curse of Fool's Wisdom), a tutor into exile cast from
     // there (Evolving Door), any target spell exiled and cast (Gale's
@@ -2307,7 +2307,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-10-27 from the sitting of 2026-10-26: each card is the one
+    // Read 2026-10-27: each card is the one
     // reviewed card that writes a shape this tag already has, tagged by hand. A
     // closing conditional draw on an attack (Aradesh); the bottom of their library
     // every end step (Arvinox); an activated draw closing a move (Black Panther);
@@ -2577,7 +2577,7 @@ public sealed partial class EffectClassifierTests
     [Theory]
     // A card cast from the graveyard turn after turn is a card gained each time
     // ('Tutti CA', 2026-11-07), and the graveyard cards it charges cost nothing,
-    // since they are no cards of the hand: forage and escape no longer veto the
+    // since they are no cards of the hand: forage and escape do not veto the
     // tag. Serra Paragon and The Eighth Doctor play a land OR cast a spell from
     // the graveyard.
     [InlineData("Serra Paragon", "Creature — Angel",
@@ -2762,7 +2762,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-10 from the sitting of the same day (CA FN 13): a card of an
+    // Read 2026-11-10: a card of an
     // opponent's played by you is +1 (the count of 2026-11-07). On every hit, from
     // their graveyard or their top (Tinybones, Deluxe Dragster, Memory Vampire,
     // Gonti, Fishing Gear), from a quoted ability the Equipment hands out (Blue
@@ -2770,7 +2770,7 @@ public sealed partial class EffectClassifierTests
     // pile cast at random every upkeep (River Song's Diary); and the one-shots
     // that take several (Shadow of the Enemy, Flotsam // Jetsam, Ensnared by the
     // Mara: each opponent is two in the 2vs2 cube). Ensnared was pinned out on
-    // 2026-10-16 as a one-shot single card, overturned by the sitting.
+    // 2026-10-16 as a one-shot single card, overturned on 2026-11-10.
     [InlineData("Tinybones, the Pickpocket", "Legendary Creature — Skeleton Rogue",
         "Deathtouch\nWhenever Tinybones deals combat damage to a player, you may cast target nonland permanent "
         + "card from that player's graveyard, and mana of any type can be spent to cast that spell.")]
@@ -3230,7 +3230,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-24 (Q3, Filter Q5 of 2026-11-06, 'guadagno condizionato =
+    // Read 2026-11-24 (the Filter ruling of 2026-11-06, 'guadagno condizionato =
     // CA+Filter'): Selective Adaptation takes one card per keyword out of the top
     // seven, so what it gains depends on what the seven hold.
     [InlineData("Selective Adaptation", "Sorcery",
@@ -3247,7 +3247,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-24 (row 6, 'Look at N, take 2 is CardAdvantage alone',
+    // Read 2026-11-24 ('Look at N, take 2 is CardAdvantage alone',
     // 2026-10-13): Expressive Iteration puts one into the hand and exiles one to
     // play, -1 +2 in the same ability.
     [InlineData("Expressive Iteration", "Sorcery",
@@ -3262,7 +3262,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-24 (row 9, the net count of 2026-11-07), each the one reviewed
+    // Read 2026-11-24 (the net count of 2026-11-07), each the one reviewed
     // card that says it and tagged by hand: the rest of a reveal into the hand
     // (Allure of the Unknown), a land sacrificed for two cards and some life
     // (Gates of Istfell), a conditional draw with escape (Cling to Dust), a draw
@@ -3288,7 +3288,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Row 9 of 2026-11-24, the limit of Gates of Istfell: the sacrifice that gains
+    // Read 2026-11-24, the limit of Gates of Istfell: the sacrifice that gains
     // life and draws two but goes on to do more (Path to the World Tree, untagged
     // by hand) is not the stream.
     [InlineData("Path to the World Tree", "Enchantment",
@@ -3302,7 +3302,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-24 (A2, 'CA + Regrowth'): 'Exchange your hand and graveyard'
+    // Ruled 2026-11-24 ('CA + Regrowth'): 'Exchange your hand and graveyard'
     // also earns CardAdvantage, 1 of 1: the card is played when the graveyard is
     // bigger than the hand.
     [InlineData("Harness Infinity", "Instant",
@@ -3316,7 +3316,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-24 (A3, proposal accepted): a reveal until that comes back at
+    // Ruled 2026-11-24 (proposal accepted): a reveal until that comes back at
     // no cost is a card every time. A creature dying puts the card into the hand
     // (Spinner of Souls); an exert attaches an Equipment on the battlefield, the
     // twin of Songbirds' Blessing, 3 of 3 by hand with Atla Palani and Esika
@@ -3330,7 +3330,7 @@ public sealed partial class EffectClassifierTests
         + "you exert a creature, reveal cards from the top of your library until you reveal an Equipment card. "
         + "Put that card onto the battlefield attached to that creature, then put the rest on the bottom of "
         + "your library in a random order.")]
-    // Q7 of 2026-12-06 ('CardAdvantage'): Oath of Druids' creature put in by the
+    // Ruled 2026-12-06 ('CardAdvantage'): Oath of Druids' creature put in by the
     // player whose upkeep it is, every upkeep, named; it had been Filter by hand.
     [InlineData("Oath of Druids", "Enchantment",
         "At the beginning of each player's upkeep, that player chooses target player who controls more "
@@ -3343,13 +3343,13 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A3 of 2026-11-24: House Cartographer's land into the hand every turn is
+    // Ruled 2026-11-24: House Cartographer's land into the hand every turn is
     // CardAdvantage and keeps its ManaFixing.
     [InlineData("House Cartographer", "Creature — Human Scout Survivor",
         "Survival — At the beginning of your second main phase, if this creature is tapped, reveal cards from "
         + "the top of your library until you reveal a land card. Put that card into your hand and the rest on "
         + "the bottom of your library in a random order.")]
-    // Q6 of 2026-12-06 ('CA + ManaFixing'): Hermit Druid digs a BASIC land up to
+    // Ruled 2026-12-06 ('CA + ManaFixing'): Hermit Druid digs a BASIC land up to
     // the hand on an activation that pays mana and a tap, no card, named like
     // House Cartographer.
     [InlineData("Hermit Druid", "Creature — Human Druid",
@@ -3364,7 +3364,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A3 of 2026-11-24, the limit: a dig for a creature TYPE stays out (Nissa,
+    // Ruled 2026-11-24, the limit: a dig for a creature TYPE stays out (Nissa,
     // Resurgent Animist, an Elf or Elemental card, the tribal ruling of
     // 2026-10-16).
     [InlineData("Nissa, Resurgent Animist", "Legendary Creature — Elf Scout",
@@ -3378,7 +3378,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The readings of 2026-11-28, each tagged by hand in the 11-27/28 sitting: a
+    // The readings of 2026-11-28, each tagged by hand: a
     // draw of its own beside cycling (Boon of the Wish-Giver, Reconnaissance
     // Mission), an enters draw and a self-sacrifice draw summed (Spare Supplies),
     // a closing 'you draw a card' before a reminder (Anowon), their graveyard on
@@ -3424,8 +3424,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The other side of the same sitting: a rummage of any number for that many is
-    // parity even on a trigger that comes back (Neheb, ruled 2026-11-28, Q3), one
+    // The other side: a rummage of any number for that many is
+    // parity even on a trigger that comes back (Neheb, ruled 2026-11-28), one
     // card of theirs chosen from a revealed hand (Null Summoner, Hama's reading),
     // the opponent's draw after a discard (Skullknocker Ogre), a mill reminder
     // that is no second hand (Tablet of Discovery), and two cards that wait on the
@@ -3510,7 +3510,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-29 (Q3, 'CA a entrambe'): 'that player may draw' after each
+    // Ruled 2026-11-29 ('CA a entrambe'): 'that player may draw' after each
     // player's step is Howling Mine's reading, the drawback the drawer accepts
     // included. Academy Loremaster named.
     [InlineData("Peace in Our Time", "Enchantment",
@@ -3560,18 +3560,18 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-12-12 (the CardAdvantage readings of the 12-09/10 sitting, Keeper
+    // Read 2026-12-12 (the CardAdvantage readings of 12-09/10, Keeper
     // of the Mind of 12-06 and the answers of 12-12), each card CardAdvantage by
     // hand and never proposed, each on an ability that repeats at no card: a draw
     // behind a hand-count condition (Keeper of the Mind), a guessed draw (Scrying
-    // Glass, Q1: a guessed draw IS this tag), a historic permanent off their top
+    // Glass: a guessed draw IS this tag), a historic permanent off their top
     // onto the battlefield (Jhoira), the permanents off the top every upkeep (Deep
-    // Space 9, and Gate to the Aether by Q9), the reveal as many as the power (Eye
+    // Space 9, and Gate to the Aether), the reveal as many as the power (Eye
     // of Yawgmoth), the upkeep exile of three of which one comes into your hand
     // (Itazura), a card at random from their hand cast free (Planeswalker's
     // Mischief), the land searched out into the hand again (Weathered Wayfarer,
     // Hunting Cheetah), the dig when a creature of yours dies (Foster, Part in
-    // Friendship: Q6, like Spinner of Souls and Atla Palani), and the exile until
+    // Friendship, like Spinner of Souls and Atla Palani), and the exile until
     // a nonland card that may be cast instead of a counter (Black Widow, Super
     // Spy).
     [InlineData("Keeper of the Mind", "Creature — Human Wizard",
@@ -3634,13 +3634,13 @@ public sealed partial class EffectClassifierTests
 
     [Theory]
     // Read 2026-12-12, each CardAdvantage by hand and never proposed, said once or
-    // as a standing line: Diviner's Lockbox (Q1, OVERTURNING the 2026-10-23 pin
+    // as a standing line: Diviner's Lockbox (OVERTURNING the 2026-10-23 pin
     // that a guessed draw is difficulty, not a card), Mathemagics' 2 to the X,
     // Memory Jar's seven cards, Guided Passage's three chosen cards, Trade
     // Secrets' four for your part, Synapse Sliver's controller drawing, Sprouting
     // Vines' storm, Yawgmoth's Agenda's play lands and cast spells from your
     // graveyard, Killian's Confidence coming back to the hand, Extract Power's top
-    // of every library, Vulcan Mind-Meld (Q7: the top of THEIR library exiled and
+    // of every library, Vulcan Mind-Meld (the top of THEIR library exiled and
     // playable) and Shaman's Trance's window on their graveyards.
     [InlineData("Diviner's Lockbox", "Artifact",
         "{1}, {T}: Choose a card name, then reveal the top card of your library. If that card has the chosen "
@@ -3687,7 +3687,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q6, Q7 and Q9 of 2026-12-12: Foster and Part in Friendship (the dig when a
+    // Ruled 2026-12-12: Foster and Part in Friendship (the dig when a
     // creature of yours dies), Vulcan Mind-Meld (their top exiled and playable)
     // and Gate to the Aether (the top permanent every upkeep, Ramp as well) are
     // CardAdvantage and NOT Filter, which the hand tags had before the answers.
@@ -3734,7 +3734,7 @@ public sealed partial class EffectClassifierTests
 
     [Theory]
     // Killian's Confidence's pump is B2's rider of its CardAdvantage, ruled
-    // 2026-12-13 (Q2, "perde Buff, B2 vale"). This theory pinned the opposite
+    // 2026-12-13 ("perde Buff, B2 vale"). This theory pinned the opposite
     // (KeepsItsBuff, the exemption of 2026-12-12 for its Buff by hand of 12-09)
     // until the answer overturned it.
     [InlineData("Killian's Confidence", "Sorcery",
@@ -3784,7 +3784,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q1 of 2026-12-13 ('Lynx +CA'): Gloryheath Lynx's 'Whenever this creature
+    // Ruled 2026-12-13 ('Lynx +CA'): Gloryheath Lynx's 'Whenever this creature
     // attacks while saddled, search your library for a basic Plains card ... put
     // it into your hand' is Hunting Cheetah's land searched out into the hand
     // again, on an attack instead of the damage (ManaFixing alone 09-11,

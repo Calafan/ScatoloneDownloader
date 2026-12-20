@@ -416,7 +416,7 @@ public sealed partial class EffectClassifierTests
     // RULED 2026-11-10 evening ("L'ho tenuto sulle carte che prendono anche
     // terre base"), overturning the reading of that morning: a search for a land
     // SUBTYPE alone is not Ramp (Colossal Rattlewurm, Cosmium Confluence
-    // untagged in the sitting; Sand Scout reached and handed back). And a land
+    // untagged; Sand Scout reached and handed back). And a land
     // out of an opponent's hand (Rona, Filter alone by hand, read the same day).
     [InlineData("Colossal Rattlewurm", "Creature — Wurm",
         "Colossal Rattlewurm has flash as long as you control a Desert.\nTrample\n{1}{G}, Exile this card from "
@@ -501,7 +501,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Avatar Roku, Firebender", "Legendary Creature — Human Avatar",
         "Whenever a player attacks, add six {R}. Until end of combat, you don't lose this mana as steps "
         + "end.\n{R}{R}{R}: Target creature gets +3/+0 until end of turn.")]
-    // Q9 of 2026-12-13 ('svista'): Gleaming Splendor's one Treasure when an
+    // Ruled 2026-12-13 ('svista'): Gleaming Splendor's one Treasure when an
     // opponent draws their second card was Ramp by hand 12-09; the rule that one
     // Treasure per trigger never ramps stands.
     [InlineData("Gleaming Splendor", "Enchantment",
@@ -1158,7 +1158,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-29 from the 11-27/28 sitting, each tagged Ramp by hand: attack
+    // Read 2026-11-29, each tagged Ramp by hand: attack
     // mana that stays the turn behind 'if you do, draw that many cards and add'
     // (Neheb), 'If ..., add' in a later sentence of a trigger (Omnath, Locus of
     // Creation), 'If you do, add' on a loyalty ability (Thomil), creatures that
@@ -1193,7 +1193,7 @@ public sealed partial class EffectClassifierTests
 
     [Theory]
     // Read 2026-11-29: a threaten's mana rides on the steal (Traitorous Greed,
-    // Ramp taken off by hand in the 11-27/28 sitting); lands without a basic type
+    // Ramp taken off by hand); lands without a basic type
     // do not tap for mana (Toph, the First Metalbender); the abilities of land
     // cards in a graveyard are not a source (Steward of the Harvest).
     [InlineData("Traitorous Greed", "Sorcery",
@@ -1213,7 +1213,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-12-08 from the 2026-12-06 sitting, each a reviewed card tagged
+    // Read 2026-12-08, each a reviewed card tagged
     // Ramp and never proposed. A land that counts the board for its mana
     // (Gaea's Cradle, Serra's Sanctum, Tolarian Academy), paid as well, where {B}
     // for each is X written another way (Cabal Coffers, Magus of the Coffers).
@@ -1227,7 +1227,7 @@ public sealed partial class EffectClassifierTests
         "{2}, {T}: Add {B} for each Swamp you control.")]
     [InlineData("Magus of the Coffers", "Creature — Human Wizard",
         "{2}, {T}: Add {B} for each Swamp you control.")]
-    // Q2, ruled 2026-12-06 (Ramp a tutte le storage): a storage land, its counters
+    // Ruled 2026-12-06 (Ramp a tutte le storage): a storage land, its counters
     // removed any number at a time or X at a time, a tribe's mana included.
     [InlineData("Mercadian Bazaar", "Land",
         "This land enters tapped.\n{T}: Put a storage counter on this land.\n{T}, Remove any number of storage "

@@ -137,7 +137,7 @@ namespace ScatoloneDownloader.Cube
             // (2026-09-22): The Clone Saga draws only if a creature with the
             // name you picked connects, that same turn. Diviner's Lockbox
             // guesses the top card by name for three ("No CA, è difficoltà",
-            // 2026-10-23), OVERTURNED 2026-12-12 (Q1, "Mettiamo CA ad entrambe"):
+            // 2026-10-23), OVERTURNED 2026-12-12 ("Mettiamo CA ad entrambe"):
             // it is read by DivinersLockboxGuess, and this alternative never
             // matched it ("choose a card name," has a comma, no full stop;
             // measured: it keeps only The Clone Saga out). BENDING
@@ -262,7 +262,7 @@ namespace ScatoloneDownloader.Cube
             // says the same for an instant or sorcery).
             + @"|^look at the top (?:two|three|four|five|six|seven|x|\d+) cards of your library\. "
             + @"you may reveal an? [\w ]{1,30} card from among them and put it into your hand\b"
-            // …and a draw that is CONDITIONAL, read 2026-11-24 (row 9): Cling to
+            // …and a draw that is CONDITIONAL, read 2026-11-24: Cling to
             // Dust's "If it was a creature card, you gain 3 life. Otherwise, you
             // draw a card" with escape is one card for one on the first cast
             // and a card again on the second, "a one-card draw on a spell that
@@ -483,7 +483,7 @@ namespace ScatoloneDownloader.Cube
             + @"|exile target card [^\n]{0,40}from your graveyard\. for each card exiled this way, copy it, "
             + @"and you may cast the copy[^\n]*\noverload\b");
 
-        // The readings of 2026-11-07, each a card of the 2026-11-06 sitting or a
+        // The readings of 2026-11-07, each a card reviewed on 2026-11-06 or a
         // known disagreement that the net count reads, no ruling asked:
         //   STORM COPIES AN IMPULSE, one card off the top per copy (Galvanic
         //   Relay, +CardAdvantage by hand) — StormKeyword beside ImpulseDraw in
@@ -646,8 +646,8 @@ namespace ScatoloneDownloader.Cube
             Rx(@"\b" + APermanentCardType + @" cards?\b[\w ,'\-/]{0,60}?(?:from|in)[\w ,'\-/]{0,40}graveyard"
                 + @"[\s\S]{0,140}(?:token that's a copy(?! of (?:this \w+|a creature token you control))|token cop|tokens that are copies)"
                 + @"|graveyards?\b[\s\S]{0,80}creature cards? exiled this way[\s\S]{0,60}token that's a copy"),
-            // The other wordings of the sitting of 10-06..10-11 and the older
-            // ones it brought up, each tagged by hand on every reviewed card
+            // The other wordings of 10-06..10-11 and the older
+            // ones they brought up, each tagged by hand on every reviewed card
             // that says it (2026-10-13): the Aura that brings back the card it
             // enchants (Animate Dead, Dance of the Dead); the verb first,
             // "return to the battlefield target … card in your graveyard"
@@ -684,7 +684,7 @@ namespace ScatoloneDownloader.Cube
                 + @"\bput (?:it|that card|one of those cards)\b[^.\n]{0,60}onto the battlefield"),
             Rx(@"exiles? all creature cards from their graveyards?[^.\n]{0,100}puts? all cards they exiled this way onto the battlefield"),
             // Any permanent card chosen there, read 2026-11-08 with the ruling
-            // that the graveyard's owner no longer matters ("Solo Reanimate,
+            // that the graveyard's owner does not matter ("Solo Reanimate,
             // anche i 4"): Breach the Multiverse's "creature or planeswalker
             // card in that player's graveyard" and Captain N'ghathrod's
             // "artifact or creature card in an opponent's graveyard THAT WAS PUT
@@ -739,7 +739,7 @@ namespace ScatoloneDownloader.Cube
             // Communion, False Demise), or any creature of yours, the enchantment
             // sacrificed for it (Angelic Renewal). Read 2026-10-16. Under YOUR
             // control: Abduction hands the stolen creature back to its owner.
-            // "return IT" read 2026-12-12 (Q5, "Reanimate a tutta la famiglia"):
+            // "return IT" read 2026-12-12 ("Reanimate a tutta la famiglia"):
             // Changing Loyalty (flash, replicate: "When enchanted creature dies,
             // return it to the battlefield under your control", Reanimate and
             // Protection by hand) was the one Aura of the family the pattern did
@@ -772,7 +772,7 @@ namespace ScatoloneDownloader.Cube
             // mana cost" is the card casting itself (unreviewed, moved by the
             // alternative cost).
             // NOT a spell cast free from among the cards an opponent exiled
-            // from three zones at once, read 2026-11-10 (the second sitting):
+            // from three zones at once, read 2026-11-10:
             // Crabomination's "the top card of their library, a card at random
             // from their graveyard, and a card at random from their hand. You may
             // cast a spell from among cards exiled this way without paying its
@@ -796,7 +796,7 @@ namespace ScatoloneDownloader.Cube
 
         // "Exchange your hand and graveyard" is a card from the graveyard for
         // every card of the hand, and the card is played when the graveyard is
-        // the bigger one: CardAdvantage and Regrowth by hand (A2, ruled
+        // the bigger one: CardAdvantage and Regrowth by hand (ruled
         // 2026-11-24, "CA + Regrowth", 1 of 1: no other card exchanges the two).
         // Declared above RegrowthPatterns, which reads it (static init order).
         private static readonly Regex ExchangesHandAndGraveyard = Rx(@"\bexchange your hand and graveyard\b");
@@ -815,7 +815,7 @@ namespace ScatoloneDownloader.Cube
             // ("up to one target artifact card, … and up to one target
             // planeswalker card from your graveyard to your hand", Regrowth by
             // hand; Rise from the Wreck's four were the longest before).
-            // "graveyards" plural since 2026-12-12 (Q8, Saprazzan Bailiff's
+            // "graveyards" plural since 2026-12-12 (Saprazzan Bailiff's
             // "return all artifact and enchantment cards from all graveyards to
             // their owners' hands", Regrowth by hand, confirmed: any graveyard
             // counts, yours being among them). Counted broad: 1 reviewed
@@ -834,7 +834,7 @@ namespace ScatoloneDownloader.Cube
             Rx(@"cards? from (?:a |your |their )?graveyards?[\s\S]{0,250}return [^.\n]{0,40}\bexiled\b[^.\n]{0,30} to (?:its|their) owners?'?s?'? hands?"
                 + @"|cards? from your graveyard[\s\S]{0,250}\bchoose a card at random exiled with [^.\n]{0,30} and put that card into its owner's hand"
                 // …and the card a DELVE exiled out of your graveyard, returned
-                // later, read 2026-11-24 (row 10, the definition of 2026-11-08:
+                // later, read 2026-11-24 (the definition of 2026-11-08:
                 // "also out of the exile the card moved it to"): Ethereal
                 // Forager's "Whenever this creature attacks, you may return an
                 // instant or sorcery card exiled with this creature to its
@@ -842,7 +842,7 @@ namespace ScatoloneDownloader.Cube
                 // (Regrowth by hand, 1 of 1: the only card that delves and
                 // returns what it exiled).
                 + @"|\bdelve\b[\s\S]{0,200}return [^.\n]{0,40}\bexiled with this [\w ]{1,20} to its owner's hand"),
-            // The hand and the graveyard EXCHANGED, read 2026-11-24 (row 10):
+            // The hand and the graveyard EXCHANGED, read 2026-11-24:
             // Harness Infinity's "Exchange your hand and graveyard" puts every card
             // of your graveyard into your hand, the definition of 2026-11-08 (a
             // card of your graveyard back to the hand), Regrowth and CardAdvantage
@@ -850,7 +850,7 @@ namespace ScatoloneDownloader.Cube
             ExchangesHandAndGraveyard,
             // Removed 2026-11-24: "put … card from … graveyard into … hand"
             // matched 0 of 32580 store cards.
-            // The rest of the sitting of 10-06..10-11, each tagged by hand on
+            // The rest of the wordings of 10-06..10-11, each tagged by hand on
             // every reviewed card that says it (2026-10-13): one of the top two
             // cards of your graveyard to hand (Phyrexian Grimoire); a pile of
             // them (Split the Spoils); a card on top of your library without a
@@ -1359,8 +1359,8 @@ namespace ScatoloneDownloader.Cube
         // not Regrowth: nothing is bought back, the opponent is handed their
         // answers again (Regrowth.md, "an opponent's graveyard alone" is out,
         // and "any graveyard counts" only when yours is among them). Read
-        // 2026-12-12 on the three Advocates of the sitting of 12-10 (Q10,
-        // Shieldmage Advocate "Togliere Regrowth"): Forcemage Advocate (Buff),
+        // 2026-12-12 on the three Advocates of 12-10 (Shieldmage
+        // Advocate "Togliere Regrowth"): Forcemage Advocate (Buff),
         // Pulsemage Advocate (Reanimate through its other sentence, which
         // keeps it) and Shieldmage Advocate (Protection) were proposed
         // Regrowth, 0 of 3 reviewed tagged. Blanked, and the patterns asked
@@ -1494,8 +1494,7 @@ namespace ScatoloneDownloader.Cube
         // and not a family.
         // A PERMANENT sacrificed beside the discard costs nothing, ruled
         // 2026-11-07 ("No, conta la mano"): Falkenrath Pit Fighter's "Discard a
-        // card, Sacrifice a Vampire: Draw two cards" nets a card each time, and
-        // is no longer the two-for-two it was read as on 2026-11-03 (Filter).
+        // card, Sacrifice a Vampire: Draw two cards" nets a card each time.
         private static readonly Regex OneCardForTwoEachTime = Rx(
             @"^(?:\{[^{}]+\},? ?)*discard (?:a|one) (?:\w+ )?cards?"
             + @"(?:, sacrifice (?:a|an|another) (?!this\b)[\w ]{1,30}?)?(?: ?,? ?\{[^{}]+\})*: draw two cards(?!, then)",
@@ -1579,8 +1578,8 @@ namespace ScatoloneDownloader.Cube
         // Mine's "that player draws an additional card" as somebody else's draw,
         // when the whole point of the card is that it draws for YOU too.
         // …and "that player MAY draw" after "each player's step" is Howling Mine
-        // too, the drawback the drawer accepts included: ruled 2026-11-29 (Q3,
-        // "CA a entrambe"), Peace in Our Time's "at the beginning of combat on
+        // too, the drawback the drawer accepts included: ruled 2026-11-29 ("CA
+        // a entrambe"), Peace in Our Time's "at the beginning of combat on
         // each player's turn, that player may draw a card. If they do, they
         // can't attack" and Academy Loremaster's "spells they cast this turn
         // cost {2} more" (named, +CardAdvantage). Soldevi Sentry's "choose
@@ -1877,7 +1876,7 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex RepeatableWording = Rx(
             @"\bwhenever\b|at the beginning of|^[^\n:]{1,70}:", RegexOptions.Multiline);
 
-        // …and the reason the looseness is no longer free, found 2026-09-20.
+        // …and the cost of that looseness.
         // Asked of the WHOLE CARD it reads repeatability off whichever ability
         // happens to carry a trigger word, and that is a different ability:
         // Equilibrium Adept exiles one card off an ENTERS trigger and has a
@@ -1941,8 +1940,8 @@ namespace ScatoloneDownloader.Cube
         // Junktown makes three Junk tokens and each token sacrifices ITSELF for
         // a card, which is three cards.
         //
-        // The card DISCARDED to pay is the same cost, read 2026-11-24 (row 7, a
-        // reading of Filter Q8 of 2026-11-06, "Pagata con la carta = Filter", and
+        // The card DISCARDED to pay is the same cost, read 2026-11-24 (a
+        // reading of the Filter ruling of 2026-11-06, "Pagata con la carta = Filter", and
         // of the net count of 2026-11-07, "the card itself is a card"): Waker of
         // Waves' "{1}{U}, Discard this card: Look at the top two cards of your
         // library. Put one of them into your hand and the other into your
@@ -1998,7 +1997,7 @@ namespace ScatoloneDownloader.Cube
             // Not one explored X TIMES, which is a look at X (Jadelight
             // Spelunker, Filter by hand, 2026-10-14).
             + @"|(?<!\bwhenever [^,.\n]{0,60})\bexplores?\b(?! x times)(?:, then it explores again)?\.?(?: ?\((?:to have it explore, )?reveal the top card[^()]*\))?"
-            // …and LEARN, the same selection, since 2026-11-24 (Q1, "Learn è
+            // …and LEARN, the same selection, since 2026-11-24 ("Learn è
             // Filter ma con le stesse regole"): made once beside what the card is
             // for it is noise, with its reminder. See LearnBesideAnotherEffect
             // for the spell that does nothing else (Pop Quiz).
@@ -2015,7 +2014,7 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex JustACantrip = Rx(@"^draw a card\.?\s*$", RegexOptions.Multiline);
 
         // LEARN follows the rules of every selection with no card in it, ruled
-        // 2026-11-24 (Q1, overturning F1 of 2026-11-12, "Learn = Filter"): "se
+        // 2026-11-24 (overturning 2026-11-12, "Learn = Filter"): "se
         // assieme ad altro no, se è su un permanente solo se ripetuto. Pop Quiz
         // fa solo quello, direi Filter". A spell is judged by the TAGS it earns
         // beside it everywhere else (SelectsOnlyInPassing), but learn sits
@@ -2066,7 +2065,7 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex OnceTrigger = Rx(
             @"^\s*(?:when\b(?![^,\n]* or (?:dies|leaves|attacks|is put into)\b)|[ivx]+ —)");
 
-        // Also printed with a full stop, read 2026-11-06 (Q9 bis, "Conta +
+        // Also printed with a full stop, read 2026-11-06 ("Conta +
         // rumore"): Steamcore Scholar's and Alpharael's "draw two cards. Then
         // discard two cards unless you discard an artifact card" on entering
         // is no card met or not — "draw two, then discard a card" once is
@@ -2128,12 +2127,12 @@ namespace ScatoloneDownloader.Cube
                 : null;
         }
 
-        // EVOKE makes the creature a spell, ruled 2026-11-28 (Q2, "Filter: evoke =
+        // EVOKE makes the creature a spell, ruled 2026-11-28 ("Filter: evoke =
         // spell"): cast for its evoke cost it is sacrificed as it enters, so what
         // its enters triggers do is what the card is for, like an Adventure's
         // spell. Wistfulness's "draw two cards, then discard a card" when {U}{U}
         // was spent keeps the tag beside its Disenchant; without evoke the same
-        // loot on entering is the rider of Q9 bis (Steamcore Scholar). 1 of 1
+        // loot on entering is the rider ruled 2026-11-06 (Steamcore Scholar). 1 of 1
         // reviewed evoke creature selects as it enters, no unreviewed one.
         private static readonly Regex EvokeKeyword = Rx(@"^evoke\b", RegexOptions.Multiline);
 
@@ -2210,7 +2209,7 @@ namespace ScatoloneDownloader.Cube
         // Galadriel's "Scry 1, then draw a card", Serum Sovereign: 33 of 33
         // reviewed). Two shapes.
         //
-        // "DRAW, THEN DISCARD UNLESS" ("Ovunque, come la Q5"): a loot when the
+        // "DRAW, THEN DISCARD UNLESS" ("Ovunque, come …"): a loot when the
         // condition fails, and a card when it holds. Asked of the ability with
         // the condition MET and with it FAILED, through every rule of both
         // tags: a card only when met is the conditional gain. It was a
@@ -2222,22 +2221,22 @@ namespace ScatoloneDownloader.Cube
         // Inspiration (named +Filter). An enters loot is no card met or not —
         // Steamcore Scholar's and Alpharael's draw two, discard one is parity
         // on a creature, Splitskin Doll's draw one is Wall of Omens — and is
-        // the loot made once (Q9 bis, see OneLootOnAPermanent). Waterbending
+        // the loot made once (see OneLootOnAPermanent). Waterbending
         // Lesson's draw three, discard one is a card either way: CardAdvantage
         // alone.
         private static readonly Regex DrawThenDiscardUnless = Rx(
             @"\b(draws? (?:a|one|two|three|four|x) cards?)[.,] then (discards? (?:a|one|two|three|x) cards?)"
             + @"(?: at random)? unless ([^.\n]*)\.?");
 
-        // The same conditional gain said with INSTEAD, read 2026-11-28 under Q9
-        // ("Ovunque, come la Q5"): a loot when the condition fails and a card when
+        // The same conditional gain said with INSTEAD, read 2026-11-28
+        // ("Ovunque, come …"): a loot when the condition fails and a card when
         // it holds. Rix Maadi Reveler's enters loot, "If this creature's
         // spectacle cost was paid, instead discard your hand, then draw three
         // cards" (CardAdvantage and Filter by hand, 2026-11-28), and The Destined
         // Thief's combat loot, "If you have a full party, instead draw three
-        // cards" (Filter alone by hand on 10-26, before Q5, REACHED +CardAdvantage).
+        // cards" (Filter alone by hand on 10-26, before 2026-11-06, REACHED +CardAdvantage).
         // 2 of 2 reviewed cards carry Filter. On entering the loot met is no rider:
-        // the price paid makes it a card (unlike Q9 bis, met at parity).
+        // the price paid makes it a card (unlike the rider ruled 2026-11-06, met at parity).
         private static readonly Regex LootInsteadDrawsMore = Rx(
             @"(?:draw a card, then discard a card|discard a card, then draw a card)\. if [^.\n]{1,80}, instead "
             + @"(?:discard your hand, then )?draw (?:two|three|four|x|\d+) cards");
@@ -2278,8 +2277,8 @@ namespace ScatoloneDownloader.Cube
             @"\bsacrifice (?<permanent>an? (?!card\b)[\w ]{1,25}?) or discard (?:a|one) card\b"
             + @"|\bdiscard (?:a|one) card or sacrifice (?<permanent>an? [\w ]{1,25}?)\b");
 
-        // ONE CARD OF EACH KEYWORD out of the top seven, read 2026-11-24 (Q3, a
-        // reading of Filter Q5, 2026-11-06, "guadagno condizionato = CA+Filter"):
+        // ONE CARD OF EACH KEYWORD out of the top seven, read 2026-11-24 (a
+        // reading of the Filter ruling of 2026-11-06, "guadagno condizionato = CA+Filter"):
         // Selective Adaptation puts one chosen card onto the battlefield and the
         // others into your hand, so what it gains depends on how many of the
         // twelve keywords the seven revealed cards happen to carry — a selection
@@ -2409,7 +2408,7 @@ namespace ScatoloneDownloader.Cube
         });
 
         // BLOOD, ruled 2026-09-27 under the scry ruling: "Blood Token rientra
-        // nel punto F1, se ripetuti sì se singoli no". The token is a rummage —
+        // nel punto …, se ripetuti sì se singoli no". The token is a rummage —
         // discard a card, draw a card — so one is a rider and a stream of them
         // is selection. Both reviewed cards that make Blood again and again carry
         // the tag (Ivora, Moonstone Eulogist). And being a rummage it is never a
@@ -2458,18 +2457,10 @@ namespace ScatoloneDownloader.Cube
         private static bool MakesMapsAgainAndAgain(string text) =>
             Abilities(text).Any(a => MakesMap.IsMatch(a) && AbilityRepeats(Parenthetical.Replace(a, " ")));
 
-        // Two Cheat questions on ONE card off the top of a library stood here,
-        // both ruled 2026-11-03: FreeCardOffTheTopAgainAndAgain made one cast free
-        // by an ability that repeats Cheat (Caves of Chaos Adventurer, "Sì, Cheat
-        // come Tome"; Gríma off an opponent's library), CastsOneCardOffTheTopOnce
-        // took Cheat from one cast once ("Mai Cheat", Amped Raptor). Both went the
-        // same day with the redefinition ("1. CA"): nothing off the top is Cheat.
-        //
-        // What took their place is the other half of that redefinition, ruled
-        // the same day ("2. CA", "3. Filter per le singole, CA per le multiple",
-        // "4. CA se si ripetono"): a card off the top that is no longer Cheat is
-        // a CARD, and these are the shapes the CardAdvantage table never read
-        // because Cheat had them. Each counted against the reviewed cards first.
+        // Nothing off the top of a library is Cheat (2026-11-03, "1. CA"): a card
+        // off the top is a CARD ("2. CA", "3. Filter per le singole, CA per le
+        // multiple", "4. CA se si ripetono"), and these are the shapes the
+        // CardAdvantage table reads for it.
         //
         // A PILE off the top cast free, 7 of 10 reviewed CardAdvantage; the three
         // untagged are the ruling's named cards (Dance with Calamity, Plargg and
@@ -2554,11 +2545,11 @@ namespace ScatoloneDownloader.Cube
         // later answer the same day (OneChosenOffTheTop). The look is Filter by the older rules already
         // (Owlbear Cub, Web of Life and Destiny, Armored Skyhunter); a random
         // card is no choice (Getaway Barrel's "a random creature card").
-        // The top X EXILED and one of them put in, read 2026-11-06 under Filter
-        // Q1 (one card taken out of several, even once): Anzrag's Rampage's "you
+        // The top X EXILED and one of them put in, read 2026-11-06
+        // (one card taken out of several, even once): Anzrag's Rampage's "you
         // may put a creature card exiled this way onto the battlefield" (Filter
         // by hand, 2026-10-27).
-        // An OPPONENT's reveal is theirs to choose (Q6, 2026-11-06), but a
+        // An OPPONENT's reveal is theirs to choose (2026-11-06), but a
         // "(?<!opponent )" here was tried and moved no card: Guild Feud, the
         // only one printed, is CardAdvantage on its own half ("you do the
         // same", OneChosenOffTheTop), which keeps Filter off it anyway.
@@ -2593,12 +2584,12 @@ namespace ScatoloneDownloader.Cube
             @"\breveal the top card of your library\. if (?:it's a (?:creature|permanent|artifact) card|(?:a|an) (?:creature|permanent|artifact) card is revealed this way), put it onto the battlefield"
             + @"|\buntil you reveal an? (?:creature|permanent|nonland|artifact|planeswalker)[^.\n]{0,40}card(?: with [^.\n]{0,40})?\. put (?:that card|it) onto the battlefield"
             // …and an EQUIPMENT attached to the creature that exerted, read
-            // 2026-11-24 (A3, "twin of Songbirds' Blessing, CA by hand like Atla
+            // 2026-11-24 ("twin of Songbirds' Blessing, CA by hand like Atla
             // Palani and Esika: a non-land onto the battlefield on a repeated
             // free trigger is CA 3/3"): Rohirrim Chargers, REACHED, 1 of 1.
             + @"|\buntil you reveal an equipment card\. put that card onto the battlefield attached to that creature"
             // …and the creature put in by the player whose upkeep it is, ruled
-            // 2026-12-06 (Q7, "CardAdvantage"): Oath of Druids' "The first
+            // 2026-12-06 ("CardAdvantage"): Oath of Druids' "The first
             // player may reveal cards … until they reveal a creature card. If
             // the first player does, that player puts that card onto the
             // battlefield" every upkeep, named (Filter by hand before; in an
@@ -2617,7 +2608,7 @@ namespace ScatoloneDownloader.Cube
         // Filter (OneChosenFromAMillOrReveal, the looks). A land is Ramp
         // (Freestrider Lookout, Shigeki), a swap is a card for a card (Industrial
         // Advancement sacrifices a creature first). Guild Feud's "target
-        // opponent reveals" is the opponent's choice (Filter Q6, 2026-11-06:
+        // opponent reveals" is the opponent's choice (Filter, 2026-11-06:
         // only your own cards), and its "You do the same with the top three
         // cards of your library" every upkeep is the one chosen again, read the
         // same day (unreviewed; it had been Filter off the opponent's half).
@@ -2721,7 +2712,7 @@ namespace ScatoloneDownloader.Cube
             RegexOptions.Multiline);
 
         // …and the pile REVEALED, with an opponent taking one out of it, read
-        // 2026-11-24 (row 9): Allure of the Unknown's "Reveal the top six cards
+        // 2026-11-24: Allure of the Unknown's "Reveal the top six cards
         // of your library. An opponent exiles a nonland card from among them,
         // then you put the rest into your hand" is -1 +5 for the spell,
         // CardAdvantage alone by hand (1 of 1: no other card puts "the rest" of a
@@ -2835,7 +2826,7 @@ namespace ScatoloneDownloader.Cube
             + @"(?![^\n]{0,80}(?:discard|put (?:a|one|\w+) cards? from your hand))",
             RegexOptions.Multiline);
 
-        // Life gained in the same breath is no loss, read 2026-11-24 (row 9, the
+        // Life gained in the same breath is no loss, read 2026-11-24 (the
         // net count of 2026-11-07): Gates of Istfell's "{2}{W}{U}{U}, {T},
         // Sacrifice this land: You gain 2 life and draw two cards" is -1 +2 for
         // the land, CardAdvantage by hand. Only when the line says nothing more:
@@ -2865,7 +2856,7 @@ namespace ScatoloneDownloader.Cube
         //    fires itself: Songbirds' Blessing. Spinner of Souls (a creature
         //    dying) and House Cartographer (a condition) do not say "attacks";
         //    they are CardAdvantage since 2026-11-24 by
-        //    RepeatedRevealUntilIntoHand (A3). Nissa (a second resolution)
+        //    RepeatedRevealUntilIntoHand. Nissa (a second resolution)
         //    stays out for its Elf or Elves.
         //  - "If you don't cast a spell this way, investigate" on an attack
         //    trigger: The Seventh Doctor.
@@ -3075,7 +3066,7 @@ namespace ScatoloneDownloader.Cube
             return oneShotDraws >= 2 || (oneShotDraws == 1 && EntriesOf(text) >= 2);
         }
 
-        // The CardAdvantage readings of the 10-06..10-11 sitting, each tagged by
+        // The CardAdvantage readings of 10-06..10-11, each tagged by
         // hand on every reviewed card that says it (2026-10-14):
         //   a PILE off the top of your library, one pile into your hand (Curator
         //     of Destinies, Intrude on the Mind, Sauron's Ransom). Not a pile of
@@ -3108,7 +3099,7 @@ namespace ScatoloneDownloader.Cube
             @"put (?:two|three) of those cards into your hand(?![^.\n]{0,20}instead)"
             + @"|put up to (?:two|three) of them into your hand"
             // …and a look at three that takes one into the hand AND one to play,
-            // read 2026-11-24 (row 6, "Look at N, take 2 is CardAdvantage alone",
+            // read 2026-11-24 ("Look at N, take 2 is CardAdvantage alone",
             // 2026-10-13): Expressive Iteration's "put one of them into your hand,
             // put one of them on the bottom of your library, and exile one of
             // them. You may play the exiled card this turn" is -1 for the spell
@@ -3154,7 +3145,7 @@ namespace ScatoloneDownloader.Cube
         // If you do, draw that many cards" (Filter by hand, 2026-10-14). The
         // DrawThatMany count is not asked of it. Fable is the only card in the
         // dump that says it, so it is read as Fable says it.
-        // RULED 2026-11-28 (Q3 of the 11-27/28 sitting, "-CA, Filter e Ramp",
+        // RULED 2026-11-28 ("-CA, Filter e Ramp",
         // and a rule by the shape, not by the name): "discard ANY NUMBER of
         // cards. If you do, draw that many" is the same parity, on a trigger
         // that comes back too. Neheb, Dreadhorde Champion named; 5 of 7
@@ -3267,7 +3258,7 @@ namespace ScatoloneDownloader.Cube
         // opponent is two in the 2vs2 cube and is in, by SeveralOfTheirCardsOnce
         // (Ensnared by the Mara, 2026-11-10).
         //
-        // Read 2026-11-10 from the sitting of the same day (CA FN 13, every card
+        // Read 2026-11-10 (every card
         // tagged by hand): the look written "LOOKS at ... and EXILES it face
         // down. THEY may play" by a trigger that hands the card to the creature's
         // controller (Gonti, Night Minister), and a permanent off their top put
@@ -3353,7 +3344,7 @@ namespace ScatoloneDownloader.Cube
             // at the top card of EACH player's library, then exile those cards
             // face down. You may play them" (Lidless Gaze and Mezzio Mugger, the
             // same top of every library, are tagged: 3 of 3), and Vulcan Mind-Meld
-            // (Q7, "CA invece di Filter": you look at the top two of THEIR
+            // ("CA invece di Filter": you look at the top two of THEIR
             // library and exile them, and each may be played; the family of an
             // opponent's top exiled and playable is 8 reviewed, 8 tagged).
             + @"|look at the top card of each player's library, then exile those cards face down\. you may play them"
@@ -3371,7 +3362,7 @@ namespace ScatoloneDownloader.Cube
         // 2026-11-10 ("Solo Reanimate", Virtue of Persistence, Portal to
         // Phyrexia, Chorale of the Void: 0 of 8 repeated reanimations tagged).
         //
-        // Read 2026-11-10 from the sitting of the same day (CA FN 13, every card
+        // Read 2026-11-10 (every card
         // tagged by hand): "you may cast TARGET … card from that player's
         // graveyard" on every hit (Tinybones, the Pickpocket; Deluxe Dragster;
         // Memory Vampire behind its collect evidence; 3 of 3 on a trigger,
@@ -3395,8 +3386,8 @@ namespace ScatoloneDownloader.Cube
             + @"|\beach player mills (?:a|one|two|three|\d+) cards?\.[^\n]{0,120}\byou may cast a spell from among (?:those|the milled) cards");
 
         // A one-shot that takes SEVERAL of their cards nets more than the card
-        // it costs (the count of 2026-11-07), read 2026-11-10 from the sitting
-        // of the same day, 1 of 1 each: every creature card of a graveyard
+        // it costs (the count of 2026-11-07), read 2026-11-10,
+        // 1 of 1 each: every creature card of a graveyard
         // (Shadow of the Enemy), a spell from EACH opponent's graveyard
         // (Flotsam // Jetsam), and a villainous choice put to EACH opponent
         // whose one half gives you the card they dig to (Ensnared by the Mara,
@@ -3460,7 +3451,7 @@ namespace ScatoloneDownloader.Cube
             @"reveal cards from the top of (?:it|your library) until you reveal a nonland card\. exile that card"
             + @"[^\n]{0,80}\. you may cast the exiled card without paying");
 
-        // Read 2026-10-23, from the sitting of 2026-10-20..23: shapes the human
+        // Read 2026-10-23: shapes the human
         // tagged CardAdvantage on the one or two reviewed cards that say them,
         // each a rule this tag already has in words no rule read.
         //  - the same impulse on entering AND on leaving, two cards (Cryogen
@@ -3510,7 +3501,7 @@ namespace ScatoloneDownloader.Cube
             + @"[^\n]{0,80}\. put that card into its owner's hand",
             RegexOptions.Multiline);
 
-        // …and "draw a card AND repeat this process", read 2026-11-24 (row 9):
+        // …and "draw a card AND repeat this process", read 2026-11-24:
         // Cultivator Colossus' "you may put a land card from your hand onto the
         // battlefield tapped. If you do, draw a card and repeat this process" is
         // a card for every land put down, CardAdvantage and Ramp by hand (1 of 1:
@@ -3553,14 +3544,14 @@ namespace ScatoloneDownloader.Cube
         // Cartographer, ManaFixing) and the TRIBE's (Nissa, Resurgent Animist):
         // both repeat, and vetoes for a land and a chosen type were tried and
         // moved no card.
-        // Ruled 2026-11-06 (Filter Q1): ONE card taken out of several, a look at
+        // Ruled 2026-11-06: ONE card taken out of several, a look at
         // N or a dig until a type, is this tag even once, and the dig that MAY
         // put its card onto the battlefield is the same choice (Hei Bai, Forest
         // Guardian's Shrine, Filter by hand and kept by name until then). Only
         // with the "may": Aspiring Champion's creature that must go in is a
-        // card for the card it sacrificed (Burn alone by hand) — SUPERSEDED the
-        // same day by A4 below: that one is Filter too, through the sacrifice.
-        // Read 2026-11-24 (Q2, "la definizione 1 è corretta": reveal or exile from
+        // card for the card it sacrificed (Burn alone by hand) — SUPERSEDED
+        // on 2026-11-24 ("Filter a entrambe"): that one is Filter too, through the sacrifice.
+        // Read 2026-11-24 ("la definizione 1 è corretta": reveal or exile from
         // the top until a hit, the rest to the bottom, at zero net balance is
         // Filter): the kind may be CHOSEN first, Abundant Harvest's "Choose land
         // or nonland. Reveal cards … until you reveal a card of the chosen kind",
@@ -3579,9 +3570,9 @@ namespace ScatoloneDownloader.Cube
         // into your hand: Illuna, Apex of Wishes's "exile cards from the top of
         // your library until you exile a nonland permanent card. Put that card
         // onto the battlefield or into your hand" (Filter by hand, 2026-11-28, the
-        // Q1 dig of 2026-11-06). Its trigger, "whenever this creature mutates",
+        // dig of 2026-11-06). Its trigger, "whenever this creature mutates",
         // comes again only when another creature card is cast onto it, one card
-        // in for each card out, the zero balance of Q2 (2026-11-24): MutateTrigger
+        // in for each card out, the zero balance of 2026-11-24: MutateTrigger
         // is subtracted before the repeat gate. The mutate dig that puts ALL of X
         // cards in chooses nothing (Auspicious Starrix, untagged); a dig that
         // casts its card is Cheat's (Nico Minoru, Kang Prime, CardAdvantage).
@@ -3592,14 +3583,14 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex MutateTrigger = Rx(@"^whenever this creature mutates\b");
 
         // The same dig to the HAND on a trigger that comes back and costs
-        // nothing, ruled 2026-11-24 (A3, "proposta accettata"): a card every time,
+        // nothing, ruled 2026-11-24 ("proposta accettata"): a card every time,
         // CardAdvantage. Spinner of Souls ("Whenever another nontoken creature
         // you control dies, you may reveal … a creature card") and House
         // Cartographer ("At the beginning of your second main phase, if this
         // creature is tapped, reveal … a land card", which keeps its ManaFixing)
         // are REACHED (untagged by hand). Only "whenever" and "at the beginning
         // of": an activation pays something (Sacred Guide sacrifices itself,
-        // Filter by A4) and a one-off enters or level-up is the Filter of the
+        // Filter on 2026-11-24) and a one-off enters or level-up is the Filter of the
         // definition (Yuna's Whistle, Artificer Class). Not a TRIBE's card (Nissa,
         // Resurgent Animist's "an Elf or Elemental card", Ramp by hand: the tribal
         // ruling of 2026-10-16, "Tribale = niente CA").
@@ -3607,7 +3598,7 @@ namespace ScatoloneDownloader.Cube
             @"^(?:[\w ]{1,20} — )?(?:whenever|at the beginning of)\b",
             RegexOptions.Multiline);
 
-        // A LAND dug up to the hand, ruled 2026-12-06 (Q6, "CA + ManaFixing"):
+        // A LAND dug up to the hand, ruled 2026-12-06 ("CA + ManaFixing"):
         // Hermit Druid's "{G}, {T}: Reveal … until you reveal a basic land card.
         // Put that card into your hand and all other cards revealed this way
         // into your graveyard", named, is House Cartographer's dig (11-27) on an
@@ -3628,7 +3619,7 @@ namespace ScatoloneDownloader.Cube
 
         private static readonly Regex SplicedCantrip = Rx(@"^draw (?:a|one) card\.\s*splice onto\b", RegexOptions.Multiline);
 
-        // Read 2026-10-27, from the sitting of 2026-10-26: shapes the human
+        // Read 2026-10-27: shapes the human
         // tagged on the one reviewed card that says them, each a rule this tag
         // already has in words no rule read (the others — Hakoda, Pip-Boy 3000,
         // Headliner Scarlett, Neriv, Arvinox, Coram, Aradesh — sit beside the
@@ -3683,9 +3674,9 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex DrawBeforeEachConnive = Rx(
             @"\bwould connive, instead you draw a card, then that creature connives");
 
-        // The readings of 2026-12-12: the CardAdvantage cards tagged by hand in
-        // the 2026-12-09/10 sitting (and Keeper of the Mind)
-        // that no rule read, and the answers of 2026-12-12 (Q1, Q6, Q7, Q9). Each
+        // The readings of 2026-12-12: the CardAdvantage cards tagged by hand on
+        // 2026-12-09/10 (and Keeper of the Mind)
+        // that no rule read, and the answers of 2026-12-12. Each
         // is the wording of the one reviewed card that says it (1 of 1, no
         // reviewed card untagged), under a ruling this record already holds, so
         // each is a narrow wording and none is a broad rule. The ones that can
@@ -3695,7 +3686,7 @@ namespace ScatoloneDownloader.Cube
         //  - Keeper of the Mind's "{U}, {T}: Choose target opponent who has at
         //    least two more cards in hand than you do as you activate this
         //    ability. Draw a card." The draw sat past the 100 window;
-        //  - Scrying Glass (Q1, "CA a entrambe": a guessed draw IS this tag):
+        //  - Scrying Glass ("CA a entrambe": a guessed draw IS this tag):
         //    "Choose a number greater than 0 and a color. Target opponent reveals
         //    their hand. If that opponent reveals exactly the chosen number of
         //    cards of the chosen color, you draw a card." Past the 100 window too;
@@ -3705,7 +3696,7 @@ namespace ScatoloneDownloader.Cube
         //    permanent off their top by an ability that repeats (2026-11-03);
         //  - Deep Space 9 ("exile the top four cards … Put all permanent cards
         //    exiled this way onto the battlefield" every upkeep) and Gate to the
-        //    Aether (Q9, "Ramp + CardAdvantage, like Deep Space 9": each player's
+        //    Aether ("Ramp + CardAdvantage, like Deep Space 9": each player's
         //    top card onto the battlefield when it is a permanent, every upkeep);
         //  - Eye of Yawgmoth's "Reveal a number of cards … equal to the
         //    sacrificed creature's power. Put one into your hand and exile the
@@ -3722,14 +3713,14 @@ namespace ScatoloneDownloader.Cube
         //    searched out by a sacrifice (World Map, Braidwood Sextant, Keys to
         //    the House, Ominous Parcel: the gate keeps them out), and not Tempest
         //    Hawk, which fetches a card of its own name (Tutor alone, 09-10).
-        //    The ATTACK is the same trigger as the damage, ruled 2026-12-13 (Q1,
-        //    "Lynx +CA"): Gloryheath Lynx's "Whenever this creature attacks while
+        //    The ATTACK is the same trigger as the damage, ruled 2026-12-13
+        //    ("Lynx +CA"): Gloryheath Lynx's "Whenever this creature attacks while
         //    saddled, search your library for a basic Plains card … into your
         //    hand" (ManaFixing alone 09-11, CardAdvantage by the answer). The
         //    triggered form is then 2 of 2 reviewed (Cheetah, Lynx); Trail of
         //    Mystery's face-down creature ENTERING (unreviewed) is not read;
         //  - the dig that puts a creature in your hand or onto the battlefield
-        //    when a creature of yours dies (Q6, "CA a entrambe": Foster, Part in
+        //    when a creature of yours dies ("CA a entrambe": Foster, Part in
         //    Friendship), the family of Spinner of Souls and Atla Palani, 4 of 4
         //    reviewed CardAdvantage.
         private static readonly Regex DrawBehindAHandCount = Rx(
@@ -3779,7 +3770,7 @@ namespace ScatoloneDownloader.Cube
 
         // Read 2026-12-12, once (a spell, a cost or a standing line), or on a
         // trigger the card cannot lose:
-        //  - Diviner's Lockbox (Q1, "CA a entrambe", OVERTURNING "No CA, è
+        //  - Diviner's Lockbox ("CA a entrambe", OVERTURNING "No CA, è
         //    difficoltà" of 2026-10-23): "Choose a card name, then reveal the top
         //    card … If that card has the chosen name, sacrifice this artifact and
         //    draw three cards" is a draw that counts, minus the card itself. The

@@ -9,9 +9,8 @@ public sealed partial class EffectClassifierTests
     // Mill has to be aimed at somebody else. Everything here fills the caster's
     // own graveyard: as an upkeep tax (Deep Spawn), as an activation cost
     // (Millikin), as a recursion cost (Rot Farm Skeleton), or as the whole point
-    // of a graveyard deck (Ooze Patrol). The old rule fired on all four because
-    // it only looked for the verb, and needed a separate cost guard to undo the
-    // first three; naming the victim covers all four at once.
+    // of a graveyard deck (Ooze Patrol). The verb alone would fire on all four;
+    // naming the victim keeps them out.
     [InlineData("Deep Spawn", "Creature — Kraken",
         "Trample\nAt the beginning of your upkeep, sacrifice this creature unless you mill two cards.\n{U}: This creature gains shroud until end of turn.")]
     [InlineData("Millikin", "Artifact Creature — Construct", "{T}, Mill a card: Add {C}.")]
@@ -115,11 +114,11 @@ public sealed partial class EffectClassifierTests
     // exiled when the card plays none of them. Read on the reveal wordings (Mind
     // Funeral's 'all cards revealed this way', Telemin Performance's 'all
     // noncreature cards', Destroy the Evidence's 'its controller', Dakra Mystic's
-    // 'their owners' graveyards'); Q1 'Mill', a top looked at and the card for the
+    // 'their owners' graveyards'); 'Mill', a top looked at and the card for the
     // graveyard chosen by you (Wand of Denial, Thief of Sanity); 'each player'
-    // exiling (Timesifter, OVERTURNED 2026-12-12 by Q3 'lasciare senza Mill': it
+    // exiling (Timesifter, OVERTURNED 2026-12-12 by 'lasciare senza Mill': it
     // moved to Classify_TheDecember12Ruling_AnExileOfTheTopThatOnlyFeedsAComparison_IsNotMill);
-    // Ashiok, Nightmare Muse (Q2 'Conta, come Burn', a token's quoted ability)
+    // Ashiok, Nightmare Muse ('Conta, come Burn', a token's quoted ability)
     // was here until 2026-12-13, when Mill.md's Tokens ruling overturned it: it is
     // in Classify_TheDecember13Ruling_WhatATokenMills_IsTheTokensAndNotMill now.
     // Cruel Fate and Eye Spy, one card once, were here until the 2026-11-12
@@ -151,7 +150,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-10 Q3 'Fuori': the player who reveals their top KEEPS part of
+    // Ruled 2026-11-10 'Fuori': the player who reveals their top KEEPS part of
     // it, the named card into their hand (Petra Sphinx, Vexing Arcanix) or the
     // permanents onto their own battlefield (Over the Top, Guild Feud, Pyxis of
     // Pandemonium), so the card hands them something and is no attack on their
@@ -258,7 +257,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // RULED 2026-11-28, Q11 'Mill quando sono più carte' and 'Da 3': another
+    // RULED 2026-11-28 'Mill quando sono più carte' and 'Da 3': another
     // player's top exiled for three cards or more (X, that many) that YOU may play
     // is Mill, the cards you do not play lost (Dragon's Smile named; Outrageous
     // Robbery, Bloodsoaked Insight). Read with it: lands only (Cosima), one chosen
@@ -369,7 +368,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // 2026-12-12 (Q3, lasciare senza Mill): 'each player exiles the top card of
+    // 2026-12-12 (lasciare senza Mill): 'each player exiles the top card of
     // their library' that only feeds the extra-turn comparison is not Mill
     // (Timesifter, untagged by hand 12-10).
     [InlineData("Timesifter", "Artifact",
@@ -404,7 +403,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // 2026-12-13 Q6 (Mill da 3 carte cercate): a library SEARCHED for three cards
+    // 2026-12-13 (Mill da 3 carte cercate): a library SEARCHED for three cards
     // or more and the cards exiled is Mill, up to seven (Denying Wind, Mill by
     // hand), three (Jester's Cap, Earwig Squad), up to five (Supreme Inquisitor),
     // up to three (Sadistic Sacrament) and X, the definition's amount not fixed

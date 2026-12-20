@@ -28,7 +28,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // RULED 2026-12-13 (Q5 of the sitting, reversing 2026-10-15): 'destroy target
+    // RULED 2026-12-13 (reversing 2026-10-15): 'destroy target
     // token' alone is no RemovePermanent. The whole family is these two cards:
     // Kraul Whipcracker was RemovePermanent by hand since 2026-09-25 and has no
     // tag since 2026-12-15; The Ruinous Wrecking Crew was Removal and Burn by

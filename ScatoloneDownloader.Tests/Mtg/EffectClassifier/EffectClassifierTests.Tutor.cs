@@ -6,8 +6,8 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Theory]
-    // Tutor, widened 2026-09-19. The game names what it fetches in every way there
-    // is, and the old rule knew only "a card" and five card types.
+    // Tutor, ruled 2026-09-19: the game names what it fetches in every way there
+    // is, and each way is a tutor.
     [InlineData("Cloud, Midgar Mercenary", "Legendary Creature — Human Soldier",
         "When Cloud enters, search your library for an Equipment card, reveal it, put it into your "
         + "hand, then shuffle.")]
@@ -34,7 +34,7 @@ public sealed partial class EffectClassifierTests
         + "into their hand. Then each player who searched their library this way shuffles.")]
     // Naming the card you want is the purest form of this tag, ruled 2026-09-19
     // — whether it finds another copy of itself or somebody else's payoff.
-    // Tower Winder left this theory on 2026-11-08 (Q1, "terra mai Tutor") and
+    // Tower Winder left this theory on 2026-11-08 ("terra mai Tutor") and
     // is back since 2026-11-10: a land named by its name may be nonbasic, and
     // is chosen.
     [InlineData("Llanowar Sentinel", "Creature — Elf",
@@ -100,7 +100,7 @@ public sealed partial class EffectClassifierTests
     // Ruled 2026-11-05 (learn is not Tutor): the Lesson card of learn's reminder
     // text is revealed from outside the game, or a card is rummaged. Gnarled
     // Professor was untagged by hand, Igneous Inspiration is handed back without
-    // the tag. The reason since 2026-11-08 (Q2, "learn fuori, eccezione"), the
+    // the tag. The reason since 2026-11-08 ("learn fuori, eccezione"), the
     // Wishes searching no library either: learn is a rider with a fallback, and a
     // Lesson is a pool the cube has only if somebody drafted it on purpose.
     [InlineData("Gnarled Professor", "Creature — Treefolk Druid",
@@ -226,7 +226,7 @@ public sealed partial class EffectClassifierTests
         + "land an opponent controls. That player may search their library for a land card with a basic land "
         + "type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each "
         + "legendary creature you control.")]
-    // Read 2026-11-10 (the second sitting): 'land cards that each have a basic
+    // Read 2026-11-10: 'land cards that each have a basic
     // land type' is 'with a basic land type' (Slimefoot's Survey).
     [InlineData("Slimefoot's Survey", "Sorcery",
         "Domain — Search your library for up to two land cards that each have a basic land type, put them "
@@ -247,7 +247,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Narrowed the same day, from the human's sitting of 2026-11-10. A nonbasic
+    // Narrowed the same day. A nonbasic
     // SUBTYPE, 'a Desert / Cave / Gate card', is out ("escludere i tipi di terra
     // definiti"): Map the Frontier and Sand Scout untagged by hand. These five
     // were pinned as Tutor for the morning of 2026-11-10.
@@ -293,7 +293,7 @@ public sealed partial class EffectClassifierTests
 
     [Theory]
     // 2026-12-12: Quiet Speculation searches 'target player's library' (yourself)
-    // for flashback cards (Tutor by hand 12-10); Q4: Manipulate Fate is Filter and
+    // for flashback cards (Tutor by hand 12-10); Manipulate Fate is Filter and
     // Tutor like Foresight (Tutor.md).
     [InlineData("Quiet Speculation", "Sorcery",
         "Search target player's library for up to three cards with flashback and put them into that player's "

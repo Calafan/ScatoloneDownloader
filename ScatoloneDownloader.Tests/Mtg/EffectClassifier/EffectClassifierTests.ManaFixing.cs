@@ -477,7 +477,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The Cultivate split, ruled 2026-11-10 (Q1, "Ramp+MF a tutte"): the land put
+    // The Cultivate split, ruled 2026-11-10 ("Ramp+MF a tutte"): the land put
     // onto the battlefield is Ramp, the land put into your hand is ManaFixing, as
     // a land to hand has been since 2026-09-18. "The rest" too (Boreas Charger),
     // across a sentence (Verdant Mastery), and in a d20 table (Druid of the
@@ -513,7 +513,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // One basic land type ADDED to every land, ruled 2026-11-10 (Q2, "MF a
+    // One basic land type ADDED to every land, ruled 2026-11-10 ("MF a
     // tutte"): the colour lands on all your lands, symmetric (Yavimaya, Blanket of
     // Night) or yours alone (Swampbenders).
     [InlineData("Yavimaya, Cradle of Growth", "Legendary Land",

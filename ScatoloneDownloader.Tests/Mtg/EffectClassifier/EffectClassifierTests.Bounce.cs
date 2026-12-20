@@ -264,7 +264,7 @@ public sealed partial class EffectClassifierTests
     // Not a permanent, 2026-11-08: every card exiled with the card (Bag of
     // Holding, untagged by hand; Asmodeus, Northampton Farm) and a card from a
     // graveyard, which is Regrowth (Disturbing Plot, Saprazzan Bailiff). A
-    // commander sent to the command zone, Q1: a cube game has no commander, as for
+    // commander sent to the command zone: a cube game has no commander, as for
     // Lieutenant (Leadership Vacuum, corrected by name). A land alone on top stays
     // out (Uproot).
     [InlineData("Bag of Holding", "Artifact",
@@ -298,7 +298,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Q2 of 2026-11-08: an exile its owner may play only until the end of their
+    // Ruled 2026-11-08: an exile its owner may play only until the end of their
     // next turn is played again at once, a bounce like Soul Partition.
     [InlineData("Suspend Aggression", "Instant",
         "Exile target nonland permanent and the top card of your library. For each of those cards, its owner "
