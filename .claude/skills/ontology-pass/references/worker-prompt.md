@@ -67,10 +67,10 @@ These four sharpen the skill for an unattended pass; where they are stricter tha
    longer matches what you measure, list it under "stale records" in the report, with both numbers.
 3. **No two rules that contradict each other.** When a reading supersedes an older alternative,
    pattern or veto, measure the older one (a Dump with and without it, or a neutralisation case) and
-   remove it if no card moves; say so in the comment. If cards do move, it is a question.
+   remove it if no card moves, leaving no comment about it. If cards do move, it is a question.
 4. **Rejected hypotheses go into the source.** Every hypothesis you measure and reject is written as
-   a comment next to the rule it almost became, with its numbers (the skill's third law), as well as
-   in the report.
+   a comment next to the rule it almost became, saying why it does not hold (the skill's third
+   law); its numbers go in the report.
 
 ## Hard limits — breaking one voids the run
 

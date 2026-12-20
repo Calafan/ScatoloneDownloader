@@ -95,8 +95,8 @@ diff <(sed -n '9,40p' acc-BEFORE.txt) <(sed -n '9,40p' acc-summary.txt)
 
 **Cause:** the tests pin rulings, and a ruling can be overturned. That is normal.
 
-**Fix:** update the test and say in its comment that the ruling was overturned and
-when — the test files are a record of decisions, so a silent edit loses the history.
+**Fix:** move the test to the theory of the new ruling; its comment states the rule
+as it stands, not that it was overturned or when (the history is in git).
 Never weaken an assertion to make a test pass.
 
 ## Case-sensitive patterns written lower-case
@@ -186,9 +186,9 @@ excluded by the self-copy guard; "creature on top" had to meet directly, so the
 "you control" guard could never fire. Four times on 2026-09-27/29.
 
 **Fix:** check with `measure.py` that no card in the store moves without it,
-then delete it and say in the comment that it was tried and why it is not
-needed. A fix that DOES move cards but turns nothing red is untested: add the
-test.
+then delete it; a comment, if any, says why the rule does not need it, not
+that it was tried. A fix that DOES move cards but turns nothing red is
+untested: add the test.
 
 ## A handed-back card reviewed against a ruling it never saw
 

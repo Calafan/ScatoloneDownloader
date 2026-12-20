@@ -43,8 +43,9 @@ as a statistic. That one habit is what turned Pacify from 62% recall to 94%.
 
 **Record what measurement rejected.** A hypothesis that failed is worth as much as
 one that passed, and it will look just as plausible in three weeks. Write it into
-the source next to the rule it almost became, with its numbers: *"a bare -5/-0 is
-NOT here: measured and rejected at 2 tagged out of 12."*
+the source next to the rule it almost became, saying why it does not hold; its
+numbers go in the report: *"a bare -5/-0 is NOT here: the hand tags leave most of
+those cards out."*
 
 ## The work directory
 
@@ -212,13 +213,19 @@ ontology lying to the next reader:
 - **the hand tags**, when the human's own tags were the thing that was wrong →
   `scripts/make_rulings.py` then `scripts/store_pass.py rulings`, see
   `references/store.md`
-- **the code** → `EffectClassifier.*`, with the ruling and its count in the comment
+- **the code** → `EffectClassifier.*`. The comment says why and how, briefly and as
+  the rule stands today, without counts or the story of the change.
+  A ruling is cited by its date, never by the work catalog's numbers (Q3, R4, A1,
+  Row9, F1) or by the sitting: the catalogs are not in the repo and docs/ontology
+  never cites them
 - **the tests** → one `[InlineData]` per ruling, with real oracle text, through
-  `scripts/splice_tests.py`; never invented or retyped text. They go in the tag's
+  `scripts/splice_tests.py`; never invented or retyped text. A new theory's name
+  carries the date the same way (`Classify_TheDecember12Ruling_…`). They go in the tag's
   file, `ScatoloneDownloader.Tests/Mtg/EffectClassifier/EffectClassifierTests.<Tag>.cs`
   (a theory whose expected flags span several tags stays in
   `EffectClassifierTests.cs`, beside `MakeCard`). A test pinning the
-  ruling that was just overturned is moved, with a comment saying so and when
+  ruling that was just overturned is moved to the theory of the new ruling; its
+  comment states the rule, not where the test came from or when
 - **the ontology** → `docs/ontology/<Tag>.md`, which is the canonical record and
   says how the tag stands today (`CardAdvantage.md` is the model). The ruling
   corrects the rule in place, in the section where it belongs, and the rule it
@@ -288,7 +295,7 @@ turn its own test red (run one by hand first to prove the harness reads
 failures). Break a regex by prefixing `(?!)`, never by deleting a line. A case
 that turns NOTHING red is either an untested fix (add the test) or dead code —
 remove the dead alternative after checking with `measure.py` that no card moves
-without it, and say in the comment that it was tried; this happened four times
+without it, with no comment that it was tried; this happened four times
 on 2026-09-27/29. Probes deleted, then the commits described in
 `references/store.md`, the README table first. Every number and every card named in
 a commit message is measured: `store_moves.py --commit SHA --names` after the
