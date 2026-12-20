@@ -2464,7 +2464,7 @@ namespace ScatoloneDownloader.Cube
                     // Nor a creature card of one TYPE, ruled 2026-11-06 ("regola
                     // tribale anche qui", Incandescent Soulstoke's Elemental card
                     // from the hand): only a tribal deck feeds it, the exception the
-                    // drain on a tribe keeps (DrainOnATribe). The type is the
+                    // burn on a tribe keeps (BurnOnATribe). The type is the
                     // capitalised word in front of "creature card"; Soulstoke is the
                     // one card of 32053 it reaches, and no library rule names a type.
                     // The keyword handed to a tribe stays (Dregscape Sliver, Sliver
@@ -3153,40 +3153,41 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex SpellDamageOnYourNextCasts = Rx(
             @"[^.\n]*whenever you cast [^,\n]{0,40}spell[^.\n]{0,60}deals? (?:\d+|x) damage[^.\n]*\.?");
 
-        // A drain that fires when ANOTHER MEMBER OF A TRIBE arrives waits on
-        // cards the card is not, ruled 2026-10-13 on Obyra, Dreaming Duelist
-        // ("Whenever another Faerie you control enters, each opponent loses 1
-        // life", untagged): "dipendono da condizioni esterne". The type is
-        // the capitalised word, so "another creature you control" — any body
-        // at all — is not here (Thunder of Unity keeps Burn). A card that MAKES
-        // that tribe itself enables its own drain and keeps it, the mirror of
-        // the ruling (Aatchik's Insects, Boggart Mischief's Goblins), and so
-        // does one that IS of the tribe and says "a", not "another" — it
-        // fires on itself (Leeching Sliver, Sanctum Seeker).
-        // A VILLAIN is a tribe like any other, ruled 2026-12-13 ("Villain =
-        // tribù"): Doom Reigns Supreme's "Whenever a Villain you control enters,
-        // each opponent loses 1 life" is untagged by the answer, like Elderfang
-        // Venom's Elf and Knights' Charge's Knight (3 of 3 reviewed untagged).
-        // Criminal Enterprise makes its own Villain and keeps Burn. No card
-        // drains on a Hero. The DAMAGE form on a tribe is not this rule and is
-        // tagged by hand (Aether Charge, Invasion of Tarkir, Criminal Enterprise:
-        // 3 of 3 reviewed), so Crossbones' "He deals 2 damage to each opponent"
-        // (unreviewed) keeps its proposal.
-        private static readonly Regex DrainOnATribe = Rx(
-            @"^whenever (?<another>another|a|an|one or more(?: other)?) (?!creatures?\b|nontoken\b|tokens?\b)(?<tribe>(?-i:[A-Z])[a-z]+?)s? "
-            + @"(?:creatures? )?you control (?:enters?|attacks?|dies|die)[^\n]*\bloses? [\dX]+ life[^\n]*",
+        // Damage or a drain that fires when ANOTHER MEMBER OF A TRIBE enters,
+        // attacks or dies waits on cards the card is not, so only a tribal deck
+        // feeds it: ruled 2026-10-13 on the drain (Obyra, Dreaming Duelist's
+        // "Whenever another Faerie you control enters, each opponent loses 1
+        // life": "dipendono da condizioni esterne") and 2026-12-20 on the damage
+        // (Boggart Cursecrafter, Aether Charge, Crossbones). A Villain is a tribe
+        // like any other (2026-12-13). The type is the capitalised word, so
+        // "another creature you control" — any body at all — is not here
+        // (Thunder of Unity keeps Burn), nor is a basic land type, which no
+        // tribal deck is built around (Valakut's Mountains). A card that MAKES
+        // that tribe itself enables its own trigger and keeps it (Aatchik's
+        // Insects, Boggart Mischief's Goblins, Criminal Enterprise's Villain),
+        // and so does one that IS of the tribe and says "a", not "another" — it
+        // fires on itself (Leeching Sliver, Sanctum Seeker, Defiant Thundermaw).
+        private static readonly Regex BurnOnATribe = Rx(
+            @"^whenever (?<another>another|a|an|one or more(?: other)?) "
+            + @"(?!creatures?\b|nontoken\b|tokens?\b|(?:plains|island|swamp|mountain|forest)s?\b)(?<tribe>(?-i:[A-Z])[a-z]+?)s? "
+            + @"(?:creatures? )?you control (?:enters?|attacks?|dies|die|is put into a graveyard from the battlefield)"
+            + @"[^\n]*\b(?:loses? [\dX]+ life|deals? [\dX]+ damage)[^\n]*",
             RegexOptions.Multiline);
 
-        // The same wait in another wording, read 2026-11-10 ("Tribale
-        // fuori, come Reanimate"): damage that needs a card OF A TRIBE revealed
-        // from the hand is fed only by a tribal deck. Invasion of the Giants'
-        // "you may reveal a Giant card from your hand. When you do, this Saga
-        // deals 2 damage to target opponent" is Filter alone by hand (11-06), and
-        // it is the only card of the store written this way. Case-sensitive like
+        // The same wait on a card OF A TRIBE that is not on the battlefield: one
+        // revealed from the hand, read 2026-11-10 ("Tribale fuori, come
+        // Reanimate"; Invasion of the Giants' "you may reveal a Giant card from
+        // your hand. When you do, this Saga deals 2 damage to target opponent"),
+        // and a spell of the tribe cast, ruled 2026-12-20 (Gev, Scaled Scorch's
+        // "Whenever you cast a Lizard spell, Gev deals 1 damage to target
+        // opponent"). The card that waits is never the one revealed or cast, so
+        // the guards of BurnOnATribe do not apply. Case-sensitive like
         // TribalCard, because the tribe is the capitalised word.
-        private static readonly Regex BurnOnARevealedTribeCard = new(
-            @"\breveal an? " + ACreatureType + @" card from your hand\. (?i:when|if) you do, [^.\n]*\.?",
-            RegexOptions.CultureInvariant);
+        private static readonly Regex BurnOnATribeCard = new(
+            @"\breveal an? " + ACreatureType + @" card from your hand\. (?i:when|if) you do, [^.\n]*\.?"
+            + @"|^Whenever you cast an? " + ACreatureType + @" (?:creature )?spell\b[^\n]*?"
+            + @"\b(?i:loses? [\dX]+ life|deals? [\dX]+ damage)[^\n]*",
+            RegexOptions.CultureInvariant | RegexOptions.Multiline);
 
         /// <summary>"Target player draws three cards and loses 3 life" is never
         /// Burn, ruled 2026-10-16 ("mai Burn"): the life is what the cards cost,
@@ -3210,10 +3211,10 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex DrawsForTheLife = Rx(
             @"draws? (?:a|an|one|two|three|four|five|six|seven|\d+) cards? and loses? [\dX]+ life");
 
-        /// <summary>True when the card has a drain on another member of a
-        /// tribe it neither makes nor is. See DrainOnATribe.</summary>
-        private static bool DrainsOnATribeItDoesNotMake(Card card, string text) =>
-            DrainOnATribe.Matches(text).Any(m =>
+        /// <summary>True when the card has damage or a drain on another member
+        /// of a tribe it neither makes nor is. See BurnOnATribe.</summary>
+        private static bool BurnsOnATribeItDoesNotMake(Card card, string text) =>
+            BurnOnATribe.Matches(text).Any(m =>
             {
                 string tribe = Regex.Escape(m.Groups["tribe"].Value);
                 bool makesIt = Rx(@"\bcreate[^.\n]*\b" + tribe + @"s?\b[^.\n]*\btokens?\b").IsMatch(text);

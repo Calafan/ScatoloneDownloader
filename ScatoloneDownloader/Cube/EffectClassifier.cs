@@ -968,10 +968,10 @@ namespace ScatoloneDownloader.Cube
                 }
             }
 
-            // …nor a drain that waits on another member of a TRIBE. See
-            // DrainOnATribe.
-            if (result.HasFlag(CardEffect.Burn) && DrainsOnATribeItDoesNotMake(card, text)
-                && !BurnPatterns.Any(p => p.IsMatch(DrainOnATribe.Replace(text, " "))))
+            // …nor damage or a drain that waits on another member of a TRIBE.
+            // See BurnOnATribe.
+            if (result.HasFlag(CardEffect.Burn) && BurnsOnATribeItDoesNotMake(card, text)
+                && !BurnPatterns.Any(p => p.IsMatch(BurnOnATribe.Replace(text, " "))))
             {
                 result &= ~CardEffect.Burn;
             }
@@ -998,9 +998,9 @@ namespace ScatoloneDownloader.Cube
                 result &= ~CardEffect.Burn;
             }
 
-            // …nor one behind a revealed card of a tribe. See BurnOnARevealedTribeCard.
-            if (result.HasFlag(CardEffect.Burn) && BurnOnARevealedTribeCard.IsMatch(text)
-                && !BurnPatterns.Any(p => p.IsMatch(BurnOnARevealedTribeCard.Replace(text, " "))))
+            // …nor one behind a card of a tribe revealed or cast. See BurnOnATribeCard.
+            if (result.HasFlag(CardEffect.Burn) && BurnOnATribeCard.IsMatch(text)
+                && !BurnPatterns.Any(p => p.IsMatch(BurnOnATribeCard.Replace(text, " "))))
             {
                 result &= ~CardEffect.Burn;
             }

@@ -1178,6 +1178,41 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // Ruled 2026-12-20: damage that fires when another member of a tribe enters,
+    // attacks or dies, or when a spell of the tribe is cast, waits on cards the
+    // card is not, like the drain on a tribe of 2026-10-13. Boggart Shenanigans
+    // says "dies" in the older words.
+    [InlineData("Boggart Cursecrafter", "Creature — Goblin Warlock",
+        "Deathtouch\nWhenever another Goblin you control dies, this creature deals 1 damage to each opponent.")]
+    [InlineData("Aether Charge", "Enchantment",
+        "Whenever a Beast you control enters, you may have it deal 4 damage to target opponent or "
+        + "planeswalker.")]
+    [InlineData("Crossbones, Malicious Mercenary", "Legendary Creature — Human Mercenary Villain",
+        "Deathtouch\nWhenever another Villain you control enters, put a +1/+1 counter on Crossbones. He deals "
+        + "2 damage to each opponent. This ability triggers only once each turn.")]
+    [InlineData("Gev, Scaled Scorch", "Legendary Creature — Lizard Mercenary",
+        "Ward—Pay 2 life.\nOther creatures you control enter with an additional +1/+1 counter on them for each "
+        + "opponent who lost life this turn.\nWhenever you cast a Lizard spell, Gev deals 1 damage to target "
+        + "opponent.")]
+    [InlineData("Boggart Shenanigans", "Kindred Enchantment — Goblin",
+        "Whenever another Goblin you control is put into a graveyard from the battlefield, you may have this "
+        + "enchantment deal 1 damage to target player or planeswalker.")]
+    public void Classify_TheDecember20Ruling_DamageWaitingOnAnotherCardOfATribe_IsNotBurn(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // A basic land type is no tribe: Valakut's Mountains keep the damage.
+    [InlineData("Valakut, the Molten Pinnacle", "Land",
+        "This land enters tapped.\nWhenever a Mountain you control enters, if you control at least five other "
+        + "Mountains, you may have this land deal 3 damage to any target.\n{T}: Add {R}.")]
+    public void Classify_TheDecember20Ruling_DamageOnABasicLandType_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
     // Ruled 2026-12-17: a punisher that fires only when something deals damage to
     // THIS card and sends that damage back to the source's controller is a
     // protection that discourages targeting the card, not a burn (Tephraderm,

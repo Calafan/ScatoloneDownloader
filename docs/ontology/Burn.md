@@ -11,9 +11,9 @@ life they pay to stop the card; two or more, or one point that comes again and a
 Lightning Bolt is the card. A creature with haste that is gone at the end of the turn it arrived is
 the damage itself, wherever it came from. Out: damage only a creature can take, which is Removal;
 the life YOU lose or pay, a price; one point once, a rider; a charge beside what the card just
-destroyed, a rider on the kill; what a token the card makes does afterwards; a drain only a tribe
-turns on. Beside Removal when the damage can go to a creature as well ("any target"), beside Wipe
-when a sweeper catches the players too.
+destroyed, a rider on the kill; what a token the card makes does afterwards; damage or a drain only
+another card of a tribe turns on. Beside Removal when the damage can go to a creature as well ("any
+target"), beside Wipe when a sweeper catches the players too.
 
 ## Faces
 
@@ -98,8 +98,8 @@ when a sweeper catches the players too.
   bid of life the opponent can win to stop a counter (Mages' Contest; 2026-12-15). Illicit Auction
   bids life for a creature, not against a spell, and is no burn.
 - Life paid for the opponent's OWN ACTION against your permanents is its toll, Protection: they can
-  avoid it by not targeting. Ward paid in life (Zul Ashur; 10 of 10 reviewed untagged) and Parnesse,
-  the Subtle Brush's "counter it unless that player pays 4 life" (2026-11-06).
+  avoid it by not targeting. Ward paid in life (Zul Ashur) and Parnesse, the Subtle Brush's "counter
+  it unless that player pays 4 life" (2026-11-06).
 - Not read: the "if they DO … otherwise" form, where Zur's Weirding pays life to mill another
   player's draw, a price (2026-12-08).
 
@@ -221,10 +221,10 @@ when a sweeper catches the players too.
 
 - What a TOKEN the card makes does afterwards is the token's: the card that makes a body earns
   Tokens, and the body's damage is the body's (2026-11-06). The 0/1 Wizard that pings on every
-  noncreature spell (21 of 21 reviewed untagged for that line), Keimi, Tatsunari's Frog, Kaito,
-  Dancing Shadow's Drone. It is keyed on "this token" inside the quotes, so an ability granted to a
-  creature you already control keeps the tag (Black Mage's Rod says "this creature"; Fire Whip burns
-  on a line of its own). The hasty token gone at the end step is the shot with legs above.
+  noncreature spell, Keimi, Tatsunari's Frog, Kaito, Dancing Shadow's Drone. It is keyed on "this
+  token" inside the quotes, so an ability granted to a creature you already control keeps the tag
+  (Black Mage's Rod says "this creature"; Fire Whip burns on a line of its own). The hasty token
+  gone at the end step is the shot with legs above.
 - An EMBLEM is not a body: it cannot be answered and never dies, so the damage it deals is the
   card's burn whatever sets it off (Narset of the Ancient Way, Koth, Fire of Resistance, Chandra,
   Spark Hunter, Karn, Living Legacy, Ral, Izzet Viceroy; 2026-11-24). Ajani Steadfast's emblem only
@@ -232,13 +232,18 @@ when a sweeper catches the players too.
 
 ## Tribes
 
-- A DRAIN THAT ONLY ANOTHER MEMBER OF A TRIBE TURNS ON waits on cards the card is not, and needs a
-  tribal deck: Obyra, Dreaming Duelist's "Whenever another Faerie you control enters, each opponent
-  loses 1 life", Elderfang Venom's Elf, Knights' Charge's Knight, and Doom Reigns Supreme's Villain,
-  a tribe like the others, all untagged by hand (2026-12-13). A card that MAKES that tribe
-  itself keeps its drain (Aatchik's Insects, Boggart Mischief's Goblins, Criminal Enterprise's
-  Villain), and so does one that IS of it and says "a", firing on itself (Leeching Sliver, Sanctum
-  Seeker). "Another creature you control" is any body and keeps it (Thunder of Unity).
+- DAMAGE OR A DRAIN THAT ONLY ANOTHER CARD OF A TRIBE TURNS ON waits on cards the card is not, and
+  needs a tribal deck, whichever the verb (2026-12-20): another member entering, attacking or dying
+  (Obyra, Dreaming Duelist's "Whenever another Faerie you control enters, each opponent loses 1
+  life", Boggart Cursecrafter's "Whenever another Goblin you control dies, this creature deals 1
+  damage to each opponent", Aether Charge's Beast, Elderfang Venom's Elf, Knights' Charge's Knight),
+  a spell of the tribe cast (Gev, Scaled Scorch's Lizard), a card of it revealed from the hand
+  (Invasion of the Giants' Giant). A Villain is a tribe like the others (Crossbones, Doom Reigns
+  Supreme). A card that MAKES that tribe itself keeps its burn (Aatchik's Insects, Boggart
+  Mischief's Goblins, Criminal Enterprise's Villain), and so does one that IS of it and says "a",
+  firing on itself (Leeching Sliver, Sanctum Seeker, Defiant Thundermaw). "Another creature you
+  control" is any body and keeps it (Thunder of Unity), and a basic land type is no tribe (Valakut,
+  the Molten Pinnacle's Mountains).
 - A hasty creature card of ONE TYPE put in and gone is fed only by a tribal deck, the exception
   Reanimate keeps too (Incandescent Soulstoke's Elemental card from the hand; 2026-11-06). The
   keyword a Sliver hands its own tribe stays, because the card is of the tribe and has it too
@@ -267,11 +272,6 @@ Recorded so that they are not measured again.
 
 ## Open
 
-- DAMAGE ON A TRIBE is read two ways. Aether Charge's "Whenever a Beast you control enters, you may
-  have it deal 4 damage to target opponent or planeswalker", Invasion of Tarkir and Criminal
-  Enterprise are Burn by hand (3 of 3 reviewed), and Crossbones, unreviewed, is proposed; Invasion
-  of the Giants' "you may reveal a Giant card from your hand. When you do, this Saga deals 2 damage
-  to target opponent or planeswalker" is untagged and kept out as a drain on a tribe (2026-12-13).
 - Burn by hand and not read, each the only card with its wording: Blim, Comedic Genius (life lost
   per permanent controlled but not owned), Yurlok of Scorch Thrash (unspent mana), Deadpool, Trading
   Card ("you lose 3 life", reaching an opponent only through the exchange of text boxes), Captive
