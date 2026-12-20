@@ -3350,6 +3350,20 @@ namespace ScatoloneDownloader.Cube
             + @"|\bexiles? that many cards from the top of their library\. you may play those cards"
             + @"|\bcauses? one or more cards to be exiled from an opponent'?s library, you may play those cards");
 
+        // …and the same dig cast by a SECOND trigger: Krang & Shredder's "Whenever
+        // Krang & Shredder enter or attack, each opponent exiles cards from the
+        // top of their library until they exile a nonland card" beside its
+        // end-step "you may cast a card exiled with Krang & Shredder", a pile
+        // that grows on every attack. Asked of the whole text, since
+        // TheirTopForYou reads one ability at a time. The broad "cast a card
+        // exiled with" is not read: it reaches Lobelia, Defender of Bag End,
+        // whose one-shot pile is played through a mode bought with an artifact
+        // and is not this tag. Read 2026-12-20.
+        private static readonly Regex TheirDigCastByAnotherTrigger = Rx(
+            @"^whenever [^\n]{0,80}\bexiles cards from the top of their library until they exile a nonland card\.\n"
+            + @"[^\n]*\bat the beginning of [^\n]{0,120}\byou may cast a card exiled with\b",
+            RegexOptions.Multiline);
+
         // Their top several, taken in one go: a draw-two wearing a different coat
         // (the "take more than one" reading, as Petty Larceny's two cards and
         // Black Cat, Cunning Thief's two of nine). Needs no repeat.

@@ -3827,6 +3827,18 @@ public sealed partial class EffectClassifierTests
         "Instant and sorcery spells you cast cost {X} less to cast, where X is equipped creature's "
         + "power.\nEquip {2}\nMill six cards, then put all instant and sorcery cards from among them into your "
         + "hand. (Then exile this card. You may cast the artifact later from exile.)")]
+    // Two readings of 2026-12-20. A punisher on an activated ability whose either
+    // branch pays you, the draw past the usual window; and the opponents' dig cast
+    // by a second trigger, a pile that grows on every attack.
+    [InlineData("Cmdr. Troi, Outgoing Empath", "Legendary Creature — Betazoid Human Advisor",
+        "Vigilance\n{T}: Target opponent whose turn it is may cast a spell from their hand without paying its "
+        + "mana cost. If they do, you copy that spell. You may choose new targets for the copy. If they don't, "
+        + "you draw a card.")]
+    [InlineData("Krang & Shredder", "Legendary Creature — Utrom Human Ninja",
+        "Whenever Krang & Shredder enter or attack, each opponent exiles cards from the top of their library "
+        + "until they exile a nonland card.\nDisappear — At the beginning of your end step, if a permanent left "
+        + "the battlefield under your control this turn, you may cast a card exiled with Krang & Shredder "
+        + "without paying its mana cost.")]
     public void Classify_TheDecember20Readings_ACardEveryTime_IsCardAdvantage(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
@@ -3915,6 +3927,13 @@ public sealed partial class EffectClassifierTests
         + "enters, mill four cards, then put all Elf cards from among them into your hand.")]
     [InlineData("Oblation", "Instant",
         "The owner of target nonland permanent shuffles it into their library, then draws two cards.")]
+    // Confirmed 2026-12-20: their top exiled once and played through a mode bought
+    // with an artifact, beside a drain, is not this tag. The broad "cast a card
+    // exiled with" is not read for it.
+    [InlineData("Lobelia, Defender of Bag End", "Legendary Creature — Halfling Citizen",
+        "When Lobelia enters, look at the top card of each opponent's library and exile those cards face "
+        + "down.\n{T}, Sacrifice an artifact: Choose one —\n• Until end of turn, you may play a card exiled with "
+        + "Lobelia without paying its mana cost.\n• Each opponent loses 2 life and you gain 2 life.")]
     public void Classify_TheDecember20Readings_TheEdges_AreNotCardAdvantage(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));

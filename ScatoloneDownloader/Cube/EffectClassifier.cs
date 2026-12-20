@@ -1242,6 +1242,7 @@ namespace ScatoloneDownloader.Cube
                     && RepeatsWithoutPayingACard(a))
                 // …or a spell cast again by its cipher (Arcane Heist, 2026-11-10).
                 || (TheirGraveyardCardForYou.IsMatch(text) && CastsItselfASecondTime.IsMatch(text))
+                || TheirDigCastByAnotherTrigger.IsMatch(text)
                 || SeveralOffTheirTop.IsMatch(text) || TheirCardsFromExile.IsMatch(text)
                 || SeveralOfTheirCardsOnce.IsMatch(text)
                 // The readings of 2026-10-23 — see EntersOrLeavesImpulse.

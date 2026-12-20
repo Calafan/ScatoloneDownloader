@@ -111,7 +111,9 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
 - One trigger word covering TWO EVENTS is two cards, "enters or leaves" (Cryogen Relic), and an
   enters draw beside a self-sacrifice draw sums to two (Spare Supplies) (2026-11-28).
 - A CONDITIONAL draw is decided by the repetition, never by the "if": Haliya, Guided by Light,
-  Stormbeacon Blade, Aradesh, the Founder, Finneas, Ace Archer, Éowyn, Shieldmaiden (2026-10-27).
+  Stormbeacon Blade, Aradesh, the Founder, Finneas, Ace Archer, Éowyn, Shieldmaiden, and a
+  punisher whose either branch pays you, a copy of the opponent's spell or a draw (Cmdr. Troi,
+  Outgoing Empath) (2026-10-27).
 - A DRAW MODE under a trigger that repeats is this tag (Glissa Sunslayer, Hylda of the Icy Crown,
   Black Market Connections, Teval's Judgment's "hasn't been chosen this turn"), not when the mode is
   bought with a permanent (Gorbag of Minas Morgul) or each mode runs once a game (Zuko, Conflicted,
@@ -253,11 +255,13 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
 - It is this tag when it REPEATS or takes SEVERAL, each opponent being two in the 2vs2 cube
   (2026-12-12): their top (Dream-Thief's Bandana, Edward Kenway, Tithe Extractor, Xanathar, Guild
   Kingpin, The Madcap Jester, Robber of the Rich, Vaan, Gonti, Night Minister, Vulcan Mind-Meld,
-  Breeches, Brazen Plunderer, Extract Power), their bottom (Arvinox, the Mind Flail), their
-  graveyard (Saruman of Many Colors, Tinybones, the Pickpocket, Deluxe Dragster, Whispersteel
-  Dagger, Soundwave, Sonic Spy), their hand (Planeswalker's Mischief), one of several off their top
-  (Thief of Sanity, Mill too for the rest), and one-shots that take several (Shadow of the Enemy,
-  Flotsam // Jetsam, Ensnared by the Mara).
+  Breeches, Brazen Plunderer, Extract Power, Krang & Shredder's pile cast by its end step), their
+  bottom (Arvinox, the Mind Flail), their graveyard (Saruman of Many Colors, Tinybones, the
+  Pickpocket, Deluxe Dragster, Whispersteel Dagger, Soundwave, Sonic Spy), their hand
+  (Planeswalker's Mischief), one of several off their top (Thief of Sanity, Mill too for the rest),
+  and one-shots that take several (Shadow of the Enemy, Flotsam // Jetsam, Ensnared by the Mara).
+  Not their top exiled once and played through a mode bought with a permanent, beside another mode
+  (Lobelia, Defender of Bag End; 2026-12-20).
 - THEIR DRAW is theirs: "that player draws" after combat damage (Red Death, Shipwrecker), "if the
   player does, they draw" after their discard (Skullknocker Ogre), their own wheel (Miss Highwater),
   a draw they pay for (Hold for Ransom). A draw each player may take on their own step is Howling

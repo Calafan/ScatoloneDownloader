@@ -1598,6 +1598,13 @@ namespace ScatoloneDownloader.Cube
                     // the window rule below.)
                     Rx(@"^(?:whenever|at the beginning of)[^\n]*(?:\botherwise, you draw a card|villainous choice — you draw a card)",
                         RegexOptions.Multiline),
+                    // …and an ACTIVATED ability whose draw closes a punisher past
+                    // the 100: the opponent chooses, and either branch pays you.
+                    // Cmdr. Troi, Outgoing Empath's "{T}: Target opponent whose
+                    // turn it is may cast a spell … If they do, you copy that spell
+                    // … If they don't, you draw a card" — a conditional draw is
+                    // decided by the repetition (2026-10-27). Read 2026-12-20.
+                    Rx(@"^[^\n:]{1,70}:[^\n]*\bif they don't, you draw (?:a|one) card", RegexOptions.Multiline),
                     // The same trigger with ONE SENTENCE in front of it. Rowen
                     // says "Reveal the first card you draw each turn. Whenever
                     // you reveal a basic land card this way, draw a card", and
