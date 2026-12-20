@@ -1220,4 +1220,57 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
+
+    [Theory]
+    // Ruled and read 2026-12-20: every creature of theirs at -4/-0 on an instant
+    // (Hysterical Blindness); a permanent phased out for as long as you control a
+    // Saga, beside its RemovePermanent (The Phasing of Zhalfir); an activation's
+    // -X/+X (Belbe's Armor); a tap of one or two target creatures at instant speed
+    // (Gaze in Wonder, Amazing Acrobatics).
+    [InlineData("Hysterical Blindness", "Instant",
+        "Creatures your opponents control get -4/-0 until end of turn.")]
+    [InlineData("The Phasing of Zhalfir", "Enchantment — Saga",
+        "Read ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. "
+        + "Skipped chapters don't trigger. Sacrifice after III.)\nI, II — Another target nonland permanent "
+        + "phases out. It can't phase in for as long as you control this Saga.\nIII — Destroy all creatures. For "
+        + "each creature destroyed this way, its controller creates a 2/2 black Phyrexian creature token.")]
+    [InlineData("Belbe's Armor", "Artifact",
+        "{X}, {T}: Target creature gets -X/+X until end of turn.")]
+    [InlineData("Velvetwing Butterflies // Gaze in Wonder", "Creature — Insect // Instant — Adventure",
+        "Flying\nTap one or two target creatures. (Then exile this card. You may cast the creature later from "
+        + "exile.)")]
+    [InlineData("Amazing Acrobatics", "Instant",
+        "Choose one or both —\n• Counter target spell.\n• Tap one or two target creatures.")]
+    public void Classify_TheDecember20Rulings_IsPacify(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
+    }
+
+    [Theory]
+    // Ruled and read 2026-12-20: a mass -3/-0 on an instant is still a trick
+    // (Bewildering Blizzard), and Sea Hag's -4/-0 comes from an enters trigger; a
+    // twiddle on a plain sorcery is a stop at sorcery speed (Hidden Strings), and
+    // so is a tap of one or two on a sorcery (Broken Dam); creatures you control
+    // with base power 0 filter your own (Primo, the Unbounded).
+    [InlineData("Bewildering Blizzard", "Instant",
+        "Draw three cards. Creatures your opponents control get -3/-0 until end of turn.")]
+    [InlineData("Sea Hag // Aquatic Ingress", "Creature — Hag // Instant — Adventure",
+        "When this creature enters, creatures your opponents control get -4/-0 until end of turn.\nUp to two "
+        + "target creatures each get +1/+0 until end of turn and can't be blocked this turn. (Then exile this "
+        + "card. You may cast the creature later from exile.)")]
+    [InlineData("Hidden Strings", "Sorcery",
+        "You may tap or untap target permanent, then you may tap or untap another target permanent.\nCipher "
+        + "(Then you may exile this spell card encoded on a creature you control. Whenever that creature deals "
+        + "combat damage to a player, its controller may cast a copy of the encoded card without paying its "
+        + "mana cost.)")]
+    [InlineData("Broken Dam", "Sorcery",
+        "Tap one or two target creatures without horsemanship.")]
+    [InlineData("Primo, the Unbounded", "Legendary Creature — Fractal Wolf",
+        "Trample\nPrimo enters with twice X +1/+1 counters on it.\nWhenever one or more creatures you control "
+        + "with base power 0 deal combat damage to a player, create a 0/0 green and blue Fractal creature "
+        + "token. Put a number of +1/+1 counters on it equal to the damage dealt.")]
+    public void Classify_TheDecember20Rulings_IsNotPacify(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
+    }
 }

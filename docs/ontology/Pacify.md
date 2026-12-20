@@ -10,12 +10,12 @@ A creature of SOMEBODY ELSE'S stops mattering — it cannot attack, cannot block
 without leaving the battlefield for good (2026-11-24). Pacifism is the card. Either a LOCK that
 lasts (an Aura like Pacifism, a stun counter, "doesn't untap", a small body without abilities, a
 noncreature artifact or enchantment while the Aura stays, phasing, an attack tax that lasts, a
-prevention that repeats, a -N/-0 until your next turn) or a STOP at instant speed (a tap, a -5/-0 or
-a variable -X/-0 with flash, a base 0-2 for the turn, a flicker to the next end step, out of
-combat). Out: your own creatures and the card itself; a stop at sorcery speed or on the card's own
-attack; a tax paid once; a Fog cast once; what leaves for good, which is Removal. Beside Removal
-when the same card can also take the creature for good, beside Protection when the stop can save one
-of yours (phasing, a flicker).
+prevention that repeats, a -N/-0 until your next turn) or a STOP at instant speed (a tap, a -5/-0, a
+-4/-0 to every creature of theirs or a variable -X/-0 with flash, a base 0-2 for the turn, a flicker
+to the next end step, out of combat). Out: your own creatures and the card itself; a stop at sorcery
+speed or on the card's own attack; a tax paid once; a Fog cast once; what leaves for good, which is
+Removal. Beside Removal when the same card can also take the creature for good, beside Protection
+when the stop can save one of yours (phasing, a flicker).
 
 ## Whose creature
 
@@ -43,8 +43,9 @@ of yours (phasing, a flicker).
   (T-45 Power Armor, Cement Shoes, Vulshok Gauntlets, Heavy Arbalest), while Shield of the Righteous
   locks the creature the equipped one BLOCKS and stays; an Aura on a creature it puts under your
   control (Dance of the Dead, Animate Dead, Duskmourn's Domination); a base 0 on a creature you cast
-  (Cycle of Life, 0 of 8 reviewed). A small base the card gives ITSELF is a stat line (Skinshifter's
-  "this creature becomes a Plant with base power and toughness 0/8"; 2026-11-24).
+  (Cycle of Life, 0 of 8 reviewed), and "creatures you control with base power 0", a filter on your
+  own (Primo, the Unbounded; 2026-12-20). A small base the card gives ITSELF is a stat line
+  (Skinshifter's "this creature becomes a Plant with base power and toughness 0/8"; 2026-11-24).
 
 ## Locks that last
 
@@ -101,7 +102,8 @@ of yours (phasing, a flicker).
 
 - A -N/-0 THAT LASTS, at any N (2026-10-13): an Aura (Cryoshatter, Morgul-Knife Wound, Disturbing
   Conversion), an activation you can aim every turn (Pradesh Gypsies, Ghosts of the Damned, Staff of
-  Zegon), and a static "attacking creatures get -1/-0" (Weakstone; 2026-09-22).
+  Zegon), and a static "attacking creatures get -1/-0" (Weakstone; 2026-09-22). The activation's
+  -X/+X is the same shrink with the toughness raised (Belbe's Armor; 2026-12-20).
 - A -N/-0 UNTIL YOUR NEXT TURN, whatever fires it and with no threshold on N (2026-10-27): it still
   works on the opponent's attack. Jace, the Perfected Mind's +1, All-Seeing Arbiter's discard
   trigger, Fear of Falling's attack trigger, Wasp, Shrinking Savior, Blue Dragon; over an area, to
@@ -114,10 +116,12 @@ of yours (phasing, a flicker).
 - A VARIABLE "-X/-0 until end of turn" on one creature of theirs from a card with FLASH, whatever
   the creature is (Threnody Singer, Yuriko, Hope from the Shadows; 2026-11-24). Without flash it
   stays out (Escaped Experiment's attack trigger).
-- The shrink itself has to last. Until end of turn on a REPEATING TRIGGER it is out (0 of 6
-  reviewed; 2026-10-13), and so is the mass form until end of turn (Mindwhisker, Bewildering
-  Blizzard, Sea Hag, 0 of 5; 2026-10-30): Tamiyo, Inquisitive Student's "until your next turn,
-  whenever a creature attacks you, it gets -1/-0 until end of turn" is out (2026-10-27).
+- AN INSTANT'S "-N/-0 until end of turn" to EVERY CREATURE OF THEIRS, N of 4 or more (Hysterical
+  Blindness, Blinding Spray; 2026-12-20). Under 4 it is a trick (Bewildering Blizzard's -3/-0, Turn
+  the Tide, Hampering Snare), and off an instant it is out at any N (Sea Hag's enters trigger).
+- Otherwise the shrink itself has to last. Until end of turn on a REPEATING TRIGGER it is out (0 of
+  6 reviewed; 2026-10-13): Tamiyo, Inquisitive Student's "until your next turn, whenever a creature
+  attacks you, it gets -1/-0 until end of turn" is out (2026-10-27).
 
 ## Taps and other stops
 
@@ -125,7 +129,8 @@ of yours (phasing, a flicker).
   (2026-09-22). Icy Manipulator, Detain; Twiddle and Twitch, and the tap-or-untap family (Puppet
   Strings, Chain Stasis, Granite Witness, Tidal Bore, Tolarian Kraken; 2026-12-12); the activations
   of Storm Elemental, Sunstar Chaplain, Sterling Keykeeper and Starport Security; Ivory Charm's
-  mode.
+  mode; a tap of "one or two target creatures" (Gaze in Wonder, Amazing Acrobatics' mode;
+  2026-12-20).
 - A BARE TAP MUST COME AT INSTANT SPEED (2026-10-27): a tap on your own turn only clears a blocker,
   one at instant speed stops an attacker. Instant speed is an instant, a flash, an activation, a
   sorcery cast "as though it had flash" (Breaking Wave), a CAST trigger (Devoted Grafkeeper,
@@ -135,16 +140,17 @@ of yours (phasing, a flicker).
   instant speed is the same stop (Riptide's "tap all blue creatures"; Turnabout's permanents of a
   chosen type, with Dovin, Architect of Law; 2026-12-06).
 - SORCERY SPEED is a stop on your own turn and out (2026-10-27): a sorcery (Blinding Light, Falling
-  Star, Tidal Surge, Winter Blast, Word of Binding, Temporal Threat, Bond of Discipline, and the
-  prepared sorcery half of Elite Interceptor; 2026-12-12); a creature's own enters trigger without
-  flash (Harrier Strix, Network Disruptor, Oceanus Dragon, Brightmare, and the mass taps of Assassin
-  Gauntlet, Thundermare and Ultimecia); a Saga chapter (Crystal Fragments' chapter III, Kang
-  Dynasty's chapters I and II); something of yours entering — a land (Tiller Engine, Makindi Ox), an
-  enchantment (Rimefur Reindeer), an artifact (Lumengrid Sentinel), a creature (Court Street
-  Denizen, Binding Mummy) (2026-11-28); a CREATURE SPELL you cast, because a creature is cast at
-  sorcery speed (Onslaught; 2026-12-06); your own upkeep (Piercing Rays' forecast, Harrier Griffin);
-  an ability usable only on your turn (Zhalfirin Decoy's "Activate only if you had a creature enter
-  the battlefield under your control this turn"; 2026-11-28).
+  Star, Tidal Surge, Winter Blast, Word of Binding, Temporal Threat, Bond of Discipline, Broken Dam,
+  and the twiddle of a sorcery: the prepared sorcery half of Elite Interceptor, and Hidden Strings,
+  whose cipher casts it again only on the encoded creature's own attack; 2026-12-20); a creature's
+  own enters trigger without flash (Harrier Strix, Network Disruptor, Oceanus Dragon, Brightmare,
+  and the mass taps of Assassin Gauntlet, Thundermare and Ultimecia); a Saga chapter (Crystal
+  Fragments' chapter III, Kang Dynasty's chapters I and II); something of yours entering — a land
+  (Tiller Engine, Makindi Ox), an enchantment (Rimefur Reindeer), an artifact (Lumengrid Sentinel),
+  a creature (Court Street Denizen, Binding Mummy) (2026-11-28); a CREATURE SPELL you cast, because
+  a creature is cast at sorcery speed (Onslaught; 2026-12-06); your own upkeep (Piercing Rays'
+  forecast, Harrier Griffin); an ability usable only on your turn (Zhalfirin Decoy's "Activate only
+  if you had a creature enter the battlefield under your control this turn"; 2026-11-28).
 - ON THE CARD'S OWN ATTACK a tap is a combat trick that clears one blocker for a swing already
   happening (2026-10-27): the attack trigger (Seasoned Marshal, Sidar Jabari, Conformer Shuriken,
   Thunder Lasso, Web-Shooters, and Kimahri's "at the beginning of combat on your turn"), "attacks
@@ -177,8 +183,9 @@ of yours (phasing, a flicker).
   Gallifrey Falls // No More, Guardian of Faith; 2026-10-27): folding every plural in took Pacify
   from 6 wrong to 10.
 - A phase-out for as long as an enchantment stays is the O-ring, and Removal (Oubliette, Icy Prison;
-  2026-10-14); a nonland PERMANENT phased out for as long as you control the card is RemovePermanent
-  (The Phasing of Zhalfir; 2026-11-24).
+  2026-10-14). A nonland PERMANENT phased out for as long as you control a Saga is RemovePermanent
+  and this tag: it phases back in when the Saga is sacrificed, like the O-ring on a Saga (The
+  Phasing of Zhalfir; 2026-12-20).
 - A FLICKER to the next end step AT INSTANT SPEED takes the creature out of the fight, and is this
   tag and Protection (2026-11-24): Twining Twins' Swift Spiral, Parting Gust (Removal too, by its
   gift that exiles for good), Getaway Glamer, Astral Drift, Blizzard Strix, Hide on the Ceiling,
@@ -257,12 +264,3 @@ of yours (phasing, a flicker).
 - REMINDER TEXT and worked EXAMPLES lock nobody: Primal Clay explains defender with "(A creature
   with defender can't attack.)", and Balduvian Shaman quotes "black creatures can't attack" inside
   an example of text-changing (2026-10-13).
-
-## Open
-
-- Two Sagas that hold a permanent for as long as they stay are read two ways: an O-ring on a Saga is
-  this tag alone (Summon: Ixion, Trial of a Time Lord), while The Phasing of Zhalfir's "Another
-  target nonland permanent phases out. It can't phase in for as long as you control this Saga" is
-  RemovePermanent without it (2026-12-13).
-- Hidden Strings, unreviewed, a sorcery's "tap or untap target permanent" with cipher, is out by the
-  sorcery-speed rule and by the attack rule, and the code still proposes it (2026-12-13).

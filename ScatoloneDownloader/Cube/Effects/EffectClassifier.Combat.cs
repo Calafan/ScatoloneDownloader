@@ -324,10 +324,15 @@ namespace ScatoloneDownloader.Cube
         // Desperate Parry, 12 reviewed instants untagged). A variable X on an
         // INSTANT stayed out with it until 2026-11-24 (see below). Silvergill
         // Douser's is an activation, read elsewhere.
+        // Every creature of theirs at once is the same stop from -4/-0 up,
+        // ruled 2026-12-20 (Hysterical Blindness): under that it is a trick
+        // (Bewildering Blizzard, Turn the Tide), and Sea Hag's enters trigger
+        // is no instant.
         // Asked of the card in EffectClassifier.Classify, which checks it is
         // an instant.
         private static readonly Regex BigShrinkOnAnInstant = Rx(
-            @"target creature(?! you control)[^.\n]{0,40} gets? -(?:[5-9]|[1-9]\d)/-0 until end of turn");
+            @"target creature(?! you control)[^.\n]{0,40} gets? -(?:[5-9]|[1-9]\d)/-0 until end of turn"
+            + @"|creatures (?:you don't control|your opponents control) get -(?:[4-9]|[1-9]\d)/-0 until end of turn");
 
         // A variable -X/-0 from a card with FLASH is Pacify, ruled 2026-11-24
         // ("Pacify, il flash vale istantaneo"), which overturns P1 of
@@ -2290,12 +2295,14 @@ namespace ScatoloneDownloader.Cube
         //
         // Read 2026-10-16: a base 0 set on a creature YOU cast or control is
         // a trick of yours (Cycle of Life, untagged; 0 of 8 reviewed say it).
+        // The plural is a filter on your own creatures, read 2026-12-20
+        // (Primo, the Unbounded's "creatures you control with base power 0").
         // So is the card's own shape, read 2026-11-24 on Skinshifter ("this
         // creature becomes a Plant with base power and toughness 0/8",
         // unreviewed): only "this creature becomes", since "other than this
         // creature has" is somebody else's (Sorceress Queen).
         private static readonly Regex NeutralisesWithoutKilling = Rx(
-            @"(?<!creature you (?:cast|control)[^.\n]{0,60})(?<!\bthis creature becomes [^.\n]{0,40})base power (?:and toughness )?0"
+            @"(?<!creatures? you (?:cast|control)[^.\n]{0,60})(?<!\bthis creature becomes [^.\n]{0,40})base power (?:and toughness )?0"
             // The name may be long: Witness Protection's "is a green and white
             // Citizen creature with base power and toughness 1/1" runs 33
             // characters before "with" (read 2026-11-05 under the 2026-09-22
@@ -2349,7 +2356,10 @@ namespace ScatoloneDownloader.Cube
             + @"|attacking creatures get -"
             + @"|(?<!(?:under your control|you control enchanted creature)[\s\S]*)"
             + @"(?:gets? -[\dX]+/-0 and loses all abilities|^enchanted creature gets -[\dX]+/-0)"
-            + @"|^(?![^\n:]*sacrifice this)[^\n:]{0,40}: [^\n]{0,40}target creature(?! you control)[^\n]{0,40}gets? -[\dX]+/-0"
+            // An activation's -X/+X is the same shrink with the toughness raised,
+            // read 2026-12-20 (Belbe's Armor, "{X}, {T}: Target creature gets
+            // -X/+X until end of turn").
+            + @"|^(?![^\n:]*sacrifice this)[^\n:]{0,40}: [^\n]{0,40}target creature(?! you control)[^\n]{0,40}gets? -[\dX]+/(?:-0|\+[\dX]+)"
             // A shrink UNTIL YOUR NEXT TURN lasts into theirs whatever fires
             // it, ruled 2026-10-27 ("durano fino al prossimo turno quindi
             // funzionano sull'attacco avversario"), with no threshold on N:
@@ -2365,8 +2375,8 @@ namespace ScatoloneDownloader.Cube
             // "Creatures you don't control get -2/-0 until your next turn"
             // (tagged 2026-10-27), which reaches Mouth of the Storm's -3/-0,
             // reviewed untagged on 2026-09-11 before the ruling and handed back.
-            // Until end of turn the same words are not this (0 of 5 reviewed:
-            // Mindwhisker, Bewildering Blizzard, Sea Hag …).
+            // Until end of turn the same words are a trick, except -4/-0 or more
+            // on an instant (see BigShrinkOnAnInstant).
             + @"|creatures (?:you don't control|your opponents control) get -[\dX]+/-0[^.\n]{0,40}until your next turn"
             + @"|loses all abilities and (?:doesn'?t untap|can'?t attack)"
             // A CURSED ROLE ("Enchanted creature is 1/1") put on an opponent's
@@ -2389,7 +2399,12 @@ namespace ScatoloneDownloader.Cube
             + @"|becomes an? [0-2]/[0-2] [^.\n]{0,40}creature[^.\n]{0,20}and loses all abilities"
             + @"|return (?:that card|it) to the battlefield under its owner's control at the beginning of that player's next end step"
             + @"|^enchanted creature has ""if this creature would untap during your untap step, remove"
-            + @"|target [\w ]{0,30}permanent, then it phases out\. it can'?t phase in for as long as [^.\n]{0,40}remains tapped",
+            + @"|target [\w ]{0,30}permanent, then it phases out\. it can'?t phase in for as long as [^.\n]{0,40}remains tapped"
+            // …and a permanent phased out for as long as you control a Saga,
+            // ruled 2026-12-20 (The Phasing of Zhalfir, beside its
+            // RemovePermanent): it phases back in when the Saga is sacrificed,
+            // like the O-ring on a Saga.
+            + @"|target [\w ]{0,30}permanent phases out\. it can'?t phase in for as long as you control this saga",
             RegexOptions.Multiline);
 
         // A TAP fired by an enchantment of yours entering happens at sorcery
@@ -2567,7 +2582,8 @@ namespace ScatoloneDownloader.Cube
             // Barrier, Touchstone and Phyrexian Gremlins all say it and none is
             // tagged, while Sunstar Chaplain says "artifact OR creature" and
             // Ring of the Lucii "nonland permanent", and both are.
-            Rx(@"\btaps? (?:up to [\w ]{0,12}|another|each|[\dXx]+|\w+) target[\w ,'-]{0,35}"
+            // "One or two" counts the same (Gaze in Wonder, read 2026-12-20).
+            Rx(@"\btaps? (?:up to [\w ]{0,12}|another|each|[\dXx]+|\w+ or \w+|\w+) target[\w ,'-]{0,35}"
                 + @"(?:creature|permanent)"),
             // A tap that makes the creature DEAL damage is the price of the
             // shot, not a lock: Deadshot's "Tap target creature. It deals
@@ -2741,22 +2757,17 @@ namespace ScatoloneDownloader.Cube
         // Gauntlet, Thundermare and Ultimecia, Temporal Threat, and Crystal
         // Fragments' chapter III. See OnlyATapAtSorcerySpeed.
         private static readonly Regex BareTap = Rx(
-            @"\btaps? (?:(?:up to [\w ]{0,12}|another|each|[\dXx]+|\w+) )?target[\w ,'-]{0,35}(?:creature|permanent)"
+            @"\btaps? (?:(?:up to [\w ]{0,12}|another|each|[\dXx]+|\w+ or \w+|\w+) )?target[\w ,'-]{0,35}(?:creature|permanent)"
             + @"|\btaps? all [\w ,'-]{0,35}creatures");
 
         // "Can't attack or block", "can't be activated", "loses all abilities",
         // "phases out" and "remains tapped" were tried here too and removed: no
         // card has one on the line of a bare tap at sorcery speed (2026-10-27).
-        // The twiddle of a PREPARED card's sorcery half is the same stop at sorcery
-        // speed, read 2026-12-12 (Elite Interceptor // Rejoinder, "You may tap or
-        // untap target creature", untagged by hand on 2026-12-09, the one card in
-        // the store written so; the tap-or-untap family is 5 tagged of 6 reviewed,
-        // and all five are an instant, a permanent's ability or a trigger). Asked
-        // only of a card whose back is a Sorcery and that says "prepared": the
-        // sorcery speed of a plain Sorcery is not asked of every twiddle (Hidden
-        // Strings, unreviewed, is not reached).
-        private static readonly Regex PreparedCard = Rx(@"\bprepared\b");
-
+        // A twiddle on a SORCERY is the same stop at sorcery speed: the sorcery
+        // half of a prepared card, read 2026-12-12 (Elite Interceptor //
+        // Rejoinder, "You may tap or untap target creature"), and a plain
+        // sorcery, ruled 2026-12-20 (Hidden Strings, whose cipher casts it again
+        // only on the encoded creature's own attack).
         private static readonly Regex TapOrUntapTarget = Rx(@"\btap or untap target[\w ,'-]{0,35}(?:creature|permanent)");
 
         private static readonly Regex TapWithALock = Rx(

@@ -139,8 +139,8 @@
             [CardEffect.Pacify] =
                 "Somebody else's creature stops mattering without leaving for good. Pacifism. A LOCK that lasts "
                 + "(Aura, stun, no untap, small body, phasing, attack tax) or a STOP at instant speed (tap, -5/-0, "
-                + "base 0-2, flicker, out of combat). Not your own, a stop at sorcery speed or on its own attack, a "
-                + "tax paid once, a Fog.",
+                + "-4/-0 to all theirs, base 0-2, flicker, out of combat). Not your own, a stop at sorcery speed or "
+                + "on its own attack, a tax paid once, a Fog.",
 
             [CardEffect.LandDestruction] =
                 "A land that may be somebody else's leaves the battlefield for your card (Stone Rain): targeted "

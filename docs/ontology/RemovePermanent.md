@@ -60,8 +60,9 @@ return to hand or near the top of a library (Bounce); a permanent card in a grav
   2026-10-30).
 - PHASED OUT for as long as you control the card, "Another target nonland permanent phases out. It
   can't phase in for as long as you control this Saga" (The Phasing of Zhalfir; 2026-11-08): an
-  O-ring on any permanent, though it phases back in once the Saga leaves. The creature phased out so
-  is Removal (Oubliette).
+  O-ring on any permanent, though it phases back in once the Saga leaves, and Pacify beside it for
+  that return, like the O-ring on a Saga (2026-12-20). The creature phased out so is Removal
+  (Oubliette).
 - Turned into a TREASURE by an Aura for any nonland permanent, "Enchant nonland permanent …
   Enchanted permanent is a Treasure artifact … and it loses all other abilities" (Minimus
   Containment): this tag and Pacify, without Removal (2026-11-24). The Auras that enchant a

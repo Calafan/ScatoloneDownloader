@@ -315,9 +315,8 @@ namespace ScatoloneDownloader.Cube
         {
             string original = card.OracleText ?? string.Empty;
             string text = Parenthetical.Replace(original, " ");
-            bool preparedSorcery = (card.TypeLine ?? string.Empty).Contains("// Sorcery", StringComparison.Ordinal)
-                && PreparedCard.IsMatch(original);
-            if (!BareTap.IsMatch(text) && !(preparedSorcery && TapOrUntapTarget.IsMatch(text)))
+            bool sorceryFace = (card.TypeLine ?? string.Empty).Contains("Sorcery", StringComparison.Ordinal);
+            if (!BareTap.IsMatch(text) && !(sorceryFace && TapOrUntapTarget.IsMatch(text)))
             {
                 return false;
             }
@@ -325,7 +324,7 @@ namespace ScatoloneDownloader.Cube
             // "You may cast this spell as though it had flash if you pay {2}
             // more" is instant speed too (Breaking Wave).
             bool flash = IsCastInResponse(card);
-            bool sorcery = (card.TypeLine ?? string.Empty).Contains("Sorcery", StringComparison.Ordinal) && !flash;
+            bool sorcery = sorceryFace && !flash;
             string name = ShortName(card);
 
             List<string> kept = [];
@@ -339,7 +338,7 @@ namespace ScatoloneDownloader.Cube
                     opener = line.Trim();
                 }
 
-                if ((BareTap.IsMatch(line) || (preparedSorcery && TapOrUntapTarget.IsMatch(line)))
+                if ((BareTap.IsMatch(line) || (sorceryFace && TapOrUntapTarget.IsMatch(line)))
                     && !TapWithALock.IsMatch(line)
                     && AtSorcerySpeed(opener, sorcery, flash, name))
                 {
