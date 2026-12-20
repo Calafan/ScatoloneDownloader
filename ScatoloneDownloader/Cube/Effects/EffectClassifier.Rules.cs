@@ -1078,7 +1078,16 @@ namespace ScatoloneDownloader.Cube
                     Rx(@"counter all (?:other )?spells\b|\bcounter all abilities\b"
                         + @"|\bfor each spell (?:and ability )?your opponents control, counter it\b"),
                     Rx(@"return (?:up to one )?target spells?\b[^.\n]{0,60}?to its owner's hand"),
-                    Rx(@"\bchoose target spell\b[\s\S]{0,250}?\bcounter (?:that|the chosen) spell\b"),
+                    // The spell may be chosen by naming its controller, read
+                    // 2026-12-20: Mages' Contest's "You and target spell's
+                    // controller bid life … If you win the bidding, counter that
+                    // spell".
+                    Rx(@"\b(?:choose target spell|target spell's controller)\b[\s\S]{0,250}?\bcounter (?:that|the chosen) spell\b"),
+                    // A trigger that lets ANOTHER player pay to counter is an
+                    // answer that player chooses, not a rule of the table, ruled
+                    // 2026-12-13: Ice Cave. A spell that offers its own counter
+                    // to a payer (Dash Hopes) stays out: it is your own spell.
+                    Rx(@"\bany other player may pay that spell's mana cost\. if a player does, counter the spell\b"),
                     Rx(@"\bexile (?:up to one |any number of )?target spells?\b|\btarget spell's controller exiles it\b"),
                     Rx(@"\bowner of target spell\b[^.\n]{0,60}\bputs it\b"
                         // …chosen as "up to one target creature spell or planeswalker

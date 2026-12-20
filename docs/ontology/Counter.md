@@ -24,6 +24,8 @@ turn.
   Polarity), EXILED (Smirking Spelljacker, Ertai's Meddling), RETURNED to its owner's hand
   (Reprieve, Spellscorn Coven, Obscura Interceptor), put into its owner's LIBRARY (Sudden Setback)
   or AIRBENT (Aang, Swift Savior) (2026-10-13).
+- The spell may be chosen by naming its controller: Mages' Contest's "You and target spell's
+  controller bid life … If you win the bidding, counter that spell" (2026-12-20).
 - A target that can be a spell OR a permanent keeps Bounce beside this tag (Sudden Setback, Press
   the Enemy, Sink into Stupor; 2026-10-13), and so does Aether Gust. A spell put back in the
   library, chosen as "up to one target creature spell or planeswalker spell", aims only at spells
@@ -42,10 +44,13 @@ turn.
 ## Who times it
 
 - A TRIGGER that counters by itself whatever is cast is a rule of the table, like ward, and not this
-  tag (2026-11-08): 1 of the 10 reviewed cards so written was tagged when it was ruled. Out:
-  Jin-Gitaxias, Progress Tyrant, Invoke Prejudice, Swindler's Scheme, Boromir (opponents only), and
-  the symmetric Nether Void, Void Mirror, Vexing Bauble, Presence of the Master, In the Eye of
-  Chaos, Bazaar of Wonders, Chalice of the Void, Counterbalance, Lavinia, Erayo and Lunar Force.
+  tag, a tax to pay included (2026-12-20). Out: Jin-Gitaxias, Progress Tyrant, Invoke Prejudice,
+  Swindler's Scheme, Boromir (opponents only), and the symmetric Nether Void, Cephalid Shrine, Void
+  Mirror, Vexing Bauble, Presence of the Master, In the Eye of Chaos, Bazaar of Wonders, Chalice of
+  the Void, Counterbalance, Lavinia, Erayo and Lunar Force.
+- A trigger that lets ANOTHER player pay to counter the spell is that player's answer, chosen and
+  paid, and keeps the tag (Ice Cave; 2026-12-13). A spell that offers its own counter to whoever
+  pays is your own spell (Dash Hopes).
 - The ward-like "becomes the target of …, counter that spell or ability" is the same rule of the
   table (Frost Titan, Kira, Great Glass-Spinner; Parnesse, the Subtle Brush is Protection)
   (2026-11-08).

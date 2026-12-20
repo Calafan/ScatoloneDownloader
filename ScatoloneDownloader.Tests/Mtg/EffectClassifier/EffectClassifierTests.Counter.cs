@@ -120,6 +120,11 @@ public sealed partial class EffectClassifierTests
         "{T}: The player whose turn it is may end the turn. (Exile all spells and abilities from the stack. "
         + "The player whose turn it is discards down to their maximum hand size. Damage wears off, and \"this "
         + "turn\" and \"until end of turn\" effects end.)")]
+    // Confirmed 2026-12-20: a tax counted from the graveyards is the same rule of
+    // the table as Nether Void's (Cephalid Shrine).
+    [InlineData("Cephalid Shrine", "Enchantment",
+        "Whenever a player casts a spell, counter that spell unless that player pays {X}, where X is the "
+        + "number of cards in all graveyards with the same name as the spell.")]
     public void Classify_TheNovember8Counter_ARuleOfTheTable_IsNotCounter(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Counter));
@@ -151,5 +156,22 @@ public sealed partial class EffectClassifierTests
 
         Assert.True(result.HasFlag(CardEffect.Counter));
         Assert.False(result.HasFlag(CardEffect.Bounce));
+    }
+
+    [Theory]
+    // Read 2026-12-20: a spell chosen by naming its controller and countered
+    // further on (Mages' Contest). Ruled 2026-12-13: a trigger that lets another
+    // player pay to counter a spell is that player's answer, not a rule of the
+    // table (Ice Cave).
+    [InlineData("Mages' Contest", "Instant",
+        "You and target spell's controller bid life. You start the bidding with a bid of 1. In turn order, "
+        + "each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses "
+        + "life equal to the high bid. If you win the bidding, counter that spell.")]
+    [InlineData("Ice Cave", "Enchantment",
+        "Whenever a player casts a spell, any other player may pay that spell's mana cost. If a player does, "
+        + "counter the spell. (Mana cost includes color.)")]
+    public void Classify_TheDecember20Readings_AreCounter(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Counter));
     }
 }
