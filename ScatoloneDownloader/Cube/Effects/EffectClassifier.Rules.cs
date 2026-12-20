@@ -634,6 +634,12 @@ namespace ScatoloneDownloader.Cube
                     // damage to that permanent" (Galvanic Discharge).
                     // …and "deals 3 damage TO IT" (Grisly Sigil), read 2026-10-27.
                     Rx(@"choose target creature or planeswalker\.[^\n]*deals? (?:that much damage to that permanent|[\dX]+ damage to it\b)"),
+                    // …and ANY target chosen first, read 2026-12-20: Erratic
+                    // Explosion's "Choose any target. Reveal cards … deals damage
+                    // equal to that card's mana value to that permanent or player",
+                    // whose creature face this tag reads as Burn reads its player
+                    // face (BurnPatterns, the same words).
+                    Rx(@"\bchoose any target\b[^\n]{0,300}?\bdeals? damage\b[^.\n]{0,100}?\bto that permanent or player\b"),
                     // An Aura that taxes the creature out of the game, read
                     // 2026-10-16: Mana Chains' "Enchanted creature has
                     // 'Cumulative upkeep {1}.'" (the one card written so). Paid in
@@ -712,6 +718,10 @@ namespace ScatoloneDownloader.Cube
                     // -3/-0 until end of turn. Then if that creature's power
                     // is 0 or less, destroy it." (-N/-0 alone is Pacify's.)
                     Rx(@"target [\w -]{0,28}(?<!non)creature gets -[\dX]+/-0 until end of turn\. then if that creature's power is 0 or less, destroy it"),
+                    // …and a base TOUGHNESS of zero, which kills as the shrink to
+                    // zero does, read 2026-12-20: Multiply by Zero's "Target
+                    // creature has base power and toughness 0/0 until end of turn".
+                    Rx(@"target [\w -]{0,28}(?<!non)creature has base power and toughness \d+/0\b"),
                     // An edict by STATISTIC, read 2026-10-16: Drop of Honey's "At
                     // the beginning of your upkeep, destroy the creature with the
                     // least power" kills whoever is smallest, every turn.
@@ -758,7 +768,11 @@ namespace ScatoloneDownloader.Cube
                     // per-opponent target hit "to each of THOSE creatures" is
                     // Mega Flare's again, read 2026-11-29 (Shellshock's X
                     // damage, Removal by hand, 2 of 2 with Mega Flare).
-                    Rx(@"choose (?:any number of )?target [\w ]{0,40}creatures?(?! that's)[^\n]*?(?:exile|destroy) the chosen (?:creature|permanent)s?"
+                    // The chosen creature may close a list of what can be exiled,
+                    // read 2026-12-20: Cloak and Dagger's "exile a nonland card from
+                    // their hand or the chosen creature until Cloak and Dagger leave
+                    // the battlefield", the O-ring held by the card.
+                    Rx(@"choose (?:any number of )?target [\w ]{0,40}creatures?(?! that's)[^\n]*?(?:exile|destroy) (?:[^.\n]{0,40}? or )?the chosen (?:creature|permanent)s?"
                         + @"|each player chooses a creature you don't control\. destroy the chosen creatures"
                         + @"|choose up to one target creature that player controls\.[^\n]*? damage [^.\n]{0,80}?to each of (?:the chosen|those) creatures"
                         + @"|each player chooses a creature\. destroy each creature chosen this way"
@@ -954,10 +968,12 @@ namespace ScatoloneDownloader.Cube
                         // into" (This Is How It Ends, Ominous Cemetery), "the owner of
                         // target artifact or creature … shuffles it" (Zoyowa's
                         // Justice), "choose target creature. Its owner shuffles it"
-                        // (Blink).
+                        // (Blink), and "choose target creature or planeswalker an
+                        // opponent controls. Its owner shuffles it" (Living Library,
+                        // read 2026-12-20).
                         + @"|target [\w ,-]{0,40}(?<!non)creature's owner shuffles it into"
                         + @"|owner of target [\w ,-]{0,30}(?<!non)creature[\w ,-]{0,40} shuffles it into"
-                        + @"|choose target [\w ,-]{0,30}(?<!non)creature\. its owner shuffles it into"),
+                        + @"|choose target [\w ,-]{0,30}(?<!non)creature(?: or planeswalker)?(?: an opponent controls)?\. its owner shuffles it into"),
                     // A creature that stops being one is as answered: it becomes a
                     // Treasure, a Clue or a Food (Vraska, Betrayal's Sting's −2,
                     // Kitesail Larcenist, In Too Deep), or a face-down 2/2 with

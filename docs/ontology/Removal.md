@@ -15,8 +15,9 @@ or any exile that gives the creature back (at the next end step, when a tapper u
 ends); a creature card in a graveyard; two or more from one side, or each creature, by a rule, which
 is Wipe; "permanent" in the target, which is RemovePermanent; the top of a library or an exile its
 owner may play, which is Bounce; "-N/-0", which is Pacify. Four exceptions are kept, each with its
-why below: a target limited to a creature type, what only touches its blocker, a spell that only
-sets up damage on your next spells, and a token's one-point ping.
+why below: a tribe (a target limited to a creature type, damage only another card of the tribe
+turns on), what only touches its blocker, a spell that only sets up damage on your next spells, and
+a token's one-point ping.
 
 ## Damage
 
@@ -45,7 +46,9 @@ sets up damage on your next spells, and a token's one-point ping.
   creatures" (Mega Flare) (2026-10-27); one target per opponent hit "to each of those creatures"
   (Shellshock; 2026-11-29); a chosen target all your big creatures hit (The Bears of Littjara's
   chapter III, Kamahl's Will; 2026-11-12); X target ATTACKING creatures made blocked and hit "to
-  each of those creatures", aimed like Desert and like Winter Blast (Choking Vines; 2026-12-13).
+  each of those creatures", aimed like Desert and like Winter Blast (Choking Vines; 2026-12-13);
+  any target chosen first and hit "to that permanent or player" once the amount is known, the
+  creature face of what Burn reads as its player face (Erratic Explosion; 2026-12-20).
 - Damage at a creature of the player your source has just hit: the condition is only the trigger
   (Chandra's Incinerator, The Sea Devils; 2026-11-24).
 - The smallest hit by damage, "deals 2 damage to the creature with the least toughness" (Purging
@@ -76,6 +79,8 @@ sets up damage on your next spells, and a token's one-point ping.
 - A creature at zero toughness dies exactly as one that is destroyed, in both vocabularies — "target
   creature gets -3/-3" and "put a -1/-1 counter on target creature" (2026-09-15). The TOUGHNESS has
   to go down: "-2/-0" is Pacify. Aimed at ONE named creature: "each creature gets -1/-1" is a Wipe.
+- A BASE toughness of zero is the same death, "target creature has base power and toughness 0/0
+  until end of turn" (Multiply by Zero, beside its Pacify; 2026-12-20).
 - ANY toughness malus counts, whatever its size and whatever happens to the power: "+2/-1" (Funeral
   Charm), "+1/-1" (Coils of the Medusa), "-0/-1" (Ironclaw Curse), a "-2/-1 counter" (Contagion)
   (2026-09-19). An AURA says "ENCHANTED CREATURE gets -2/-2" rather than "target", and counts the
@@ -230,12 +235,18 @@ sets up damage on your next spells, and a token's one-point ping.
   limited to a type (Gelatinous Cube's "target non-Ooze creature", Pharika's Spawn's "a non-Gorgon
   creature", Anowon, the Ruin Sage) (2026-11-24). A list that ends on the type stays out ("target
   Human creature").
+- DAMAGE THAT ONLY ANOTHER CARD OF A TRIBE TURNS ON is out, for this tag as for Burn: another member
+  entering (Dragon Tempest's Dragon, Vigilante Justice's Human) or a spell of the tribe cast (Lys
+  Alana Bowmaster's Elf) waits on cards the card is not, and needs a tribal deck. The exceptions are
+  Burn's: a card that makes the tribe itself, or is of it and says "a", firing on itself, keeps the
+  tag (2026-12-20).
 
 ## Combat
 
 - What only touches its BLOCKER is out, however the game writes it: "target creature it's
-  blocking", "whenever this creature blocks" (Plasma Caster's blocker; 2026-11-24). It answers only a creature that has already chosen to fight it, a combat trick, as
-  Wipe keeps the same combat shapes out: 0 of 93 reviewed cards so written are tagged.
+  blocking", "whenever this creature blocks" (Plasma Caster's blocker; 2026-11-24). It answers
+  only a creature that has already chosen to fight it, a combat trick, as Wipe keeps the same
+  combat shapes out: 0 of 93 reviewed cards so written are tagged.
 - Damage dealt to the creature that ATTACKS YOU answers only what chose to come at you, and is out
   (Storm, Queen of Wakanda; Palazzo Archers; Sarkhan the Masterless; Barbed Foliage; Circle of
   Flame; 2026-12-13). A target attacking creature is aimed and stays (Femeref Archers, Divine

@@ -30,7 +30,7 @@
 
             [CardEffect.Removal] =
                 "ONE creature/planeswalker gone FOR GOOD, by target or one each (edict, punisher): destroy, exile, "
-                + "damage, fight, INTO a library, made a Treasure, ANY toughness malus. Not YOUR OWN, a creature TYPE, "
+                + "damage, fight, INTO a library, made a Treasure, ANY toughness malus. Not YOUR OWN, anything TRIBAL, "
                 + "an exile that comes back, a GRAVEYARD card, \"-2/-0\" (Pacify), \"each creature\" (Wipe), a "
                 + "token's 1-point ping, or what only hits its blocker.",
 

@@ -643,6 +643,21 @@ namespace ScatoloneDownloader.Cube
                 result &= ~CardEffect.Removal;
             }
 
+            // …nor damage that only another member of a TRIBE, or a spell of it,
+            // turns on: it needs a tribal deck, for this tag as for Burn (ruled
+            // 2026-12-20). See BurnOnATribe and BurnOnATribeCard.
+            if (result.HasFlag(CardEffect.Removal) && BurnsOnATribeItDoesNotMake(card, text)
+                && !Classify(new OneAbility(card, BurnOnATribe.Replace(text, " "))).HasFlag(CardEffect.Removal))
+            {
+                result &= ~CardEffect.Removal;
+            }
+
+            if (result.HasFlag(CardEffect.Removal) && BurnOnATribeCard.IsMatch(text)
+                && !Classify(new OneAbility(card, BurnOnATribeCard.Replace(text, " "))).HasFlag(CardEffect.Removal))
+            {
+                result &= ~CardEffect.Removal;
+            }
+
             // …nor an exile that ends when the card UNTAPS: that is a tapper's
             // lock, Pacify's. See ExileEndsOnUntap.
             if (result.HasFlag(CardEffect.Removal) && ExileEndsOnUntap.IsMatch(text)

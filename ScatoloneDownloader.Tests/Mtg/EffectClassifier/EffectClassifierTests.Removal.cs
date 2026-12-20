@@ -1392,4 +1392,45 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
+
+    [Theory]
+    // Read 2026-12-20, each under a rule already in Removal.md: any target chosen
+    // first and hit after, the base toughness set to zero, the chosen creature at
+    // the end of a list the card may exile until it leaves, and a creature or
+    // planeswalker of theirs shuffled into its owner's library.
+    [InlineData("Erratic Explosion", "Sorcery",
+        "Choose any target. Reveal cards from the top of your library until you reveal a nonland card. "
+        + "Erratic Explosion deals damage equal to that card's mana value to that permanent or player. Put the "
+        + "revealed cards on the bottom of your library in any order.")]
+    [InlineData("Multiply by Zero", "Instant",
+        "Target creature has base power and toughness 0/0 until end of turn.")]
+    [InlineData("Cloak and Dagger, Entwined", "Legendary Creature — Human Hero",
+        "Deathtouch, lifelink\nWhen Cloak and Dagger enter, choose target opponent and up to one target "
+        + "creature they control. They reveal their hand. You may exile a nonland card from their hand or the "
+        + "chosen creature until Cloak and Dagger leave the battlefield.")]
+    [InlineData("Living Library", "Artifact Creature — Book Illusion",
+        "{6}, Sacrifice this creature: Choose target creature or planeswalker an opponent controls. Its owner "
+        + "shuffles it into their library.")]
+    public void Classify_TheDecember20Readings_AreRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // Ruled 2026-12-20: damage that fires when another member of a tribe enters,
+    // or when a spell of the tribe is cast, needs a tribal deck, for this tag as
+    // for Burn.
+    [InlineData("Dragon Tempest", "Enchantment",
+        "Whenever a creature you control with flying enters, it gains haste until end of turn.\nWhenever a "
+        + "Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you "
+        + "control.")]
+    [InlineData("Vigilante Justice", "Enchantment",
+        "Whenever a Human you control enters, this enchantment deals 1 damage to any target.")]
+    [InlineData("Lys Alana Bowmaster", "Creature — Elf Archer",
+        "Reach\nWhenever you cast an Elf spell, you may have this creature deal 2 damage to target creature "
+        + "with flying.")]
+    public void Classify_TheDecember20Ruling_DamageWaitingOnAnotherCardOfATribe_IsNotRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
 }
