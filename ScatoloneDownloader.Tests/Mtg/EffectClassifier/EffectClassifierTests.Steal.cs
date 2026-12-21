@@ -27,6 +27,17 @@ public sealed partial class EffectClassifierTests
         "Berzerker — Khârn the Betrayer attacks or blocks each combat if able.\nSigil of Corruption — When you "
         + "lose control of Khârn the Betrayer, draw two cards.\nThe Betrayer — If damage would be dealt to Khârn "
         + "the Betrayer, prevent that damage and an opponent of your choice gains control of it.")]
+    // Two more subjects in front of the verb, read 2026-12-20: 'another player of
+    // your choice' takes a permanent you control (Stardew Valley, CardAdvantage
+    // alone), and 'that source's controller' takes the card itself from whoever
+    // damages it (Crag Saurian, untagged).
+    [InlineData("Stardew Valley", "Land",
+        "{T}: Add {C}.\n{2}, {T}, Tap an untapped creature you control: Create a Food token.\n{3}, {T}: Choose "
+        + "target permanent you control. Draw a card, then another player of your choice may gain control of "
+        + "that permanent. Activate only as a sorcery.")]
+    [InlineData("Crag Saurian", "Creature — Lizard",
+        "Whenever a source deals damage to this creature, that source's controller gains control of this "
+        + "creature.")]
     public void Classify_GivingAPermanentAway_IsNotSteal(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
@@ -49,6 +60,12 @@ public sealed partial class EffectClassifierTests
     [InlineData("Legerdemain", "Sorcery",
         "Exchange control of target artifact or creature and another target permanent that shares one "
         + "of those types with it. (This effect lasts indefinitely.)")]
+    // An Aura's granted ability speaks for the enchanted creature's controller,
+    // read 2026-12-20: Custody Battle goes on their creature and its 'target
+    // opponent gains control of this creature' hands it to you.
+    [InlineData("Custody Battle", "Enchantment — Aura",
+        "Enchant creature\nEnchanted creature has \"At the beginning of your upkeep, target opponent gains "
+        + "control of this creature unless you sacrifice a land.\"")]
     public void Classify_TakingWhatIsSomebodyElses_IsSteal(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));

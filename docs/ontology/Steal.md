@@ -25,6 +25,8 @@ tags; an Aura moved; what you own taken back; a permanent given away; what a tok
 - A permanent of theirs exiled and then cast by you (Abstruse Appropriation; 2026-10-16).
 - Not "AS LONG AS you control enchanted creature", a condition on the Aura's own creature (Mishra's
   Domination, Buff alone; 2026-11-03).
+- An ability an Aura gives to its creature speaks for that creature's controller: "target opponent
+  gains control of this creature" hands their creature to you (Custody Battle; 2026-12-20).
 
 ## The player
 
@@ -65,9 +67,11 @@ tags; an Aura moved; what you own taken back; a permanent given away; what a tok
   Vale, Chaos Lord, Stiltzkin, Moogle Merchant), suffered for missing an upkeep (Rohgahh of Kher
   Keep, Emberwilde Djinn), negated (Guardian Beast). The subject sits immediately in front of the
   verb. So are "an opponent OF YOUR CHOICE gains control of it" (Khârn the Betrayer; 2026-11-08),
-  "the attacking player" and "the player to your right" (Contested Game Ball, Hithlain Rope;
-  2026-10-14), and "Gain control of this creature … Only your opponents may activate this ability"
-  (Oft-Nabbed Goat; 2026-12-12).
+  "another player of your choice may gain control of that permanent" and "that source's controller
+  gains control of this creature" (Stardew Valley, Crag Saurian; 2026-12-20), "the attacking
+  player" and "the player to your right" (Contested Game Ball, Hithlain Rope; 2026-10-14), and
+  "Gain control of this creature … Only your opponents may activate this ability" (Oft-Nabbed Goat;
+  2026-12-12).
 
 ## Tokens
 

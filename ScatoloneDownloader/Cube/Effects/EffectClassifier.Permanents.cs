@@ -532,12 +532,17 @@ namespace ScatoloneDownloader.Cube
         /// gain control of it" puts the victim in front of a verb that is yours.
         /// "An opponent OF YOUR CHOICE gains control of it" is the same subject,
         /// read 2026-11-08 (Khârn the Betrayer hands itself over and took
-        /// nothing: CardAdvantage alone, its Steal handed back).
+        /// nothing: CardAdvantage alone, its Steal handed back), and so is
+        /// "another player of your choice" (Stardew Valley's permanent you
+        /// control, 2026-12-20). "That source's controller gains control of
+        /// this creature" hands the card itself to whoever damages it (Crag
+        /// Saurian, 2026-12-20).
         /// </para></summary>
         private static readonly Regex GivesControlAway = Rx(
-            @"(?:target opponent|an opponent(?: of your choice)?|each opponent|that opponent|another player|target player"
+            @"(?:target opponent|an opponent(?: of your choice)?|each opponent|that opponent"
+            + @"|another player(?: of your choice)?|target player"
             + @"|that player|other players|they|the player with the most life"
-            + @"|that permanent's controller|the attacking player|the player to your right)"
+            + @"|that permanent's controller|that source's controller|the attacking player|the player to your right)"
             + @" (?:may |can't )?gains? control"
             // The ability that only the OPPONENTS may activate hands the card to
             // them, "{1}: Draw a card. Gain control of this creature and put a -1/-1
@@ -547,6 +552,12 @@ namespace ScatoloneDownloader.Cube
             // this creature", Emberwilde Djinn and Pumpkin Bombs, are untagged and
             // already read by the donation above).
             + @"|\bgain control of this (?:creature|permanent|artifact)\b[^\n]{0,80}\bonly your opponents may activate");
+
+        /// <summary>An ability an Aura gives to its creature speaks for that
+        /// creature's controller: Custody Battle goes on their creature, whose
+        /// "target opponent gains control of this creature" hands it to you
+        /// (Steal by hand, 2026-12-15). The donation guard does not read it.</summary>
+        private static readonly Regex GrantedToEnchantedCreature = Rx(@"\benchanted creature has ""[^""\n]*""");
 
         /// <summary>A token that steals is the token's, not the card's: Wake the
         /// Dragon makes a Dragon whose combat damage takes an artifact, and was

@@ -1519,7 +1519,7 @@ namespace ScatoloneDownloader.Cube
             // Stripping the donation and re-asking, rather than a lookbehind: the
             // subject and the verb are not adjacent ("that player MAY gain control
             // of this artifact"), which is the same trap TheirDraw fell into.
-            if (result.HasFlag(CardEffect.Steal) && GivesControlAway.IsMatch(text)
+            if (result.HasFlag(CardEffect.Steal) && GivesControlAway.IsMatch(GrantedToEnchantedCreature.Replace(text, " "))
                 && !StealPatterns.Any(p => p.IsMatch(GivesControlAway.Replace(text, " "))))
             {
                 result &= ~CardEffect.Steal;
