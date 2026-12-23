@@ -1,9 +1,9 @@
 # Worker prompt: one ontology pass, one tag, human away
 
 The prompt the orchestrator gives a Sonnet worker for one tag of an unattended multi-tag run (see
-"A whole pass to a worker" in SKILL.md). Fill the placeholders and pass everything below the line.
-The four judgement rules come from the 2026-10-24 A/B runs: each one is a mistake a worker made
-without it.
+"A whole pass to a worker" in references/delegation.md). Fill the placeholders and pass everything
+below the line. The four judgement rules come from the 2026-10-24 A/B runs: each one is a mistake a
+worker made without it.
 
 - `{TAG}`: the CardEffect tag
 - `{CLONE}` / `{CLONE_BASH}`: the clone's path in PowerShell and bash form

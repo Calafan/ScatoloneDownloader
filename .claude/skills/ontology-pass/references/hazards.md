@@ -170,9 +170,9 @@ passes — so every figure is relative to a run. A number carried over from an
 earlier message is stale the moment they tag another card.
 
 **Fix:** re-run `Score` before writing any number into a commit or a reply. This is
-AGENTS.md §3: a number that ends in a commit or a report is measured, never
-estimated. The same holds for the CARDS a message names: `store_moves.py
---commit SHA --names` lists what the commit really moved.
+AGENTS.md, «Misura e verifica»: a number that ends in a commit or a report is
+measured, never estimated. The same holds for the CARDS a message names:
+`store_moves.py --commit SHA --names` lists what the commit really moved.
 
 ## A neutralisation that proves the code is dead
 
