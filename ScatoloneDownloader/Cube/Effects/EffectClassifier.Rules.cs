@@ -165,7 +165,14 @@ namespace ScatoloneDownloader.Cube
                         // chapter III, "each TAPPED creature deals damage to itself
                         // equal to its power" (Wipe by hand, not Removal).
                         + @"|\beach(?: [\w-]{1,15}){0,3} creature deals damage to itself equal to its power"),
-                    Rx(@"(?<!target |attacking |blocking )\bcreatures\b(?:(?! you control\b| with the same name\b)[^.\n]){0,60}? get -[\dX]+/-[1-9X]"),
+                    // The power may go UP while the toughness goes down: Flowstone
+                    // Slide's "All creatures get +X/-X" kills the same board. Not
+                    // the creatures that share a TYPE with one (Crown of Suspicion).
+                    Rx(@"(?<!target |attacking |blocking )\bcreatures\b(?:(?! you control\b| with the same name\b| that share a creature type\b)[^.\n]){0,60}? get [+-][\dX]+/-[1-9X]"),
+                    // RADIANCE that deals damage is a sweep of a colour, ruled
+                    // 2026-12-23: the target only picks which one (Brightflame,
+                    // Cleansing Beam). Removal stays for the target.
+                    Rx(@"\bdamage to target creature and each other creature that shares a color with it"),
                     Rx(@"\beach(?: [\w-]{1,15}){0,3} creature\b(?:(?! you control\b)[^.\n]){0,60}? gets (?:twice )?-[\dX]+/-[1-9X]"),
                     Rx(@"-1/-1 counters? on each(?: [\w-]{1,15}){0,3} creature\b(?! you control)"),
                     // "X PLUS 2 damage" is an amount too (Let the Galaxy Burn, Wipe
@@ -395,6 +402,10 @@ namespace ScatoloneDownloader.Cube
                     // random" (RemovePermanent by hand, 1 of 1 reviewed). Not the
                     // plain edict of 2026-10-15, where THEY choose.
                     Rx(@"for each opponent, choose an? nonland permanent that player controls\. destroy one of them chosen at random"),
+                    // The same pool named in one go, read 2026-12-23: Haphazard
+                    // Bombardment's four permanents marked with a counter, Wild
+                    // Swing's three targets.
+                    Rx(@"\bpermanents\b[^\n]{0,120}\bdestroy one of (?:them|those permanents) at random"),
                     // A VOTE is your choice when your vote always ends at least
                     // tied for most, ruled 2026-12-13: Council's Judgment's "each
                     // player votes for a nonland permanent you don't control.
@@ -706,6 +717,10 @@ namespace ScatoloneDownloader.Cube
                     // Tephraderm hit back what dealt damage to you or to the card),
                     // hence the Aura that watches the enchanted creature's own damage.
                     Rx(@"\bwhenever enchanted creature deals damage, this aura deals that much damage to that creature\."),
+                    // …and one that burns the creature every upkeep, read 2026-12-23
+                    // (Fatal Attraction). Not the damage dealt once as the Aura
+                    // enters: Tilonalli's Crown's 1 is the price of its pump.
+                    Rx(@"\bat the beginning of your upkeep, this aura deals \w+ damage to enchanted creature"),
                     // A pump that SENTENCES the creature, read 2026-10-16: Blood
                     // Frenzy's "Target attacking or blocking creature gets +4/+0
                     // until end of turn. Destroy that creature at the beginning
@@ -1128,6 +1143,9 @@ namespace ScatoloneDownloader.Cube
                 // card worded so; coded 2026-12-12.
                 (CardEffect.Redirect, [Rx(@"change the targets? of(?! target spell or ability that targets only this \w+)"),
                     Rx(@"change (?:that|target) spell's targets?"),
+                    // The spell or ability left unnamed, read 2026-12-23 (Psychic
+                    // Battle's "may change the target or targets").
+                    Rx(@"\bmay change the target or targets\b"),
                     // "Copy ANY NUMBER OF target instant AND/OR sorcery spells"
                     // (Display of Power), read 2026-10-15. An ABILITY of your own
                     // copied on every activation is not this, "whenever you
@@ -1317,7 +1335,12 @@ namespace ScatoloneDownloader.Cube
                     // permanent, or card in a graveyard" (Endless Detour, Bounce
                     // by hand), and "of UP TO ONE OTHER target" (Plan for All
                     // Outcomes).
-                    Rx(@"owner (?:of (?:up to \w+ )?(?:other )?target [^.\n]{0,60})?puts it on their choice of the top or bottom of their library"),
+                    Rx(@"owner (?:of (?:up to \w+ )?(?:other )?target [^.\n]{0,60})?puts it on their choice of the top or bottom of their library"
+                        // The same choice at a price, and several targets put on
+                        // top at once, read 2026-12-23 (Clash of Elements,
+                        // Rebuking Ceremony). Not lands alone, as above for the hand.
+                        + @"|\bits owner may put it on top of their library"
+                        + @"|\bput \w+ target (?!lands\b)[\w ,]{1,40} on top of their owners' libraries"),
                     // …and the other library placements the hand tags carry on every
                     // reviewed card (8 of 8), read the same day: ON TOP of its
                     // owner's library (Time Ebb, Ether Well — "creature" must meet
@@ -2202,7 +2225,9 @@ namespace ScatoloneDownloader.Cube
                     // Pyromancer that many plus one (both Filter by hand,
                     // 2026-10-14). YOUR hand only — Shocker and Sycorax Commander
                     // make the OPPONENT do it, and are Discard.
-                    Rx(@"discard all the cards in your hand[^\n]{0,60}then draw that many"),
+                    // "If you do" in place of "then" is the same wheel, read
+                    // 2026-12-23 (Forgotten Creation).
+                    Rx(@"discard all the cards in your hand[^\n]{0,60}(?:then|if you do,) draw that many"),
                     // …but not cards exiled to be CAST, which is no thinning of
                     // the library (Ugin, Eye of the Storms' −11, 2026-09-29).
                     // ONE land exiled thins the same way: Strata Scythe, named
@@ -2974,7 +2999,10 @@ namespace ScatoloneDownloader.Cube
                     // CardAdvantage, however big it turns out to be.
                     Rx(@"cast (?:a|an|up to \w+|any number of) (?![^.\n]{0,60}?\bmana value \d+ or less\b)[^.\n]{0,40}spells? from your hand"
                         + @"[^.\n]{0,40}without paying (?:its|their) mana costs?"),
-                    Rx(@"the next spell you cast [^.\n]{0,40}can be cast without paying its mana cost"),
+                    // The spell may be named by colour and type, ruled 2026-12-23
+                    // (World War Hulk's "next red or green creature spell"): the
+                    // limits that take the tag away are on the COST.
+                    Rx(@"the next [\w ]{0,30}spell you cast [^.\n]{0,40}can be cast without paying its mana cost"),
                     // Another spell's cost paid with something else (Dream Halls,
                     // Cramped Vents, 2026-10-13). The spell may be named by a type
                     // and come out of the graveyard too, read 2026-10-25: Anrakyr

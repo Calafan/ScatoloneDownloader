@@ -174,9 +174,10 @@ trigger the card cannot set off by itself.
   (2026-10-27). Out: a trigger on ANOTHER or a NONTOKEN member, and the cast of a tribe's SPELL,
   since the tokens are no spells (Siege Veteran, Baboon Spirit, Bishop of Wings, Deeproot
   Pilgrimage, Knightfisher, Miirym, Rin and Seri, Rohgahh, Urtet). In: a card of the tribe that says
-  "a" or "one or more" (General Kreat, Zeriam, Crimson Cowl), and one that makes the tribe's tokens
-  itself (Origin of the Hidden Ones, Elvish Warmaster). A land type is no tribe (Hazezon's Deserts,
-  Titania's Forests).
+  "a" or "one or more" (General Kreat, Zeriam, Crimson Cowl), of either tribe when the trigger names
+  two (Boss Uramon, a Rogue, on "one or more Ninjas and/or Rogues"; 2026-12-23), and one that makes
+  the tribe's tokens itself (Origin of the Hidden Ones, Elvish Warmaster). A land type is no tribe
+  (Hazezon's Deserts, Titania's Forests).
 - A cost that sacrifices ANOTHER member of a tribe is the trigger on another in a cost's clothes
   (Cleaver Skaab's "Sacrifice another Zombie: Create two tokens that are copies"); "Sacrifice a
   Goblin" can be paid with the card itself and stays (Pashalik Mons) (2026-11-12).

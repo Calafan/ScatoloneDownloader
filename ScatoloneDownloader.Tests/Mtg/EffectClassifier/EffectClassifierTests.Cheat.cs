@@ -929,4 +929,17 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
+
+    [Theory]
+    // The limit that takes Cheat away is on the cost; a colour and a card type
+    // leave the big creature free.
+    [InlineData("World War Hulk", "Enchantment — Saga",
+        "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — The "
+        + "next red or green creature spell you cast this turn can be cast without paying its mana cost.\nII — "
+        + "Put three +1/+1 counters on target creature you control.\nIII — Choose target creature you control. "
+        + "Until end of turn, double its power and toughness and it gains trample.")]
+    public void Classify_TheDecember23Ruling_AFreeSpellLimitedByColourAndType_IsCheat(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
+    }
 }

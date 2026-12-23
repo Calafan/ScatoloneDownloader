@@ -60,12 +60,17 @@ the two combat shapes.
   creature with flying" (Nylea's Intervention; 2026-11-29).
 - Damage to EACH CREATURE AND EACH PLAYER is this tag and Burn, however small and however often
   (Pestilence, Withering Wisps, Winter Sky, Dry Spell; 2026-09-27).
+- RADIANCE that deals damage, "to target creature and each other creature that shares a color with
+  it": the target only picks the colour that is swept. Removal as well, for the target (Brightflame,
+  Cleansing Beam, Wojek Embermage; 2026-12-23).
 - Every creature, or every creature of a kind, dealing damage equal to its power to itself (Solar
   Blaze, Wave of Reckoning, 2026-11-12; The Akroan War's chapter III, "each tapped creature deals
   damage to itself equal to its power", 2026-11-24).
 - A SHRINK needs neither all nor each ("white creatures get -1/-1", "creatures your opponents
   control get -1/-1", "other creatures get -2/-2"), comes singular ("each non-Dragon creature gets
-  -X/-X") or as a -1/-1 COUNTER on each creature (2026-09-27).
+  -X/-X") or as a -1/-1 COUNTER on each creature (2026-09-27). The power may go up as the toughness
+  goes down, "All creatures get +X/-X" (Flowstone Slide, Rollick of Abandon, Sulfur Elemental's
+  white creatures; 2026-12-23).
 
 ## Sacrifices
 
@@ -134,7 +139,8 @@ the two combat shapes.
 - Creature CARDS in a graveyard (Zombie Mob, Yggdrasil) (2026-09-27).
 - A DEXTERITY flip (Chaos Orb, Falling Star), Auras or Equipment ATTACHED to one thing (Scarab of
   the Unseen, Blastfire Bolt), and a NAME or a VOTE that picks one thing (Eye of Singularity, Bile
-  Blight, Council's Judgment, Vault 11) (2026-09-27).
+  Blight, Council's Judgment, Vault 11) (2026-09-27). Nor the creatures that share a creature TYPE
+  with one (Crown of Suspicion; 2026-12-23).
 
 ## Other borders
 

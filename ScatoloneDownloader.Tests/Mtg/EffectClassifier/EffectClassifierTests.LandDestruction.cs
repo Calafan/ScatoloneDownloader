@@ -301,4 +301,49 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
     }
+
+    [Theory]
+    // A land edict on whoever controls the dead creature, or on the defending
+    // player, is one all the same.
+    [InlineData("Burning Sands", "Enchantment",
+        "Whenever a creature dies, that creature's controller sacrifices a land of their choice.")]
+    [InlineData("Earthlink", "Enchantment",
+        "At the beginning of your upkeep, sacrifice this enchantment unless you pay {2}.\nWhenever a creature "
+        + "dies, that creature's controller sacrifices a land of their choice.")]
+    [InlineData("Thresher Beast", "Creature — Beast",
+        "Whenever this creature becomes blocked, defending player sacrifices a land of their choice.")]
+    public void Classify_TheDecember23Ruling_ALandEdictOnACreaturesControllerOrTheDefender_IsLandDestruction(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
+    }
+
+    [Theory]
+    // Two lands put back on top answer the mana base as one does.
+    [InlineData("Plow Under", "Sorcery", "Put two target lands on top of their owners' libraries.")]
+    public void Classify_TheDecember23Ruling_SeveralLandsPutOnTopOfTheLibrary_IsLandDestruction(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
+    }
+
+    [Theory]
+    // The land cards in the graveyard are only counted; the target land is
+    // destroyed.
+    [InlineData("Roiling Terrain", "Sorcery",
+        "Destroy target land, then Roiling Terrain deals damage to that land's controller equal to the number "
+        + "of land cards in that player's graveyard.")]
+    public void Classify_TheDecember23Reading_LandCardsOnlyCountedInAGraveyard_IsLandDestruction(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
+    }
+
+    [Theory]
+    // A land its controller MAY sacrifice is the price of a copy, not an edict.
+    [InlineData("Chain of Vapor", "Instant",
+        "Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice "
+        + "a land of their choice. If the player does, they may copy this spell and may choose a new target for "
+        + "that copy.")]
+    public void Classify_TheDecember23Border_ALandTheyMaySacrificeForACopy_IsNotLandDestruction(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
+    }
 }

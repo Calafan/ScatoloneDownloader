@@ -25,8 +25,8 @@ land; a choice of types left to the victim; one land back in its owner's hand.
   Transformation's five; 2026-10-30).
 - A BASIC LAND TYPE is a land by another name (Boil, Acid Rain, Reign of Chaos, Volcanic Eruption;
   2026-09-19), and so is "nonbasic land" (Ray of Ruin).
-- A land put on top of its owner's library answers it without destroying it (Fallow Earth;
-  2026-09-19).
+- A land put on top of its owner's library answers it without destroying it (Fallow Earth), and so
+  do several at once (Plow Under) (2026-12-23).
 - Not one land returned to its owner's HAND: they play it again next turn, which costs them a land
   drop and is tempo, not destruction (Active Volcano's "Return target Island to its owner's hand",
   Flash Flood, Glowing Anemone, Aven Fogbringer; 2026-12-13). Every land back in hand is this tag
@@ -39,6 +39,9 @@ land; a choice of types left to the victim; one land back in its owner's hand.
   all" in a type list (Wave of Vitriol), after "an artifact and" (Structural Collapse), and
   following a creature edict, ", then sacrifices a land" (Din of the Fireherd, Smallpox)
   (2026-10-16).
+- A land edict on the controller of the creature that died (Burning Sands, Earthlink) or on the
+  defending player (Thresher Beast) (2026-12-23). Not a land they MAY sacrifice, the price of a copy
+  (Chain of Vapor).
 - "Chooses six lands they control, then sacrifices the rest" (Planetary Annihilation; 2026-09-19).
 - Lands an opponent controls destroyed by count, not by target (Krenko's Buzzcrusher; 2026-10-16),
   and "for each land, destroy that land" (Cleansing; 2026-09-19).
@@ -88,4 +91,6 @@ land; a choice of types left to the victim; one land back in its owner's hand.
 
 - MANA DENIAL that leaves the land on the battlefield is not this: making a land a basic type,
   keeping it from untapping or tapping it (Winter Orb, Blood Moon, Choke; 2026-11-24).
-- Not a land card already IN A GRAVEYARD, which is fuel (Steward of the Harvest; 2026-09-19).
+- Not a land card already IN A GRAVEYARD, which is fuel (Steward of the Harvest; 2026-09-19). Land
+  cards there that are only COUNTED take nothing from a land destroyed in the same sentence (Roiling
+  Terrain; 2026-12-23).

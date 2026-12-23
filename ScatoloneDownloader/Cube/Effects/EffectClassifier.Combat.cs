@@ -1049,7 +1049,9 @@ namespace ScatoloneDownloader.Cube
         // Ninjas, Invasion of New Phyrexia's Knights): "creatures you
         // control" is what the emblem has to say.
         private static readonly Regex GrantsAQuotedPump = Rx(
-            @"(?:(?:enchanted|equipped) creature|creatures you control) (?:[^.""\n]{0,60}\band )?(?:has|have|gains?) "
+            // A keyword may stand between the verb and the quote (Eternal
+            // Thirst's "has lifelink and", read 2026-12-23).
+            @"(?:(?:enchanted|equipped) creature|creatures you control) (?:[^.""\n]{0,60}\band )?(?:has|have|gains?) (?:[^.""\n]{0,60}\band )?"
             + @"""[^""\n]*(?:gets? \+[\dXx]|\+1/\+1 counters? on (?:this creature|it)\b)"
             + @"|enchanted land (?:has|gains?) ""[^""\n]*\btarget creature gets? \+[\dXx]"
             // A Background hands the commander ONE pump that counts: the static
@@ -1595,7 +1597,9 @@ namespace ScatoloneDownloader.Cube
             // the next end step" and Gone Fishing's "Exile two target creatures
             // and/or lands you control, then return them" (Ghostly Flicker
             // follows, unreviewed).
-            @"exile (?:up to \w+ |x |any number of |another |(?:one|two|three|four|five) )?(?:other )?target [\w ,]{0,30}?(?:creatures?|permanents?)(?:,? [\w /]{0,20})? you (?:control|own)\b[\s\S]{0,120}?\b(?:return|cloak)"
+            // The type may be hyphenated, "target non-Pilot creature you control"
+            // (Skycoach Conductor's All Aboard, Restoration Angel; read 2026-12-23).
+            @"exile (?:up to \w+ |x |any number of |another |(?:one|two|three|four|five) )?(?:other )?target [\w ,-]{0,30}?(?:creatures?|permanents?)(?:,? [\w /]{0,20})? you (?:control|own)\b[\s\S]{0,120}?\b(?:return|cloak)"
             // …and ANYBODY'S, returned on the spot (Planar Incision's "Exile
             // target artifact or creature, then return it to the battlefield
             // under its owner's control", read 2026-11-05): the same save as
@@ -1709,6 +1713,9 @@ namespace ScatoloneDownloader.Cube
         // hand, read 2026-10-30; 6 of 7 with Perigee Beckoner).
         private static readonly Regex SavesFromDeathOrDamage = Rx(
             @"gains? (?:[\w ,]{1,40} and )?""when this creature dies(?: or is put into exile from the battlefield)?, return it to (?:the battlefield|its owner's hand)"
+            // …and the same return left on a TARGET without quotes, read
+            // 2026-12-23 (Dr. Leonard "Bones" McCoy's flash entry).
+            + @"|\btarget creature\. when it dies this turn, return that card to the battlefield"
             + @"|damage would be dealt to (?:any|target|each) creature[^.\n]{0,40}dealt to you instead"
             + @"|that damage is dealt to (?:that source's|that spell's) controller instead"
             + @"|is dealt to that spell's controller instead"
@@ -2154,7 +2161,7 @@ namespace ScatoloneDownloader.Cube
         // Weatherlight Hero's "When Gerrard dies" and Moira, Urborg Haunt's
         // "Whenever Moira deals combat damage" (the line starts with when,
         // whenever or at). Nor are the cards in ANOTHER graveyard put under your
-        // control (Thrilling Encore, Grim Return, Supper for Spiders: "your
+        // control (Thrilling Encore, Grim Return: "your
         // graveyard" is not in their line). Blanked for Reanimate's re-ask: the
         // line, and, on a card that has one, a line returning "those cards",
         // "them" or "it" to the battlefield (Revivify's 15-20 row).

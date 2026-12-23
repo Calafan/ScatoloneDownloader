@@ -52,6 +52,9 @@ Ramp.
   spell from your hand; Jin-Gitaxias's The Great Synthesis) (2026-11-03).
 - ANOTHER spell's cost paid otherwise, out of the hand (Dream Halls, Cramped Vents; Anrakyr the
   Traveller's artifact spell paid with life; Marshland Bloodcaster) (2026-11-03).
+- The NEXT spell you cast, free, limited by colour or card type and by no cost: "The next red or
+  green creature spell you cast this turn can be cast without paying its mana cost" (World War Hulk;
+  2026-12-23).
 - A real FIXED alternative cost for the spells the player chooses: Leyline of Mutation's, Fist of
   Suns' and Jodah's five colours, Nissa, Worldsoul Speaker's eight energy, Conspiracy Unraveler's
   collect evidence 10, Darksteel Monolith's colorless spell from the hand, Demon of Fate's Design's

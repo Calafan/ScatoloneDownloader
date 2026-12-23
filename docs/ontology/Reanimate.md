@@ -51,7 +51,8 @@ creature type can use; a save held up for what died this turn.
 
 - Out of ANY graveyard. Out of an opponent's it is this tag alone, never Steal, because a card in a
   graveyard is no permanent (Necromancy, Coffin Queen, Ashen Powder, Geth's Summons, Grasping
-  Tentacles, Thrilling Encore, Supper for Spiders; 2026-11-08).
+  Tentacles, Thrilling Encore; 2026-11-08). Not creature cards that come back as Food artifacts with
+  every other type lost: no creature returns (Supper for Spiders; 2026-12-23).
 - Out of an EXILE OF THE DEAD (2026-11-06): a card this card exiled from a graveyard (Ghost Vacuum;
   Yggdrasil, Rebirth Engine; Winter, Cynical Opportunist's permanent card; Savior of Ollenbock's
   creature card, put back when it leaves), or a creature exiled as it dies or instead of dying
@@ -103,7 +104,7 @@ creature type can use; a save held up for what died this turn.
   "Whenever Moira deals combat damage" (Moira, Urborg Haunt) (2026-11-12), and the Aura of the dying
   creature, flash or not (Changing Loyalty, Protection as well; 2026-12-12). So do the cards put
   from another player's graveyard under your control, whatever died this turn (Thrilling Encore,
-  Grim Return, Supper for Spiders; 2026-11-12).
+  Grim Return; 2026-11-12).
 
 ## Wordings
 

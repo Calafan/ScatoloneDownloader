@@ -20,7 +20,8 @@ serves another effect; what a token does.
 - ANOTHER player's: "target player" and "each player" count, you being one of them (13 of 13
   reviewed for "mills"; 2026-11-10), and so does a trigger that reaches every player's permanents,
   "Whenever a permanent becomes untapped, that permanent's controller mills a card" (Mesmeric Orb;
-  2026-12-12).
+  2026-12-12). The player your creature has just hit, called "they", is another player (The Weaver
+  King, Rex, Cyber-Hound; 2026-12-23).
 - RAD COUNTERS handed to a player, "each player" included (16 of 16 reviewed), not the ones you get
   (2026-11-10).
 - Not YOUR OWN library: a bare "mill three cards" fills your graveyard, fuel for what the card does

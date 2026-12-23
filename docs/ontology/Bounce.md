@@ -21,7 +21,10 @@ spells; CARDS in a graveyard or in exile; the bottom of the library or a shuffle
 - On TOP of its owner's library (Time Ebb, Ether Well; 2026-09-29), any nonland permanent and not a
   creature alone: Disempower's "target artifact or enchantment", Set Adrift, Vanishment, Banishment
   Decree, Metamorphose, Temporal Eddy's "creature or land", Dovin's Dismissal's "up to one"
-  (2026-11-08).
+  (2026-11-08); several targets at once, "put two target artifacts on top of their owners'
+  libraries" (Rebuking Ceremony), and on top when the owner may choose it to pay a price (Clash of
+  Elements) (2026-12-23). Not lands alone, which are LandDestruction (Plow Under;
+  2026-12-23).
 - NEAR the top: second or third from the top (Deem Inferior, Lost Days, Riptide Gearhulk;
   2026-09-29), an Aura's creature put third from the top (Shattered Ego; 2026-11-08), and just
   beneath the top X cards (Underdark Rift, Quarry Colossus, Unexpectedly Absent; 2026-11-24). It is

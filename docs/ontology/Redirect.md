@@ -21,8 +21,9 @@ somebody else's spell into your problem-solver, and two tags would hold a few do
 ## On the stack
 
 - New targets: "change the target of" (Misdirection, Deflection), the possessive "change THAT
-  SPELL'S TARGET to another creature" (Meddle; 2026-09-19), and new targets chosen outright
-  (Boltbender; 2026-09-28).
+  SPELL'S TARGET to another creature" (Meddle; 2026-09-19), new targets chosen outright (Boltbender;
+  2026-09-28), and "may change the target or targets" of whatever was aimed (Psychic Battle;
+  2026-12-23).
 - A spell taken over, which is not Steal, since a spell is no permanent (Invert Polarity;
   2026-09-28), and a spell taken by an exchange of control (Sudden Substitution, Steal for its
   creature; 2026-11-09).

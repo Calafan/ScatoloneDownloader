@@ -32,10 +32,11 @@ return to hand or near the top of a library (Bounce); a permanent card in a grav
 ## Chosen by you
 
 - A pool you name is your choice as a target is: one nonland permanent per opponent chosen by you
-  and one of them destroyed at random (Chaos Defiler; 2026-11-05); the victim's card type set by a
-  permanent you chose, "chooses a permanent they control that shares a card type", then sacrificed
-  (Fatal Grudge; 2026-10-15); permanents chosen among your opponents' (The Legend of Yangchen;
-  2026-11-08).
+  and one of them destroyed at random (Chaos Defiler; 2026-11-05), or a pool named in one go, marked
+  with counters or targeted (Haphazard Bombardment, Capricious Efreet, Wild Swing; 2026-12-23); the
+  victim's card type set by a permanent you chose, "chooses a permanent they control that shares a
+  card type", then sacrificed (Fatal Grudge; 2026-10-15); permanents chosen among your opponents'
+  (The Legend of Yangchen; 2026-11-08).
 - A VOTE is your choice when your vote always ends at least tied for most, "each player votes for a
   nonland permanent you don't control. Exile each permanent with the most votes or tied for most
   votes" (Council's Judgment; 2026-12-13).

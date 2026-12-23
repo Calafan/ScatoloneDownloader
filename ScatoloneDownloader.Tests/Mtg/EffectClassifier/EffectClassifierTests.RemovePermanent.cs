@@ -206,4 +206,20 @@ public sealed partial class EffectClassifierTests
         Assert.True(result.HasFlag(CardEffect.RemovePermanent));
         Assert.False(result.HasFlag(CardEffect.Removal));
     }
+
+    [Theory]
+    // You name the pool and chance picks the victim, as with Chaos Defiler.
+    [InlineData("Haphazard Bombardment", "Enchantment",
+        "When this enchantment enters, choose four nonenchantment permanents you don't control and put an aim "
+        + "counter on each of them.\nAt the beginning of your end step, if two or more permanents you don't "
+        + "control have an aim counter on them, destroy one of those permanents at random.")]
+    [InlineData("Capricious Efreet", "Creature — Efreet",
+        "At the beginning of your upkeep, choose target nonland permanent you control and up to two target "
+        + "nonland permanents you don't control. Destroy one of them at random.")]
+    [InlineData("Wild Swing", "Sorcery",
+        "Choose three target nonenchantment permanents. Destroy one of them at random.")]
+    public void Classify_TheDecember23Reading_APoolYouNameAndOneDestroyedAtRandom_IsRemovePermanent(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.RemovePermanent));
+    }
 }

@@ -262,4 +262,17 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Redirect));
     }
+
+    [Theory]
+    // The targets are changed without naming the spell or the ability they belong
+    // to.
+    [InlineData("Psychic Battle", "Enchantment",
+        "Whenever a player chooses one or more targets, each player reveals the top card of their library. "
+        + "The player who reveals the card with the greatest mana value may change the target or targets. If "
+        + "two or more cards are tied for greatest, the target or targets remain unchanged. Changing targets "
+        + "this way doesn't trigger abilities of permanents named Psychic Battle.")]
+    public void Classify_TheDecember23Reading_TheTargetsOfAnythingChanged_IsRedirect(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Redirect));
+    }
 }

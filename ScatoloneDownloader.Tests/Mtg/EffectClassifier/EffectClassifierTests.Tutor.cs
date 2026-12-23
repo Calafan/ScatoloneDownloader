@@ -324,4 +324,38 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tutor));
     }
+
+    [Theory]
+    // "A card with that name" is the name you chose.
+    [InlineData("Spoils of the Vault", "Instant",
+        "Choose a card name. Reveal cards from the top of your library until you reveal a card with that "
+        + "name, then put that card into your hand. Exile all other cards revealed this way, and you lose 1 "
+        + "life for each of the exiled cards.")]
+    public void Classify_TheDecember23Reading_ANamedCardDugFor_IsTutor(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tutor));
+    }
+
+    [Theory]
+    // The card found is shown and shuffled back, so nobody ever has it.
+    [InlineData("Grim Reminder", "Instant",
+        "Search your library for a nonland card and reveal it. Each opponent who cast a spell this turn with "
+        + "the same name as that card loses 6 life. Then shuffle.\n{B}{B}: Return this card from your graveyard "
+        + "to your hand. Activate only during your upkeep.")]
+    public void Classify_TheDecember23Reading_ACardOnlyShownAndShuffledBack_IsNotTutor(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tutor));
+    }
+
+    [Theory]
+    // Shown first and put into the hand or onto the battlefield after.
+    [InlineData("Nazahn, Revered Bladesmith", "Legendary Creature — Cat Artificer",
+        "When Nazahn enters, search your library for an Equipment card and reveal it. If you reveal a card "
+        + "named Hammer of Nazahn this way, put it onto the battlefield. Otherwise, put that card into your "
+        + "hand. Then shuffle.\nWhenever an equipped creature you control attacks, you may tap target creature "
+        + "defending player controls.")]
+    public void Classify_TheDecember23Border_ACardShownAndThenKept_IsTutor(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tutor));
+    }
 }

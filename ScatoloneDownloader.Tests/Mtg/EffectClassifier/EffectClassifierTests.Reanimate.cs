@@ -796,4 +796,25 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
     }
+
+    [Theory]
+    // The cards come back as Food artifacts, so no creature returns.
+    [InlineData("Supper for Spiders", "Instant",
+        "Put onto the battlefield under your control all creature cards in your opponents' graveyards that "
+        + "were put there from the battlefield this turn. They are Food artifacts with \"{2}, {T}, Sacrifice "
+        + "this artifact: You gain 3 life.\" (They lose all other types and subtypes.)")]
+    public void Classify_TheDecember23Ruling_CreatureCardsThatReturnAsFood_IsNotReanimate(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
+    }
+
+    [Theory]
+    // The same mass return leaves creatures on the battlefield.
+    [InlineData("Thrilling Encore", "Instant",
+        "Put onto the battlefield under your control all creature cards in all graveyards that were put there "
+        + "from the battlefield this turn.")]
+    public void Classify_TheDecember23Border_TheSameCardsReturnedAsCreatures_IsReanimate(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
+    }
 }

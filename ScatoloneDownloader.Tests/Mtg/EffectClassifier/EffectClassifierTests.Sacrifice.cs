@@ -240,4 +240,13 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Sacrifice));
     }
+
+    [Theory]
+    // The fuel is the lands, and the card goes with them once.
+    [InlineData("Sandstone Deadfall", "Artifact",
+        "{T}, Sacrifice two lands and this artifact: Destroy target attacking creature.")]
+    public void Classify_TheDecember23Reading_LandsAndTheCardItself_IsNotSacrifice(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Sacrifice));
+    }
 }

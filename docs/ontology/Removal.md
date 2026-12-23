@@ -141,6 +141,9 @@ a token's one-point ping.
 
 - An Aura that can exile what it holds (2026-10-14), and one for an "artifact or creature" whose
   creature "gets -1/-1" (Clawing Torment; 2026-10-27).
+- An Aura that burns its creature every upkeep, "this Aura deals 4 damage to enchanted creature"
+  (Fatal Attraction; 2026-12-23). Damage dealt once as the price of a pump is Buff alone
+  (Tilonalli's Crown).
 - A CUMULATIVE UPKEEP an Aura hands the creature, paid in mana or in life (Mana Chains,
   Decomposition): it does not stop the creature attacking or blocking, it makes it cost until its
   controller lets it go (2026-12-13). The same tax in another coin, "sacrifice this creature unless

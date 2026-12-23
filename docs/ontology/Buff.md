@@ -80,10 +80,11 @@ does; a small pump said beside a shield (Protection); a team base, which sets ra
   whoever holds it that turn (Karona, False God's +3/+3, Steal alone; 2026-12-20).
 - A pump in quotes HANDED to the equipped or enchanted creature or to the team is the card's own,
   one step removed (Idolized, Well Rested, Conformer Shuriken, Astrologian's Planisphere, Red Mage's
-  Rapier, Tale of Katara and Toph; 2026-10-14). So is the target pump handed to an enchanted LAND,
-  which pumps every turn like the Aura (Mystic Might, Forbidden Lore; 2026-10-16), a BACKGROUND's
-  static "Commander creatures you own have "This creature gets +X/+0"" (Criminal Past, beside Hardy
-  Outlander and Master Chef) and an EMBLEM that pumps "creatures you control" (Ellywick
+  Rapier, Tale of Katara and Toph; 2026-10-14), with a keyword in front of the quote too, "has
+  lifelink and" (Eternal Thirst, Power Fist; 2026-12-23). So is the target pump handed to an
+  enchanted LAND, which pumps every turn like the Aura (Mystic Might, Forbidden Lore; 2026-10-16), a
+  BACKGROUND's static "Commander creatures you own have "This creature gets +X/+0"" (Criminal Past,
+  beside Hardy Outlander and Master Chef) and an EMBLEM that pumps "creatures you control" (Ellywick
   Tumblestrum's -7; Ajani Resolute, Elspeth, Sun's Champion, Garruk, Cursed Huntsman, Gideon, Ally
   of Zendikar, Oko, Lorwyn Liege, Sorin, Lord of Innistrad, Vivien Reid) (2026-11-05). A token's
   quoted pump stays the token's.

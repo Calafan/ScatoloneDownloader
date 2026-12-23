@@ -36,9 +36,10 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
 - A card HANDED BACK is paid however it goes: put on top (Dream Cache, Brainstorm, Conch Horn), on
   the bottom after the draw (Sawtooth Loon, Amass the Components), shuffled in (Lat-Nam's Legacy),
   or the card just drawn (Jandor's Ring). Put on the bottom BEFORE the draw it is a rider of a
-  removal spell and not Filter (Fire Prophecy, Volcanic Spite). Brainsurge draws four and
-  puts back two and nets one (2026-10-16). A card paid that the same card brings back is not lost:
-  Soul of Windgrace discards a land card to draw and returns lands (2026-10-23).
+  removal spell and not Filter (Fire Prophecy, Volcanic Spite). Brainsurge draws four and puts back
+  two and nets one (2026-10-16), and Enter the Infinite puts back one of a whole library
+  (2026-12-23). A card paid that the same card brings back is not lost: Soul of Windgrace discards a
+  land card to draw and returns lands (2026-10-23).
 - An ADDITIONAL card is a card: Howling Mine, Sylvan Library, and Leader, Super-Genius's card drawn
   beside every connive (2026-11-29).
 - CYCLING is parity (2026-09-21); a draw of the card's own beside cycling is still counted (Boon of

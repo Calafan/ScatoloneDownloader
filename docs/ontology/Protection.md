@@ -132,9 +132,11 @@ itself destroys; a shield for one tribe or for tokens, read as tribes are read f
 
 - A RETURN FROM DEATH handed to a creature (Presumed Dead; 2026-09-28), coming back from exile too
   and to the hand (Ashnod's Intervention; 2026-10-24), with a keyword beside it (Return to Action,
-  whose +1/+0 stays Buff; 2026-10-30). Persist or undying handed to a TARGET is the same return
-  (Rhys, the Evermore's flash entry, Cauldron of Souls; 2026-12-17); to the card itself or to a
-  tribe it is not (Endling, Dusk Legion Sergeant).
+  whose +1/+0 stays Buff; 2026-10-30), or left on a target without quotes, "Choose up to one other
+  target creature. When it dies this turn, return that card" (Dr. Leonard "Bones" McCoy's flash
+  entry; 2026-12-23). Persist or undying handed to a TARGET is the same return (Rhys, the Evermore's
+  flash entry, Cauldron of Souls; 2026-12-17); to the card itself or to a tribe it is not (Endling,
+  Dusk Legion Sergeant).
 - What died THIS TURN brought back from your graveyard by a card you hold up is this tag ALONE,
   never Reanimate (Samwise the Stouthearted, Gerrard's Hourglass Pendant, Revivify, Faith's Reward,
   Cryptek; 2026-11-12): permanent cards "in graveyards" put there from the battlefield this turn and
@@ -165,20 +167,21 @@ itself destroys; a shield for one tribe or for tokens, read as tribes are read f
 ## Blinks, unsummons and phasing
 
 - A BLINK that saves (2026-09-28): your own exiled and returned (Salvation Swan, Safe Haven,
-  Scrollshift's "artifact, creature, or enchantment you control"), anybody's until the next end step
-  (Getaway Glamer, Parting Gust, Twining Twins) or straight back, "Exile target artifact or
-  creature, then return it" (Planar Incision, Eldrazi Confluence's mode, Eldrazi Displacer, Flicker
-  of Fate, Spaceshift; 2026-11-05), the whole board by an activation, back at the next end step
-  (Planar Guide, no Wipe; 2026-12-15), your own airbent when targeted (Monk Gyatso). Your own in the
-  plural, "any number of target creatures and/or planeswalkers you control" (Semester's End;
-  2026-11-05), or a number of them, "Exile two target permanents you control" (Temporal Tribulation,
-  Lake-town Mariners, Ghostly Flicker; 2026-11-29). A return that opens a d20 table (Lae'zel's
-  Acrobatics) and an exile its controller may accept, marked with a counter and brought back by a
-  second activation (Livio, Oathsworn Sentinel) (2026-10-24); your own creature exiled and cloaked
-  back (Become Anonymous; 2026-11-10); another creature you control exiled by a flash creature
-  "until this creature leaves the battlefield" (Phantom Steed; 2026-11-12). A return paid as a COST
-  is not (Familiar's Ruse; 2026-09-28). A blink answers nobody and is no Removal (Flicker of Fate;
-  2026-11-05).
+  Scrollshift's "artifact, creature, or enchantment you control"; "target non-Pilot creature you
+  control", Skycoach Conductor // All Aboard, and Restoration Angel; 2026-12-23), anybody's until
+  the next end step (Getaway Glamer, Parting Gust, Twining Twins) or straight back, "Exile target
+  artifact or creature, then return it" (Planar Incision, Eldrazi Confluence's mode, Eldrazi
+  Displacer, Flicker of Fate, Spaceshift; 2026-11-05), the whole board by an activation, back at the
+  next end step (Planar Guide, no Wipe; 2026-12-15), your own airbent when targeted (Monk Gyatso).
+  Your own in the plural, "any number of target creatures and/or planeswalkers you control"
+  (Semester's End; 2026-11-05), or a number of them, "Exile two target permanents you control"
+  (Temporal Tribulation, Lake-town Mariners, Ghostly Flicker; 2026-11-29). A return that opens a d20
+  table (Lae'zel's Acrobatics) and an exile its controller may accept, marked with a counter and
+  brought back by a second activation (Livio, Oathsworn Sentinel) (2026-10-24); your own creature
+  exiled and cloaked back (Become Anonymous; 2026-11-10); another creature you control exiled by a
+  flash creature "until this creature leaves the battlefield" (Phantom Steed; 2026-11-12). A return
+  paid as a COST is not (Familiar's Ruse; 2026-09-28). A blink answers nobody and is no Removal
+  (Flicker of Fate; 2026-11-05).
 - An UNSUMMON of your own at instant speed (2026-09-29): a flash creature's enters trigger (Ambrosia
   Whiteheart, Sunpearl Kirin, Whitemane Lion, Fleetfoot Panther), a disguise turned face up (Forum
   Familiar), an activation (Dour Port-Mage, Vedalken Mastermind, Escape Routes), the instant itself

@@ -80,6 +80,9 @@ namespace ScatoloneDownloader.Cube
             // artifact AND a land of their choice", unreviewed, proposed): both
             // are sacrificed, so the artifact is forced.
             Rx(OtherPlayer + @"(?<!\bwhenever [\w ]{1,20}) sacrifices?(?![\w ,]{0,40}(?:\bor (?:an? )?land\b|\bland,? or\b))[\w ]{0,20}" + DisenchantNoun),
+            // …and the edict on EACH OTHER PLAYER, read 2026-12-23 (Shattergang
+            // Brothers), as the creature edict reads it for Removal.
+            Rx(@"\beach other player sacrifices an? " + DisenchantNoun),
             // …and so is the one EXILED by its controller, "target opponent
             // exiles an enchantment they control" (Debt to the Kami, Early
             // Winter), read 2026-10-15.
@@ -241,14 +244,18 @@ namespace ScatoloneDownloader.Cube
             // unreviewed (Hired Giant keeps its Ramp, Boldwyr Heavyweights loses its
             // only tag).
             Rx(@"(?<!\beach (?:other player|opponent) (?:may )?)search(?:es)? (?:your|their) library[\w ,/]{0,40}for (?:up to \w+ |two |three |four |five |\d+ )?"
-                + @"[\w ,'\-/]{0,50}cards?\b"),
+                // Not a card found, SHOWN and shuffled back: nobody ever has it
+                // (Grim Reminder, read 2026-12-23).
+                + @"[\w ,'\-/]{0,50}cards?\b(?! and reveal it\.(?![^\n]*\bput (?:it|that card)\b))"),
             // Demonic Consultation never searches: it names a card and then digs
             // until the NAME turns up. The name is the whole point — "reveal cards
             // until you reveal a LAND card" (The Regalia, House Cartographer) or
             // "a creature card" (Yuna's Whistle) or "a white card" (Sacred Guide)
             // hands you whichever one happened to be nearest the top, and the
             // human tags none of those five.
-            Rx(@"reveal cards? from the top of your library until you reveal[^\n]{0,30}chosen name"),
+            // "A card WITH THAT NAME" is the chosen name again (Spoils of the
+            // Vault, read 2026-12-23).
+            Rx(@"reveal cards? from the top of your library until you reveal[^\n]{0,30}(?:chosen name|with that name)"),
             // Ring of Ma'ruf fetches from the sideboard, which is a library the
             // rules text has no other word for. NOT the LESSON card of LEARN's
             // reminder text ("You may reveal a Lesson card you own from outside
@@ -430,11 +437,17 @@ namespace ScatoloneDownloader.Cube
             // cards that make it; the lookbehind keeps "than" off the subject.
             Rx(@"(?<!\bthan )(?:target (?:player|opponent)|each player|that player|each opponent)"
                 + @"[\w ,'\-]{0,60}sacrifices? (?:[\w-]+,? ){0,5}(?<!\bor )(?:lands?\b|" + BasicLandType + @")"
-                + @"|, then sacrifices (?:[\w-]+ ){0,3}(?:lands?\b|" + BasicLandType + @")"),
+                + @"|, then sacrifices (?:[\w-]+ ){0,3}(?:lands?\b|" + BasicLandType + @")"
+                // The edict on whoever controls the creature that died, or on the
+                // DEFENDING player, ruled 2026-12-23 (Burning Sands, Thresher
+                // Beast). "MAY sacrifice a land" is the price of a copy (Chain of
+                // Vapor) and does not fit.
+                + @"|\b(?:that creature's controller|defending player) sacrifices an? land\b"),
             // Fallow Earth answers a land without destroying it — but the
             // destination has to be a library or a graveyard, because Tato Farmer
-            // puts one ONTO THE BATTLEFIELD with almost the same words.
-            Rx(@"put target land[\w ,'\-]{0,40}(?:on top of|into)[\w ,'\-]{0,25}(?:library|graveyard)"),
+            // puts one ONTO THE BATTLEFIELD with almost the same words. Several
+            // lands at once are the same answer, ruled 2026-12-23 (Plow Under).
+            Rx(@"put (?:\w+ )?target land[\w ,'\-]{0,40}(?:on top of|into)[\w ,'\-]{0,25}(?:library|libraries|graveyard)"),
             // Ultimate Magic: Meteor names no target at all — "for each opponent,
             // choose an artifact or land that player controls. Destroy the chosen
             // permanents." The same clause is the last Disenchant miss.
@@ -447,9 +460,10 @@ namespace ScatoloneDownloader.Cube
         ];
 
         /// <summary>A land card in a GRAVEYARD is fuel, not a target: Steward of
-        /// the Harvest exiles three of them out of yours.</summary>
+        /// the Harvest exiles three of them out of yours. The NUMBER of them is
+        /// only a count, beside a land that is destroyed (Roiling Terrain).</summary>
         private static readonly Regex LandAlreadyInAGraveyard = Rx(
-            @"land cards? (?:from|in)[\w ,'\-]{0,25}graveyard");
+            @"(?<!\bnumber of )land cards? (?:from|in)[\w ,'\-]{0,25}graveyard");
 
         /// <summary>"Destroy target Aura attached to a land" PROTECTS the land —
         /// Savaen Elves and Pyramids, the same pair that fooled Disenchant.</summary>
@@ -599,6 +613,9 @@ namespace ScatoloneDownloader.Cube
             // unreviewed one; the 25 reviewed cards that say "you mill" at all carry
             // no Mill.
             Rx(OtherPlayer + @"(?:(?!\byou\b)[\w ,]){0,40}mills?\b"),
+            // The player just hit, called "they", ruled 2026-12-23 (The Weaver
+            // King, Rex, Cyber-Hound).
+            Rx(@"\bcombat damage to a player, they mill\b"),
             // EVERY player's permanent untapping mills its controller, ruled by
             // hand 2026-12-10 (Mesmeric Orb, Mill, read 2026-12-12; 1 of 1
             // reviewed, the one card worded so): the trigger fires for the
@@ -1420,7 +1437,10 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex BodyOnATribe = Rx(
             @"^(?:[^—\n]{1,40}— )?whenever (?:(?<another>another|a|an|one or more(?: other)?) (?<nontoken>nontoken )?"
             + @"|(?<cast>you cast (?:a|an|another)) )"
-            + @"(?!(?-i:" + NotACreatureType + @")\b)(?<tribe>(?-i:[A-Z])[a-z]+?)(?:s|es)?[ ,][^\n]*",
+            // Two tribes joined by "and/or" set it off alike: the card may be of
+            // either (Boss Uramon, a Rogue beside "Ninjas and/or Rogues").
+            + @"(?!(?-i:" + NotACreatureType + @")\b)(?<tribe>(?-i:[A-Z])[a-z]+?)(?:s|es)?"
+            + @"(?: and/or (?<second>(?-i:[A-Z])[a-z]+?)(?:s|es)?)?[ ,][^\n]*",
             RegexOptions.Multiline);
 
         // A COST that sacrifices ANOTHER member of a tribe is the trigger on
@@ -1447,7 +1467,8 @@ namespace ScatoloneDownloader.Cube
                 string tribe = m.Groups["tribe"].Value;
                 tribe = Regex.Escape(tribe.EndsWith('v') ? tribe[..^1] + "f" : tribe);
                 bool isIt = !m.Groups["another"].Value.Contains("other", StringComparison.OrdinalIgnoreCase)
-                    && Rx(@"\b" + tribe).IsMatch(card.TypeLine ?? string.Empty);
+                    && (Rx(@"\b" + tribe).IsMatch(card.TypeLine ?? string.Empty)
+                        || (m.Groups["second"].Success && Rx(@"\b" + m.Groups["second"].Value).IsMatch(card.TypeLine ?? string.Empty)));
                 bool makesIt = !m.Groups["nontoken"].Success
                     && Rx(@"\bcreate[^.\n]*\b" + tribe + @"[^.\n]*\btokens?\b").IsMatch(text);
                 return isIt || makesIt ? m.Value : " ";
@@ -1566,7 +1587,10 @@ namespace ScatoloneDownloader.Cube
         // creature" and the hyphenated "a non-Demon creature" stay fuel.
         private const string WhatAnOutletEats =
             @"sacrifices? (?:a|an|another|two|three|\d+|x|any number of|one or more|up to \w+) "
-            + @"(?!(?-i:[A-Z][a-z]+) creatures?\b)[\w -]*(?:creature|artifact|permanent)";
+            // Nor LANDS with the card itself thrown in, "two lands and this
+            // artifact": the fuel is the lands, and the card pays once (Sandstone
+            // Deadfall, read 2026-12-23).
+            + @"(?!(?-i:[A-Z][a-z]+) creatures?\b)(?!lands? and this\b)[\w -]*(?:creature|artifact|permanent)";
 
         // Only a REPEATABLE outlet is this tag, ruled 2026-09-25: "sì, togliamo
         // Sacrifice alle carte una tantum". The human had tagged one-shots 36

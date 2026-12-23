@@ -21,7 +21,8 @@ search exiles, which is Filter; learn's Lesson.
   ("your library and/or graveyard").
 - A NAME you picked, the purest form of the tag, whether it finds another copy of itself, a combo
   piece or somebody else's payoff (Demonic Consultation, Raven Clan War-Axe, Dragonstorm Forecaster;
-  2026-09-19), a land's name included (Tower Winder's "a card named Command Tower"; 2026-11-10).
+  2026-09-19; Spoils of the Vault; 2026-12-23), a land's name included (Tower Winder's "a card named
+  Command Tower"; 2026-11-10).
 - A land on one side of an "or" does not make the whole search a land search (Starfield Shepherd;
   2026-09-19): "a creature or land card" is Tutor (Analyze the Pollen, Traverse the Ulvenwald;
   2026-10-16).
@@ -50,6 +51,7 @@ search exiles, which is Filter; learn's Lesson.
 
 - Not only to the HAND (2026-09-19): Ugin, Eye of the Storms exiles and casts them free, Goblin
   Recruiter stacks the top of the library, Foresight just exiles them.
+- Not a card found, revealed and shuffled back, which goes nowhere (Grim Reminder; 2026-12-23).
 - Cards searched out and exiled with nothing more thin the library: Foresight's three are Tutor and
   Filter, and so is Manipulate Fate, the same words with the draw now instead of at the next upkeep
   (2026-12-12). One card exiled to be had later is Tutor and selects nothing (Hoarding Dragon,

@@ -398,7 +398,9 @@ namespace ScatoloneDownloader.Cube
         //   (Sawtooth Loon); put there first, before the draw, it is a rider of
         //   the removal spell and not Filter (Fire Prophecy, Volcanic Spite).
         private static readonly Regex DrawPaidForWithACard = Rx(
-            @"put \w+ cards? from your hand[^\n]{0,30}on top(?! of your library:)"
+            // Nor the one card put back after drawing the WHOLE library (Enter
+            // the Infinite, read 2026-12-23): the gain is all the others.
+            @"(?<!\bnumber of cards in your library, then )put \w+ cards? from your hand[^\n]{0,30}on top(?! of your library:)"
             + @"|draws? \w+ cards?, then put \w+ cards? from your hand on the bottom of your library"
             + @"|shuffle (?:a|\w+) cards? from your hand into your library\. if you do, draw"
             + @"|discard the last card you drew"
@@ -685,7 +687,9 @@ namespace ScatoloneDownloader.Cube
                 + @"|return to the battlefield all [\w ,'\-/]{0,60}cards? in your graveyard"
                 + @"|choose [^.\n]{0,80}creature cards?[^.\n]{0,60}graveyard\. return (?:each of them|\w+ of them(?: at random)?) to the battlefield"
                 + @"|exile [^.\n]{0,60}cards? from your graveyard[^.\n]*\. if you do, put (?:a|an|one) [^.\n]{0,30}(?:card|permanent)[^.\n]{0,20}from among them onto the battlefield"
-                + @"|put onto the battlefield[\w ,'\-/]{0,40}creature cards? (?:in|from)[\w ,'\-/]{0,20}graveyards?"),
+                // Not cards that come back as Food artifacts, ruled 2026-12-23:
+                // no creature returns (Supper for Spiders).
+                + @"|put onto the battlefield[\w ,'\-/]{0,40}creature cards? (?:in|from)[\w ,'\-/]{0,20}graveyards?(?![^\n]*\bthey are food artifacts\b)"),
             Rx(@"(?:target|up to \w+ target) [\w ,'\-/]{0,40}cards? (?:from|in) your graveyard\b[^\n]{0,160}?"
                 + @"\bput (?:it|that card|one of those cards)\b[^.\n]{0,60}onto the battlefield"),
             Rx(@"exiles? all creature cards from their graveyards?[^.\n]{0,100}puts? all cards they exiled this way onto the battlefield"),
@@ -828,6 +832,9 @@ namespace ScatoloneDownloader.Cube
             // tagged, none unreviewed. Infernal Caretaker's "all Zombie cards"
             // stays out through the tribal guard (WithoutTribalRegrowth).
             Rx(@"(?<!unless you )return[\w ,'\-/]{0,180}from[\w ,'\-/]{0,30}graveyards?(?: or [\w ]{0,40})? to[\w ',]{0,20}hand"),
+            // The instant an Aura holds in a graveyard, copied and cast again and
+            // again, read 2026-12-23 (Spellweaver Volute).
+            Rx(@"\bcopy the enchanted instant card\. you may cast the copy\b"),
             // The hand named BEFORE the card, read 2026-12-20: Desecrator Hag's
             // "return to your hand the creature card in your graveyard with the
             // greatest power", Storrev, Devkarin Lich's card "that wasn't put
@@ -3232,8 +3239,10 @@ namespace ScatoloneDownloader.Cube
         // that comes back too. Neheb, Dreadhorde Champion named; 5 of 7
         // reviewed rummages of any number were untagged already, and Brass's
         // Tunnel-Grinder's "that many cards PLUS ONE" stays a card.
+        // The WHOLE hand is the same parity, read 2026-12-23 (Forgotten
+        // Creation), on a trigger that comes back too.
         private static readonly Regex RummagesThatMany = Rx(
-            @"discard (?:up to \w+|any number of) cards\. if you do, draw that many(?! cards plus)");
+            @"discard (?:(?:up to \w+|any number of) cards|all the cards in your hand)\. if you do, draw that many(?! cards plus)");
 
         // A card that sacrifices ITSELF BY NAME to draw one card runs once,
         // the same as "Sacrifice this artifact: Draw a card" — Stone of Erech

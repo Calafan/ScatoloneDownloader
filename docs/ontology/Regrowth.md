@@ -45,7 +45,8 @@ watches; what was put there this turn, as a copy or back to the hand.
 - As a COPY: the copy of a nonland card cast out of the graveyard is this tag whatever it lands, and
   Reanimate as well when it lands a permanent free (Shiko, Paragon of the Way; Counterpoint;
   2026-11-08). An exile out of any graveyard whose copy is cast in a sentence of its own counts
-  (Mnemonic Deluge, Wizard's Spellbook; 2026-11-06).
+  (Mnemonic Deluge, Wizard's Spellbook; 2026-11-06), and so does the instant an Aura enchants in a
+  graveyard, copied and cast at every sorcery (Spellweaver Volute; 2026-12-23).
 - Not a token copy put onto the battlefield with no cast: that is Reanimate (Anikthea, Hand of
   Erebos; Ardyn, the Usurper; Abyssal Harvester; Lorehold Archivist; 2026-11-08).
 

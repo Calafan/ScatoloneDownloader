@@ -1888,4 +1888,20 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
     }
+
+    [Theory]
+    // The whole hand traded for as many cards, on a trigger that comes back.
+    [InlineData("Forgotten Creation", "Creature — Zombie Horror",
+        "Skulk (This creature can't be blocked by creatures with greater power.)\nAt the beginning of your "
+        + "upkeep, you may discard all the cards in your hand. If you do, draw that many cards.")]
+    [InlineData("Book Devourer", "Creature — Beast",
+        "Trample\nWhenever this creature deals combat damage to a player, you may discard all the cards in "
+        + "your hand. If you do, draw that many cards.")]
+    public void Classify_TheDecember23Reading_TheWholeHandForAsManyCards_IsFilterAlone(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Filter));
+        Assert.False(result.HasFlag(CardEffect.CardAdvantage));
+    }
 }

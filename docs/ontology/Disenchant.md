@@ -37,8 +37,9 @@ that comes back.
 ## Edicts
 
 - An EDICT aimed at an artifact answers one, as the creature edict is Removal (Pick Your Poison,
-  Gaius van Baelsar; 2026-09-19), and so does the edict repeated for another noun, "then repeat this
-  process for an enchantment and a planeswalker" (Invoke Despair; 2026-11-06).
+  Gaius van Baelsar; 2026-09-19), on "each other player" as well (Shattergang Brothers; 2026-12-23),
+  and so does the edict repeated for another noun, "then repeat this process for an enchantment and
+  a planeswalker" (Invoke Despair; 2026-11-06).
 - An edict whose victim CHOOSES among types counts for each type it names (Mire in Misery's "a
   creature or enchantment of their choice", Pyretic Prankster's "an artifact or creature";
   2026-12-13). With a LAND among the choices no type is forced, since every player has a land to

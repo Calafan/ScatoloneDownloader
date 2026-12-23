@@ -473,4 +473,21 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
+
+    [Theory]
+    // The player just hit, called "they", mills on every hit.
+    [InlineData("The Weaver King", "Legendary Creature — Horror Wizard",
+        "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever The Weaver "
+        + "King deals combat damage to a player, they mill that many cards. Then for each opponent, put a "
+        + "creature card from that player's graveyard that was put there from their library this turn onto the "
+        + "battlefield under your control.")]
+    [InlineData("Rex, Cyber-Hound", "Legendary Artifact Creature — Robot Dog",
+        "Whenever Rex deals combat damage to a player, they mill two cards and you get {E}{E} (two energy "
+        + "counters).\nPay {E}{E}: Choose target creature card in a graveyard. Exile it with a brain counter on "
+        + "it. Activate only as a sorcery.\nRex has all activated abilities of all cards in exile with brain "
+        + "counters on them.")]
+    public void Classify_TheDecember23Ruling_ThePlayerJustHitMills_IsMill(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
+    }
 }

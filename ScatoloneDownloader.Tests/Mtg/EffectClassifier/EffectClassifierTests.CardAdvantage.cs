@@ -3961,4 +3961,17 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
     }
+
+    [Theory]
+    // One card put back does not pay for the whole library.
+    [InlineData("Enter the Infinite", "Sorcery",
+        "Draw cards equal to the number of cards in your library, then put a card from your hand on top of "
+        + "your library. You have no maximum hand size until your next turn.")]
+    public void Classify_TheDecember23Reading_TheWholeLibraryDrawn_IsCardAdvantageAlone(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.CardAdvantage));
+        Assert.False(result.HasFlag(CardEffect.Filter));
+    }
 }

@@ -727,4 +727,48 @@ public sealed partial class EffectClassifierTests
         Assert.True(effects.HasFlag(CardEffect.Wipe));
         Assert.False(effects.HasFlag(CardEffect.Removal));
     }
+
+    [Theory]
+    // The target only picks the colour that is swept.
+    [InlineData("Brightflame", "Sorcery",
+        "Radiance — Brightflame deals X damage to target creature and each other creature that shares a color "
+        + "with it. You gain life equal to the damage dealt this way.")]
+    [InlineData("Cleansing Beam", "Instant",
+        "Radiance — Cleansing Beam deals 2 damage to target creature and each other creature that shares a "
+        + "color with it.")]
+    [InlineData("Wojek Embermage", "Creature — Human Wizard",
+        "Radiance — {T}: This creature deals 1 damage to target creature and each other creature that shares "
+        + "a color with it.")]
+    public void Classify_TheDecember23Ruling_RadianceThatDealsDamage_IsWipe(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Wipe));
+        Assert.True(result.HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // The toughness goes down for the whole board, whatever the power does.
+    [InlineData("Flowstone Slide", "Sorcery",
+        "All creatures get +X/-X until end of turn.")]
+    [InlineData("Rollick of Abandon", "Sorcery",
+        "All creatures get +2/-2 until end of turn.")]
+    [InlineData("Sulfur Elemental", "Creature — Elemental",
+        "Flash\nSplit second (As long as this spell is on the stack, players can't cast spells or activate "
+        + "abilities that aren't mana abilities.)\nWhite creatures get +1/-1.")]
+    public void Classify_TheDecember23Reading_AShrinkWhosePowerGoesUp_IsWipe(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
+    }
+
+    [Theory]
+    // The creatures that share a type with the enchanted one are a tribe, not a
+    // board.
+    [InlineData("Crown of Suspicion", "Enchantment — Aura",
+        "Enchant creature\nEnchanted creature gets +2/-1.\nSacrifice this Aura: Enchanted creature and other "
+        + "creatures that share a creature type with it get +2/-1 until end of turn.")]
+    public void Classify_TheDecember23Border_CreaturesThatShareATypeWithOne_IsNotWipe(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
+    }
 }

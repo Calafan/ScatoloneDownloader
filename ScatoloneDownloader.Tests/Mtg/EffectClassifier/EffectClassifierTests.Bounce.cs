@@ -402,4 +402,27 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Bounce));
     }
+
+    [Theory]
+    // On top of its owner's library is Bounce when the owner may choose it at a
+    // price, and when several targets go there at once.
+    [InlineData("Clash of Elements", "Instant",
+        "Choose target nonland permanent. Its owner may put it on top of their library. If they do, Clash of "
+        + "Elements deals 2 damage to them. If they didn't put the card on top of their library, they put it on "
+        + "the bottom.")]
+    [InlineData("Rebuking Ceremony", "Sorcery",
+        "Put two target artifacts on top of their owners' libraries.")]
+    public void Classify_TheDecember23Reading_OnTopOfTheLibraryByChoiceOrInPairs_IsBounce(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Bounce));
+    }
+
+    [Theory]
+    // Lands alone are the mana base set back, not a permanent bounced.
+    [InlineData("Plow Under", "Sorcery",
+        "Put two target lands on top of their owners' libraries.")]
+    public void Classify_TheDecember23Border_LandsAlonePutOnTop_IsNotBounce(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Bounce));
+    }
 }

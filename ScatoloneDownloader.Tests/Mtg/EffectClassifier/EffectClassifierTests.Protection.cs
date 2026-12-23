@@ -1453,4 +1453,24 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
+
+    [Theory]
+    // A return from death left on a target without quotes, and a blink of your own
+    // creature whose type is hyphenated.
+    [InlineData("Dr. Leonard \"Bones\" McCoy", "Legendary Creature — Human Doctor",
+        "Flash\nWhen Dr. McCoy enters, choose one —\n• Return target non-Doctor permanent card from your "
+        + "graveyard to your hand.\n• Choose up to one other target creature. When it dies this turn, return "
+        + "that card to the battlefield under its owner's control with a +1/+1 counter on it at the beginning "
+        + "of the next end step.")]
+    [InlineData("Skycoach Conductor // All Aboard", "Creature — Bird Pilot // Instant",
+        "Flash\nFlying, vigilance\nThis creature enters prepared. (While it's prepared, you may cast a copy of "
+        + "its spell. Doing so unprepares it.)\nExile target non-Pilot creature you control, then return that "
+        + "card to the battlefield under its owner's control.")]
+    [InlineData("Restoration Angel", "Creature — Angel",
+        "Flash\nFlying\nWhen this creature enters, you may exile target non-Angel creature you control, then "
+        + "return that card to the battlefield under your control.")]
+    public void Classify_TheDecember23Reading_ASaveOnAFlashCard_IsProtection(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
+    }
 }

@@ -1433,4 +1433,27 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
+
+    [Theory]
+    // The Aura deals damage to the creature it is on every upkeep.
+    [InlineData("Fatal Attraction", "Enchantment — Aura",
+        "Enchant creature\nWhen this Aura enters, it deals 2 damage to enchanted creature.\nAt the beginning of "
+        + "your upkeep, this Aura deals 4 damage to enchanted creature.")]
+    public void Classify_TheDecember23Reading_AnAuraThatBurnsItsCreatureEveryUpkeep_IsRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // One damage as the Aura enters is the price of its pump.
+    [InlineData("Tilonalli's Crown", "Enchantment — Aura",
+        "Enchant creature\nWhen this Aura enters, it deals 1 damage to enchanted creature.\nEnchanted creature "
+        + "gets +3/+0 and has trample.")]
+    public void Classify_TheDecember23Border_DamageAsThePriceOfAnAurasPump_IsNotRemoval(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.False(result.HasFlag(CardEffect.Removal));
+        Assert.True(result.HasFlag(CardEffect.Buff));
+    }
 }

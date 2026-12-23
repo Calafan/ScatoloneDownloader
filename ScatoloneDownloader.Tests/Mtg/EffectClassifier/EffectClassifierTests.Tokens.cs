@@ -1292,4 +1292,16 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
+
+    [Theory]
+    // The card belongs to the second of the two tribes and sets the trigger off by
+    // itself.
+    [InlineData("Boss Uramon, Shadow's Reach", "Legendary Creature — Human Rogue",
+        "Shadow (This creature can block or be blocked by only creatures with shadow.)\nAttacking Ninjas and "
+        + "Rogues you control have deathtouch.\nWhenever one or more Ninjas and/or Rogues you control deal "
+        + "combat damage to a player, create a 1/1 black Rat Rogue creature token.")]
+    public void Classify_TheDecember23Reading_ATriggerOnEitherOfTwoTribes_IsTokens(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
+    }
 }

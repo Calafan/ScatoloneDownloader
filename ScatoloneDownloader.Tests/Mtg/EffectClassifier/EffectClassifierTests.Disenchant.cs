@@ -281,4 +281,16 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Disenchant));
     }
+
+    [Theory]
+    // The artifact edict on each other player answers one as the creature edict
+    // does.
+    [InlineData("Shattergang Brothers", "Legendary Creature — Goblin Artificer",
+        "{2}{B}, Sacrifice a creature: Each other player sacrifices a creature.\n{2}{R}, Sacrifice an "
+        + "artifact: Each other player sacrifices an artifact.\n{2}{G}, Sacrifice an enchantment: Each other "
+        + "player sacrifices an enchantment.")]
+    public void Classify_TheDecember23Reading_AnEdictOnEachOtherPlayer_IsDisenchant(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Disenchant));
+    }
 }

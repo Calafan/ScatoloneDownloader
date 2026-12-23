@@ -40,10 +40,11 @@ selects nothing for you (2026-12-13).
   CardAdvantage (Moonstone Eulogist).
 - A WHEEL of your own hand, a draw for each card discarded, hands back as many as it takes: Change
   of Fortune, Mishra's Command's mode, Winds of Change, Decaying Time Loop, Path of the Pyromancer,
-  and Balin, Loremaster's "Draw X cards, where X is the number of cards discarded this way" on a
-  trigger that comes back, and Borrowed Knowledge's mode (2026-11-29). A draw counted on anything
-  else is a card (Narset, Jeskai Waymaster, Jackdaw: 9 of 9 reviewed CardAdvantage), and so is a
-  draw for the cards ANOTHER player discarded (Syphon Mind).
+  "discard all the cards in your hand. If you do, draw that many" on a trigger (Forgotten Creation,
+  Book Devourer; 2026-12-23), and Balin, Loremaster's "Draw X cards, where X is the number of cards
+  discarded this way" on a trigger that comes back, and Borrowed Knowledge's mode (2026-11-29). A
+  draw counted on anything else is a card (Narset, Jeskai Waymaster, Jackdaw: 9 of 9 reviewed
+  CardAdvantage), and so is a draw for the cards ANOTHER player discarded (Syphon Mind).
 - An EXCHANGE with the hand at a level count: Valakut Awakening's "put any number of cards from your
   hand on the bottom of your library, then draw that many cards plus one", the spell itself spent,
   and Into the Fire's mode with the same words (2026-11-24); Credit Voucher's "Shuffle any number of
@@ -52,7 +53,8 @@ selects nothing for you (2026-12-13).
 - The PUT-BACK that pays for a draw (Brainstorm, Dream Cache) is the only card from the hand put on
   top that is read. One put there as the COST of an activation selects nothing: Hidden Retreat and
   Penance pay for a prevention (Protection alone, 2 of 2 reviewed), and Leashling is not this tag
-  (2026-12-08).
+  (2026-12-08). Nor is the one card put back after drawing the whole library (Enter the Infinite,
+  CardAdvantage; 2026-12-23).
 - A LOOT SPREAD OVER TWO TRIGGERS, neither of which can see the other (Teferi's Imp discards as it
   phases out and draws as it phases in), and a loot bullet on every attack (Pip-Boy 3000, Oracle of
   Tragedy) (2026-10-27).

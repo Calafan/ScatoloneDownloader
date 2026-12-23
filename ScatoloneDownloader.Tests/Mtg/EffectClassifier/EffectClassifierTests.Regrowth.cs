@@ -650,4 +650,15 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
+
+    [Theory]
+    // The instant the Aura holds in a graveyard is cast again as a copy.
+    [InlineData("Spellweaver Volute", "Enchantment — Aura",
+        "Enchant instant card in a graveyard\nWhenever you cast a sorcery spell, copy the enchanted instant "
+        + "card. You may cast the copy without paying its mana cost. If you do, exile the enchanted card and "
+        + "attach this Aura to another instant card in a graveyard.")]
+    public void Classify_TheDecember23Reading_AnInstantEnchantedInAGraveyardAndCopied_IsRegrowth(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
+    }
 }

@@ -1572,4 +1572,19 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
+
+    [Theory]
+    // A pump handed over in quotes is the card's own with a keyword in front of
+    // the quote too.
+    [InlineData("Eternal Thirst", "Enchantment — Aura",
+        "Enchant creature\nEnchanted creature has lifelink and \"Whenever a creature an opponent controls dies, "
+        + "put a +1/+1 counter on this creature.\" (Damage dealt by a creature with lifelink also causes its "
+        + "controller to gain that much life.)")]
+    [InlineData("Power Fist", "Artifact — Equipment",
+        "Equipped creature has trample and \"Whenever this creature deals combat damage to a player, put that "
+        + "many +1/+1 counters on it.\"\nEquip {2}")]
+    public void Classify_TheDecember23Reading_AQuotedPumpBehindAKeyword_IsBuff(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
+    }
 }

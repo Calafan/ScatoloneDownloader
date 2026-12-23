@@ -22,7 +22,9 @@ or lost life.
 - Any count: "two", "X", "one or more" (Radiant Lotus), "any number", and "UP TO three permanents"
   (Baba Lysaga, Night Witch; 2026-11-06).
 - Not a LAND: "sacrifice a land" is Harrow paying for a fetch, never an engine (Zuran Orb). Measured
-  when the definition was set, 0 of 99 reviewed cards fed lands were tagged (2026-11-10).
+  when the definition was set, 0 of 99 reviewed cards fed lands were tagged (2026-11-10). The card
+  itself thrown in with the lands changes nothing, "Sacrifice two lands and this artifact"
+  (Sandstone Deadfall; 2026-12-23).
 - Not an ENCHANTMENT: 0 of 29 reviewed (2026-11-10).
 - Not the artifact TOKEN of a resource, a Clue, a Food, a Blood, a Treasure: the card cashes the
   currency it made, not the board a Steal fills (Sophia, Dogged Detective; Feasting Troll King). 0
