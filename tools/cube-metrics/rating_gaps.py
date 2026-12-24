@@ -29,7 +29,8 @@ DRAWBACK = re.compile(
     r"doesn't untap|at the beginning of your upkeep|sacrifice (it|~|this)|discard|lose|"
     r"opponent (draws|gains|creates)|each player|^suspend|^fading|^vanishing|stun counter|"
     r"can't choose|under its owner's control|any player may activate|each opponent may|"
-    r"return (it|~|this \w+|an? \w+ you control) to its owner's hand|deals that much damage to you",
+    r"return (it|~|this \w+|an? \w+ you control) to its owner's hand|deals that much damage to you|"
+    r"enters, attach (~|this aura) to",
     re.IGNORECASE)
 DRAWBACK_KEYWORDS = {"echo", "cumulative upkeep", "defender", "fading", "vanishing", "suspend"}
 
