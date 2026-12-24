@@ -23,7 +23,8 @@ trigger the card cannot set off by itself.
   named in passing makes nothing (Bloodroot Apothecary, The Third Doctor; 2026-10-13).
 - A body need not arrive as a token: earthbend and "all lands are 1/1 creatures" (Nature's Revolt)
   count, since a go-wide deck cares about the creatures, not the wording that made them
-  (2026-09-19).
+  (2026-09-19). AWAKEN is the same body, paid for beside the spell (Mire's Malice, Clutch of
+  Currents, Sheer Drop, Ruinous Path, Roil Spout; 2026-12-24).
 - A TEMPORARY body is a body, sacrificed or exiled at the end step or at end of combat: it attacks
   and can be sacrificed (Kiki-Jiki's copies, myriad, mobilize, Nahiri, the Unforgiving; 2026-11-10).
 - FACE DOWN as a 2/2: cloak and manifest dread (2026-09-19); plain manifest, under the creature rule
