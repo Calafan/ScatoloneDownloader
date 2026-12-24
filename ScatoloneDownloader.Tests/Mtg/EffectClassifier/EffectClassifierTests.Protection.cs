@@ -1473,4 +1473,38 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
+
+    [Theory]
+    // Yours is saved while theirs is bounced.
+    [InlineData("Aether Tradewinds", "Instant",
+        "Return target permanent you control and target permanent you don't control to their owners' hands.")]
+    [InlineData("Rite of Undoing", "Instant",
+        "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nReturn target "
+        + "nonland permanent you control and target nonland permanent you don't control to their owners' hands.")]
+    [InlineData("Peel from Reality", "Instant",
+        "Return target creature you control and target creature you don't control to their owners' hands.")]
+    public void Classify_TheDecember24Ruling_OneOfYoursAndOneOfTheirsReturned_IsProtection(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
+    }
+
+    [Theory]
+    // The shield covers your permanents, not you alone.
+    [InlineData("Divine Deflection", "Instant",
+        "Prevent the next X damage that would be dealt to you and/or permanents you control this turn. If "
+        + "damage is prevented this way, Divine Deflection deals that much damage to any target.")]
+    public void Classify_TheDecember24Reading_YouAndOrYourPermanents_IsProtection(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
+    }
+
+    [Theory]
+    // Only an opponent's creature can be the target, so nothing of yours is saved.
+    [InlineData("Mystifying Maze", "Land",
+        "{T}: Add {C}.\n{4}, {T}: Exile target attacking creature an opponent controls. At the beginning of "
+        + "the next end step, return it to the battlefield tapped under its owner's control.")]
+    public void Classify_TheDecember24Veto_ABlinkOfTheirCreature_IsNotProtection(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
+    }
 }

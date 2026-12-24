@@ -394,4 +394,35 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
     }
+
+    [Theory]
+    // The discard is your own: a choice your team is given, or a loot that keeps
+    // more than it takes.
+    [InlineData("Azra Bladeseeker", "Creature — Azra Warrior",
+        "When this creature enters, each player on your team may discard a card, then each player who "
+        + "discarded a card this way draws a card.")]
+    [InlineData("Compulsive Research", "Sorcery",
+        "Target player draws three cards. Then that player discards two cards unless they discard a land "
+        + "card.")]
+    [InlineData("Careful Consideration", "Instant",
+        "Target player draws four cards, then discards three cards. If you cast this spell during your main "
+        + "phase, instead that player draws four cards, then discards two cards.")]
+    public void Classify_TheDecember24Veto_ALootOrAChoiceForYourTeam_IsNotDiscard(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
+    }
+
+    [Theory]
+    // The hand is attacked even when YOU may play the card it loses, and by 'those
+    // players' the damage has hit.
+    [InlineData("Fiend of the Shadows", "Creature — Vampire Wizard",
+        "Flying\nWhenever this creature deals combat damage to a player, that player exiles a card from their "
+        + "hand. You may play that card for as long as it remains exiled.\nSacrifice a Human: Regenerate this "
+        + "creature.")]
+    [InlineData("Skull Rend", "Sorcery",
+        "Skull Rend deals 2 damage to each opponent. Those players each discard two cards at random.")]
+    public void Classify_TheDecember24Readings_AreDiscard(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
+    }
 }

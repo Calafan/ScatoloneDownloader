@@ -511,7 +511,11 @@ namespace ScatoloneDownloader.Cube
         // tag.
         private static readonly Regex AimedAtACreature = Rx(
             @"(?:destroy|exile) (?:[\w -]{0,20})?target[\w ,'-]{0,45}(?<!non)creature[\w ,'/-]{0,40}"
-            + @"(?:\. (?:if you do, )?(?:return (?:it|that card|them|those cards)\b"
+            // The return may name its moment first, "At the beginning of the next end step, return
+            // that card" (Otherworldly Journey), or last, and then "the exiled card" is a blink
+            // too (Voyager Staff), even past a copy made in between (Identity Thief).
+            + @"(?:\. (?:if you do, |at the beginning of the next end step, )?(?:return (?:it|that card|them|those cards)\b"
+            + @"|(?:if you do, [^.\n]{0,80}\. )?return the exiled card\b[^.\n]{0,60}\bat the beginning of the next end step\b"
             + @"|(?:for each of those cards|for as long as that card remains exiled), its owner may play it\b))?");
 
         // Two ways a clause that reads like a kill answers nothing. YOUR OWN
@@ -543,7 +547,7 @@ namespace ScatoloneDownloader.Cube
         // one target creature or planeswalker" for its reanimated card.
         private static readonly Regex AnswersNobody = Rx(
             @"you control|you own|cards? (?:from|in)[\w ']{0,25}graveyard|\bcreature cards? from\b|\btarget creature (?:or [\w-]+ )?cards?\b"
-            + @"|\breturn (?:it|that card|them|those cards)\b|\bits owner may play it\b");
+            + @"|\breturn (?:it|that card|them|those cards|the exiled card)\b|\bits owner may play it\b");
 
         // A TARGET LIMITED TO A CREATURE TYPE is never Removal, ruled 2026-10-16
         // (7 of the 9 reviewed cards were untagged: the Walls, King Suleiman's
@@ -1125,6 +1129,8 @@ namespace ScatoloneDownloader.Cube
             // Summons), which is the contour of the reanimation.
             + @"|(?:(?:each other|other|another) [\w ,'-]{0,40}|\bcast\b[^\n]{0,120}that creature )enters? with "
             + @"(?:an additional|\w+ additional) \+1/\+1 counter"
+            // The Aura's counter on the creature it enchants (Ordeal of Erebos).
+            + @"|\benchanted creature attacks, put an? \+1/\+1 counter on it\b"
             + @"|distribute [\w ]{0,20}\+1/\+1 counters"
             // "Support X" as readily as "support 2" — Blitzball Stadium says the
             // X form, and once reminder text stopped vouching for a pump
@@ -1562,6 +1568,9 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex RegeneratesATribe = new(
             @"[Rr]egenerate (?:another )?target " + NotATribe + @"[A-Z][\w']+", RegexOptions.CultureInvariant);
 
+        private const string NotOnlyTheirs =
+            @"(?![^.\n]{0,40}\b(?:an opponent controls|you don't control)\b)";
+
         // A BLINK that saves is Protection: exiling your own and bringing it
         // back (Salvation Swan, Waterbender's Restoration, Safe Haven, and
         // Expose the Culprit's cloak), exiling anybody's until the next end step
@@ -1621,11 +1630,12 @@ namespace ScatoloneDownloader.Cube
             // flash; Mardu Siegebreaker, the same entry at sorcery speed, is
             // untagged, which HeldUp keeps).
             + @"|exile another target creature you control until this \w+ leaves the battlefield"
-            + @"|exile (?:up to \w+ |x |another )?(?:other )?target [\w ,/]{0,40}\.[^.\n]{0,60}\breturn (?:it|that card|the exiled cards?|those cards)"
+            // Not a target only an OPPONENT controls: nothing of yours is saved (Mystifying Maze).
+            + @"|exile (?:up to \w+ |x |another )?(?:other )?target " + NotOnlyTheirs + @"[\w ,/]{0,40}\.[^.\n]{0,60}\breturn (?:it|that card|the exiled cards?|those cards)"
             + @"[^.\n]{0,80}at the beginning of the next end step"
             // …and the same with the clock first: "At the beginning of the next
             // end step, return that card" (Phelia, ruled 2026-09-29).
-            + @"|exile (?:up to \w+ |x |another )?(?:other )?target [\w ,/]{0,40}\. at the beginning of the next end step, return (?:it|that card|the exiled cards?|those cards)"
+            + @"|exile (?:up to \w+ |x |another )?(?:other )?target " + NotOnlyTheirs + @"[\w ,/]{0,40}\. at the beginning of the next end step, return (?:it|that card|the exiled cards?|those cards)"
             // The type may come as a pair, read 2026-11-29 under the flash-unsummon
             // ruling of 2026-09-29: Rescue, Pepper Potts's flash "return up to one
             // other target artifact or creature you control to its owner's hand"
@@ -1645,6 +1655,9 @@ namespace ScatoloneDownloader.Cube
             // reviewed, and no other card of the store returns "all"/"each"/
             // "every" creature or permanent you control to the hand).
             + @"|(?<!additional cost to cast this spell, )\breturn (?:up to one |another |an? |all |any number of |this creature and )?(?:other )?(?:target )?(?:\w+ (?:or|and/or) (?:\w+ )?)?(?:nonland )?(?:permanent|creature)s? you control to (?:its|their) owner'?s? hands?(?!:)"
+            // …and one of YOURS together with one of THEIRS, ruled 2026-12-24 (Aether Tradewinds,
+            // Rite of Undoing): Bounce for theirs, a save for yours.
+            + @"|\breturn target (?:nonland )?(?:permanent|creature) you control and target (?:nonland )?(?:permanent|creature) you don't control to their owners' hands"
             // …and EACH PLAYER returning one, yours chosen by you, read the same
             // day: Curfew's instant "Each player returns a creature they control
             // to its owner's hand" (Bounce and Protection by hand, 1 of 1). A
@@ -2272,6 +2285,12 @@ namespace ScatoloneDownloader.Cube
 
         private static readonly Regex UntapLockNamesAVictim = Rx(@"\b(?:creature|permanent)s?\b");
 
+        // The lock on ONE land the card taps, confirmed 2026-12-24 (Stensia Innkeeper, Chandra's
+        // Revolution). Blanked before the line is asked for a victim, because the creature it
+        // names there is the card itself or what another sentence hits.
+        private static readonly Regex TapsALandThatStaysTapped = Rx(
+            @"\btap target land\b[^.\n]*\. that land doesn't untap\b[^.\n]*");
+
         // NEUTRALISING WITHOUT KILLING is this tag's other half, ruled
         // 2026-09-22 ("inseriscila"): the creature stays on the board and stops
         // mattering. Four wordings, each measured. BASE POWER 0 is the oldest
@@ -2444,7 +2463,8 @@ namespace ScatoloneDownloader.Cube
         // is Mercenaries' own damage, and Nine Lives' "If a source would" was
         // ruled out by name on 2026-12-07.
         private const string PreventsDamageToYouText =
-            @"(?:prevent (?:all|the next)[\w \d]{0,25}damage that would be dealt to you"
+            // "You and/or PERMANENTS you control" is not you alone (Divine Deflection).
+            @"(?:prevent (?:all|the next)[\w \d]{0,25}damage that would be dealt to you(?! and/or permanents you control)"
             + @"|\bthe next time (?!(?:this|it)\b)[^.\n]{0,60}would deal (?:combat )?damage to you this turn, prevent (?:that|all))";
 
         private static readonly Regex PreventsDamageToYouAlone = Rx(PreventsDamageToYouText);
@@ -2893,7 +2913,10 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex OnlyWhatIsInCombatWithIt = Rx(
             @"blocking or blocked by|blocking (?:this creature|it)\b|blocked by (?:this creature|it)\b"
             + @"|it'?s blocking\b|this creature is blocking\b"
-            + @"|whenever this creature blocks\b|whenever this creature becomes blocked\b");
+            + @"|whenever this creature blocks\b|whenever this creature becomes blocked\b"
+            // …or looks back at the block once the card has died (Cathedral Membrane, no tag,
+            // ruled 2026-12-24).
+            + @"|\bit blocked this combat\b");
 
         // Removal's side of the same combat, the other way round: damage dealt to
         // the creature that ATTACKS YOU answers only what chose to come at you,
@@ -3267,6 +3290,8 @@ namespace ScatoloneDownloader.Cube
         // Guardian Sunmare, and it is a tutor, not a fetch.
         private static readonly Regex LandOntoTheBattlefield = Rx(
             @"(?<!non)lands? cards?[\w ,'\/]{0,60}onto the battlefield"
+            // Any PERMANENT card out of every hand includes the lands (Eureka).
+            + @"|\beach player may put a permanent card from their hand onto the battlefield"
             // A search for a land SUBTYPE ALONE is not Ramp, RULED 2026-11-10
             // evening ("L'ho tenuto sulle carte che prendono anche terre base"),
             // which overturns the reading of that morning that counted "a Desert
@@ -3376,7 +3401,8 @@ namespace ScatoloneDownloader.Cube
         // A Treasure is a Lotus Petal in token form, so it always FIXES. Whether
         // it also RAMPS is a question of how many you get: one, once, is a rider
         // — the same line already drawn for the Clue. Ruled 2026-09-18.
-        private static readonly Regex MakesATreasure = Rx(@"treasure token");
+        // A GOLD token is the same Lotus Petal, ruled 2026-12-24 (Gild, King Macar).
+        private static readonly Regex MakesATreasure = Rx(@"(?:treasure|gold) token");
 
         // A POWERSTONE is Ramp however many and however made — 11 of 11
         // reviewed cards that make one carry the tag, one at a time included

@@ -346,4 +346,14 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
     }
+
+    [Theory]
+    // A land creature is a creature answered.
+    [InlineData("Consuming Sinkhole", "Instant",
+        "Devoid (This card has no color.)\nChoose one —\n• Exile target land creature.\n• Consuming Sinkhole "
+        + "deals 4 damage to target player or planeswalker.")]
+    public void Classify_TheDecember24Veto_ALandCreature_IsNotLandDestruction(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
+    }
 }

@@ -192,7 +192,9 @@ namespace ScatoloneDownloader.Cube
         //   5. The top of SOMEBODY ELSE'S library, which the several-cards rule
         //      already read for a count but not for one card (Vaan).
         private static readonly Regex ExileAndPlayFromThere = Rx(
+            // Not a card exiled only to count its mana value as damage (Undying Flames).
             @"exiles? cards? from the top of your library until you exile a nonland card"
+            + @"(?!\. [^.\n]{0,40}\bdeals damage [^.\n]*\bequal to that card's mana value)"
             + @"|(?:play|cast) (?:any number of |all |the )?(?:cards?|spells?|them)"
             + @"[\w ,'-]{0,30}exiled (?:with|this way|by)"
             // …and the same permission naming the pile in the singular, which
@@ -627,6 +629,8 @@ namespace ScatoloneDownloader.Cube
             // "artifact card from that player's graveyard" read under it.
             Rx(@"put[\w ,'\-/]{0,60}\b" + APermanentCardType + @"\b[\w ,'\-/]{0,40}?\bcards?\b[\w ,'\-/]{0,50}?\b(?:from|in|of)\b"
                 + @"[\w ,'\-/]{0,40}graveyards?[\w ,'\-/]{0,40}onto the battlefield"),
+            // The card picked AT RANDOM there, whoever's graveyard it is (Tariel, Reckoner of Souls).
+            Rx(@"\bcreature card at random from (?:target|an) opponent's graveyard\. put that card onto the battlefield"),
             // A token COPY of a creature card in a graveyard. Not the card
             // itself, but what lands on the table is the same. Ruled
             // 2026-09-19; 4 reviewed cards, 3 already tagged.
@@ -1574,13 +1578,17 @@ namespace ScatoloneDownloader.Cube
             + @"|(?:target player|defending player|each player|that player|its controller)[^.\n]{0,30}"
             + @"draws? (?:(?<drawn>\w+) cards?|[^.\n]{0,20}cards?),? then discards? (?:a|two|\k<drawn>) cards?\b(?! at random)"
             + @"(?:\. if that player discards [^.\n]*)?"
+            // A loot that keeps more than it takes, by a land discarded (Compulsive Research) or
+            // by the numbers (Careful Consideration, ruled 2026-12-24).
+            + @"|target player draws \w+ cards\. then that player discards \w+ cards unless they discard [^.\n]*"
+            + @"|target player draws four cards, then discards three cards"
             // Your OWN loot after a trigger that names a player, "deals damage to
             // an opponent, draw a card, then discard a card" (Looter il-Kor; 0 of
             // 8 reviewed so worded are tagged, 2026-12-20).
             + @"|, (?:you may )?draw (?:a|two|three) cards?, then discard (?:a|two) cards?"
             + @"|whenever (?:an opponent|a player|one or more (?:of your )?opponents?) discards? [^,\n]*,"
             + @"|its controller may discard[^.\n]*"
-            + @"|each player may discard[^.\n]*"
+            + @"|each player (?:on your team )?may discard[^.\n]*"
             // The hand each player EXILED to draw seven comes back at the end
             // step and the seven are discarded, Memory Jar's whole cost: CardAdvantage
             // alone by hand, 2026-12-10 (1 of 1; the Discard it drew was the
@@ -2281,7 +2289,11 @@ namespace ScatoloneDownloader.Cube
         // the price paid makes it a card (unlike the rider ruled 2026-11-06, met at parity).
         private static readonly Regex LootInsteadDrawsMore = Rx(
             @"(?:draw a card, then discard a card|discard a card, then draw a card)\. if [^.\n]{1,80}, instead "
-            + @"(?:discard your hand, then )?draw (?:two|three|four|x|\d+) cards");
+            + @"(?:discard your hand, then )?draw (?:two|three|four|x|\d+) cards"
+            // The same gain on a loot that spends the spell: level as printed, a card ahead when
+            // the condition is met (Compulsive Research; Careful Consideration, ruled 2026-12-24).
+            + @"|\bdraws three cards\. then that player discards two cards unless they discard a land card"
+            + @"|\bdraws four cards, then discards three cards\. if [^.\n]{1,60}, instead that player draws four cards, then discards two cards");
 
         private static bool DrawThenDiscardUnlessGainsWhenMet(Card card, string text) =>
             Abilities(text).Any(a =>
@@ -2924,7 +2936,16 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex DiscardYourHandThenDrawSeveral = Rx(
             @"discard your hand, then draws? (?:two|three|four|five|six|seven|x|\d+) cards"
             // Not the cards discarded counted back, which is a wheel (Filter).
-            + @"|discard your hand, then draws? cards equal to(?! the number of cards discarded this way)");
+            + @"|discard your hand, then draws? cards equal to(?! the number of cards discarded this way)"
+            // The wheel of SEVEN stays ahead even when the ability spends its own card (Magus of
+            // the Wheel, Runehorn Hellkite).
+            + @"|\beach player discards their hand, then draws seven cards");
+
+        // A card EXILED FROM THEIR HAND that YOU may play is a card of yours, as one off their
+        // library is (Kheru Mind-Eater). The permission may be a line of its own.
+        private static readonly Regex TheirHandCardForYou = Rx(
+            @"\bexiles a card from their hand(?: face down)?\.(?:[^\n]*\n)?[^\n]{0,60}"
+            + @"\byou may play (?:that card|lands and cast spells from among those cards)");
 
         // A look at the top with ONE card CAST FREE from among them, asked of an
         // ability that repeats: a card each time, CardAdvantage alone, as the

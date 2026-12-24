@@ -293,4 +293,39 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Disenchant));
     }
+
+    [Theory]
+    // The source destroyed is an artifact or an enchantment by the card's own
+    // words.
+    [InlineData("Ouphe Vandals", "Creature — Ouphe Rogue",
+        "{G}, Sacrifice this creature: Counter target activated ability from an artifact source and destroy "
+        + "that artifact if it's on the battlefield. (Mana abilities can't be targeted.)")]
+    [InlineData("Green Slime", "Creature — Ooze",
+        "Flash\nWhen this creature enters, counter target activated or triggered ability from an artifact or "
+        + "enchantment source. If a permanent's ability is countered this way, destroy that permanent.\nForetell "
+        + "{G} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a "
+        + "later turn for its foretell cost.)")]
+    public void Classify_TheDecember24Ruling_TheSourceOfTheAbilityDestroyed_IsDisenchant(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Disenchant));
+    }
+
+    [Theory]
+    // No type is named, so any permanent can be the source.
+    [InlineData("Teferi's Response", "Instant",
+        "Counter target spell or ability an opponent controls that targets a land you control. If a "
+        + "permanent's ability is countered this way, destroy that permanent.\nDraw two cards.")]
+    public void Classify_TheDecember24Border_TheSourceIsAnyPermanent_IsNotDisenchant(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Disenchant));
+    }
+
+    [Theory]
+    // The enchantment comes last in a list, with a colour in front.
+    [InlineData("Radiant Purge", "Instant",
+        "Exile target multicolored creature or multicolored enchantment.")]
+    public void Classify_TheDecember24Reading_AMulticoloredEnchantment_IsDisenchant(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Disenchant));
+    }
 }

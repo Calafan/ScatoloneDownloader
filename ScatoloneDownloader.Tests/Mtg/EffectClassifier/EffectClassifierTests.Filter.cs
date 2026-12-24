@@ -1904,4 +1904,36 @@ public sealed partial class EffectClassifierTests
         Assert.True(result.HasFlag(CardEffect.Filter));
         Assert.False(result.HasFlag(CardEffect.CardAdvantage));
     }
+
+    [Theory]
+    // Level as printed, a card ahead when the condition is met.
+    [InlineData("Compulsive Research", "Sorcery",
+        "Target player draws three cards. Then that player discards two cards unless they discard a land "
+        + "card.")]
+    [InlineData("Careful Consideration", "Instant",
+        "Target player draws four cards, then discards three cards. If you cast this spell during your main "
+        + "phase, instead that player draws four cards, then discards two cards.")]
+    public void Classify_TheDecember24Ruling_ALootThatGainsOnACondition_IsFilterAndCardAdvantage(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Filter));
+        Assert.True(result.HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // The target player can be you, and each player includes you.
+    [InlineData("Collective Defiance", "Sorcery",
+        "Escalate {1} (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Target "
+        + "player discards all the cards in their hand, then draws that many cards.\n• Collective Defiance deals "
+        + "4 damage to target creature.\n• Collective Defiance deals 3 damage to target opponent or "
+        + "planeswalker.")]
+    [InlineData("Incendiary Command", "Sorcery",
+        "Choose two —\n• Incendiary Command deals 4 damage to target player or planeswalker.\n• Incendiary "
+        + "Command deals 2 damage to each creature.\n• Destroy target nonbasic land.\n• Each player discards all "
+        + "the cards in their hand, then draws that many cards.")]
+    public void Classify_TheDecember24Reading_TheHandOfATargetPlayerRedrawn_IsFilter(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
+    }
 }

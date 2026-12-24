@@ -771,4 +771,18 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
     }
+
+    [Theory]
+    // Permanents destroyed by NAME are the card's own tokens, and the creatures it
+    // blocked chose to fight it.
+    [InlineData("Wirefly Hive", "Artifact",
+        "{3}, {T}: Flip a coin. If you win the flip, create a 2/2 colorless Insect artifact creature token "
+        + "with flying named Wirefly. If you lose the flip, destroy all permanents named Wirefly.")]
+    [InlineData("Cathedral Membrane", "Artifact Creature — Phyrexian Wall",
+        "({W/P} can be paid with either {W} or 2 life.)\nDefender\nWhen this creature dies during combat, it "
+        + "deals 6 damage to each creature it blocked this combat.")]
+    public void Classify_TheDecember24Veto_ItsOwnTokensByNameOrWhatItBlocked_IsNotWipe(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
+    }
 }

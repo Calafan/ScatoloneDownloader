@@ -942,4 +942,20 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
+
+    [Theory]
+    // The controller of the countered spell puts the creature in, and a Spacecraft
+    // card is a tribe's.
+    [InlineData("Fold into Aether", "Instant",
+        "Counter target spell. If that spell is countered this way, its controller may put a creature card "
+        + "from their hand onto the battlefield.")]
+    [InlineData("Unification", "Enchantment — Saga",
+        "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — The "
+        + "owner of up to one target creature draws two cards, then shuffles that creature into their "
+        + "library.\nII — You may put a Spacecraft card from your hand or graveyard onto the battlefield.\nIII — "
+        + "You and target opponent each draw two cards.")]
+    public void Classify_TheDecember24Veto_TheCounteredSpellsControllerOrATribe_IsNotCheat(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
+    }
 }

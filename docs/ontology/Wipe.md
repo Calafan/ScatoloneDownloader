@@ -113,7 +113,8 @@ the two combat shapes.
 
 - Both COMBAT shapes stay out (2026-11-08): what fights THIS card, the card's own block and not the
   board (Abu Ja'far, Kjeldoran Frostbeast, the Glyph cycle, Coils of the Medusa, Defiant Vanguard's
-  "destroy it and all creatures it blocked this turn"; 0 of 28 reviewed tagged), and what DIDN'T
+  "destroy it and all creatures it blocked this turn", Cathedral Membrane's "each creature it
+  blocked this combat"; 0 of 28 reviewed tagged), and what DIDN'T
   ATTACK, a rule the victim dodges by attacking (Season of the Witch, Total War; 0 of 14). Out with
   them: what was BLOCKED BY that Wall and what blocks ENCHANTED creature (2026-09-27).
 - A whole SIDE of the combat stays this tag: damage to EACH attacking or EACH blocking creature

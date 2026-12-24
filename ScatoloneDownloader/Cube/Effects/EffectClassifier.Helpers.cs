@@ -206,7 +206,8 @@ namespace ScatoloneDownloader.Cube
                     continue;
                 }
 
-                if (UntapLockNamesAVictim.IsMatch(line) || !UntapLockNamesALand.IsMatch(line))
+                if (AnyUntapLock.IsMatch(TapsALandThatStaysTapped.Replace(line, " "))
+                    && (UntapLockNamesAVictim.IsMatch(line) || !UntapLockNamesALand.IsMatch(line)))
                 {
                     return false;
                 }

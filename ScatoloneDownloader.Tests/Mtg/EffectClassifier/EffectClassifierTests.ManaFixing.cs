@@ -715,4 +715,26 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
+
+    [Theory]
+    // A Gold token is a Treasure by another name.
+    [InlineData("Gild", "Sorcery",
+        "Exile target creature. Create a Gold token. (It's an artifact with \"Sacrifice this token: Add one "
+        + "mana of any color.\")")]
+    [InlineData("King Macar, the Gold-Cursed", "Legendary Creature — Human Noble",
+        "Inspired — Whenever King Macar becomes untapped, you may exile target creature. If you do, create a "
+        + "Gold token. (It's an artifact with \"Sacrifice this token: Add one mana of any color.\")")]
+    [InlineData("The First Iroan Games", "Enchantment — Saga",
+        "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\nI — Create a "
+        + "1/1 white Human Soldier creature token.\nII — Put three +1/+1 counters on target creature you "
+        + "control.\nIII — If you control a creature with power 4 or greater, draw two cards.\nIV — Create a Gold "
+        + "token. (It's an artifact with \"Sacrifice this token: Add one mana of any color.\")")]
+    [InlineData("Curse of Opulence", "Enchantment — Aura Curse",
+        "Enchant player\nWhenever enchanted player is attacked, create a Gold token. Each opponent attacking "
+        + "that player does the same. (A Gold token is an artifact with \"Sacrifice this token: Add one mana of "
+        + "any color.\")")]
+    public void Classify_TheDecember24Ruling_AGoldToken_IsManaFixing(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
+    }
 }

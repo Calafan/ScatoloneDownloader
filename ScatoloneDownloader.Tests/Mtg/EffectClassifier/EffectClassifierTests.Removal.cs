@@ -1456,4 +1456,72 @@ public sealed partial class EffectClassifierTests
         Assert.False(result.HasFlag(CardEffect.Removal));
         Assert.True(result.HasFlag(CardEffect.Buff));
     }
+
+    [Theory]
+    // The creature comes back at the next end step, wherever the sentence puts the
+    // moment.
+    [InlineData("Otherworldly Journey", "Instant — Arcane",
+        "Exile target creature. At the beginning of the next end step, return that card to the battlefield "
+        + "under its owner's control with a +1/+1 counter on it.")]
+    [InlineData("Long Road Home", "Instant",
+        "Exile target creature. At the beginning of the next end step, return that card to the battlefield "
+        + "under its owner's control with a +1/+1 counter on it.")]
+    [InlineData("Voyager Staff", "Artifact",
+        "{2}, Sacrifice this artifact: Exile target creature. Return the exiled card to the battlefield under "
+        + "its owner's control at the beginning of the next end step.")]
+    [InlineData("Mystifying Maze", "Land",
+        "{T}: Add {C}.\n{4}, {T}: Exile target attacking creature an opponent controls. At the beginning of "
+        + "the next end step, return it to the battlefield tapped under its owner's control.")]
+    [InlineData("Identity Thief", "Creature — Shapeshifter",
+        "Whenever this creature attacks, you may exile another target nontoken creature. If you do, this "
+        + "creature becomes a copy of that creature until end of turn. Return the exiled card to the "
+        + "battlefield under its owner's control at the beginning of the next end step.")]
+    public void Classify_TheDecember24Veto_ABlinkWhoseReturnIsWrittenAfter_IsNotRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // Damage to a target player and each creature they control, in one amount or
+    // two, is a sweep of one side, and a creature it blocked is combat.
+    [InlineData("Radiating Lightning", "Instant",
+        "Radiating Lightning deals 3 damage to target player and 1 damage to each creature that player "
+        + "controls.")]
+    [InlineData("Cathedral Membrane", "Artifact Creature — Phyrexian Wall",
+        "({W/P} can be paid with either {W} or 2 life.)\nDefender\nWhen this creature dies during combat, it "
+        + "deals 6 damage to each creature it blocked this combat.")]
+    // One amount for the player and their creatures alike.
+    [InlineData("Chandra's Flame Wave", "Sorcery",
+        "Chandra's Flame Wave deals 2 damage to target player and each creature that player controls. Search "
+        + "your library and/or graveyard for a card named Chandra, Flame's Fury, reveal it, and put it into "
+        + "your hand. If you search your library this way, shuffle.")]
+    [InlineData("Urabrask // The Great Work", "Legendary Creature — Phyrexian Praetor // Enchantment — Saga",
+        "First strike\nWhenever you cast an instant or sorcery spell, Urabrask deals 1 damage to target "
+        + "opponent. Add {R}.\n{R}: Exile Urabrask, then return it to the battlefield transformed under its "
+        + "owner's control. Activate only as a sorcery and only if you've cast three or more instant and/or "
+        + "sorcery spells this turn.\n(As this Saga enters and after your draw step, add a lore counter.)\nI — "
+        + "This Saga deals 3 damage to target opponent and each creature they control.\nII — Create three "
+        + "Treasure tokens.\nIII — Until end of turn, you may cast instant and sorcery spells from any "
+        + "graveyard. If a spell cast this way would be put into a graveyard, exile it instead. Exile this "
+        + "Saga, then return it to the battlefield (front face up).")]
+    public void Classify_TheDecember24Veto_APlayerAndTheirCreatures_IsNotRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // A Curse's edict at the enchanted player's upkeep, and a creature its owner
+    // shuffles away after drawing.
+    [InlineData("Cruel Reality", "Enchantment — Aura Curse",
+        "Enchant player\nAt the beginning of enchanted player's upkeep, that player sacrifices a creature or "
+        + "planeswalker of their choice. If the player can't, they lose 5 life.")]
+    [InlineData("Unification", "Enchantment — Saga",
+        "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — The "
+        + "owner of up to one target creature draws two cards, then shuffles that creature into their "
+        + "library.\nII — You may put a Spacecraft card from your hand or graveyard onto the battlefield.\nIII — "
+        + "You and target opponent each draw two cards.")]
+    public void Classify_TheDecember24Readings_AreRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
 }

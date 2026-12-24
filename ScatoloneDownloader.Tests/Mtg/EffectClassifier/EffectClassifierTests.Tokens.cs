@@ -1304,4 +1304,31 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
+
+    [Theory]
+    // Awaken animates a land for good.
+    [InlineData("Clutch of Currents", "Sorcery",
+        "Return target creature to its owner's hand.\nAwaken 3—{4}{U} (If you cast this spell for {4}{U}, also "
+        + "put three +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with "
+        + "haste. It's still a land.)")]
+    [InlineData("Mire's Malice", "Sorcery",
+        "Target opponent discards two cards.\nAwaken 3—{5}{B} (If you cast this spell for {5}{B}, also put "
+        + "three +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. "
+        + "It's still a land.)")]
+    [InlineData("Roil Spout", "Sorcery",
+        "Put target creature on top of its owner's library.\nAwaken 4—{4}{W}{U} (If you cast this spell for "
+        + "{4}{W}{U}, also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental "
+        + "creature with haste. It's still a land.)")]
+    [InlineData("Ruinous Path", "Sorcery",
+        "Destroy target creature or planeswalker.\nAwaken 4—{5}{B}{B} (If you cast this spell for {5}{B}{B}, "
+        + "also put four +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with "
+        + "haste. It's still a land.)")]
+    [InlineData("Sheer Drop", "Sorcery",
+        "Destroy target tapped creature.\nAwaken 3—{5}{W} (If you cast this spell for {5}{W}, also put three "
+        + "+1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's "
+        + "still a land.)")]
+    public void Classify_TheDecember24Reading_Awaken_IsTokens(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
+    }
 }

@@ -58,6 +58,12 @@ namespace ScatoloneDownloader.Cube
             // "exile target Spirit, creature with disturb, or enchantment"
             // (Removal and Disenchant by hand, 1 of 1; no other card words it so).
             Rx(@"(?:destroy|exile) (?:up to \w+ (?:other )?|another |any number of |x |two |three |four |\d+ )?target (?:[\w '\-]{1,24}, ){0,2}" + DisenchantNoun),
+            // The enchantment past a type list with a colour in it (Radiant Purge).
+            Rx(@"(?:destroy|exile) target [\w ]{1,30} or multicolored enchantment\b"),
+            // The SOURCE of the ability it counters destroyed, when the card says it is an
+            // artifact or an enchantment, ruled 2026-12-24 (Ouphe Vandals, Green Slime). Teferi's
+            // Response destroys any permanent and names no type.
+            Rx(@"\bability from an artifact(?: or enchantment)? source\b[^\n]*\bdestroy that (?:artifact|permanent)\b"),
             Rx(@"(?:destroy|exile) (?:all|each) " + DisenchantNoun),
             // An edict aimed at an artifact answers one all the same, and unlike
             // the creature edict it cannot be blanked by a token: Pick Your Poison
@@ -362,7 +368,8 @@ namespace ScatoloneDownloader.Cube
         [
             // Not "EXILE THIS CARD from your hand: target land gains …", a cost
             // paid with the card itself (Spara's Adjudicators, 2026-10-16).
-            Rx(@"(?:destroy|exile)(?! this card)[^\n]{0,80}target [\w ,'\-]{0,30}\blands?\b"),
+            // Nor a "land CREATURE", which is a creature answered (Consuming Sinkhole).
+            Rx(@"(?:destroy|exile)(?! this card)[^\n]{0,80}target [\w ,'\-]{0,30}\blands?\b(?! creature\b)"),
             // A NONBASIC land closes a longer list, "exile target creature,
             // Vehicle, or nonbasic land" (Ray of Ruin, 2026-10-15). Widening the
             // run above to 40 for every land was measured the same day and
@@ -556,8 +563,12 @@ namespace ScatoloneDownloader.Cube
             @"(?:target opponent|an opponent(?: of your choice)?|each opponent|that opponent"
             + @"|another player(?: of your choice)?|target player"
             + @"|that player|other players|they|the player with the most life"
-            + @"|that permanent's controller|that source's controller|the attacking player|the player to your right)"
-            + @" (?:may |can't )?gains? control"
+            + @"|that permanent's controller|that source's controller|the attacking player|the player to your right"
+            // The controller of what the card answered or hit (Act of Authority, Shuriken), and
+            // the attacker who draws before taking it (Coveted Jewel).
+            + @"|its controller|that creature's controller|that player draws \w+ cards and)"
+            // Turf War passes the players' LANDS around, not itself, and is a Steal.
+            + @" (?:may |can't )?gains? control(?! of one of those lands)"
             // The ability that only the OPPONENTS may activate hands the card to
             // them, "{1}: Draw a card. Gain control of this creature and put a -1/-1
             // counter on it. Only your opponents may activate this ability"
@@ -895,7 +906,9 @@ namespace ScatoloneDownloader.Cube
         // Myriad Pools.
         private static readonly Regex MakesABodyByKeyword = Rx(
             @"\bcloaks? (?:the|two|three|four|\w+ of them|up to|those cards)\b|(?<!whenever you )manifest dread"
-            + @"|\bliving weapon\b|\bjob select\b|(?:(?m:^)|, |\b(?:has|have|gains?) )myriad\b");
+            + @"|\bliving weapon\b|\bjob select\b|(?:(?m:^)|, |\b(?:has|have|gains?) )myriad\b"
+            // AWAKEN animates a land for good, ruled 2026-12-24 (Ruinous Path).
+            + @"|(?m:^)awaken \d+—");
 
         // MANIFEST is a body like cloak, ruled 2026-10-15 ("Tokens come
         // cloak"): Orochi Soul-Reaver and Kozilek, the Broken Reality tagged by

@@ -181,7 +181,10 @@ itself destroys; a shield for one tribe or for tokens, read as tribes are read f
   exiled and cloaked back (Become Anonymous; 2026-11-10); another creature you control exiled by a
   flash creature "until this creature leaves the battlefield" (Phantom Steed; 2026-11-12). A return
   paid as a COST is not (Familiar's Ruse; 2026-09-28). A blink answers nobody and is no Removal
-  (Flicker of Fate; 2026-11-05).
+  (Flicker of Fate; 2026-11-05). A blink that can only take a creature "an opponent controls" saves
+  nothing of yours and is Pacify alone (Mystifying Maze; 2026-12-24).
+- One of YOURS returned to hand together with one of THEIRS, at instant speed, is Bounce and this
+  tag (Aether Tradewinds, Rite of Undoing, Peel from Reality; 2026-12-24).
 - An UNSUMMON of your own at instant speed (2026-09-29): a flash creature's enters trigger (Ambrosia
   Whiteheart, Sunpearl Kirin, Whitemane Lion, Fleetfoot Panther), a disguise turned face up (Forum
   Familiar), an activation (Dour Port-Mage, Vedalken Mastermind, Escape Routes), the instant itself

@@ -1587,4 +1587,15 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
+
+    [Theory]
+    // The Aura puts the counter on the creature it enchants.
+    [InlineData("Ordeal of Erebos", "Enchantment — Aura",
+        "Enchant creature\nWhenever enchanted creature attacks, put a +1/+1 counter on it. Then if it has "
+        + "three or more +1/+1 counters on it, sacrifice this Aura.\nWhen you sacrifice this Aura, target player "
+        + "discards two cards.")]
+    public void Classify_TheDecember24Reading_AnAurasCounterOnEachAttack_IsBuff(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
+    }
 }

@@ -1273,4 +1273,21 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
+
+    [Theory]
+    // One land tapped and kept tapped is mana denial, whatever creature the line
+    // names beside it.
+    [InlineData("Stensia Innkeeper", "Creature — Vampire",
+        "When this creature enters, tap target land an opponent controls. That land doesn't untap during its "
+        + "controller's next untap step.")]
+    [InlineData("Mana Skimmer", "Creature — Leech",
+        "Flying\nWhenever this creature deals damage to a player, tap target land that player controls. That "
+        + "land doesn't untap during its controller's next untap step.")]
+    [InlineData("Chandra's Revolution", "Sorcery",
+        "Chandra's Revolution deals 4 damage to target creature. Tap target land. That land doesn't untap "
+        + "during its controller's next untap step.")]
+    public void Classify_TheDecember24Ruling_ALandTappedAndKeptTapped_IsNotPacify(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
+    }
 }

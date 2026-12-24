@@ -1362,4 +1362,27 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
+
+    [Theory]
+    // One Gold token made once is a rider, and the mana in its reminder text is
+    // the token's.
+    [InlineData("The First Iroan Games", "Enchantment — Saga",
+        "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\nI — Create a "
+        + "1/1 white Human Soldier creature token.\nII — Put three +1/+1 counters on target creature you "
+        + "control.\nIII — If you control a creature with power 4 or greater, draw two cards.\nIV — Create a Gold "
+        + "token. (It's an artifact with \"Sacrifice this token: Add one mana of any color.\")")]
+    public void Classify_TheDecember24Ruling_OneGoldToken_IsNotRamp(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
+    }
+
+    [Theory]
+    // Any permanent card includes the lands.
+    [InlineData("Eureka", "Sorcery",
+        "Starting with you, each player may put a permanent card from their hand onto the battlefield. Repeat "
+        + "this process until no one puts a card onto the battlefield.")]
+    public void Classify_TheDecember24Reading_AnyPermanentFromEveryHand_IsRamp(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
+    }
 }

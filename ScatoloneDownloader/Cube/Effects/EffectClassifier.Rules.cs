@@ -107,7 +107,9 @@ namespace ScatoloneDownloader.Cube
                         // The creatures that CREWED it are your own, exiled and
                         // returned (Golden Argosy, untagged; 2026-10-14).
                         + @"(?![\w ]{0,12}\bcards?\b)(?!s? (?:of the chosen type|you control|chosen this way|that crewed))"
-                        + @"(?!s? with (?:the same name|that name|the most votes))"),
+                        + @"(?!s? with (?:the same name|that name|the most votes))"
+                        // Permanents NAMED one by one are the card's own tokens (Wirefly Hive).
+                        + @"(?!s? named\b)"),
                     // "Those creatures" is not a board when they are ONE per
                     // opponent: Highcliff Felidar's "for each opponent, choose a
                     // creature … Destroy those creatures" is Removal alone by hand
@@ -586,7 +588,9 @@ namespace ScatoloneDownloader.Cube
                     // the next clause: measured 2026-09-19, two right for two wrong.
                     // "Deals TWICE X damage to target creature" (Torch the Witness),
                     // read 2026-10-16.
-                    Rx(@"deals? (?:twice )?[\dX]+ damage to [\w ]{0,20}target [\w -]{0,28}(?<!non)creature"),
+                    // Not a target PLAYER and each creature they control, in one amount or two,
+                    // which is a sweep of one side, ruled 2026-12-24 (Chandra's Flame Wave).
+                    Rx(@"deals? (?:twice )?[\dX]+ damage to [\w ]{0,20}target (?!(?:player|opponent) and )[\w -]{0,28}(?<!non)creature"),
                     // …and the ONE qualifier that does cross commas, spelled out
                     // so the qualifier above need not: Sonar Strike's "4 damage
                     // to target attacking, blocking, or tapped creature" (read
@@ -924,7 +928,8 @@ namespace ScatoloneDownloader.Cube
                         // the every-player edict that stays Wipe's (Ruthless Winnower,
                         // Call to the Grave, The Abyss), nor Mogis's "unless they
                         // sacrifice", which is the punisher above.
-                        + @"|each opponent's [\w ]{0,20}, that player sacrifices (?:a|an|one) [\w -]{0,25}(?<!non)(?<!non-)creature"
+                        // The ENCHANTED player's upkeep is one opponent's too (Cruel Reality).
+                        + @"|(?:each opponent's|enchanted player's) [\w ]{0,20}, that player sacrifices (?:a|an|one) [\w -]{0,25}(?<!non)(?<!non-)creature"
                         // BLIGHT, which is a -1/-1 counter on a creature the player
                         // controls (High Perfect Morcant's "each opponent blights
                         // 1"): the opponent's own shrink, 1 of 1. Only a blight
@@ -988,6 +993,8 @@ namespace ScatoloneDownloader.Cube
                         // read 2026-12-20).
                         + @"|target [\w ,-]{0,40}(?<!non)creature's owner shuffles it into"
                         + @"|owner of target [\w ,-]{0,30}(?<!non)creature[\w ,-]{0,40} shuffles it into"
+                        // …paid for with cards first (Unification).
+                        + @"|owner of up to one target creature draws \w+ cards, then shuffles that creature into"
                         + @"|choose target [\w ,-]{0,30}(?<!non)creature(?: or planeswalker)?(?: an opponent controls)?\. its owner shuffles it into"),
                     // A creature that stops being one is as answered: it becomes a
                     // Treasure, a Clue or a Food (Vraska, Betrayal's Sting's −2,
@@ -1511,6 +1518,8 @@ namespace ScatoloneDownloader.Cube
                     // "Each OTHER player discards a card" attacks every hand but
                     // yours (Syphon Mind, read 2026-12-20).
                     Rx(@"\beach other player[\w ,]{0,30}discards?\b"),
+                    // "Those players" are the opponents the sentence before has hit (Skull Rend).
+                    Rx(@"\bthose players each discard\b"),
                     // The mandatory "each player discards" past a long first clause,
                     // "each player reveals their hand, chooses one card of each color
                     // from it, then discards all other nonland cards" (Noxious
@@ -1556,7 +1565,7 @@ namespace ScatoloneDownloader.Cube
                     // "They" once the player is named (Isildur's Fateful Strike,
                     // 2026-10-15).
                     Rx(@"(?:target opponent|each opponent|target player|that player|\bthey) exiles? [^.\n]{0,100}?\bcards?(?: at random)? "
-                        + @"from their hand(?![^\n]{0,60}\bmay play)"
+                        + @"from their hand(?![^\n]{0,60}(?<!\byou )\bmay play)"
                         // …and the same exile written as YOURS, read 2026-11-10:
                         // Elder Brain's "exile all cards from
                         // that player's hand, then they draw that many cards" and
@@ -2228,6 +2237,10 @@ namespace ScatoloneDownloader.Cube
                     // "If you do" in place of "then" is the same wheel, read
                     // 2026-12-23 (Forgotten Creation).
                     Rx(@"discard all the cards in your hand[^\n]{0,60}(?:then|if you do,) draw that many"),
+                    // The same wheel for a TARGET player, who can be you, or for EACH one
+                    // (Collective Defiance, Incendiary Command). "That player" was hit by the card
+                    // and is never you (Shocker), and "minus one" is a loss (Dark Deal).
+                    Rx(@"\b(?:target|each) player discards all the cards in their hand, then draws that many cards(?! minus)"),
                     // …but not cards exiled to be CAST, which is no thinning of
                     // the library (Ugin, Eye of the Storms' −11, 2026-09-29).
                     // ONE land exiled thins the same way: Strata Scythe, named
@@ -2915,7 +2928,11 @@ namespace ScatoloneDownloader.Cube
                     // enchantment"): the opponents' free permanents are no Cheat of
                     // yours, as the opponent's (Wumpus Aberration) and "that player"
                     // (Divine Gambit) above.
-                    Rx(@"(?<!opponent may |\. that player may |\beach other player may )put (?:an?|any number of|up to \w+|one or more) "
+                    // Nor the controller of the spell the card countered (Fold into Aether). A
+                    // SPACECRAFT card is a tribe's (Unification), and TribalCard does not say so:
+                    // it leaves that subtype out for the other tags.
+                    Rx(@"(?<!opponent may |\. that player may |\beach other player may |\bits controller may )put (?:an?|any number of|up to \w+|one or more) "
+                        + @"(?!spacecraft cards?\b)"
                         + @"(?![^.\n]{0,80}\b(?:lesser\b|less than\b|total power and toughness\b|mana value (?:equal to\b|x\b|\w+ or less\b)))"
                         + @"(?![\w ]{0,25}(?<!(?:creature|artifact|enchantment|planeswalker|permanent),? or )(?:land|forest|island|swamp|mountain|plains) cards? from)"
                         + @"[\w ,/-]{0,60}cards?[\w ,/'-]{0,80} from (?:your|their) hand(?: or graveyard)? onto the battlefield"),

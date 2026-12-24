@@ -135,7 +135,8 @@ a token's one-point ping.
   "each opponent sacrifices THAT MANY creatures" (Ravenous Rotbelly; 2026-11-24); two each from
   every player (Call to the Void; 2026-10-27); the SAME edict EVERY TURN for every player (Ruthless
   Winnower; 2026-11-08), also when it falls only on a turn with no attack (Keldon Twilight;
-  2026-12-19).
+  2026-12-19); damage to a target player "AND EACH CREATURE that player controls" (Chandra's Flame
+  Wave, Radiating Lightning, Urabrask's Saga; 2026-12-24).
 
 ## Auras and upkeeps
 
@@ -249,7 +250,8 @@ a token's one-point ping.
 - What only touches its BLOCKER is out, however the game writes it: "target creature it's
   blocking", "whenever this creature blocks" (Plasma Caster's blocker; 2026-11-24). It answers
   only a creature that has already chosen to fight it, a combat trick, as Wipe keeps the same
-  combat shapes out: 0 of 93 reviewed cards so written are tagged.
+  combat shapes out: 0 of 93 reviewed cards so written are tagged. The same when the card hits, as
+  it dies, each creature "it blocked this combat" (Cathedral Membrane, no tag; 2026-12-24).
 - Damage dealt to the creature that ATTACKS YOU answers only what chose to come at you, and is out
   (Storm, Queen of Wakanda; Palazzo Archers; Sarkhan the Masterless; Barbed Foliage; Circle of
   Flame; 2026-12-13). A target attacking creature is aimed and stays (Femeref Archers, Divine

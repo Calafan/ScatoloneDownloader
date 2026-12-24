@@ -817,4 +817,14 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
     }
+
+    [Theory]
+    // The card is picked at random and still comes back on your side.
+    [InlineData("Tariel, Reckoner of Souls", "Legendary Creature — Angel",
+        "Flying, vigilance\n{T}: Choose a creature card at random from target opponent's graveyard. Put that "
+        + "card onto the battlefield under your control.")]
+    public void Classify_TheDecember24Reading_ACreatureCardAtRandom_IsReanimate(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
+    }
 }

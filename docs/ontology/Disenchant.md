@@ -33,6 +33,9 @@ that comes back.
   an artifact, destroy it" (Topple the Statue; 2026-11-12).
 - The noun after two other items, "exile target Spirit, creature with disturb, or enchantment"
   (Thraben Exorcism; 2026-11-24).
+- The SOURCE of the ability it counters, when the card names its type, "target activated ability
+  from an artifact source … destroy that artifact" (Ouphe Vandals, Green Slime; 2026-12-24). Teferi's
+  Response destroys any permanent whose ability it counters and names no type: it is not this.
 
 ## Edicts
 

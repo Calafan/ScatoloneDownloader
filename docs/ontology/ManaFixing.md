@@ -133,6 +133,8 @@ property of the source rather than a service.
 - A TREASURE of yours is a Lotus Petal in token form and fixes however many you get; the count
   decides only whether it also ramps (2026-09-18). So does a card TYPED Treasure that cracks itself
   (Buried Treasure, Courier's Briefcase; 2026-10-15), a creature included (Goldhound; 2026-11-09).
+- A GOLD token is a Treasure by another name (Gild, King Macar, the Gold-Cursed, The First Iroan
+  Games, Curse of Opulence; 2026-12-24).
 - Not a Treasure a TOKEN the card creates will make: it is the token's (There and Back Again's
   Smaug; Fable of the Mirror-Breaker's Goblin Shaman; 2026-09-29).
 - Not a Treasure handed to somebody else (An Offer You Can't Refuse, Erestor of the Council,

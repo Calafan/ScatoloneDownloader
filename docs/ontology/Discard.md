@@ -22,6 +22,8 @@ that only watches a discard; a card they lose and may still play; a hand reset b
   stands (Professor Zei, Anthropologist; Sabin, Master Monk; Stormbind; Summon: G.F. Ifrit;
   2026-09-29).
 - Nor your own hand shuffled away (Weftwalking, Midnight Clock, Lich's Mirror; 2026-11-10).
+- A LOOT aimed at a "target player" that leaves them no fewer cards is one you point at yourself
+  (Compulsive Research, Careful Consideration; 2026-12-24).
 
 ## Who picks the card
 

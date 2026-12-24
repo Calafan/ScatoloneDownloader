@@ -359,4 +359,36 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
     }
+
+    [Theory]
+    // The permanent hands ITSELF over: to the controller of what it answered or
+    // hit, or to the attacker who drew.
+    [InlineData("Act of Authority", "Enchantment",
+        "When this enchantment enters, you may exile target artifact or enchantment.\nAt the beginning of your "
+        + "upkeep, you may exile target artifact or enchantment. If you do, its controller gains control of "
+        + "this enchantment.")]
+    [InlineData("Shuriken", "Artifact — Equipment",
+        "Equipped creature has \"{T}, Unattach Shuriken: Shuriken deals 2 damage to target creature. That "
+        + "creature's controller gains control of Shuriken unless it was unattached from a Ninja.\"\nEquip {2} "
+        + "({2}: Attach to target creature you control. Equip only as a sorcery.)")]
+    [InlineData("Coveted Jewel", "Artifact",
+        "When this artifact enters, draw three cards.\n{T}: Add three mana of any one color.\nWhenever one or "
+        + "more creatures an opponent controls attack you and aren't blocked, that player draws three cards and "
+        + "gains control of this artifact. Untap it.")]
+    public void Classify_TheDecember24Veto_TheCardGoesToAnotherPlayer_IsNotSteal(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
+    }
+
+    [Theory]
+    // What passes between the players is one of their lands, not the card.
+    [InlineData("Turf War", "Enchantment",
+        "When this enchantment enters, for each player, put a contested counter on target land that player "
+        + "controls.\nWhenever a creature deals combat damage to a player, if that player controls one or more "
+        + "lands with contested counters on them, that creature's controller gains control of one of those "
+        + "lands of their choice and untaps it.")]
+    public void Classify_TheDecember24Border_ThePlayersLandsChangeHands_IsSteal(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
+    }
 }

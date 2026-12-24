@@ -394,7 +394,10 @@ namespace ScatoloneDownloader.Cube
             // A land sacrificing something else for one mana is not asked. See
             // LandSacrificesAnotherForOne.
             bool spell = card.MacroType == MacroType.Spell;
-            string sacrificedFor = card.MacroType == MacroType.Land ? LandSacrificesAnotherForOne.Replace(text, " ") : text;
+            // Nor is the reminder of a Gold token, whose mana is the token's; the activated abilities
+            // below are asked without it too (The First Iroan Games).
+            string sacrificedFor = TreasureReminderText.Replace(
+                card.MacroType == MacroType.Land ? LandSacrificesAnotherForOne.Replace(text, " ") : text, " ");
             if ((SacrificesForMana.IsMatch(sacrificedFor) || RitualAddsMana.IsMatch(SagaChapterLine.Replace(text, " "))
                     || (spell && SpellAddsMana.IsMatch(Quoted.Replace(Parenthetical.Replace(text, " "), " "))))
                 && !LandEntersTapped.IsMatch(text)
@@ -420,7 +423,7 @@ namespace ScatoloneDownloader.Cube
             string ownLandDrops = OnSomebodyElsesExplore.Replace(text, " ");
 
             if (CostsLessToCast.IsMatch(TribalCostReduction.Replace(CostsLessForItself.Replace(text, " "), " "))
-                || (card.MacroType != MacroType.Land && ActivatedManaAbility.IsMatch(ownMana))
+                || (card.MacroType != MacroType.Land && ActivatedManaAbility.IsMatch(TreasureReminderText.Replace(ownMana, " ")))
                 || (card.MacroType != MacroType.Land && NonlandTapsAsALand.IsMatch(text))
                 || ExtraLandDrop.IsMatch(text)
                 || (ManaMultiplier.IsMatch(text) && !ManaOnlyForUpkeep.IsMatch(text))
@@ -1282,6 +1285,7 @@ namespace ScatoloneDownloader.Cube
                 || (TheirGraveyardCardForYou.IsMatch(text) && CastsItselfASecondTime.IsMatch(text))
                 || TheirDigCastByAnotherTrigger.IsMatch(text)
                 || SeveralOffTheirTop.IsMatch(text) || TheirCardsFromExile.IsMatch(text)
+                || TheirHandCardForYou.IsMatch(text)
                 || SeveralOfTheirCardsOnce.IsMatch(text)
                 // The readings of 2026-10-23 — see EntersOrLeavesImpulse.
                 || EntersOrLeavesImpulse.IsMatch(text)

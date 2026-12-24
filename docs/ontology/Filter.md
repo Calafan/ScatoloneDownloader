@@ -101,7 +101,9 @@ selects nothing for you (2026-12-13).
   Shizuki, Tezzeret, Betrayer of Flesh, Winternight Stories, Rush of Inspiration) (2026-11-06). So
   is a loot that draws three INSTEAD under a condition (Rix Maadi Reveler, The Destined Thief, Ceta
   Sanctuary; 2026-11-28), and a choice between paying a permanent or a card (Highway Robbery,
-  Chandra, Spark Hunter, Reckless Detective; 2026-11-07).
+  Chandra, Spark Hunter, Reckless Detective; 2026-11-07), and the spell that loots level as printed
+  and a card ahead when its condition is met (Compulsive Research, Careful Consideration;
+  2026-12-24).
 - A selection and a gain on SEPARATE abilities are both tags: a repeatable loot beside a draw
   (Qiqirn Merchant's loot beside its sacrifice for three, Dimir Strandcatcher, Veronica, Dissident
   Scribe, Glarb, Calamity's Augur, Arcade Gannon, Conspiracy Theorist, Suspicious Stowaway, Kianne,

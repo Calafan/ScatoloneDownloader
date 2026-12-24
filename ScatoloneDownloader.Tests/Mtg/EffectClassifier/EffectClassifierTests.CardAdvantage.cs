@@ -3974,4 +3974,40 @@ public sealed partial class EffectClassifierTests
         Assert.True(result.HasFlag(CardEffect.CardAdvantage));
         Assert.False(result.HasFlag(CardEffect.Filter));
     }
+
+    [Theory]
+    // Seven cards for everybody pay back the permanent spent, and a card exiled
+    // from their hand that you may play is yours.
+    [InlineData("Magus of the Wheel", "Creature — Human Wizard",
+        "{1}{R}, {T}, Sacrifice this creature: Each player discards their hand, then draws seven cards.")]
+    [InlineData("Runehorn Hellkite", "Creature — Dragon",
+        "Flying\n{5}{R}, Exile this card from your graveyard: Each player discards their hand, then draws "
+        + "seven cards.")]
+    [InlineData("Kheru Mind-Eater", "Creature — Vampire",
+        "Menace\nWhenever this creature deals combat damage to a player, that player exiles a card from their "
+        + "hand face down.\nYou may look at cards exiled with this creature, and you may play lands and cast "
+        + "spells from among those cards.")]
+    [InlineData("Fiend of the Shadows", "Creature — Vampire Wizard",
+        "Flying\nWhenever this creature deals combat damage to a player, that player exiles a card from their "
+        + "hand. You may play that card for as long as it remains exiled.\nSacrifice a Human: Regenerate this "
+        + "creature.")]
+    [InlineData("Muse Vessel", "Artifact",
+        "{3}, {T}: Target player exiles a card from their hand. Activate only as a sorcery.\n{1}: Choose a "
+        + "card exiled with this artifact. You may play that card this turn.")]
+    public void Classify_TheDecember24Readings_AreCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // The card exiled only sizes the damage.
+    [InlineData("Undying Flames", "Sorcery",
+        "Exile cards from the top of your library until you exile a nonland card. Undying Flames deals damage "
+        + "to any target equal to that card's mana value.\nEpic (For the rest of the game, you can't cast "
+        + "spells. At the beginning of each of your upkeeps, copy this spell except for its epic ability. You "
+        + "may choose a new target for the copy.)")]
+    public void Classify_TheDecember24Veto_ACardExiledToCountItsManaValue_IsNotCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
 }
