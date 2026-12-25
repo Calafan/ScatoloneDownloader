@@ -6,8 +6,8 @@ namespace ScatoloneDownloader.Mtg
     /// (<see cref="Metadata.CubeMetadataStore.TierFileName"/> routes each band to
     /// its tier file) and the analysis (<see cref="CardAnalyzer.ForPool"/> counts
     /// <see cref="Pool"/>, reports <see cref="Bench"/> only as the availability
-    /// appendix, and leaves <see cref="Unrated"/> and <see cref="Fringe"/> out per
-    /// D7). Change the boundaries in <see cref="RatingTierClassifier.Classify"/>
+    /// appendix, and leaves <see cref="Unrated"/> and <see cref="Fringe"/> out).
+    /// Change the boundaries in <see cref="RatingTierClassifier.Classify"/>
     /// once and both storage and analysis follow.
     /// </summary>
     internal enum RatingTier
@@ -16,14 +16,14 @@ namespace ScatoloneDownloader.Mtg
         Unrated,
 
         /// <summary>Rating 1 — evaluated and rejected outright; kept for
-        /// round-tripping, never counted in the analysis (D7).</summary>
+        /// round-tripping, never counted in the analysis.</summary>
         Fringe,
 
         /// <summary>Rating 2 — cut, but only just. Listed in the stats page's bench
         /// appendix so a card can be promoted back when the pool turns out to be
         /// short somewhere (a top-heavy curve needing more two-drops, a color
         /// missing removal). Has its own tier file, <c>bench.json</c> (fringe.json holds
-        /// <see cref="Fringe"/>), since 2026-11-12, at the user's request; it is
+        /// <see cref="Fringe"/>), at the user's request; it is
         /// also an ANALYSIS distinction (the availability appendix).</summary>
         Bench,
 

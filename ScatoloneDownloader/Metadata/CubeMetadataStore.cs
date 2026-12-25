@@ -23,7 +23,7 @@ namespace ScatoloneDownloader.Metadata
 
         /// <summary>Cube rating: 0 = unrated, 1-5 stars. Authored in the web
         /// tagger (<c>sync</c> adds new cards at 0); rating 1-2 is
-        /// deliberately kept out of the analysis pool (D7) but still
+        /// deliberately kept out of the analysis pool but still
         /// lives here so it round-trips and can be bumped later. This is also
         /// the field <see cref="CubeMetadataStore.Save"/> reads to route the
         /// entry to its tier file — changing it moves the card.</summary>
@@ -136,9 +136,9 @@ namespace ScatoloneDownloader.Metadata
         /// using the shared <see cref="RatingTierClassifier"/> so the rating
         /// boundaries live in exactly one place (also read by
         /// <see cref="CardAnalyzer"/>). <see cref="RatingTier.Fringe"/> and
-        /// <see cref="RatingTier.Bench"/> each have their own file: since
-        /// 2026-11-12 rating 2 lives in <c>bench.json</c> and rating 1 in
-        /// <c>fringe.json</c>, at the user's request.</summary>
+        /// <see cref="RatingTier.Bench"/> each have their own file, at the
+        /// user's request: rating 2 lives in <c>bench.json</c> and rating 1 in
+        /// <c>fringe.json</c>.</summary>
         internal static string TierFileName(int rating)
         {
             return RatingTierClassifier.Classify(rating) switch

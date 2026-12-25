@@ -12,9 +12,8 @@ namespace ScatoloneDownloader.Metadata
     /// decided, one line of JSON per save.
     /// <para>
     /// The tier files keep only the final answer, which makes a whole class of
-    /// question unanswerable after the fact. Agreement between the classifier and
-    /// the human appeared to fall across sittings — 73% on 4 Sep, 55% on 12 Sep —
-    /// but the number could not be read, because confirming a card without
+    /// question unanswerable after the fact. How often the classifier and the
+    /// human agree cannot be read from them, because confirming a card without
     /// changing anything records perfect agreement by construction and looks
     /// identical to a card that was genuinely re-tagged. This log separates the
     /// two: <c>before</c> is what the reviewer was shown, <c>after</c> is what

@@ -13,9 +13,9 @@
             ("4-5 Colors & Colorless", ["4_5_Colors", "Colorless"]),
         ];
 
-        // Every CardEffect member in declared order, read once: the tallies below
+        // Every effect in declared order, without None. Read once: the counts below
         // walk it per card, and Enum.GetValues allocates a fresh array each call.
-        private static readonly CardEffect[] AllEffects = Enum.GetValues<CardEffect>();
+        private static readonly CardEffect[] AllEffects = Enum.GetValues<CardEffect>().Where(flag => flag != CardEffect.None).ToArray();
 
         /// <summary>
         /// Answers-vs-targets groups. Each target set is what the group's flags can
@@ -113,382 +113,187 @@
 
         internal AnalysisReport Analyze()
         {
-            IEnumerable<Card> nonLands = analyzedCards
-                .Where(c => !c.IsBasicLand && string.IsNullOrEmpty(c.Tag) && c.MacroType != MacroType.Land)
-                .ToList();
-
-            IEnumerable<Card> lands = analyzedCards
-                .Where(c => !c.IsBasicLand && string.IsNullOrEmpty(c.Tag) && c.MacroType == MacroType.Land)
-                .ToList();
-
-            Dictionary<string, int> landsByCategory = [];
-            foreach (Card c in lands)
-            {
-                landsByCategory.TryGetValue(c.ColorCategory, out int cur);
-                landsByCategory[c.ColorCategory] = cur + 1;
-            }
-
-            int total = nonLands.Count();
-
-            Dictionary<MacroType, int> macroTypeCounts = new()
-            {
-                { MacroType.Creature, 0 },
-                { MacroType.Land, lands.Count() },
-                { MacroType.OtherPermanent, 0 },
-                { MacroType.Spell, 0 },
-            };
-            foreach (Card c in nonLands)
-            {
-                macroTypeCounts[c.MacroType]++;
-            }
-
-            Dictionary<string, int> colorCategoryCounts = [];
-            foreach (Card c in nonLands)
-            {
-                string cat = c.ColorCategory;
-                colorCategoryCounts.TryGetValue(cat, out int cur);
-                colorCategoryCounts[cat] = cur + 1;
-            }
-
-            Dictionary<(string, int), int> ratingTiers = [];
-            foreach (Card c in nonLands)
-            {
-                if (c.Rating < 3) continue;
-                (string ColorCategory, int Rating) key = (c.ColorCategory, c.Rating);
-                ratingTiers.TryGetValue(key, out int cur);
-                ratingTiers[key] = cur + 1;
-            }
-
-            Dictionary<MacroType, Dictionary<string, int>> curveByMacroType = new()
-            {
-                { MacroType.Creature, [] },
-                { MacroType.Spell, [] },
-                { MacroType.OtherPermanent, [] },
-                { MacroType.Land, [] },
-            };
-            foreach (Card c in nonLands)
-            {
-                string bucket = CostBucket.Of(c.Cmc);
-                if (!curveByMacroType.TryGetValue(c.MacroType, out Dictionary<string, int>? macro))
-                {
-                    macro = [];
-                    curveByMacroType[c.MacroType] = macro;
-                }
-                macro.TryGetValue(bucket, out int cur);
-                macro[bucket] = cur + 1;
-            }
-
-            Dictionary<string, Dictionary<MacroType, int>> macroByCat = [];
-            Dictionary<string, Dictionary<double, int>> cmcByCat = [];
-            Dictionary<string, Dictionary<double, int>> creatureCmcByCat = []; // Creature-specific CMC distribution
-            Dictionary<string, double> avgCmcByCat = [];
-            Dictionary<string, double> avgCreatureCmcByCat = [];
-
-            foreach (IGrouping<string, Card> g in nonLands.GroupBy(c => c.ColorCategory))
-            {
-                Dictionary<MacroType, int> typeCounts = new()
-                {
-                    { MacroType.Creature, 0 },
-                    { MacroType.Land, 0 },
-                    { MacroType.OtherPermanent, 0 },
-                    { MacroType.Spell, 0 },
-                };
-                Dictionary<double, int> cmcCounts = [];
-                Dictionary<double, int> creatureCmcCounts = [];
-
-                double sumCmc = 0;
-                double sumCreatureCmc = 0;
-                int catTotal = 0;
-
-                foreach (Card c in g)
-                {
-                    typeCounts[c.MacroType]++;
-
-                    // Total CMC for the category
-                    cmcCounts.TryGetValue(c.Cmc, out int v);
-                    cmcCounts[c.Cmc] = v + 1;
-                    sumCmc += c.Cmc;
-
-                    // Creature-specific CMC
-                    if (c.MacroType == MacroType.Creature)
-                    {
-                        creatureCmcCounts.TryGetValue(c.Cmc, out int cv);
-                        creatureCmcCounts[c.Cmc] = cv + 1;
-                        sumCreatureCmc += c.Cmc;
-                    }
-
-                    catTotal++;
-                }
-
-                macroByCat[g.Key] = typeCounts;
-                cmcByCat[g.Key] = cmcCounts;
-                creatureCmcByCat[g.Key] = creatureCmcCounts;
-
-                avgCmcByCat[g.Key] = catTotal > 0 ? sumCmc / catTotal : 0;
-
-                int catCreatures = typeCounts[MacroType.Creature];
-                avgCreatureCmcByCat[g.Key] = catCreatures > 0 ? sumCreatureCmc / catCreatures : 0;
-            }
-
-            // Effect distribution over non-land cards. Counts overlap: a card with
-            // several effects is tallied under each flag it carries.
-            Dictionary<CardEffect, int> effectCounts = [];
-            foreach (CardEffect flag in AllEffects)
-            {
-                if (flag != CardEffect.None)
-                {
-                    effectCounts[flag] = 0;
-                }
-            }
-
-            int untaggedEffects = 0;
-            foreach (Card c in nonLands)
-            {
-                if (c.Effects == CardEffect.None)
-                {
-                    untaggedEffects++;
-                    continue;
-                }
-
-                foreach (CardEffect flag in AllEffects)
-                {
-                    if (flag != CardEffect.None && c.Effects.HasFlag(flag))
-                    {
-                        effectCounts[flag]++;
-                    }
-                }
-            }
-
-            // Same effect tally, split by colour column (each card sits in exactly one).
-            Dictionary<string, int> cardsByColumn = [];
-            Dictionary<string, int> reviewedByColumn = [];
-            Dictionary<string, int> untaggedByColumn = [];
-            Dictionary<string, Dictionary<CardEffect, int>> effectsByColumn = [];
-            foreach (Card c in nonLands)
-            {
-                string column = EffectColumn(c.ColorCategory);
-                cardsByColumn[column] = cardsByColumn.GetValueOrDefault(column, 0) + 1;
-
-                if (c.Reviewed)
-                {
-                    reviewedByColumn[column] = reviewedByColumn.GetValueOrDefault(column, 0) + 1;
-                }
-
-                if (c.Effects == CardEffect.None)
-                {
-                    untaggedByColumn[column] = untaggedByColumn.GetValueOrDefault(column, 0) + 1;
-                    continue;
-                }
-
-                if (!effectsByColumn.TryGetValue(column, out Dictionary<CardEffect, int>? columnEffects))
-                {
-                    columnEffects = [];
-                    effectsByColumn[column] = columnEffects;
-                }
-
-                foreach (CardEffect flag in AllEffects)
-                {
-                    if (flag != CardEffect.None && c.Effects.HasFlag(flag))
-                    {
-                        columnEffects[flag] = columnEffects.GetValueOrDefault(flag, 0) + 1;
-                    }
-                }
-            }
-
-            // Second tally, by colour identity: a card counts once in EVERY colour of
-            // its identity (only the five letters), and an empty identity is Colorless.
-            Dictionary<string, int> cardsByIdentity = [];
-            Dictionary<string, int> reviewedByIdentity = [];
-            Dictionary<string, int> untaggedByIdentity = [];
-            Dictionary<string, Dictionary<CardEffect, int>> effectsByIdentity = [];
-            foreach (Card c in nonLands)
-            {
-                foreach (string colour in IdentityColumns(c))
-                {
-                    cardsByIdentity[colour] = cardsByIdentity.GetValueOrDefault(colour, 0) + 1;
-
-                    if (c.Reviewed)
-                    {
-                        reviewedByIdentity[colour] = reviewedByIdentity.GetValueOrDefault(colour, 0) + 1;
-                    }
-
-                    if (c.Effects == CardEffect.None)
-                    {
-                        untaggedByIdentity[colour] = untaggedByIdentity.GetValueOrDefault(colour, 0) + 1;
-                        continue;
-                    }
-
-                    if (!effectsByIdentity.TryGetValue(colour, out Dictionary<CardEffect, int>? colourEffects))
-                    {
-                        colourEffects = [];
-                        effectsByIdentity[colour] = colourEffects;
-                    }
-
-                    foreach (CardEffect flag in AllEffects)
-                    {
-                        if (flag != CardEffect.None && c.Effects.HasFlag(flag))
-                        {
-                            colourEffects[flag] = colourEffects.GetValueOrDefault(flag, 0) + 1;
-                        }
-                    }
-                }
-            }
-
-            int creatureTargets = nonLands.Count(c => c.MacroType == MacroType.Creature);
-            int artifactEnchantmentTargets = nonLands.Count(c => c.MacroType != MacroType.Creature
-                && (c.TypeLine.Contains("Artifact", StringComparison.Ordinal)
-                    || c.TypeLine.Contains("Enchantment", StringComparison.Ordinal)));
-
-            List<AnswerGroupCount> answerGroups = [];
-            foreach ((string label, CardEffect groupEffects, AnswerTargets targetKind) in AnswerGroupDefinitions)
-            {
-                Dictionary<string, int> byColumn = [];
-                foreach (Card c in nonLands.Where(c => (c.Effects & groupEffects) != CardEffect.None))
-                {
-                    string column = EffectColumn(c.ColorCategory);
-                    byColumn[column] = byColumn.GetValueOrDefault(column, 0) + 1;
-                }
-
-                Dictionary<string, int> byIdentity = [];
-                foreach (Card c in nonLands.Where(c => (c.Effects & groupEffects) != CardEffect.None))
-                {
-                    foreach (string colour in IdentityColumns(c))
-                    {
-                        byIdentity[colour] = byIdentity.GetValueOrDefault(colour, 0) + 1;
-                    }
-                }
-
-                int? targets = targetKind switch
-                {
-                    AnswerTargets.Creatures => creatureTargets,
-                    AnswerTargets.NonCreatureArtifactsAndEnchantments => artifactEnchantmentTargets,
-                    AnswerTargets.Lands => lands.Count(),
-                    _ => null,
-                };
-
-                answerGroups.Add(new AnswerGroupCount
-                {
-                    Label = label,
-                    Effects = groupEffects,
-                    Targets = targets,
-                    ByColumn = byColumn,
-                    ByIdentity = byIdentity,
-                    Total = byColumn.Values.Sum(),
-                });
-            }
-
-            // Creature profile: the non-land creatures by cost bucket, plus the three
-            // summary counts and the curve by colour (both views).
-            Dictionary<string, CreatureCostRow> creatureByCost = CostBucket.All.ToDictionary(b => b, _ => new CreatureCostRow());
-            Dictionary<string, Dictionary<string, int>> creatureCurveByColumn = [];
-            Dictionary<string, Dictionary<string, int>> creatureCurveByIdentity = [];
-            int creatureCount = 0;
-            int creaturesMv2 = 0;
-            int aggressiveTwoDrops = 0;
-            int mvThreePowerThree = 0;
-            foreach (Card c in nonLands.Where(c => c.MacroType == MacroType.Creature))
-            {
-                string bucket = CostBucket.Of(c.Cmc);
-                int? power = CreatureStats.ParseStat(c.Power);
-                int? toughness = CreatureStats.ParseStat(c.Toughness);
-
-                CreatureCostRow row = creatureByCost[bucket];
-                row.Creatures++;
-                if (power is int p)
-                {
-                    row.PowerSum += p;
-                    row.PowerCount++;
-                }
-
-                if (toughness is int t)
-                {
-                    row.ToughnessSum += t;
-                    row.ToughnessCount++;
-                }
-
-                row.Evasive += CreatureStats.IsEvasive(c) ? 1 : 0;
-                row.Haste += CreatureStats.IsHaste(c) ? 1 : 0;
-                row.Defender += CreatureStats.IsDefender(c) ? 1 : 0;
-
-                // A variable power counts as 0 in the thresholds.
-                int thresholdPower = power ?? 0;
-                creatureCount++;
-                creaturesMv2 += c.Cmc <= 2 ? 1 : 0;
-                aggressiveTwoDrops += c.Cmc <= 2 && thresholdPower >= 2 ? 1 : 0;
-                mvThreePowerThree += c.Cmc <= 3 && thresholdPower >= 3 ? 1 : 0;
-
-                AddToCurve(creatureCurveByColumn, EffectColumn(c.ColorCategory), bucket);
-                foreach (string colour in IdentityColumns(c))
-                {
-                    AddToCurve(creatureCurveByIdentity, colour, bucket);
-                }
-            }
-
-            double globalPips = nonLands.Sum(c => (double)c.ManaPips);
-            double globalPipDensity = total > 0 ? globalPips / total : 0;
-
-            double totalManaCost = nonLands.Sum(c => c.Cmc);
-            double avgCmc = total > 0 ? totalManaCost / total : 0;
-
-            Dictionary<string, double> pipPerCat = [];
-            foreach (IGrouping<string, Card> g in nonLands.GroupBy(c => c.ColorCategory))
-            {
-                int cnt = g.Count();
-                if (cnt > 0)
-                {
-                    pipPerCat[g.Key] = g.Sum(c => (double)c.ManaPips) / cnt;
-                }
-            }
-
-            int landCount = lands.Count();
+            List<Card> cards = analyzedCards.Where(c => !c.IsBasicLand && string.IsNullOrEmpty(c.Tag)).ToList();
+            List<Card> lands = cards.Where(c => c.MacroType == MacroType.Land).ToList();
+            List<Card> nonLands = cards.Where(c => c.MacroType != MacroType.Land).ToList();
+            List<Card> creatures = nonLands.Where(IsCreature).ToList();
+            List<IGrouping<string, Card>> categories = nonLands.GroupBy(c => c.ColorCategory).ToList();
 
             return new AnalysisReport
             {
-                MacroTypeCounts = macroTypeCounts,
-                ColorCategoryCounts = colorCategoryCounts,
-                MacroTypeByCategory = macroByCat,
-                CmcByCategory = cmcByCat,
-                CreatureCmcByCategory = creatureCmcByCat,
-                AverageCmcPerCategory = avgCmcByCat,
-                AverageCreatureCmcPerCategory = avgCreatureCmcByCat,
-                RatingTiers = ratingTiers,
-                CurveByMacroType = curveByMacroType,
-                GlobalPipDensity = globalPipDensity,
-                AverageCmc = avgCmc,
-                PipDensityPerCategory = pipPerCat,
-                LandCount = landCount,
-                LandsByCategory = landsByCategory,
-                EffectCounts = effectCounts,
-                UntaggedEffectCount = untaggedEffects,
-                CardsByColumn = cardsByColumn,
-                ReviewedByColumn = reviewedByColumn,
-                UntaggedByColumn = untaggedByColumn,
-                EffectCountsByColumn = effectsByColumn,
-                CardsByIdentity = cardsByIdentity,
-                ReviewedByIdentity = reviewedByIdentity,
-                UntaggedByIdentity = untaggedByIdentity,
-                EffectCountsByIdentity = effectsByIdentity,
-                AnswerGroups = answerGroups,
-                CreatureByCost = creatureByCost,
-                CreatureCount = creatureCount,
-                CreaturesMv2 = creaturesMv2,
-                AggressiveTwoDrops = aggressiveTwoDrops,
-                MvThreePowerThree = mvThreePowerThree,
-                CreatureCurveByColumn = creatureCurveByColumn,
-                CreatureCurveByIdentity = creatureCurveByIdentity,
-                TotalCards = total,
+                TotalCards = nonLands.Count,
+                LandCount = lands.Count,
+                LandsByCategory = CountByCategory(lands),
+                MacroTypeCounts = CountByMacroType(cards),
+                ColorCategoryCounts = CountByCategory(nonLands),
+                RatingTiers = nonLands.Where(c => c.Rating >= 3).CountBy(c => (c.ColorCategory, c.Rating)).ToDictionary(),
+                CurveByMacroType = CurveByMacroType(nonLands),
+
+                AverageCmc = Average(nonLands, c => c.Cmc),
+                GlobalPipDensity = Average(nonLands, c => c.ManaPips),
+
+                MacroTypeByCategory = categories.ToDictionary(g => g.Key, CountByMacroType),
+                CmcByCategory = categories.ToDictionary(g => g.Key, CountByCmc),
+                CreatureCmcByCategory = categories.ToDictionary(g => g.Key, g => CountByCmc(g.Where(IsCreature))),
+                AverageCmcPerCategory = categories.ToDictionary(g => g.Key, g => Average(g, c => c.Cmc)),
+                AverageCreatureCmcPerCategory = categories.ToDictionary(g => g.Key, g => Average(g.Where(IsCreature), c => c.Cmc)),
+                PipDensityPerCategory = categories.ToDictionary(g => g.Key, g => Average(g, c => c.ManaPips)),
+
+                EffectCounts = AllEffects.ToDictionary(flag => flag, flag => nonLands.Count(c => c.Effects.HasFlag(flag))),
+                UntaggedEffectCount = nonLands.Count(IsUntagged),
+
+                CardsByColumn = CountByColumn(nonLands, SingleColumn),
+                ReviewedByColumn = CountByColumn(nonLands.Where(c => c.Reviewed), SingleColumn),
+                UntaggedByColumn = CountByColumn(nonLands.Where(IsUntagged), SingleColumn),
+                EffectCountsByColumn = CountByColumnAndKey(nonLands, SingleColumn, EffectsOf),
+
+                CardsByIdentity = CountByColumn(nonLands, IdentityColumns),
+                ReviewedByIdentity = CountByColumn(nonLands.Where(c => c.Reviewed), IdentityColumns),
+                UntaggedByIdentity = CountByColumn(nonLands.Where(IsUntagged), IdentityColumns),
+                EffectCountsByIdentity = CountByColumnAndKey(nonLands, IdentityColumns, EffectsOf),
+
+                AnswerGroups = CountAnswerGroups(nonLands, lands.Count),
+
+                CreatureCount = creatures.Count,
+                CreatureByCost = CostBucket.All.ToDictionary(b => b, b => CreatureRow(creatures.Where(c => CostBucket.Of(c.Cmc) == b).ToList())),
+                CreaturesMv2 = creatures.Count(c => c.Cmc <= 2),
+                AggressiveTwoDrops = creatures.Count(c => c.Cmc <= 2 && ThresholdPower(c) >= 2),
+                MvThreePowerThree = creatures.Count(c => c.Cmc <= 3 && ThresholdPower(c) >= 3),
+                CreatureCurveByColumn = CountByColumnAndKey<string>(creatures, SingleColumn, c => [CostBucket.Of(c.Cmc)]),
+                CreatureCurveByIdentity = CountByColumnAndKey<string>(creatures, IdentityColumns, c => [CostBucket.Of(c.Cmc)]),
             };
         }
 
-        private static void AddToCurve(Dictionary<string, Dictionary<string, int>> curve, string column, string bucket)
+        private static bool IsCreature(Card card) => card.MacroType == MacroType.Creature;
+
+        private static bool IsUntagged(Card card) => card.Effects == CardEffect.None;
+
+        private static IEnumerable<CardEffect> EffectsOf(Card card) => AllEffects.Where(flag => card.Effects.HasFlag(flag));
+
+        /// <summary>The one column of <see cref="EffectColumn"/>, in the shape the column
+        /// counts take, like <see cref="IdentityColumns"/>.</summary>
+        private static List<string> SingleColumn(Card card) => [EffectColumn(card.ColorCategory)];
+
+        /// <summary>The average over the cards, 0 when there are none.</summary>
+        private static double Average(IEnumerable<Card> cards, Func<Card, double> value) => cards.Select(value).DefaultIfEmpty(0).Average();
+
+        private static Dictionary<string, int> CountByCategory(IEnumerable<Card> cards) => cards.CountBy(c => c.ColorCategory).ToDictionary();
+
+        private static Dictionary<double, int> CountByCmc(IEnumerable<Card> cards) => cards.CountBy(c => c.Cmc).ToDictionary();
+
+        /// <summary>Every type is present, with 0 when no card has it.</summary>
+        private static Dictionary<MacroType, int> CountByMacroType(IEnumerable<Card> cards)
         {
-            if (!curve.TryGetValue(column, out Dictionary<string, int>? byBucket))
+            Dictionary<MacroType, int> counts = Enum.GetValues<MacroType>().ToDictionary(type => type, _ => 0);
+            foreach (Card card in cards)
             {
-                byBucket = [];
-                curve[column] = byBucket;
+                counts[card.MacroType]++;
             }
 
-            byBucket[bucket] = byBucket.GetValueOrDefault(bucket, 0) + 1;
+            return counts;
         }
+
+        /// <summary>Every type is present, with an empty curve when no card has it.</summary>
+        private static Dictionary<MacroType, Dictionary<string, int>> CurveByMacroType(List<Card> cards) =>
+            Enum.GetValues<MacroType>().ToDictionary(
+                type => type,
+                type => cards.Where(c => c.MacroType == type).CountBy(c => CostBucket.Of(c.Cmc)).ToDictionary());
+
+        /// <summary>A card counts once in each of its columns.</summary>
+        private static Dictionary<string, int> CountByColumn(IEnumerable<Card> cards, Func<Card, IEnumerable<string>> columnsOf) =>
+            cards.SelectMany(columnsOf).CountBy(column => column).ToDictionary();
+
+        /// <summary>[column][key] = cards. A card counts once for each of its keys, in each of
+        /// its columns.</summary>
+        private static Dictionary<string, Dictionary<TKey, int>> CountByColumnAndKey<TKey>(
+            IEnumerable<Card> cards, Func<Card, IEnumerable<string>> columnsOf, Func<Card, IEnumerable<TKey>> keysOf)
+            where TKey : notnull
+        {
+            Dictionary<string, Dictionary<TKey, int>> counts = [];
+            foreach (Card card in cards)
+            {
+                foreach (string column in columnsOf(card))
+                {
+                    foreach (TKey key in keysOf(card))
+                    {
+                        AddOne(counts, column, key);
+                    }
+                }
+            }
+
+            return counts;
+        }
+
+        private static void AddOne<TKey>(Dictionary<string, Dictionary<TKey, int>> counts, string column, TKey key)
+            where TKey : notnull
+        {
+            if (!counts.TryGetValue(column, out Dictionary<TKey, int>? byKey))
+            {
+                byKey = [];
+                counts[column] = byKey;
+            }
+
+            byKey[key] = byKey.GetValueOrDefault(key, 0) + 1;
+        }
+
+        private static List<AnswerGroupCount> CountAnswerGroups(List<Card> nonLands, int landCount)
+        {
+            List<AnswerGroupCount> groups = [];
+            foreach ((string label, CardEffect effects, AnswerTargets targets) in AnswerGroupDefinitions)
+            {
+                List<Card> answers = nonLands.Where(c => (c.Effects & effects) != CardEffect.None).ToList();
+
+                groups.Add(new AnswerGroupCount
+                {
+                    Label = label,
+                    Effects = effects,
+                    Targets = CountTargets(targets, nonLands, landCount),
+                    ByColumn = CountByColumn(answers, SingleColumn),
+                    ByIdentity = CountByColumn(answers, IdentityColumns),
+                    Total = answers.Count,
+                });
+            }
+
+            return groups;
+        }
+
+        private static int? CountTargets(AnswerTargets targets, List<Card> nonLands, int landCount)
+        {
+            return targets switch
+            {
+                AnswerTargets.Creatures => nonLands.Count(IsCreature),
+                AnswerTargets.NonCreatureArtifactsAndEnchantments => nonLands.Count(IsNonCreatureArtifactOrEnchantment),
+                AnswerTargets.Lands => landCount,
+                _ => null,
+            };
+        }
+
+        private static bool IsNonCreatureArtifactOrEnchantment(Card card)
+        {
+            return !IsCreature(card)
+                && (card.TypeLine.Contains("Artifact", StringComparison.Ordinal)
+                    || card.TypeLine.Contains("Enchantment", StringComparison.Ordinal));
+        }
+
+        private static CreatureCostRow CreatureRow(List<Card> creatures)
+        {
+            List<int> powers = creatures.Select(c => CreatureStats.ParseStat(c.Power)).OfType<int>().ToList();
+            List<int> toughnesses = creatures.Select(c => CreatureStats.ParseStat(c.Toughness)).OfType<int>().ToList();
+
+            return new CreatureCostRow
+            {
+                Creatures = creatures.Count,
+                PowerSum = powers.Sum(),
+                PowerCount = powers.Count,
+                ToughnessSum = toughnesses.Sum(),
+                ToughnessCount = toughnesses.Count,
+                Evasive = creatures.Count(CreatureStats.IsEvasive),
+                Haste = creatures.Count(CreatureStats.IsHaste),
+                Defender = creatures.Count(CreatureStats.IsDefender),
+            };
+        }
+
+        /// <summary>A variable power counts as 0 in the thresholds.</summary>
+        private static int ThresholdPower(Card card) => CreatureStats.ParseStat(card.Power) ?? 0;
     }
 }
