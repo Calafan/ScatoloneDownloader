@@ -98,7 +98,8 @@ Command-specific options:
   `-p/--print-only` copies and downloads nothing.
 - `lands` — takes only `-o/--output`, `-c/--clear` and `-p/--print-only`. The
   reprint, token and land filters do not apply: it downloads every basic land
-  artwork.
+  artwork, except the playtest cards legal in no format (Barry's Land). A
+  reversible basic land, with a different art on each side, is two images.
 
 ### Examples
 

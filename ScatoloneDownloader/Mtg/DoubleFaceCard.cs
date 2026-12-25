@@ -4,6 +4,10 @@ namespace ScatoloneDownloader.Mtg
 {
     internal class DoubleFaceCard : Card
     {
+        private const string ReversibleLayout = "reversible_card";
+
+        private readonly IReadOnlyList<Card> landFaces = [];
+
         /// <summary>Face image URL, or null when Scryfall lists the face without
         /// its own <c>image_uris</c> block. <see cref="Download.CardDownloader"/>
         /// rejects such a card rather than composing half a picture.</summary>
@@ -14,6 +18,13 @@ namespace ScatoloneDownloader.Mtg
         /// composer flips the whole master 180° and the tagger turns it the other
         /// way from an ordinary double. One definition for both.</summary>
         internal bool IsSiege => TypeLine.Contains("Siege");
+
+        /// <summary>
+        /// A reversible basic land (the Jurassic World ones) is the same land on both
+        /// sides, each with its own art. Merged into one image like a transform card it
+        /// would print as two small lands, so each side is a card of its own.
+        /// </summary>
+        internal override IReadOnlyList<Card> SeparateCards => landFaces.Count > 0 ? landFaces : base.SeparateCards;
 
         internal DoubleFaceCard(JsonCard jsonCard) : base(jsonCard)
         {
@@ -32,6 +43,11 @@ namespace ScatoloneDownloader.Mtg
 
             FrontImageUri = front.ImageUris?.Png;
             RearImageUri = rear.ImageUris?.Png;
+
+            if (IsBasicLand && Layout == ReversibleLayout)
+            {
+                landFaces = [new SingleFaceCard(jsonCard.ForFace(front)), new SingleFaceCard(jsonCard.ForFace(rear))];
+            }
         }
     }
 }

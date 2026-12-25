@@ -169,6 +169,46 @@ public sealed class CardFactoryTests
     }
 
     [Fact]
+    public void SeparateCards_ReversibleBasicLand_IsOneSingleFacedLandPerSide()
+    {
+        ScatoloneDownloader.Mtg.Card card = ScatoloneDownloader.Mtg.Card.CreateCard(TwoFaced("reversible_card", "Basic Land — Forest"));
+
+        Assert.Collection(
+            card.SeparateCards,
+            front => AssertForest(front, "https://test/front.png"),
+            rear => AssertForest(rear, "https://test/rear.png"));
+
+        static void AssertForest(ScatoloneDownloader.Mtg.Card land, string png)
+        {
+            Assert.Equal(png, Assert.IsType<SingleFaceCard>(land).ImageUri);
+            Assert.Equal("Forest", land.Name);
+            Assert.Equal("Basic Land — Forest", land.TypeLine);
+            Assert.Equal("forest-oracle", land.OracleId);
+            Assert.Equal("REX", land.Set);
+            Assert.True(land.IsBasicLand);
+        }
+    }
+
+    [Theory]
+    [InlineData("transform", "Creature — Human")]
+    [InlineData("reversible_card", "Artifact")]
+    public void SeparateCards_AnyOtherDoubleFacedCard_StaysWhole(string layout, string typeLine)
+    {
+        ScatoloneDownloader.Mtg.Card card = ScatoloneDownloader.Mtg.Card.CreateCard(TwoFaced(layout, typeLine));
+
+        Assert.IsType<DoubleFaceCard>(card);
+        Assert.Same(card, Assert.Single(card.SeparateCards));
+    }
+
+    [Fact]
+    public void SeparateCards_SingleFacedCard_IsItself()
+    {
+        ScatoloneDownloader.Mtg.Card card = ScatoloneDownloader.Mtg.Card.CreateCard(MakeCard(imageUris: MakePngUri("https://test/x.png")));
+
+        Assert.Same(card, Assert.Single(card.SeparateCards));
+    }
+
+    [Fact]
     public void CreateCard_Transform_TakesTheFrontFacesCost_WhenTopLevelMissing()
     {
         // A transform card carries mana_cost only on its faces, and the back's is empty.
@@ -243,6 +283,19 @@ public sealed class CardFactoryTests
         JsonCard json = TestCards.Json(
             name, typeLine, set: set, setName: "Limited Edition Alpha", setType: "core", releasedAt: releasedAt, png: null);
         json.ImageUris = imageUris;
+        return json;
+    }
+
+    private static JsonCard TwoFaced(string layout, string typeLine)
+    {
+        JsonCard json = MakeCard(name: "Forest // Forest", set: "REX", imageUris: null);
+        json.Layout = layout;
+        json.TypeLine = null;
+        json.CardFaces =
+        [
+            new JsonCardFace { Name = "Forest", OracleId = "forest-oracle", TypeLine = typeLine, ImageUris = MakePngUri("https://test/front.png") },
+            new JsonCardFace { Name = "Forest", OracleId = "forest-oracle", TypeLine = typeLine, ImageUris = MakePngUri("https://test/rear.png") },
+        ];
         return json;
     }
 

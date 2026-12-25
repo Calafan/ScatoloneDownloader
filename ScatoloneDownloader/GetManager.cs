@@ -59,7 +59,7 @@ namespace ScatoloneDownloader
             {
                 CardSearch page = await scryfallClient.GetFromJsonAsync<CardSearch>(nextUri, JsonSerializerOptions);
 
-                cards.AddRange(page.Data ?? []);
+                cards.AddRange((page.Data ?? []).SelectMany(card => card.SeparateCards));
 
                 // Stop on the last page, and also when Scryfall claims another
                 // page but gives no link to it.
@@ -96,6 +96,7 @@ namespace ScatoloneDownloader
                     // Scryfall bulk files are gzipped JSONL — one card per line — not a
                     // single JSON array anymore. Stream them line by line.
                     List<Card> cards = [];
+                    int linesRead = 0;
 
                     // Heartbeat. Every command that touches Scryfall starts here, and
                     // until it finishes there is nothing on screen: a stalled download
@@ -110,12 +111,13 @@ namespace ScatoloneDownloader
                             ?? throw new InvalidDataException($"Bulk-data entry \"{bulkDataName}\" has no jsonl_download_uri."),
                         JsonSerializerOptions))
                     {
-                        cards.Add(card);
+                        cards.AddRange(card.SeparateCards);
+                        linesRead++;
 
-                        if (cards.Count % BulkProgressInterval == 0)
+                        if (linesRead % BulkProgressInterval == 0)
                         {
                             AnsiConsole.MarkupLineInterpolated(
-                                $"[grey]  ...{cards.Count:N0} cards ({elapsed.Elapsed.TotalSeconds:N0}s)[/]");
+                                $"[grey]  ...{linesRead:N0} cards ({elapsed.Elapsed.TotalSeconds:N0}s)[/]");
                         }
                     }
 

@@ -87,6 +87,22 @@ namespace ScatoloneDownloader.Json.Cards
 
         [JsonPropertyName("collector_number")]
         public string? CollectorNumber { get; set; }
+
+        /// <summary>A copy of this printing that carries only <paramref name="face"/>, as if
+        /// the face were a single-faced card.</summary>
+        internal JsonCard ForFace(JsonCardFace face)
+        {
+            JsonCard copy = (JsonCard)MemberwiseClone();
+
+            copy.Name = face.Name;
+            copy.OracleId = face.OracleId ?? OracleId;
+            copy.TypeLine = face.TypeLine;
+            copy.OracleText = face.OracleText;
+            copy.ImageUris = face.ImageUris;
+            copy.CardFaces = null;
+
+            return copy;
+        }
     }
 
 }

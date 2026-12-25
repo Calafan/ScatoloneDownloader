@@ -162,6 +162,19 @@ public sealed class CardFilterTests
         Assert.Equal("Island", land.Name);
     }
 
+    [Theory]
+    [InlineData("not_legal", false)]
+    [InlineData("legal", true)]
+    public void ValidateBasicLands_DropsALandLegalInNoFormat(string vintage, bool kept)
+    {
+        // Barry's Land is a playtest "Basic Land — Cloud"; an Un-set basic is legal and stays.
+        Card land = ScatoloneDownloader.Mtg.Card.CreateCard(TestCards.Json(
+            "Barry's Land", "Basic Land — Cloud", setType: "funny",
+            legalities: new Dictionary<string, string> { ["standard"] = "not_legal", ["vintage"] = vintage }));
+
+        Assert.Equal(kept, CardFilter.ValidateBasicLands([land]).Count == 1);
+    }
+
     // --- promo-treatment / canonical-artwork rule ---------------------------
 
     [Fact]

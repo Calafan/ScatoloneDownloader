@@ -295,6 +295,10 @@ namespace ScatoloneDownloader.Mtg
                 .Where(manaCost => !string.IsNullOrEmpty(manaCost)));
         }
 
+        /// <summary>The cards this one stands for when it is printed: itself, except a
+        /// reversible basic land, which is two lands (see <see cref="DoubleFaceCard"/>).</summary>
+        internal virtual IReadOnlyList<Card> SeparateCards => [this];
+
         internal static Card CreateCard(JsonCard jsonCard)
         {
             return jsonCard.ImageUris != null ? new SingleFaceCard(jsonCard) : new DoubleFaceCard(jsonCard);

@@ -181,8 +181,12 @@ namespace ScatoloneDownloader.Filtering
         /// land. Unlike <see cref="IsDownloadable"/> this applies no reprint/variant
         /// gate — the goal is the full set of printed basic-land artworks (one per
         /// unique illustration, as the Unique Artwork dataset already provides).
+        /// A land legal in no format is a playtest card (Barry's Land), not a real basic.
         /// </summary>
-        internal static bool IsCollectibleBasicLand(Card card) => card.IsBasicLand && IsEnglish(card) && IsPaperGame(card);
+        internal static bool IsCollectibleBasicLand(Card card)
+        {
+            return card.IsBasicLand && IsEnglish(card) && IsPaperGame(card) && !card.NeverLegal;
+        }
 
         /// <summary>Keeps only the collectible basic lands from the given list.</summary>
         internal static List<Card> ValidateBasicLands(IEnumerable<Card?> cards)
