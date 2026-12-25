@@ -10,9 +10,8 @@
     /// only functional effects. Members are authored via the tagging tool and
     /// persisted by name (not packed int) for readable git diffs.
     ///
-    /// A card earns a tag only for what it can do ON ITS OWN, ruled 2026-10-13
-    /// ("dipendono da condizioni esterne, la carta di suo non è in grado di
-    /// generarle -> niente tag"): mana granted to tokens the card never makes
+    /// A card earns a tag only for what it can do ON ITS OWN, not for what depends
+    /// on something outside it: mana granted to tokens the card never makes
     /// (Jaheira, Friend of the Forest), a land on somebody else's explore
     /// (Nicanzil), a drain on another Faerie entering (Obyra), a removal that
     /// needs a second card (Season of the Bold). The mirror is a card that
@@ -22,20 +21,17 @@
     /// A card nobody CASTS carries no tags at all: the printed tokens the
     /// library keeps (Treasure, Blood, Map, the Roles), the dungeons, the
     /// emblem of The Ring and the designations (The Monarch, City's Blessing).
-    /// What they do is the effect of the card that makes them. Measured
-    /// 2026-10-23: 29 reviewed, all 29 untagged. Ante cards are the same
-    /// (docs/ontology/CardAdvantage.md).
+    /// What they do is the effect of the card that makes them. Ante cards are the
+    /// same (docs/ontology/CardAdvantage.md).
     ///
-    /// A cube game has no COMMANDER, ruled 2026-10-15 for Lieutenant ("mai
-    /// conta, per nessun tag") and again 2026-11-08 for a commander sent to the
-    /// command zone (Leadership Vacuum, docs/ontology/Bounce.md). A CLEAVE card
-    /// is read twice, with the words in square brackets and without, and keeps
-    /// what either reading earns, ruled 2026-11-08 for every tag ("cleave
-    /// pagato, ogni tag"; docs/ontology/Bounce.md, "Other borders").
+    /// A cube game has no COMMANDER, so a Lieutenant line never counts, nor does
+    /// a commander sent to the command zone (Leadership Vacuum,
+    /// docs/ontology/Bounce.md). A CLEAVE card is read twice, with the words in
+    /// square brackets and without, and keeps what either reading earns, for
+    /// every tag (docs/ontology/Bounce.md, "Other borders").
     ///
-    /// Deliberately absent, decided 2026-09-05 — every tag is a question asked of
-    /// 30k cards, so one that never changes a design decision costs and returns
-    /// nothing:
+    /// Deliberately absent — every tag is a question asked of 30k cards, so one
+    /// that never changes a design decision costs and returns nothing:
     ///   - FOGS. A Fog prevents a combat, it does not answer a threat. It buys a
     ///     turn rather than saving a permanent, which is why it is not folded into
     ///     <see cref="Protection"/> either, despite also being instant-speed

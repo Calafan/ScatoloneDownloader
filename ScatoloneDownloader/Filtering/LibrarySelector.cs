@@ -18,7 +18,7 @@ namespace ScatoloneDownloader.Filtering
     {
         /// <summary>
         /// The token-layout cards the library keeps without tokens being requested, by
-        /// name (the user's list, 2026-10-20): the reminders of a rule — The Monarch, day
+        /// name (the user's list): the reminders of a rule — The Monarch, day
         /// and night, the city's blessing, the Ring, speed — and the predefined
         /// non-creature tokens, each named after its own subtype (Treasure, Clue, Food
         /// and the like). Dungeons (the Initiative's Undercity too) pass the token gate
@@ -53,14 +53,14 @@ namespace ScatoloneDownloader.Filtering
         /// <summary>
         /// A token-layout card the library keeps without tokens being requested: one of
         /// the <see cref="KeptTokens"/>, or any planeswalker token, whatever its name
-        /// (the user's rule, 2026-12-13; the first is Jace, Reality Fracture).
+        /// (the user's rule; for example Jace, Reality Fracture).
         /// </summary>
         internal static bool IsKeptToken(Card c) => KeptTokens.Contains(c.Name) || c.IsPlaneswalkerToken;
 
         /// <summary>
         /// Library exclusions: funny and Vanguard set types, planar and Vanguard layouts,
         /// Alchemy cards printed on paper (the Mystery Booster 2 playtest slot; the user
-        /// wants none, 2026-10-26) and cards legal in no format. Dungeons, token-type
+        /// wants none) and cards legal in no format. Dungeons, token-type
         /// cards and the <see cref="KeptTokens"/> are never legal anywhere but are
         /// wanted, so they are exempt from the never-legal rule.
         /// </summary>
@@ -199,7 +199,7 @@ namespace ScatoloneDownloader.Filtering
         /// (Zilortha in Commander Masters, the Secret Lair crossovers in Universes
         /// Within), and some cards were printed only there (the Commander Masters
         /// newcomers) or first in an excluded set (Saw in Half in Unfinity); the user
-        /// wants all of them (2026-10-26). Legal somewhere keeps out what the
+        /// wants all of them. Legal somewhere keeps out what the
         /// never-legal exemptions let through, like the Jumpstart 2022 front card named
         /// Treasure.
         /// </summary>
