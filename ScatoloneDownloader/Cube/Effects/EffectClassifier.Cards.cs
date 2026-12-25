@@ -1144,18 +1144,6 @@ namespace ScatoloneDownloader.Cube
             + @"|you sacrifice (?:another|a) (?:nontoken )?creature)[^.\n]{0,40}\bexile (?:it|that card|that creature|them)\b"
             + @"|\bwould die, (?:instead )?exile it");
 
-        // A creature exiled off an opponent's BATTLEFIELD and then put onto the
-        // battlefield under your control is a theft, RULED 2026-11-06 on Sothera,
-        // the Supervoid ("-Reanimate, +Steal": "each opponent chooses a creature
-        // they control and exiles it … put a creature card exiled with it onto
-        // the battlefield under your control"), as Steal.md has Abstruse
-        // Appropriation's permanent of theirs exiled and then cast. Not your own
-        // permanent exiled (Cold Storage, Synod Sanctum, Northampton Farm).
-        private static readonly Regex ExiledThenPutUnderYourControl = Rx(
-            @"(?:put|return)[\w ,'\-/]{0,50}exiled with[\w ,'\-/]{0,40}(?:on)?to the battlefield[^.\n]{0,40}\bunder your control");
-
-        private static readonly Regex ExilesYourOwn = Rx(@"\bexiles? target (?:creature|permanent) you (?:control|own)\b");
-
         // A land out of the graveyard was Ramp, ruled 2026-09-18 and read here
         // 2026-09-19; since 2026-10-13 only if the card filled that graveyard
         // itself (Ramp.md, LandsBackAfterFillingTheGraveyard). 7 reviewed cards

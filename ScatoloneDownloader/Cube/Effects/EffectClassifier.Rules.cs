@@ -453,35 +453,6 @@ namespace ScatoloneDownloader.Cube
                     Rx(@"target [\w ,-]{0,30}permanent phases out"
                         + @"(?: until [\w' ]{0,40}leaves the battlefield|\. it can't phase in for as long as you control)")]),
 
-                // Three deliberate tightenings, each from a card that fooled a looser
-                // version of these rules:
-                //   \b before "land"   — "islandwalk" and "an Island" contain the
-                //                        letters but not the word.
-                //   {0,2} filler words — "destroy target Aura attached to a land"
-                //                        (Pyramids) puts four words in between, and
-                //                        it PROTECTS lands rather than killing them.
-                //   a named victim     — "at the beginning of your upkeep, sacrifice
-                //                        a land" (Serendib Djinn) is a drawback you
-                //                        pay, not an effect you aim at someone.
-                //
-                // Widened 2026-09-19, where all 23 of the misses were: the land is
-                // almost never alone in the sentence. It sits in a TYPE LIST
-                // ("destroy target artifact, creature, or land" — Aftershock, Creeping
-                // Mold, Amulet of Unmaking), or behind a count ("destroy UP TO ONE
-                // target artifact, up to one target creature, and up to one target
-                // land" — Boom Box), or beside a second target ("destroy target
-                // creature AND target land" — Fumarole), and the {0,2} filler words
-                // could not cross a comma to reach any of them. The mass form has the
-                // same problem: "destroy all CREATURES AND lands" (Devastation).
-                //
-                // A BASIC LAND TYPE is a land by another name, and the only wording
-                // Boil, Boiling Seas, Acid Rain and Reign of Chaos ever use. The \b
-                // that keeps "islandwalk" out is still doing its job — the letters of
-                // "land" inside "Island" have a word character in front of them.
-                // Three shapes match the words and are not this tag; they are read line
-                // by line in AnswersALand below.
-                (CardEffect.LandDestruction, LandDestructionPatterns),
-
                 // Damage pointed at something is how most of the game kills a
                 // creature, and reading it as Burn alone left 231 of 291 human-tagged
                 // Removal cards untouched — by far the widest gap measured. Blaze and
@@ -1206,36 +1177,6 @@ namespace ScatoloneDownloader.Cube
                     Rx(@"exile (?:up to (?:\w+|x) )?target [\w ]{0,30}creatures?\.[^.\n]{0,30}\bits owner may play it for as long as it remains exiled"
                         + @"|exile (?:up to (?:\w+|x) )?(?:other )?target [\w ]{0,30}(?:creatures?(?: or vehicles?)?|permanents?)(?: and [^.\n]{0,40})?\. "
                         + @"(?:for as long as that card remains exiled|for each of those cards), its owner may (?:play|cast) it")]),
-
-                // The filler before the noun is bounded and cannot cross "non" or
-                // "non-": "destroy target NONartifact, nonblack creature" (Terror,
-                // Nekrataal, The Abyss) and "exile target nonland permanent … until
-                // this ENCHANTMENT leaves the battlefield" (Web Up, Seam Rip, White
-                // Auracite) do not reach the noun.
-                //
-                // A counting word in front of the noun does not change the tag
-                // ("UP TO ONE target", "X target", "TWO target", "ANOTHER target",
-                // "destroy all enchantments"). AURA is the third noun: Serene Heart
-                // and Hope Charm answer the same cards this tag exists for.
-                //
-                // An ARTIFACT CREATURE is a creature, and the human tags it Removal:
-                // Chandler and Hearth Charm both read "destroy target artifact
-                // creature" and neither is tagged here, so the noun refuses to be
-                // followed by "creature".
-                //
-                // An AURA ATTACHED TO something named is about that thing, not about
-                // the Aura: Savaen Elves and Pyramids ("destroy target Aura attached
-                // to a land") are land protection, Miracle Worker pulls an Aura off
-                // your own creature, and Hakim and Gauntlets of Chaos strip the ones
-                // on a permanent the card itself just touched. A bare "destroy target
-                // Aura" (Hope Charm) or "destroy all Auras" (Serene Heart) still
-                // counts, which is why the noun tests only for the words that follow.
-                //
-                // Three more shapes match the words and are not this tag (a sweep
-                // that takes the creatures too, an exile that comes back, your own
-                // permanent), nor is a CARD in a graveyard (2026-10-16); all four
-                // are read line by line in AnswersAnArtifactOrEnchantment.
-                (CardEffect.Disenchant, DisenchantPatterns),
 
                 // Same reading as Mill, and the same result. A bare "discard a card"
                 // is overwhelmingly a COST — madness, blitz, cycling reminder text,
@@ -2498,27 +2439,6 @@ namespace ScatoloneDownloader.Cube
                     Rx(SacrificeKeywordGranted + @"|\bsacrificing (?:a|an|another)[\w ]*(?:creature|artifact|permanent)"
                         + @"|" + SacrificesOneOfThem),
                     Rx(SacrificesYourOwnByAnotherVerb, RegexOptions.Multiline)]),
-
-                // A PERMANENT somebody else controls, taken (redefined 2026-11-08).
-                // The patterns are in StealPatterns, declared in
-                // EffectClassifier.Permanents.cs with the definition and what it
-                // dropped; the exiled-then-yours route (Sothera) is in Classify.
-                (CardEffect.Steal, StealPatterns),
-
-                // Widened 2026-09-19. The old pair read "search your library for a
-                // card" and a list of five card TYPES, and the game names what it
-                // fetches in every other way there is: a SUBTYPE (Equipment, Demon,
-                // Vehicle, Dragon), a COLOUR ("a black card, a green card, and a blue
-                // card"), a COUNT ("three cards", "five cards"), a NEGATION ("a
-                // nonland permanent card"), a second ZONE ("your library and/or
-                // graveyard"), and every one of those behind an optional "up to two".
-                // Twenty-one of the 48 hand-tagged cards went untouched.
-                //
-                // Still deliberately NOT a land search, which is Ramp or ManaFixing —
-                // ANY land since the redefinition of 2026-11-08 (Demonic Tutor: a
-                // card the searcher chooses), when Elemental Teachings, the one card
-                // that had held out against the family, was untagged by name.
-                (CardEffect.Tutor, TutorPatterns),
 
                 // The one-line fixers are FixesColourOnThisLine (Combat.cs): any
                 // colour, a choice of two, and "mana in any combination of colours",
