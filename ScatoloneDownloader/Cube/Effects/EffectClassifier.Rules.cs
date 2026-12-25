@@ -15,7 +15,7 @@ namespace ScatoloneDownloader.Cube
         private static readonly (CardEffect Effect, Regex[] Patterns)[] Rules;
 
         // All seven are the SAME ARRAY the table holds, looked up once —
-        // hoisted out of it for the same reason as MillPatterns and
+        // hoisted out of it for the same reason as
         // ReanimatePatterns: the vetoes that strip a tag re-ask its own patterns
         // against the text with the offending shape blanked out, so a card that
         // selects on one line and makes bodies on another keeps what it earned.
@@ -2272,8 +2272,6 @@ namespace ScatoloneDownloader.Cube
 
                 // The sibling of Reanimate: same origin, different destination.
                 (CardEffect.Regrowth, RegrowthPatterns),
-
-                (CardEffect.Mill, MillPatterns),
 
                 (CardEffect.Buff, BuffPatterns),
 

@@ -591,7 +591,7 @@ namespace ScatoloneDownloader.Cube
         private const string APermanentCardType =
             @"(?:creature|permanent|artifact|enchantment|planeswalker|battle|aura|equipment|vehicle|saga)";
 
-        // Hoisted for the same reason as MillPatterns: the guard below re-runs
+        // Hoisted out of the rule table: the guard below re-runs
         // them against the card with the un-aimable recursion blanked out.
         private static readonly Regex[] ReanimatePatterns =
         [

@@ -885,7 +885,7 @@ namespace ScatoloneDownloader.Cube
         // OnlyPumpsATribe.
         private static readonly Regex CreaturesYouControlGet = Rx(@"creatures you control get \+");
 
-        // Hoisted for the same reason as MillPatterns: the beneficiary guard
+        // Hoisted out of the rule table: the beneficiary guard
         // re-walks their matches to see WHO the effect lands on.
         private static readonly Regex[] BuffPatterns =
         [
