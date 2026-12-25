@@ -92,6 +92,9 @@ or lost life.
 - Not an EDICT, which empties somebody else's board and is Removal's business: 0 of 28 reviewed
   cards where "each player sacrifices" were tagged (2026-11-10). Inside a trigger the sacrifice must
   be yours (Grave Pact's "each other player sacrifices", Tomb Blade's "unless they sacrifice").
+- An edict BESIDE a sacrifice of yours takes nothing away: the cost in front of the colon that buys
+  it is still an outlet (Priest of Forgotten Gods, Eradicator Valkyrie, Baron Vladimir Harkonnen),
+  and so is your own upkeep sacrifice (Greater Harvester) (2026-12-25).
 - An opponent's reply to YOUR sacrifice is no edict: Braids, Arisen Nightmare's end-step sacrifice
   whose "if you do, each opponent may sacrifice a permanent of their choice that shares a card type
   with it" empties nobody's board (2026-11-06). An opponent's "may sacrifice" with no sacrifice of

@@ -425,4 +425,23 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
     }
+
+    [Theory]
+    // You choose the card, and its owner puts it into the library.
+    [InlineData("Lost Hours", "Sorcery",
+        "Target player reveals their hand. You choose a nonland card from it. That player puts that card into "
+        + "their library third from the top.")]
+    [InlineData("Psychotic Episode", "Sorcery",
+        "Target player reveals their hand and the top card of their library. You choose a card revealed this "
+        + "way. That player puts the chosen card on the bottom of their library.\nMadness {1}{B} (If you discard "
+        + "this card, discard it into exile. When you do, cast it for its madness cost or put it into your "
+        + "graveyard.)")]
+    [InlineData("Vendilion Clique", "Legendary Creature — Faerie Wizard",
+        "Flash\nFlying\nWhen Vendilion Clique enters, look at target player's hand. You may choose a nonland "
+        + "card from it. If you do, that player reveals the chosen card, puts it on the bottom of their "
+        + "library, then draws a card.")]
+    public void Classify_ACardYouChoosePutIntoTheirLibrary_IsDiscard(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
+    }
 }

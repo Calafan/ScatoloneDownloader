@@ -13,11 +13,11 @@ namespace ScatoloneDownloader.Cube
     /// </summary>
     internal static partial class EffectClassifier
     {
-        // Three questions: is anything fed to the card, is it yours, and can you do it again.
+        // Three questions: is anything fed to the card, is it yours, and can you do it again. An edict is
+        // blanked, not a veto: it may stand beside a cost of yours (Priest of Forgotten Gods).
         private static bool IsSacrifice(string text) =>
             SacrificePatterns.Any(p => p.IsMatch(text))
-            && !SomebodyElseSacrifices.IsMatch(OpponentSacrificesInReturn.Replace(text, " "))
-            && IsSacrificeOutlet(text);
+            && IsSacrificeOutlet(SomebodyElseSacrifices.Replace(text, " "));
 
         // Every way to feed a creature, an artifact or a permanent, once or many times. "Sacrifice a
         // land" says none of the three words, and so stays out.
@@ -31,12 +31,7 @@ namespace ScatoloneDownloader.Cube
         ];
 
         // An edict empties somebody else's board (Diabolic Edict).
-        private static readonly Regex SomebodyElseSacrifices = Rx(OtherPlayer + @"[\w ,]{0,40}sacrifices?\b");
-
-        // An opponent's reply to your own sacrifice is no edict, so it is blanked first (Braids,
-        // Arisen Nightmare).
-        private static readonly Regex OpponentSacrificesInReturn = Rx(
-            @"\bif you do, " + OtherPlayer + @"[\w ,]{0,40}sacrifices?\b[^.\n]*");
+        private static readonly Regex SomebodyElseSacrifices = Rx(OtherPlayer + @"[\w ',]{0,40}sacrifices?\b");
 
         // Destroying (Despotic Scepter) or exiling (City of Shadows) your own at will. Not an Aura
         // attached to your creature (Miracle Worker), nor the price of a harness, paid once (The
