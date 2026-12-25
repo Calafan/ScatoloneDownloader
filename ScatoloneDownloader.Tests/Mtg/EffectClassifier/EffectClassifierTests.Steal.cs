@@ -44,6 +44,21 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // The clause that gives a permanent away does not cancel a theft beside it.
+    [InlineData("Infernal Denizen", "Creature — Demon",
+        "At the beginning of your upkeep, sacrifice two Swamps. If you can't, tap this creature, and an opponent "
+        + "may gain control of a creature you control of their choice for as long as this creature remains on the "
+        + "battlefield.\n{T}: Gain control of target creature for as long as this creature remains on the battlefield.")]
+    [InlineData("Zidane, Tantalus Thief", "Legendary Creature — Human Mutant Scout",
+        "When Zidane enters, gain control of target creature an opponent controls until end of turn. Untap it. It "
+        + "gains lifelink and haste until end of turn.\nWhenever an opponent gains control of a permanent from you, "
+        + "you create a Treasure token.")]
+    public void Classify_StealingAndGivingAwayOnTheSameCard_IsSteal(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
+    }
+
+    [Theory]
     // The veto above reads the subject IMMEDIATELY in front of the verb. These two
     // put the victim in front of a verb that is yours — "untap target creature AN
     // OPPONENT CONTROLS and gain control of it" — and any filler at all loses them.
