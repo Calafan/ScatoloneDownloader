@@ -33,6 +33,8 @@ that comes back.
   an artifact, destroy it" (Topple the Statue; 2026-11-12).
 - The noun after two other items, "exile target Spirit, creature with disturb, or enchantment"
   (Thraben Exorcism; 2026-11-24).
+- The noun after a colour, "exile target multicolored creature or multicolored enchantment" (Radiant
+  Purge; 2026-12-24).
 - The SOURCE of the ability it counters, when the card names its type, "target activated ability
   from an artifact source … destroy that artifact" (Ouphe Vandals, Green Slime; 2026-12-24). Teferi's
   Response destroys any permanent whose ability it counters and names no type: it is not this.
@@ -43,6 +45,8 @@ that comes back.
   Gaius van Baelsar; 2026-09-19), on "each other player" as well (Shattergang Brothers; 2026-12-23),
   and so does the edict repeated for another noun, "then repeat this process for an enchantment and
   a planeswalker" (Invoke Despair; 2026-11-06).
+- The edict that EXILES is the same, "target opponent exiles an enchantment they control" (Debt to
+  the Kami, Early Winter; 2026-10-15).
 - An edict whose victim CHOOSES among types counts for each type it names (Mire in Misery's "a
   creature or enchantment of their choice", Pyretic Prankster's "an artifact or creature";
   2026-12-13). With a LAND among the choices no type is forced, since every player has a land to

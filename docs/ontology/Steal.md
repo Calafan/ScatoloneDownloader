@@ -72,6 +72,10 @@ tags; an Aura moved; what you own taken back; a permanent given away; what a tok
   player" and "the player to your right" (Contested Game Ball, Hithlain Rope; 2026-10-14), and
   "Gain control of this creature … Only your opponents may activate this ability" (Oft-Nabbed Goat;
   2026-12-12).
+- Given away as well to the controller of what the card answered or hit (Act of Authority, Shuriken)
+  and to the attacker who draws first, "that player draws three cards and gains control of this
+  artifact" (Coveted Jewel) (2026-12-24). Turf War passes the players' LANDS around, not itself, and
+  is this tag (2026-12-24).
 
 ## Tokens
 

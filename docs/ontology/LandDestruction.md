@@ -32,6 +32,7 @@ land; a choice of types left to the victim; one land back in its owner's hand.
   Flash Flood, Glowing Anemone, Aven Fogbringer; 2026-12-13). Every land back in hand is this tag
   (Sunder).
 - Not "target permanent" (Generous Gift, Despark, Vindicate), which is RemovePermanent (2026-11-24).
+- Not a "land creature", which is a creature answered and Removal (Consuming Sinkhole; 2026-12-24).
 
 ## Edicts and counts
 
