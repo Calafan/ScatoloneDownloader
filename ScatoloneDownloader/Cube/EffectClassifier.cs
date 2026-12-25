@@ -120,74 +120,10 @@ namespace ScatoloneDownloader.Cube
             + @"|that creature's controller)"
             + @"(?: (?:who|dealt)\b[\w ,'-]{0,90}|[\w ,'-]{0,45})\b";
 
-        // The subjects that make an effect land on something OTHER than the card
-        // writing it. Looked for in the text preceding a Buff/Protection match on
-        // the same line — see Beneficiary and AimsOnlyAtItself.
-        //
-        // "<noun> you control" has to stay open-ended: the beneficiary is any
-        // type line the card cares to name (Wizards, Merfolk, creature tokens,
-        // permanents). The stop-word list is what keeps that from swallowing the
-        // subordinate clause in "As long as you control an artifact, this
-        // creature gets +2/+0", where the card is still only pumping itself.
-        // The card talking about itself. Modern oracle text says "this creature";
-        // older printings repeat the card's name, which is handled separately
-        // because it is per-card data rather than a pattern.
-        private static readonly Regex SelfReference = Rx(
-            @"\bthis (?:creature|permanent|card|artifact|enchantment|land|token|spell|planeswalker|vehicle|equipment)\b");
-
-        // "X gains hexproof", "creatures with power 2 or less have shroud": a
-        // grant verb means SOMETHING is being given the ability, which is enough
-        // to keep the tag even when the subject is not vocabulary we recognise.
-        private static readonly Regex GrantVerb = Rx(@"\b(?:gains?|have|has|becomes?)\b");
-
-        // A triggered ability's condition, up to the comma that ends it. What
-        // the trigger WATCHES is never what the effect lands on, however much
-        // it reads like a beneficiary. See AimsOnlyAtItself for why this is
-        // stripped for one of that method's two questions and not the other.
-        //
-        // "AS LONG AS" is such a condition too (read 2026-11-05, Hungry
-        // Ridgewolf: "As long as you control ANOTHER Wolf or Werewolf, this
-        // creature gets +1/+0" was read as a pump for somebody else, and the
-        // reviewed card is untagged by the self-pump ruling of 2026-09-18, "a
-        // creature that pumps only itself has a stat line, not an effect").
-        // The condition is stripped for the BENEFICIARY question only, so
-        // "as long as enchanted creature is red, it gets" has no self-reference
-        // in front of it and keeps its tag.
-        private static readonly Regex TriggerClause = Rx(
-            @"(?:whenever|when|at the beginning of|as long as)\b[^,\n]{0,160},");
-
-        // "Loses ALL ABILITIES" names nobody: Monument to Perfection "becomes a
-        // 9/9 … loses all abilities, and gains indestructible" shields itself
-        // (2026-10-16).
-        // A type "of your choice" is the chosen type said the other way, no
-        // tribe since 2026-10-30: Tribal Forcemage's "When this creature is
-        // turned face up, creatures of the creature type of your choice get
-        // +2/+2" pumps them, not itself (read 2026-12-20).
-        private static readonly Regex Beneficiary = Rx(
-            @"\b(?:target|another|other|each|all(?! abilities\b)|enchanted|equipped|chosen|type of your choice|"
-            // "that creature" is the beneficiary a second sentence refers back to:
-            // "Gain control of target creature ... that creature gets +2/+0".
-            // …and the TYPE the card just named, which the four nouns above do
-            // not cover: Reckless Velocitaur pumps "that Mount or Vehicle", and
-            // its own trigger says "this creature", so without this the trigger
-            // vouches for an effect that lands somewhere else. Added 2026-09-21.
-            + @"that (?:creature|permanent|player|token|card|mount|vehicle|equipment|aura|land"
-            + @"|artifact|enchantment|planeswalker|\w+ or \w+)|"
-            // "attacking" has to MODIFY the beneficiary ("attacking red creatures
-            // get +2/+0") — bare, it is just as often the card's own state, as in
-            // "As long as this creature is attacking, it gets +2/+0".
-            + @"(?:attacking|blocking) (?:[\w-]+ ){0,3}(?:creatures?|permanents?|tokens?)|"
-            + @"(?!(?:as|if|unless|while|when|whenever|though|although|because|that|and|or|but|long)\b)\w+ you control)\b");
-
         /// <summary>Keyword abilities that map directly to an effect regardless of
         /// oracle wording (e.g. an "Indestructible" creature with no rules text).</summary>
         private static readonly Dictionary<string, CardEffect> KeywordEffects = new(StringComparer.OrdinalIgnoreCase)
         {
-            ["hexproof"] = CardEffect.Protection,
-            ["shroud"] = CardEffect.Protection,
-            ["indestructible"] = CardEffect.Protection,
-            ["ward"] = CardEffect.Protection,
-            ["protection"] = CardEffect.Protection,
             ["detain"] = CardEffect.Pacify,
         };
 
@@ -455,38 +391,6 @@ namespace ScatoloneDownloader.Cube
             if (LandTokenForYourLand.IsMatch(text))
             {
                 result &= ~CardEffect.Ramp;
-            }
-
-            // Protection is an INTERACTION you hold up, not a property a card
-            // happens to have. A creature printed with hexproof protects only
-            // itself, passively, and answers nothing; Mother of Runes protects
-            // whatever needs it, in response, on the turn it matters. Only the
-            // second is what the tag is for, so the vocabulary above has to clear
-            // a timing gate before it counts.
-            // Asked of the LINE the shield sits on since 2026-09-28; see HeldUp.
-            // An Aura's or an Equipment's shield for its own creature is not
-            // asked at all, see WithoutAWornShield, and nor is one on a creature
-            // the card destroys at the next end step (ShieldForTheDoomed); every
-            // Protection reading below reads the same text.
-            string protectable = ShieldForTheDoomed.Replace(WithoutAWornShield(card, text), " ");
-
-            if (result.HasFlag(CardEffect.Protection) && !ProtectionPatterns.Any(p => HeldUp(card, protectable, p)))
-            {
-                result &= ~CardEffect.Protection;
-            }
-
-            // …and not a shield for one TRIBE, nor one being TAKEN AWAY. Blanked
-            // and asked again, so a card that shields a tribe on one line and
-            // anybody on another keeps the tag. See the two patterns.
-            if (result.HasFlag(CardEffect.Protection))
-            {
-                string shields = ShieldForThePlayerAlone.Replace(
-                    TakesAShieldAway.Replace(ShieldForATribe.Replace(protectable, " "), " "), " ");
-
-                if (shields != protectable && !ProtectionPatterns.Any(p => HeldUp(card, shields, p)))
-                {
-                    result &= ~CardEffect.Protection;
-                }
             }
 
             // Removal's two blind spots, added after the table because both need
@@ -1186,141 +1090,6 @@ namespace ScatoloneDownloader.Cube
                 result |= CardEffect.Sacrifice;
             }
 
-            // Buff and Protection need a beneficiary that is not the card itself.
-            // A creature that pumps or shields ONLY itself has a stat line, not an
-            // effect: it answers nothing for the rest of the board and changes no
-            // deck's plan, whereas Giant Growth and Mother of Runes are cards you
-            // hold up for whatever needs them. Same reading as the Mill guard —
-            // ask what the text does for someone else.
-            // The two differ in what SILENCE means, which is a fact about how the
-            // two are written rather than a hedge. A P/T change always names who
-            // gets it, so an unrecognised subject ("Nonartifact creatures get
-            // +2/+2") is somebody else and the tag stands. Protection words are
-            // keyword abilities a card can simply HAVE: a line reading "Ward {2}"
-            // or "Protection from red" has no subject precisely because the
-            // subject is the card itself.
-            if (result.HasFlag(CardEffect.Buff) && AimsOnlyAtItself(text, BuffPatterns, card, bareIsSelf: false))
-            {
-                result &= ~CardEffect.Buff;
-            }
-
-            // Added AFTER that gate, not folded into BuffPatterns: the gate reads
-            // the text BEFORE a match for its subject, and a counter names its
-            // beneficiary after ("put a +1/+1 counter ON target creature"), so it
-            // would be stripped every time. See CounterOnSomebodyElse (Combat.cs).
-            // A Role and a quoted pump handed to an equipped creature join them
-            // for the same reason. See HandsSomebodyElseAPump.
-            if (HandsSomebodyElseAPump(text))
-            {
-                result |= CardEffect.Buff;
-            }
-
-            // Late, so it can take the tag back off whichever rule granted it:
-            // a card whose ONLY pump is restricted to one creature type. See
-            // TribalPump (Combat.cs); the "only" is why the tribal phrases are blanked and
-            // the question asked again rather than tested in place.
-            if (result.HasFlag(CardEffect.Buff)
-                && (OnlyPumpsATribe(text) || OnlyPumpsInsideQuotes(text) || OnlyPumpsItsOwnCopies(card, text)
-                    || OnlyPumpsWhatItPacifies(text) || ControlPassesEveryUpkeep.IsMatch(text)))
-            {
-                result &= ~CardEffect.Buff;
-            }
-
-            // The counters that size what the card animated (2026-11-12, see
-            // CountersOnWhatItAnimated): asked again without them.
-            if (result.HasFlag(CardEffect.Buff) && CountersOnWhatItAnimated.IsMatch(text))
-            {
-                string withoutTheBody = CountersOnWhatItAnimated.Replace(text, " ");
-                if (!BuffPatterns.Any(p => p.IsMatch(withoutTheBody)) && !HandsSomebodyElseAPump(withoutTheBody))
-                {
-                    result &= ~CardEffect.Buff;
-                }
-            }
-
-            // Three more ways a pump belongs to something other than this tag,
-            // all ruled 2026-09-21. Each is asked by BLANKING the shape and
-            // seeing whether any pump is left standing, so a card that explains
-            // rampage on one line and pumps on another keeps the tag.
-            if (result.HasFlag(CardEffect.Buff))
-            {
-                string realPump = Parenthetical.Replace(text, " ");
-
-                if (TookThatCreature.IsMatch(text))
-                {
-                    realPump = PumpsWhatItTook.Replace(realPump, " ");
-                }
-
-                // …except a line whose pump is PERMANENT: Caduceus's +5/+5 on
-                // the equipped creature comes with a damage shield, and the
-                // pump is the card (2026-10-16).
-                realPump = string.Join('\n', realPump.Split('\n')
-                    .Select(line => AnswerOrShieldOnTheSameLine.IsMatch(ModeLabel.Replace(line, " ")) && !PumpIsPermanent.IsMatch(line) ? " " : line));
-
-                if (realPump != text && !BuffPatterns.Any(p => p.IsMatch(realPump))
-                    && !HandsSomebodyElseAPump(realPump))
-                {
-                    result &= ~CardEffect.Buff;
-                }
-            }
-
-            if (result.HasFlag(CardEffect.Protection) && AimsOnlyAtItself(protectable, ProtectionPatterns, card, bareIsSelf: true))
-            {
-                result &= ~CardEffect.Protection;
-            }
-
-            // Prevention is added AFTER the two gates above rather than joining
-            // ProtectionPatterns, because it answers the self-versus-other
-            // question with its own vocabulary — there is no subject in front of
-            // "prevent" to inspect. It still clears the same timing gate: a
-            // static "prevent all damage that would be dealt to creatures"
-            // (Bubble Matrix) sits on the board rather than being held up, and
-            // requiring an instant, flash or an activated ability withdrew five
-            // false positives at no cost in recall.
-            // A tribe's prevention is blanked first, like a tribe's keyword
-            // shield above (PreventsForATribe).
-            if (PreventsDamageForSomebodyElse(card, PreventsForATribe.Replace(protectable, " ")) && IsInstantSpeed(card))
-            {
-                result |= CardEffect.Protection;
-            }
-
-            // PHASING OUT earns BOTH tags, ruled 2026-09-22 — "puoi usarlo sia
-            // sull'opponent per prendere tempo che su di te per salvare
-            // qualcosa". This block adds Protection (the Pacify half comes from
-            // PhasesSomethingOut in the Pacify table). Added here for the same
-            // reason prevention is: the clause names its victim INSIDE the match
-            // ("TARGET creature phases out"), so there is nothing in front of it
-            // for the self-versus-other gate to inspect and that gate was
-            // stripping it.
-            // Not a creature only an opponent controls (PhasesTheirsOut, read
-            // 2026-11-12): that one saves nothing of yours.
-            if (PhasesSomethingOut.IsMatch(PhasesTheirsOut.Replace(text, " ")) || PhasesAnArtifactOut.IsMatch(text) || PhasesOthersOut.IsMatch(text))
-            {
-                result |= CardEffect.Protection;
-            }
-
-            // The families ruled 2026-09-28 — regeneration, a blink that saves,
-            // a shield counter — and the shapes read the same day or after
-            // (SavesFromDeathOrDamage, UmbraArmor, PhasesYourPermanentsOut,
-            // BackupGrantsAShield, ReturnsWhatDiedThisTurn, ShieldsAnAreaStatically).
-            // Each names its beneficiary inside the match, so, like prevention,
-            // they are added here after the self gate; each must be held up.
-            if (HeldUp(card, RegeneratesATribe.Replace(protectable, " "), RegeneratesSomebody)
-                || HeldUp(card, protectable, BlinksToSave)
-                || HeldUp(card, protectable, ShieldCounterOnSomebody)
-                || HeldUp(card, protectable, SavesFromDeathOrDamage)
-                || HeldUp(card, protectable, UmbraArmor)
-                || HeldUp(card, protectable, PhasesYourPermanentsOut)
-                || HeldUp(card, protectable, BackupGrantsAShield)
-                || HeldUp(card, protectable, ChosenShieldForYourCreatures)
-                || HeldUp(card, protectable, EnchantedCreatureComesBack)
-                || HeldUp(card, protectable, ReturnsWhatDiedThisTurn)
-                || ShieldsAnAreaStatically(protectable)
-                || AreaReturnsFromDeath.IsMatch(protectable)
-                || AreaDamageReduced.IsMatch(protectable))
-            {
-                result |= CardEffect.Protection;
-            }
-
             // Pacify is the third reading of the same question, and it is asked
             // the same way: a mana rock that will not untap has taxed ITSELF, and
             // taxing yourself neutralises nobody. Kept separate from
@@ -1330,6 +1099,11 @@ namespace ScatoloneDownloader.Cube
             if (result.HasFlag(CardEffect.Pacify) && OnlyLocksItself(text))
             {
                 result &= ~CardEffect.Pacify;
+            }
+
+            if (IsProtection(card, text))
+            {
+                result |= CardEffect.Protection;
             }
 
             if (IsDisenchant(text))
@@ -1391,11 +1165,17 @@ namespace ScatoloneDownloader.Cube
                 result |= CardEffect.ManaFixing;
             }
 
+            CardEffect besideTheSelection = result & ~CardEffect.Filter & ~CardEffect.CardAdvantage;
+            if (PumpsSomebodyElse(card, text))
+            {
+                besideTheSelection |= CardEffect.Buff;
+            }
+
             // A scry or surveil made once, beside what the card is for, is noise.
             // Asked once every other tag is known, because a spell is judged by
             // whether it does anything else. See SelectsOnlyInPassing.
             if (result.HasFlag(CardEffect.Filter)
-                && SelectsOnlyInPassing(card, text, result & ~CardEffect.Filter & ~CardEffect.CardAdvantage))
+                && SelectsOnlyInPassing(card, text, besideTheSelection))
             {
                 result &= ~CardEffect.Filter;
             }
@@ -1450,36 +1230,7 @@ namespace ScatoloneDownloader.Cube
                 result |= CardEffect.CardAdvantage | CardEffect.Filter;
             }
 
-            // Late, because B2 asks whether the card does anything else:
-            // a small pump at instant speed is Buff only when it IS the card.
-            // Ruled 2026-09-25; see EveryPumpIsBesideThePoint.
-            // B2 holds for a cantrip that comes back to the hand too, ruled
-            // 2026-12-13 ("perde Buff, B2 vale"): Killian's Confidence's
-            // +1/+1 is a rider of its CardAdvantage, and the exemption of
-            // 2026-12-12 that kept its Buff is gone.
-            CardEffect besideThePump = result & ~CardEffect.Buff;
-            if (result.HasFlag(CardEffect.Buff) && EveryPumpIsBesideThePoint(card, besideThePump))
-            {
-                result &= ~CardEffect.Buff;
-            }
-
-            // A new BASE for one creature of yours is a pump when it is the whole
-            // card, the same B2 asked the other way round: Scale Up's 6/4 Wurm
-            // (tagged 2026-10-20) is the card, Secret Identity's 3/4 Hero is one
-            // mode of a Protection spell (untagged). Read 2026-10-27, and for ANY
-            // target creature when the base power is three or more, 2026-11-05.
-            // A FUSED card is two cards in one, so Double Jump's pump keeps the Buff
-            // beside the bite of its other half, read 2026-12-12; see
-            // BaseItHasForOneOfYours. A big base in a MODE needs no whole card
-            // (BigBaseInAMode), and the counters a creature refills and
-            // moves are asked here too (MovesCountersItRefills), both 2026-12-20.
-            if (!result.HasFlag(CardEffect.Buff)
-                && (((BaseForOneOfYours.IsMatch(text) || BigBaseForAnyCreature.IsMatch(text))
-                        && (result & ~CardEffect.Filter) == CardEffect.None
-                        && !(card.MacroType == MacroType.Creature && BaseHandedByActivation.IsMatch(text)))
-                    || (BaseItHasForOneOfYours.IsMatch(text) && FusedCard.IsMatch(text))
-                    || BigBaseInAMode(text, result)
-                    || MovesCountersItRefills.IsMatch(text)))
+            if (IsBuff(card, text, result))
             {
                 result |= CardEffect.Buff;
             }

@@ -36,6 +36,7 @@ public sealed partial class EffectClassifierTests
         "First strike\n{T}: Target Dwarf creature gets +2/+0 and gains first strike until end of turn.")]
     [InlineData("Doctor Octopus, Master Planner", "Legendary Creature — Human Villain",
         "Other Villains you control get +2/+2.\nYour maximum hand size is eight.")]
+    [InlineData("Kinsbaile Cavalier", "Creature — Kithkin Knight", "Knight creatures you control have double strike.")]
     public void Classify_APumpForOneTribe_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));

@@ -1247,10 +1247,6 @@ namespace ScatoloneDownloader.Cube
                     // written this way, 0 of 1 tagged by rule.
                     ExileThatManyAndPlayOne]),
 
-                (CardEffect.Buff, BuffPatterns),
-
-                (CardEffect.Protection, ProtectionPatterns),
-
                 // [\dX] rather than \d so a scaling burn spell counts: Blaze and Fireball
                 // say "deals X damage", and matching only literal numbers left them as
                 // Removal without being Burn once damage started reading as Removal —
