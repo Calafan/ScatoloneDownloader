@@ -208,28 +208,6 @@ namespace ScatoloneDownloader.Cube
 
         private static readonly Regex CleaveBracket = Rx(@"[\[\]]");
 
-        /// <summary>The OVERLOAD line with its reminder, and the word it
-        /// changes. See <see cref="WithTheOverloadCast"/>.</summary>
-        private static readonly Regex OverloadLine = Rx(@"^overload \{[^\n]*change ""target"" in its text to ""each\.""\)", RegexOptions.Multiline);
-
-        private static readonly Regex TargetWord = Rx(@"\btarget\b");
-
-        /// <summary>The text with the spell cast for its OVERLOAD cost added
-        /// after it, "target" read as "each" in every line above the overload
-        /// line; the text itself when it has none. Asked of the Wipe patterns
-        /// only, ruled 2026-11-29 ("Sì, Wipe"): Damn was Removal and Wipe by
-        /// hand, Winds of Abandon Removal alone, the same day.</summary>
-        private static string WithTheOverloadCast(string text)
-        {
-            Match overload = OverloadLine.Match(text);
-            if (!overload.Success)
-            {
-                return text;
-            }
-
-            return text + "\n" + TargetWord.Replace(text[..overload.Index], "each");
-        }
-
         /// <summary>The front type line of a card nobody casts: a token, a
         /// dungeon, an emblem or a designation ("Card"). See the veto at the
         /// top of <see cref="Classify"/>.</summary>
@@ -321,16 +299,6 @@ namespace ScatoloneDownloader.Cube
                 }
             }
 
-            // An OVERLOAD spell is a sweeper when cast for the overload cost:
-            // "destroy target creature" becomes "destroy each creature" (Damn),
-            // ruled 2026-11-29 ("Sì, Wipe"). Removal stays, from the printed
-            // text. Only Wipe is asked; the vetoes below read the same text.
-            string sweptText = WithTheOverloadCast(text);
-            if (sweptText != text && WipePatterns.Any(p => p.IsMatch(sweptText)))
-            {
-                result |= CardEffect.Wipe;
-            }
-
             if (card.Keywords != null)
             {
                 foreach (string keyword in card.Keywords)
@@ -346,6 +314,11 @@ namespace ScatoloneDownloader.Cube
             if (IsCounter(card, text))
             {
                 result |= CardEffect.Counter;
+            }
+
+            if (IsWipe(text))
+            {
+                result |= CardEffect.Wipe;
             }
 
             if (IsRegrowth(card, text))
@@ -514,63 +487,6 @@ namespace ScatoloneDownloader.Cube
                 {
                     result &= ~CardEffect.Protection;
                 }
-            }
-
-            // Tokens is the third reading of the same question the Mill rule
-            // asks — what does this card do, and for whom. A Clue or a Treasure
-            // is a resource handed over in passing, and a Spirit handed to the
-            // creature's OWNER (Afterlife) is a body for the other side, so
-            // neither earns the tag that means "this deck goes wide". Written as
-            // a guard rather than as more regexes because the evidence sits
-            // anywhere on the card, not next to the verb.
-            // A body on a tribe's trigger the card cannot set off by itself is
-            // somebody else's doing too (2026-10-27, BlankTribalBodyTriggers).
-            // A token copy of the card ITSELF, when the card is no creature, is no
-            // body either (WithoutASelfCopyOfANoncreature, 2026-11-24).
-            string ownBodies = WithoutASelfCopyOfANoncreature(
-                card, EveryPlayersOwnCreation.Replace(BlankTribalBodyTriggers(card, text), "each player"));
-            if (result.HasFlag(CardEffect.Tokens)
-                && !MakesACreatureBody(WhatSomebodyElseCreates.Replace(ownBodies, " ")))
-            {
-                result &= ~CardEffect.Tokens;
-            }
-
-            // Added after the guard, not inside TokenPatterns, because these
-            // wordings never say "token" at all and so have nothing for the
-            // creature-token check to read. Earthbend and the animated land are
-            // here by the 2026-09-15 ruling, reaffirmed 2026-09-19 after the
-            // hand tags were found split 21 to 14 on the identical wording —
-            // none of the tagged ones makes a real token, so the split was an
-            // inconsistency rather than a distinction, and the ruling settles it.
-            if (Earthbend.IsMatch(text) || LandsBecomeCreatures.IsMatch(text)
-                || MakesABodyByKeyword.IsMatch(text) || AnimatesANoncreature.IsMatch(text)
-                || SelfAnimates.IsMatch(text) || PlaneswalkerAnimatesItself.IsMatch(text)
-                || FaceDownBodiesFromALibrary.IsMatch(text)
-                || AnimatesAnArtifact.IsMatch(text)
-                || AmassesAnArmy.IsMatch(Parenthetical.Replace(text, " "))
-                || FaceDownFromYourSide.IsMatch(Parenthetical.Replace(text, " "))
-                || CopiesYourCreatureSpell.IsMatch(Parenthetical.Replace(ownBodies, " "))
-                || (FrontFaceIsACreature(card) && StormCopiesBecomeTokens.IsMatch(text))
-                || (!FrontFaceIsACreature(card) && NoncreatureCastFaceDown.IsMatch(Parenthetical.Replace(text, " ")))
-                || Incubates.IsMatch(text))
-            {
-                result |= CardEffect.Tokens;
-            }
-
-            // …and taken back off a CREATURE that makes one or two bodies,
-            // once. Ruled 2026-09-24; see OnlyAFewBodiesOnce. Last among the
-            // Tokens rules so it can withdraw whichever of them granted the tag.
-            // The FRONT face is asked, not MacroType: MacroType reads the whole
-            // type line, so a Saga or a Sidequest that transforms into a
-            // creature ("Enchantment // Creature — Bird") would count as one,
-            // and the card you cast is the enchantment.
-            // Nor when the bodies come from an instant or sorcery face (an
-            // Adventure, an Omen, a modal back), which counts on its own
-            // (SpellFaceMakesABody).
-            if (result.HasFlag(CardEffect.Tokens) && FrontFaceIsACreature(card) && OnlyAFewBodiesOnce(ownBodies)
-                && !SpellFaceMakesABody(card, ownBodies))
-            {
-                result &= ~CardEffect.Tokens;
             }
 
             // Removal's two blind spots, added after the table because both need
@@ -796,36 +712,6 @@ namespace ScatoloneDownloader.Cube
                 result |= CardEffect.Pacify;
             }
 
-            // "Destroy all creatures blocking or blocked by this creature" reads
-            // like a sweeper and only ever touches what is already in combat with
-            // it — Abu Ja'far, Kjeldoran Frostbeast, the Glyph cycle. It is a
-            // combat trick, and it was every false positive the widened Wipe
-            // patterns (Rules.cs) introduced.
-            if (result.HasFlag(CardEffect.Wipe) && OnlyWhatIsInCombatWithIt.IsMatch(text))
-            {
-                result &= ~CardEffect.Wipe;
-            }
-
-            // …and the sentences that sweep only what attacked or blocked, or
-            // only one creature type, plus the dexterity cards. See
-            // SweepsOnlyWhatIsInCombat, SweepsOneCreatureType and
-            // FlippedOntoTheTable (Combat.cs).
-            if (result.HasFlag(CardEffect.Wipe)
-                && (FlippedOntoTheTable.IsMatch(text)
-                    || !WipePatterns.Any(p => p.IsMatch(
-                        SweepsOneCreatureType.Replace(SweepsOnlyWhatIsInCombat.Replace(sweptText, " "), " ")))))
-            {
-                result &= ~CardEffect.Wipe;
-            }
-
-            // …and a board exiled for a turn, back at the next end step. See
-            // ExilesTheBoardForATurn.
-            if (result.HasFlag(CardEffect.Wipe) && ExilesTheBoardForATurn.IsMatch(sweptText)
-                && !WipePatterns.Any(p => p.IsMatch(ExilesTheBoardForATurn.Replace(sweptText, " "))))
-            {
-                result &= ~CardEffect.Wipe;
-            }
-
             if (IsBounce(text))
             {
                 result |= CardEffect.Bounce;
@@ -888,6 +774,11 @@ namespace ScatoloneDownloader.Cube
                 && !ManaFixingPatterns.Any(p => p.IsMatch(NoColourFixed.Replace(text, " "))))
             {
                 result &= ~CardEffect.ManaFixing;
+            }
+
+            if (IsTokens(card, text))
+            {
+                result |= CardEffect.Tokens;
             }
 
             if (IsReanimate(card, text))
