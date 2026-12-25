@@ -77,9 +77,13 @@ the two combat shapes.
 
 - ALL, the rest, HALF or a THIRD of the creatures, or TWO or more of them, sacrificed by each
   player, a Wrath the players perform (Living Death, Zodiark, Umbral God, Pox, Balance; "each player
-  sacrifices all but one"; the rest of a pile that includes creatures; 2026-09-27), or by each
-  opponent alone (Portal to Phyrexia's "each opponent sacrifices three creatures", Jecht's two, Rush
-  of Dread's half, Make an Example's pile; 2026-11-08). Removal keeps the single creature.
+  sacrifices all but one"; the rest of a pile that includes creatures; 2026-09-27; one pile of
+  three, Whims of the Fates; 2026-12-25), or by each opponent alone (Portal to Phyrexia's "each
+  opponent sacrifices three creatures", Jecht's two, Rush of Dread's half, Make an Example's pile;
+  2026-11-08), or by a target player who loses a pile of all their permanents (Liliana of the Veil's
+  −6; 2026-12-25). Removal keeps the single creature.
+- EVERY creature sacrificed "unless they pay" (Killing Wave; 2026-12-25): each one on the table is
+  asked for, where Tariff asks for one creature a player and is Removal.
 - "Each opponent sacrifices THAT MANY creatures" (Ravenous Rotbelly, up to three Zombies sacrificed
   first; 2026-11-24).
 - Balance's line the other way round, "sacrifice creatures and discard cards the same way" (Restore
@@ -98,11 +102,11 @@ the two combat shapes.
 - The SAME EDICT EVERY TURN for every player is this tag, an exception to "at once": no creature
   outlives the turns, each player losing one of theirs at each of their own upkeeps, a Wrath by
   instalments, even where the words say "target" for the victim's choice (Dystopia, this tag alone;
-  The Abyss; Woebringer Demon, Magus of the Abyss, Smokestack; 2026-12-15). The weakest creature of
-  anybody's destroyed at each upkeep of yours is the same Wrath at half the speed, this tag and
-  Removal (Drop of Honey, Porphyry Nodes; 2026-12-25). Two damage to it are not (Purging Scythe,
-  Removal alone), nor is one PERMANENT a round, the cheapest of anybody's (Culling Scales,
-  RemovePermanent alone).
+  The Abyss; Woebringer Demon, Magus of the Abyss, Smokestack; 2026-12-15). At each upkeep of YOURS
+  it is the same Wrath at half the speed, this tag and Removal: a creature from every player
+  (Anowon, the Ruin Sage), the weakest creature of anybody's destroyed (Drop of Honey, Porphyry
+  Nodes) (2026-12-25). Two damage to it are not (Purging Scythe, Removal alone), nor is one
+  PERMANENT a round, the cheapest of anybody's (Culling Scales, RemovePermanent alone).
 - The same edict at each player's END STEP on a turn with no attack is this tag alone (Keldon
   Twilight; 2026-12-19): it asks whether the player attacked, not which creatures stayed home, the
   combat shape below.

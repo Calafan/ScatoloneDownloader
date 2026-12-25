@@ -115,6 +115,8 @@ namespace ScatoloneDownloader.Cube
             Rx(@"(?:you may )?draws? (?:a|one|\w+) cards?\. if you do, discard"),
             // Or a land in its place (Highway Robbery).
             Rx(@"(?:sacrifice[\w ]{0,25}or )?discard (?:a|one|\w+) cards?(?: or sacrifice (?:a|an) \w+)?\. if you do, draw"),
+            // Each player's, you too (Mog, Moogle Warrior).
+            Rx(EachPlayerLoots),
             // Horrid Shadowspinner.
             Rx(DrawThatManyHandedBack),
             // One more, for the spell itself (Valakut Awakening).
@@ -222,14 +224,20 @@ namespace ScatoloneDownloader.Cube
 
         // Fires once. A trigger on two events loots twice (Oracle of Tragedy).
         private static readonly Regex OnceTrigger = Rx(
-            @"^\s*(?:when\b(?![^,\n]* or (?:dies|leaves|attacks|is put into)\b)|[ivx]+ —)");
+            @"^\s*(?:(?:[\w' ]+ — )?when\b(?![^,\n]* or (?:dies|leaves|attacks|is put into)\b)|[ivx]+ —)");
+
+        // The discard may stop the sentence, and the players be those of your team (Azra Bladeseeker).
+        private const string EachPlayerLoots =
+            @"\beach player (?:on your team )?may discard a card[.,] (?:then )?each player who discarded a card this way draws a card\.?";
 
         // On a permanent any count is a rider (Kiora, the Rising Tide), also with a full stop between the
-        // halves (Steamcore Scholar). A connive goes with its reminder, which is a loot.
+        // halves (Steamcore Scholar), whichever half comes first (Salvage Drone). A connive goes with its reminder, which is a loot.
         private const string OneLootOnAPermanent =
             @"\bdraws? (?:a|one|two|three|x|\d+) cards?[.,]? then discards? (?:a|one|two|three|x|\d+) cards?\.?"
             + @"|\bdiscards? (?:a|one|two|x|\d+) cards?, then draws? (?:a|one|two|three|x|\d+) cards?\.?"
-            + @"|\byou may discard a card\. if you do, draw a card\.?";
+            + @"|\byou may discard a card\. if you do, draw a card\.?"
+            + @"|\byou may draw a card\. if you do, discard a card\.?"
+            + @"|" + EachPlayerLoots;
 
         // What sits in quotes belongs to something else (Transpose's token), so it is matched first and
         // handed back untouched.

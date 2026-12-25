@@ -4056,4 +4056,32 @@ public sealed partial class EffectClassifierTests
 
         Assert.True(EffectClassifier.Classify(card).HasFlag(CardEffect.CardAdvantage));
     }
+
+    [Theory]
+    // The discard is theirs and the draw is yours, so it is no loot.
+    [InlineData("Dimir Cutpurse", "Creature — Spirit",
+        "Whenever this creature deals combat damage to a player, that player discards a card and you draw a "
+        + "card.")]
+    public void Classify_ThePlayerJustHitDiscardsAndYouDraw_IsCardAdvantage(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.CardAdvantage));
+        Assert.True(result.HasFlag(CardEffect.Discard));
+        Assert.False(result.HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
+    // The draw step is skipped, so the card chosen each upkeep is not one more.
+    [InlineData("Taigam, Sidisi's Hand", "Legendary Creature — Human Wizard",
+        "Skip your draw step.\nAt the beginning of your upkeep, look at the top three cards of your library. "
+        + "Put one of them into your hand and the rest into your graveyard.\n{B}, {T}, Exile X cards from your "
+        + "graveyard: Target creature gets -X/-X until end of turn.")]
+    public void Classify_OneOfTheTopFewInPlaceOfTheDraw_IsFilterAndNotCardAdvantage(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.False(result.HasFlag(CardEffect.CardAdvantage));
+        Assert.True(result.HasFlag(CardEffect.Filter));
+    }
 }

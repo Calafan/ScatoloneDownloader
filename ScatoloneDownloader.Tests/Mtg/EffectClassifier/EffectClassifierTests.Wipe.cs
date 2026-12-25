@@ -831,4 +831,62 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
     }
+
+    [Theory]
+    // A pile of all the permanents takes several creatures at once, whoever
+    // chooses it.
+    [InlineData("Liliana of the Veil", "Legendary Planeswalker — Liliana",
+        "+1: Each player discards a card.\n−2: Target player sacrifices a creature.\n−6: Separate all "
+        + "permanents target player controls into two piles. That player sacrifices all permanents in the pile "
+        + "of their choice.")]
+    [InlineData("Whims of the Fates", "Sorcery",
+        "Starting with you, each player separates all permanents they control into three piles. Then each "
+        + "player chooses one of their piles at random and sacrifices those permanents. (Piles can be empty.)")]
+    public void Classify_APileOfPermanentsSacrificed_IsWipe(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
+    }
+
+    [Theory]
+    // Every creature is asked for, so this is no edict of one creature each.
+    [InlineData("Killing Wave", "Sorcery",
+        "For each creature, its controller sacrifices it unless they pay X life.")]
+    public void Classify_EveryCreatureSacrificedUnlessPaidFor_IsWipe(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Wipe));
+        Assert.False(result.HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // The edict on everybody every turn cycle, a Wrath at half the speed.
+    [InlineData("Anowon, the Ruin Sage", "Legendary Creature — Vampire Shaman",
+        "At the beginning of your upkeep, each player sacrifices a non-Vampire creature of their choice.")]
+    public void Classify_OneCreatureFromEachPlayerAtYourUpkeep_IsRemovalAndWipe(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Wipe));
+        Assert.True(result.HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // The attack sweeps the defender's side. Bushido's reminder text names the
+    // combat and must not veto the sweep.
+    [InlineData("Ronin Cliffrider", "Creature — Human Samurai",
+        "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of "
+        + "turn.)\nWhenever this creature attacks, you may have it deal 1 damage to each creature defending "
+        + "player controls.")]
+    [InlineData("Siege Dragon", "Creature — Dragon",
+        "Flying\nWhen this creature enters, destroy all Walls your opponents control.\nWhenever this creature "
+        + "attacks, if defending player controls no Walls, it deals 2 damage to each creature without flying "
+        + "that player controls.")]
+    [InlineData("Scalding Salamander", "Creature — Salamander",
+        "Whenever this creature attacks, you may have it deal 1 damage to each creature without flying "
+        + "defending player controls.")]
+    public void Classify_DamageToEachCreatureOfTheDefender_IsWipe(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
+    }
 }

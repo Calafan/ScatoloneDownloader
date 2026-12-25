@@ -10,8 +10,12 @@ namespace ScatoloneDownloader.Cube
     /// </summary>
     internal static partial class EffectClassifier
     {
+        // One card out of the top few in place of the draw it skips is no card more (Taigam, Sidisi's Hand).
+        private static readonly Regex SkipsTheDrawStep = Rx(@"^skip your draw step\b", RegexOptions.Multiline);
+
         private static bool TakesTheTopFew(string text) =>
-            Abilities(ExploreReminder.Replace(text, " ")).Any(a =>
+            !SkipsTheDrawStep.IsMatch(text)
+            && Abilities(ExploreReminder.Replace(text, " ")).Any(a =>
                 (TopFewIntoYourHand.IsMatch(a) || SearchesSeveralIntoYourHand.IsMatch(a))
                 && !TargetedByYourOwnSecondCard.IsMatch(a)
                 && (AbilityRepeatsAtNoCostToItself(a) || EntersTwiceWithOffspring(text, a)));

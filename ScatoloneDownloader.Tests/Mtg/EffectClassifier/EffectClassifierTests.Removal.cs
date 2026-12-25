@@ -1579,4 +1579,17 @@ public sealed partial class EffectClassifierTests
 
         Assert.True(result.HasFlag(CardEffect.Removal));
     }
+
+    [Theory]
+    // One amount dealt to the creature and to the player who controls it.
+    [InlineData("Friendly Fire", "Instant",
+        "Target creature's controller reveals a card at random from their hand. Friendly Fire deals damage to "
+        + "that creature and that player equal to the revealed card's mana value.")]
+    public void Classify_DamageToThatCreatureAndItsController_IsRemovalAndBurn(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Removal));
+        Assert.True(result.HasFlag(CardEffect.Burn));
+    }
 }

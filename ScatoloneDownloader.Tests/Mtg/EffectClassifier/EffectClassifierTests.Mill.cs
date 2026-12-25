@@ -490,4 +490,25 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
+
+    [Theory]
+    // Nearly the whole library is exiled, however hard the ability is to reach.
+    [InlineData("Nicol Bolas, the Ravager // Nicol Bolas, the Arisen", "Legendary Creature — Elder Dragon // Legendary Planeswalker — Bolas",
+        "Flying\nWhen Nicol Bolas enters, each opponent discards a card.\n{4}{U}{B}{R}: Exile Nicol Bolas, then "
+        + "return him to the battlefield transformed under his owner's control. Activate only as a sorcery.\n+2: "
+        + "Draw two cards.\n−3: Nicol Bolas deals 10 damage to target creature or planeswalker.\n−4: Put target "
+        + "creature or planeswalker card from a graveyard onto the battlefield under your control.\n−12: Exile "
+        + "all but the bottom card of target player's library.")]
+    [InlineData("Jace, Reality Sculptor", "Legendary Planeswalker — Jace",
+        "+1: Empower Jace X, where X is the number of Islands you control.\n−3: Until your next turn, whenever "
+        + "a creature attacks you or a planeswalker you control, it gets -5/-0 until end of turn.\n0: Exile all "
+        + "but the bottom card of each opponent's library. Activate only if there are twenty-five or more "
+        + "loyalty counters among Jaces you control.")]
+    [InlineData("Doomsday Excruciator", "Creature — Demon",
+        "Flying\nWhen this creature enters, if it was cast, each player exiles all but the bottom six cards of "
+        + "their library face down.\nAt the beginning of your upkeep, draw a card.")]
+    public void Classify_AllButTheBottomOfTheirLibraryExiled_IsMill(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
+    }
 }

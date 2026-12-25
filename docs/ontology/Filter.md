@@ -119,11 +119,14 @@ selects nothing for you (2026-12-13).
   learn — made ONCE beside what the card is for, and it is not this tag (2026-12-20): a creature's
   or an artifact's enters trigger, at any count (Kiora, the Rising Tide's draw two and discard two;
   Nantuko Cultivator's lands discarded for as many cards; Merfolk Traders, Owl Familiar, Revel
-  Ruiner, Echo Inspector, Merfolk Branchwalker); a noncreature's enters scry (Candy Trail, Invasion of Pyrulea, Lembas: 1 of 6 such reviewed cards
-  was tagged); a spell's sentence beside its effect (Refute, Deny Entry, Broadside Barrage,
-  Transpose); a connive beside a bounced spell (Obscura Interceptor) or handed out by a spell's
-  convoke (Lethal Scheme). An enters loot at parity draws no card either, so it is neither tag
-  (Steamcore Scholar, Alpharael, Dreaming Acolyte, Splitskin Doll).
+  Ruiner, Echo Inspector, Merfolk Branchwalker); a noncreature's enters scry (Candy Trail, Invasion
+  of Pyrulea, Lembas: 1 of 6 such reviewed cards was tagged); a spell's sentence beside its effect
+  (Refute, Deny Entry, Broadside Barrage, Transpose); a connive beside a bounced spell (Obscura
+  Interceptor) or handed out by a spell's convoke (Lethal Scheme). An enters loot at parity draws no
+  card either, so it is neither tag (Steamcore Scholar, Alpharael, Dreaming Acolyte, Splitskin
+  Doll). The same with the draw first, "you may draw a card. If you do, discard a card", as the
+  creature enters or dies (Lamplighter of Selhoff, Salvage Drone), behind an ability word (Shipwreck
+  Looter), and for each player on your team (Azra Bladeseeker) (2026-12-25).
 - It is this tag when the selection is what the card DOES: a spell that selects and does nothing
   else (Opt), and a spell's MODE, which is an effect of its own (Kozilek's Command's "scries X, then
   draws a card", Treva's Charm's loot) (2026-09-27); an Adventure's spell face (Tempest Hart's Scan
@@ -221,7 +224,8 @@ selects nothing for you (2026-12-13).
 - SOMEBODY ELSE'S LOOT is theirs (2026-10-24): "each opponent discards a card and you draw a card"
   is Discard and CardAdvantage (Jecht, Reluctant Guardian), and the loot or the wheel of "that
   player" after it is dealt damage is theirs (Memory Worm, Balor, Shocker). "Target player" and
-  "each player" keep the tag, because you can be the one (Forget, Flux).
+  "each player" keep the tag, because you can be the one (Forget, Flux; Mog, Moogle Warrior's loot
+  for each player at every end step of yours; 2026-12-25).
 
 ## Other borders
 

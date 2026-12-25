@@ -1512,4 +1512,30 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
+
+    [Theory]
+    // It can save a permanent of yours at no cost.
+    [InlineData("Release to the Wind", "Instant",
+        "Exile target nonland permanent. For as long as that card remains exiled, its owner may cast it "
+        + "without paying its mana cost.")]
+    public void Classify_AnyPermanentExiledAndCastAgainForFree_IsProtection(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Protection));
+        Assert.True(result.HasFlag(CardEffect.Bounce));
+    }
+
+    [Theory]
+    // The spell has to be paid for again, so it is an answer alone.
+    [InlineData("Soul Partition", "Instant",
+        "Exile target nonland permanent. For as long as that card remains exiled, its owner may play it. A "
+        + "spell cast by an opponent this way costs {2} more to cast.")]
+    public void Classify_AnyPermanentExiledAndCastAgainAtItsPrice_IsNotProtection(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.False(result.HasFlag(CardEffect.Protection));
+        Assert.True(result.HasFlag(CardEffect.Bounce));
+    }
 }

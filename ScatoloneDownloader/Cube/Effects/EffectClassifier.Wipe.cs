@@ -17,7 +17,8 @@ namespace ScatoloneDownloader.Cube
         // is blanked and the card asked again, so one that also sweeps in another sentence keeps the tag.
         private static bool IsWipe(string text)
         {
-            if (OnlyWhatIsInCombatWithIt.IsMatch(text) || FlippedOntoTheTable.IsMatch(text))
+            // Bushido and flanking name the combat in their reminder text (Ronin Cliffrider).
+            if (OnlyWhatIsInCombatWithIt.IsMatch(Parenthetical.Replace(text, " ")) || FlippedOntoTheTable.IsMatch(text))
             {
                 return false;
             }
@@ -82,11 +83,13 @@ namespace ScatoloneDownloader.Cube
             Rx(@"shuffles? (?:each|all) [\w ]{0,20}(?:permanents?|creatures?)[^.\n]{0,40} into (?:its owner's|their owners'|their) librar"
                 + @"|\bshuffles [^.\n]{0,60}\ball permanents they own into their library"
                 + @"|\bdestroy the rest\b"),
-            // Two or more creatures from one side (Portal to Phyrexia), a pile of them (Make an Example), or
-            // two picked by each player (Call to the Void). One is an edict, which is Removal. Not
+            // Two or more creatures from one side (Portal to Phyrexia), a pile of them (Make an Example, Whims
+            // of the Fates, Liliana of the Veil), or two picked by each player (Call to the Void). One is an edict, which is Removal. Not
             // "permanents": the victim would give lands or tokens.
             Rx(@"(?:each opponent|target opponent|target player) sacrifices (?!(?:a|an|one|the|that(?! many)|it|this)\b)[\w ]{0,20}creatures\b"
                 + @"|each opponent sacrifices the creatures in their chosen pile"
+                + @"|that player sacrifices all permanents in the pile of their choice"
+                + @"|separates all permanents they control into \w+ piles\.[^\n]{0,80}\bsacrifices those permanents"
                 + @"|chooses a creature they control and a creature they don't control\.[^\n]{0,60}\bdestroy each creature chosen this way"),
             // The same from every player: the rest (Cataclysm), all, half or a third of them (Pox), two or
             // more, and Balance's "the same way".
@@ -96,12 +99,15 @@ namespace ScatoloneDownloader.Cube
                 + @"|each player sacrifices (?!(?:a|an|one|the)\b)[\w ]{0,20}(?:creature|permanent)"
                 + @"|each player [^.\n]{1,100}, (?:then )?sacrifices (?!(?:a|an|one|the|that)\b)[\w ]{0,20}creatures\b"
                 + @"|each player chooses (?:two|three|\d+|x)\b[^.\n]{0,40}creatures they control\. (?:exile|destroy) them"),
-            // One edict every turn empties the board by instalments (The Abyss), and so do the weakest
-            // creature at each of your upkeeps (Drop of Honey) and the end step after a turn with no attack
-            // (Keldon Twilight).
+            // Every creature on the table, each one kept only by paying for it (Killing Wave).
+            Rx(@"for each creature, its controller sacrifices it unless"),
+            // One edict every turn empties the board by instalments (The Abyss), and so do the same edict on
+            // everybody at each of your upkeeps (Anowon, the Ruin Sage), the weakest creature at each of them
+            // (Drop of Honey) and the end step after a turn with no attack (Keldon Twilight).
             Rx(@"at the beginning of each (?:player's )?upkeep, (?:that player sacrifices [\w ,-]{0,40}(?:creature|permanent)"
                 + @"|destroy target[^.\n]{0,40}creature that player controls)"
                 + @"|at the beginning of your upkeep, destroy the creature with the least power"
+                + @"|at the beginning of your upkeep, each player sacrifices (?:a|an|one) [\w -]{0,25}creature"
                 + @"|at the beginning of each player's end step, if no creatures attacked this turn, that player sacrifices (?:a|an|one) [\w -]{0,25}creature"),
             // Everything printed in one expansion (City in a Bottle).
             Rx(@"permanents? with a name originally printed in the"),

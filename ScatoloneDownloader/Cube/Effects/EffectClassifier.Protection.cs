@@ -106,7 +106,9 @@ namespace ScatoloneDownloader.Cube
         //   target (Cloud Cover);
         // - the whole board until the next end step (Planar Guide);
         // - an exile its controller accepts, undone by a second ability (Livio, Oathsworn Sentinel);
-        // - your own airbent (Monk Gyatso, Airbender's Reversal).
+        // - your own airbent (Monk Gyatso, Airbender's Reversal);
+        // - anybody's exiled and cast again for free (Release to the Wind). At a price it is an answer alone
+        //   (Soul Partition).
         private static readonly Regex BlinksToSave = Rx(
             @"exile (?:up to \w+ |x |any number of |another |(?:one|two|three|four|five) )?(?:other )?target [\w ,-]{0,30}?(?:creatures?|permanents?)(?:,? [\w /]{0,20})? you (?:control|own)\b[\s\S]{0,120}?\b(?:return|cloak)"
             + @"|exile (?:up to \w+ |another )?(?:other )?target [\w ]{0,40}?(?:creature|artifact|enchantment|permanent), then return (?:it|that card) to the battlefield"
@@ -124,6 +126,7 @@ namespace ScatoloneDownloader.Cube
             + @"|\bexile all creatures\.\s*at the beginning of the next end step, return those cards to the battlefield"
             + @"|\bits controller may exile it with an? [\w-]+ counters? on it\b[\s\S]{0,80}?\breturn all exiled cards with"
             + @"|you may airbend that creature"
+            + @"|\bexile target (?:nonland )?permanent\. for as long as that card remains exiled, its owner may cast it without paying its mana cost"
             + @"|(?<!\bto )\bairbend [^.\n]{0,50}\byou control\b");
 
         private static readonly Regex ShieldCounterOnSomebody = Rx(
