@@ -601,12 +601,11 @@ public sealed class OntologyProbes
     }
 
     /// <summary>WHICH REGEXES READ THE SAME WORDS. Every private static Regex
-    /// field and every element of every Regex[] field on EffectClassifier (and
-    /// of the Rules table), with its pattern and the store cards whose RAW
-    /// oracle text it matches. The input to the overlap pass, which merges the
-    /// families that read the same phrases: a regex the code asks of a blanked
-    /// or per-line text is only approximated here, so measure.py still decides
-    /// every merge. An array element that IS a named field, or an element
+    /// field and every element of every Regex[] field on EffectClassifier,
+    /// with its pattern and the store cards whose RAW oracle text it matches.
+    /// The input to the overlap pass, which merges the families that read the
+    /// same phrases: a regex the code asks of a blanked or per-line text is only
+    /// approximated here, so measure.py still decides every merge. An array element that IS a named field, or an element
     /// shared by two arrays, is listed once, with every owner. One JSON line
     /// per regex in regexes.jsonl.</summary>
     [Fact]

@@ -89,13 +89,8 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex DisenchantsYourOwn = Rx(
             @"(?:destroy|exile) (?:up to \w+ |another |x |\d+ )?target(?:(?!attached to\b)[\w ,'\-]){0,40}you control");
 
-        // The later-chapter form alone is not Disenchant either, ruled 2026-11-25
-        // ("Solo Pacify") on The Measure of a Man, which exiles "target nontoken
-        // artifact or creature" and gives it back at III. "Until this Saga
-        // leaves" stays Disenchant: Vault 13: Dweller's Journey, Disenchant by
-        // hand on 2026-10-16, returns two of the exiled and puts the rest on the
-        // bottom of their libraries, which is for good (measured: the whole
-        // ExileEndsWithTheSaga took Disenchant from it).
+        // Given back at a later chapter (The Measure of a Man). Not "until this Saga leaves": Vault 13:
+        // Dweller's Journey gives back only two of what it took.
         private static readonly Regex SagaGivesTheExiledBack = Rx(ExileReturnedAtALaterChapter);
     }
 }
