@@ -13,6 +13,8 @@ namespace ScatoloneDownloader.Cube
     /// </summary>
     internal static partial class EffectClassifier
     {
+        private static bool IsRemovePermanent(string text) => RemovePermanentPatterns.Any(p => p.IsMatch(text));
+
         private static readonly Regex[] RemovePermanentPatterns =
         [
             // "Permanent", as it is or narrowed by what it is not, as legendary or by a colour count

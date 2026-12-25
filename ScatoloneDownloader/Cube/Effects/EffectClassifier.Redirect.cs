@@ -13,6 +13,8 @@ namespace ScatoloneDownloader.Cube
     /// </summary>
     internal static partial class EffectClassifier
     {
+        private static bool IsRedirect(string text) => RedirectPatterns.Any(p => p.IsMatch(text));
+
         private static readonly Regex[] RedirectPatterns =
         [
             // New targets (Deflection). Not when only what targets the card itself can be changed,

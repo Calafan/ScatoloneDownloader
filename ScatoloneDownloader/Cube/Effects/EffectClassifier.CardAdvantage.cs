@@ -1,0 +1,3046 @@
+﻿using System.Text.RegularExpressions;
+
+using ScatoloneDownloader.Mtg;
+
+namespace ScatoloneDownloader.Cube
+{
+    /// <summary>
+    /// Everything that decides <see cref="CardEffect.CardAdvantage"/>. The rulings are in
+    /// docs/ontology/CardAdvantage.md. Part of <see cref="EffectClassifier"/>.
+    /// </summary>
+    internal static partial class EffectClassifier
+    {
+        // A loot the card spreads over TWO TRIGGERS is still one card for
+        // one card. Asked last, after everything that could add the draw
+        // back, because the two halves are on different lines and every
+        // rule that reads them reads only one.
+        // Card parity dressed as card advantage. See the patterns named below
+        // for which ruling each one follows from.
+        //
+        // The LOOT is asked of the card with somebody else's discard blanked
+        // out, because parity means ONE player trading: "each opponent
+        // discards a card AND YOU DRAW a card" reads as a loot to a pattern
+        // that does not check whose cards these are, and it is the same bug
+        // that had Jecht, Reluctant Guardian tagged Filter. Ruled 2026-09-20.
+        // The cycling reminder is a loot to that pattern too, and is asked by
+        // Cycling instead (see DrawsBesidesItsCycling, 2026-11-28).
+        // A draw that is never YOURS, and a trigger that only watches one
+        // happen. See TheirDraw and TriggersOffDrawing for the numbers, and
+        // note that both are asked only once the card has no draw of its own.
+        // …and a single enters draw left over is a cantrip, read 2026-11-07:
+        // Tataru Taru's "you draw a card and target opponent may draw a card"
+        // as it enters, beside a "whenever an opponent draws" Treasure
+        // trigger (EverybodyDrawsTheSame had kept it out until the symmetric
+        // draw was ruled a card). Counting what is left with Classify was
+        // tried and rejected the same day: the blank takes the trigger word
+        // with it, and The Council of Four and Wiretapping lost the tag.
+        // A stream of cards out of the graveyard or exile, and only when you
+        // can go back to it. Added here rather than in the table so a loot
+        // elsewhere on the card cannot withdraw it — the cards are coming
+        // from a different zone and nothing is being paid out of hand.
+        // Added AFTER the parity guard, because neither is a draw and neither
+        // should be withdrawn by a loot or a cycling cost elsewhere on the card.
+                // …and not when only a creature TYPE may be cast: Rundvelt
+                // Hordemaster's "if it's a Goblin creature card" (untagged,
+                // read 2026-10-23, the tribal ruling of 2026-10-16).
+        // …unless the loot can be counted and comes out ahead. See
+        // DrawsThenDiscards (Cards.cs) for why this is added back rather than
+        // written into the guard.
+        // …or the loot is one ability and a draw on its own another. See
+        // AnotherAbilityDrawsOnItsOwn. Not a cycling reminder's "Discard this card: Draw
+        // a card" (Boon of the Wish-Giver), nor a draw that spends the card
+        // (Seasoned Cryomancer's out of the graveyard): both moved without
+        // these two and no reviewed card did.
+        // And the other half of the same ruling, 2026-09-19: a loot that
+        // comes out ahead has stopped filtering. Filter is selection at no
+        // net gain, so the moment the count is provably positive the card
+        // belongs to CardAdvantage alone — Casting of Bones and Emmessi Tome
+        // were carrying both.
+        // OVERTURNED 2026-09-27: the two tags are EXCLUSIVE once the count is
+        // provably positive, see the withdrawal further down. Until then
+        // nothing withdrew Filter and the tags were NOT exclusive, ruled
+        // 2026-09-19: a card that selects AND comes out ahead carries both,
+        // because it really did both. Casting of Bones draws three and
+        // keeps two, which is a card gained and a choice made. An earlier
+        // cut of the net ruling read it as either/or and stripped Filter
+        // from every profitable loot; that was wrong and is recorded here
+        // so it is not re-derived.
+        // The top few of your library, one of them into your hand, over and
+        // over. See TopFewIntoYourHand for the ruling and the measurement,
+        // and note that this rule does not itself withdraw Filter (the
+        // 2026-09-27 exclusivity further down may, once CardAdvantage is set).
+        // Explore's reminder is not asked (see Explores).
+        // A look with one card cast free, again and again: see LooksAndCastsOneFree.
+        // …and not a stream only a creature TYPE can use, ruled 2026-10-16
+        // (WithoutTribalRecursion): Zul Ashur casts "target Zombie creature
+        // card from your graveyard".
+        // A type joined to a card type — "an artifact or Human spell" (Arcade
+        // Gannon, tagged) — is not only the tribe's.
+        // What comes off the top of a library and stopped being Cheat on
+        // 2026-11-03 is a card, or a choice when only one is chosen out of a
+        // mill or a reveal. See OffTheTopIsACard and OneChosenFromAMillOrReveal.
+        // A CONDITIONAL GAIN is both tags, ruled 2026-11-06: the selection
+        // every time, the card only sometimes. See DrawThenDiscardUnless.
+        // The second shape is asked only of a card the count rules already
+        // call CardAdvantage, so it adds Filter and never decides the card:
+        // without that guard no card moved on 2026-11-06, and it stays to keep
+        // a one-shot enters look (Wall of Omens' count) out of CardAdvantage.
+        // A permanent or a card for the draw is the same shape, ruled
+        // 2026-11-07: see PaysAPermanentOrACardForTheDraw.
+        private static bool IsCardAdvantage(Card card, string text) =>
+            GainsACard(card, text) || GainsACardAndSelects(card, text);
+
+        private static bool GainsACard(Card card, string text)
+        {
+            if (PhasingLoot.IsMatch(text) || DrawsForWhatItDiscarded.IsMatch(text))
+            {
+                return false;
+            }
+
+            return GainsOnSight(text) || GainsEachTime(card, text) || GainsOffTheTop(text) || GainsOnEveryCast(text)
+                || (!KeepsOneOfSeveralExiled(text)
+                    && (DrawsForYou(card, text) || LootComesOutAhead(card, text) || TakesTheTopFew(text)
+                        || CastsAStream(card, text) || PlaysWhatItExiles(card, text)));
+        }
+
+        private static bool DrawsForYou(Card card, string text) =>
+            CardAdvantagePatterns.Any(p => p.IsMatch(text))
+            && !HandsBackWhatItDraws(card, text) && !DrawsOnlyOnce(card, text) && !DrawsOnlyForATribesSpell(card, text)
+            && !ADrawYouCannotCount.IsMatch(text) && !OnlySomebodyElseDraws(text);
+
+        private static bool HandsBackWhatItDraws(Card card, string text) =>
+            Loots(CyclingReminder.Replace(text, " "))
+            || (Cycling.IsMatch(text) && !DrawsBesidesItsCycling(card, text))
+            || ReplacesTheDraw.IsMatch(text) || EachPlayerMayLoot.IsMatch(text)
+            || AdditionalCostDiscard.IsMatch(text) || PaysACardPerActivation(text) || DrawPaidForWithACard.IsMatch(text)
+            || (BloodReminder.IsMatch(text) && !YouDraw.IsMatch(BloodReminder.Replace(text, " ")));
+
+        private static bool Loots(string text) => Loot.IsMatch(TheirDiscardYourDraw.Replace(text, " "));
+
+        private static bool DrawsOnlyOnce(Card card, string text) =>
+            (DrawBySacrificingItself.IsMatch(text) && !DrawGrantedToOtherPermanents.IsMatch(text)
+                && !SacrificeRefundedByACopy.IsMatch(text) && !AnotherAbilityDrawsAgain(text))
+            || SpendsItselfOutOfTheGraveyard(text) || SpendsItselfWithoutAColon.IsMatch(text)
+            || DrawByExilingItself.IsMatch(text) || DrawsOnceBySacrificingItsName(card, text)
+            || DrawOnceOnly.IsMatch(text) || DrawsOnceThenTransforms.IsMatch(text);
+
+        private static bool OnlySomebodyElseDraws(string text)
+        {
+            string yours = TriggersOffDrawing.Replace(TheirDraw.Replace(text, " "), " ");
+            return yours != text && !YouDraw.IsMatch(OneDrawOnce.Replace(yours, " "));
+        }
+
+        private static bool LootComesOutAhead(Card card, string text) =>
+            text.Split('\n').Any(line => CardsLeftByTheLoot(line, text) > 0)
+            || (Loots(Parenthetical.Replace(text, " ")) && AnotherAbilityDrawsOnItsOwn(card, text));
+
+        private static int CardsLeftByTheLoot(string line, string text)
+        {
+            int left = DrawsThenDiscards.Matches(line).Select(m => DrawnMinusPaid(m.Groups[1].Value, m.Groups[2].Value))
+                .Concat(DiscardsThenDraws.Matches(line).Select(m => DrawnMinusPaid(m.Groups[2].Value, m.Groups[1].Value)))
+                .Concat(DrawsThenPutsBack.Matches(line).Select(m => DrawnMinusPaid(m.Groups[1].Value, m.Groups[2].Value)))
+                .DefaultIfEmpty().Max();
+
+            if (!TheLootRepeats(line) && !CastsItselfASecondTime.IsMatch(text))
+            {
+                left--;
+            }
+
+            if (AdditionalCostDiscard.IsMatch(text) || ActivationCostDiscard.IsMatch(line))
+            {
+                left--;
+            }
+
+            return left;
+        }
+
+        private static int DrawnMinusPaid(string drawnWord, string paidWord)
+        {
+            int drawn = CardCount(drawnWord), paid = CardCount(paidWord);
+            return drawn > 0 && paid > 0 ? drawn - paid : 0;
+        }
+
+        private static bool TakesTheTopFew(string text) =>
+            Abilities(ExploreReminder.Replace(text, " ")).Any(a =>
+                (TopFewIntoYourHand.IsMatch(a) || SearchesSeveralIntoYourHand.IsMatch(a))
+                && !TargetedByYourOwnSecondCard.IsMatch(a)
+                && (AbilityRepeatsAtNoCostToItself(a) || EntersTwiceWithOffspring(text, a)));
+
+        private static bool CastsAStream(Card card, string text)
+        {
+            string rest = WithoutSelfSacrificeByName(card, text);
+            string open = TribeOrACardType.IsMatch(rest) ? rest : WithoutTribalRecursion(rest);
+            return CastsAStreamFromElsewhere.IsMatch(open)
+                && !ExilesYourOwnAndPlaysItBack.IsMatch(rest) && !PaysAClueForTheCast.IsMatch(rest)
+                && (RepeatableWording.IsMatch(rest) || StandingPermission.IsMatch(rest));
+        }
+
+        private static bool PlaysWhatItExiles(Card card, string text)
+        {
+            bool spell = card.MacroType == MacroType.Spell;
+            bool impulse = Abilities(text).Any(a => ImpulseDraw.IsMatch(a) && !ImpulseOnlyForATribe.IsMatch(a)
+                && AbilityRepeats(spell ? ForOneTurnOnly.Replace(a, "") : a));
+
+            return impulse || ExileSeveralAndPlayThem.IsMatch(text)
+                || (ExileAndPlayFromThere.IsMatch(Parenthetical.Replace(text, " "))
+                    && !ThePileIsTheirsAlready.IsMatch(text) && !TutoredIntoExile.IsMatch(text)
+                    && !(spell && RevealsANonlandAndCastsItOnce.IsMatch(text)));
+        }
+
+        private static bool GainsOnSight(string text) =>
+            CardsOnSight.Any(p => p.IsMatch(text))
+            || (DrawThatMany.IsMatch(text) && !ADrawYouCannotCount.IsMatch(text) && !RummagesThatMany.IsMatch(text))
+            || SeveralTokensThatDraw.IsMatch(BloodReminder.Replace(text, " "))
+            || DrawAndInvestigate.IsMatch(Parenthetical.Replace(text, " "))
+            || RepeatableClue.IsMatch(text) || SeveralClues.IsMatch(text)
+            || (ImpulseDraw.IsMatch(text) && StormKeyword.IsMatch(text))
+            || MilledCreaturesBackToHand.IsMatch(text)
+            || (KeepsEveryCardOfATypeFromAMill.Match(text) is { Success: true } kept && !TribalCard.IsMatch(kept.Value))
+            || Abilities(text).Any(a => RevealsAnyNumberIntoHand.IsMatch(a) && !TribalCard.IsMatch(a))
+            || ExchangesHandAndGraveyard.IsMatch(text);
+
+        private static bool GainsEachTime(Card card, string text) =>
+            Abilities(text).Concat(GrantedAbilities(text)).Any(a => RepeatsWithoutPayingACard(a)
+                && (CardsEachTime.Any(p => p.IsMatch(a)) || LandDugUpIntoHand.IsMatch(a)
+                    || (RepeatedRevealUntilIntoHand.IsMatch(a) && RevealsUntilATypeIntoHand.IsMatch(a)
+                        && !TribalCard.IsMatch(a))
+                    || (card.MacroType != MacroType.Spell && CastsACopyOfTheExiledCard.IsMatch(a))))
+            || Abilities(text).Any(a =>
+                (Discovers.IsMatch(a) || LooksAndCastsOneFree.IsMatch(a)) && AbilityRepeatsAtNoCostToItself(a));
+
+        private static bool GainsOnEveryCast(string text) =>
+            ((OneDrawButTwoCasts.IsMatch(text) || OneRegrowthButTwoCasts.IsMatch(text))
+                && CastsItselfASecondTime.IsMatch(text) && !PaysACardForTheSecondCast.IsMatch(text))
+            || (OwnCascade.IsMatch(text) && CastsItselfASecondTime.IsMatch(Parenthetical.Replace(text, " ")))
+            || (TheirGraveyardCardForYou.IsMatch(text) && CastsItselfASecondTime.IsMatch(text))
+            || OneDrawOnceIsSeveral(text);
+
+        private static bool GainsOffTheTop(string text) =>
+            (SeveralPutFromAmongThem.IsMatch(text) && !MassSwap.IsMatch(text))
+            || Abilities(Parenthetical.Replace(text, " ")).Any(a =>
+                (FreeCardOffTheTop.IsMatch(a) && AbilityRepeats(a))
+                || (RepeatsWithoutPayingACard(a) && (FreeCastUntilAQualifiedNonland.IsMatch(a) || KeepsWhatItPutsIntoPlay(a))));
+
+        private static bool KeepsWhatItPutsIntoPlay(string ability) =>
+            (RevealedOntoTheBattlefield.IsMatch(ability) || OneChosenOffTheTop.IsMatch(ability)
+                || (SeveralCappedFromAmongThem.IsMatch(ability) && !ability.TrimStart().StartsWith('−')))
+            && !SwapsYourOwn.IsMatch(ability) && !SacrificedAtTheEndStep.IsMatch(ability);
+
+        private static bool GainsACardAndSelects(Card card, string text) =>
+            DrawThenDiscardUnlessGainsWhenMet(card, text) || LootInsteadDrawsMore.IsMatch(text)
+            || SurveilsEveryTimeKeepsWhatFits(text) || PaysAPermanentOrACardForTheDraw(card, text)
+            || OneOfEachKeywordFromTheTop.IsMatch(text);
+
+        // The top of your library as a second hand, ruled 2026-09-16 — the rule
+        // was written then and the window was too short for the very cards the
+        // ruling named. Glarb says "play lands AND CAST SPELLS WITH MANA VALUE 4
+        // OR GREATER from the top of your library", 44 characters where 40 were
+        // allowed, and Fblthp plots rather than plays. Widened 2026-09-19:
+        // 15 cards fire, 14 of them tagged.
+        // Not CASCADE's reminder, "When you cast this spell, exile cards from
+        // the top of your library until …", which this read as a second hand
+        // and so tagged every cascade card: one cascade is one card, once, like
+        // a discover, ruled 2026-10-23 (see CascadeMoreThanOnce). Only "this
+        // spell": the same exile-until on EVERY legendary spell (Jodah, the
+        // Unifier, tagged) or on every activation (Codie) is a stream.
+        // The cast trigger may REVEAL instead of exile, read 2026-11-13: Old
+        // Stickfingers' "When you cast this spell, reveal cards from the top
+        // of your library until you reveal X creature cards" puts them into
+        // the graveyard and the rest on the bottom, so no card reaches a hand,
+        // the battlefield or a cast (a false positive, untagged by hand).
+        // Counted: it is the only card in the store that says "cast this
+        // spell, reveal cards … until".
+        // Not when only a creature TYPE may be cast from the top: Hakoda, Selfless
+        // Commander's "cast Ally spells from the top of your library" (untagged,
+        // read 2026-10-27, the tribal ruling of 2026-10-16 as for Rundvelt
+        // Hordemaster's impulse). A land beside the type is no tribe (Traveling
+        // Chocobo, "play lands and cast Bird spells", tagged), nor a supertype
+        // (Isu the Abominable's snow spells, tagged).
+        private static readonly Regex SecondHandOnTop = Rx(
+            @"(?:play|cast|plot)(?! this spell, (?:exile|reveal) cards from the top of your library until)" + NotOnlyATribesSpells
+            + @"[\w ,'\d]{0,60}from the top of your library"
+            // The bare LOOK ("you may look at the top card of your library any
+            // time") is no second hand without a permission to play or cast
+            // from it: Vesuvan Drifter, untagged (read 2026-10-16). The look
+            // here stays only where the same card also plays from the top, or
+            // explores (Glowcap Lantern, tagged: it looks and then keeps what
+            // it finds); 23 of the 24 reviewed cards written this way have
+            // the permission, and Glowcap Lantern is the 24th.
+            + @"|look at the top card of your library any time(?=[\s\S]*(?:\b(?:play|cast)\b" + NotOnlyATribesSpells
+            + @"[^\n]{0,60}\b(?:top card|from the top)\b|\bexplores\b))"
+            // Not into a reminder: Tablet of Discovery's "mill a card. You may
+            // play that card this turn. (To mill a card, put the top card of
+            // your library …)" is a one-card impulse once, Ramp alone by hand
+            // (read 2026-11-28).
+            + @"|you may (?:play|cast)[^\n(]{0,60}top card of your library"
+            // The same permission with the LOOK first and the cast after, which
+            // is how a card that turns the top over as a trigger writes it:
+            // Planetarium of Wan Shi Tong looks whenever you scry or surveil
+            // and casts what it finds for free.
+            //
+            // The verb has to be LOOK or REVEAL, and that is the whole rule.
+            // "Exile the top card of your library, you may play it" is a
+            // one-card impulse, which the 2026-09-15 ruling calls a rider and
+            // not a card, and a looser version of this pattern read three of
+            // them as a second hand: Equilibrium Adept, Haste Magic and
+            // Summon: Brynhildr, none of them tagged. Measured on the look:
+            // one reviewed card is written this way and it is tagged.
+            + @"|(?:looks? at|reveals?) the top card of your library"
+            + @"[^\n]{0,60}you may (?:cast|play) (?:that card|it)\b");
+
+        // Drawing ONE card off a spell you cast replaces the spell — that is
+        // card parity, not advantage, which is why Eject and Broadside
+        // Barrage do not earn the tag for their trailing "Draw a card". The
+        // tag needs a card the opponent does not get: draw two or more, or a
+        // draw you can go back to. Decided 2026-09-11 after measuring that
+        // firing on any bare "draw a card" cost 179 false positives, the
+        // worst precision on the board at 42%.
+        //
+        // Repeatable means an activated ability (a cost, then a colon) or a
+        // recurring trigger. "Whenever" and "At the beginning of" qualify;
+        // plain "When this creature enters" does not, because an ETB fires
+        // once and is therefore the same one-shot replacement as a cantrip.
+        private static readonly Regex[] CardAdvantagePatterns =
+        [
+            Rx(@"draws? (?:two|three|four|five|six|seven|eight|nine|ten|x|\d+) cards"),
+            Rx(@"^[^\n:]{1,70}:[^\n]{0,100}draws? (?:a|one) card", RegexOptions.Multiline),
+            // SACRIFICING ANOTHER PERMANENT to draw is advantage (2026-09-21/
+            // 22, 10 of 10), read past the 100 window, 2026-11-13: Priest of
+            // Forgotten Gods' "{T}, Sacrifice two other creatures: Any number
+            // of target players each lose 2 life and sacrifice a creature of
+            // their choice. You add {B}{B} and draw a card" (Removal, Ramp,
+            // CardAdvantage and Burn by hand). The window is not widened for
+            // every activated draw, which was measured and rejected at 260
+            // (3 right, 3 wrong, see below); only a cost that names ANOTHER or
+            // OTHER permanent is asked, and Priest is the only card in the
+            // store that says it past the 100.
+            Rx(@"^[^\n:]{0,60}\bsacrifice [^\n:]{0,60}\b(?:another|other)\b[^\n:]{0,60}:[^\n]*\bdraws? (?:a|one) card",
+                RegexOptions.Multiline),
+            // The station prefix is part of the anchor: a Spacecraft
+            // prints its abilities behind "3+ | " and "12+ | ", and the
+            // trigger word is no longer first on the line. Uthros
+            // Research Craft draws on every artifact you cast.
+            Rx(@"^(?:\d+\+ \| )?(?:whenever|at the beginning of)[^\n]{0,160}draws? (?:a|one) card", RegexOptions.Multiline),
+            // …and two draws of YOURS that a long trigger puts past the
+            // 160: "Otherwise, you draw a card" (Gandalf, Westward
+            // Voyager) and a villainous choice whose first branch is your
+            // draw (Davros), both tagged by the human on 2026-09-29.
+            // Widening the window to 260 instead was measured the same
+            // day: 3 right and 3 wrong (Captain Howler, Charitable Levy,
+            // Finneas), because past 160 the draw is often somebody
+            // else's. (Captain Howler is this tag since 2026-11-03, through
+            // the window rule below.)
+            Rx(@"^(?:whenever|at the beginning of)[^\n]*(?:\botherwise, you draw a card|villainous choice — you draw a card)",
+                RegexOptions.Multiline),
+            // …and an ACTIVATED ability whose draw closes a punisher past
+            // the 100: the opponent chooses, and either branch pays you.
+            // Cmdr. Troi, Outgoing Empath's "{T}: Target opponent whose
+            // turn it is may cast a spell … If they do, you copy that spell
+            // … If they don't, you draw a card" — a conditional draw is
+            // decided by the repetition (2026-10-27). Read 2026-12-20.
+            Rx(@"^[^\n:]{1,70}:[^\n]*\bif they don't, you draw (?:a|one) card", RegexOptions.Multiline),
+            // The same trigger with ONE SENTENCE in front of it. Rowen
+            // says "Reveal the first card you draw each turn. Whenever
+            // you reveal a basic land card this way, draw a card", and
+            // the anchor above wants the trigger word first. Reading the
+            // trigger word ANYWHERE was measured on 2026-09-18 and loses
+            // 11, so this allows exactly one short sentence and no more.
+            Rx(@"^[^\n]{0,70}\. (?:whenever|at the beginning of)[^\n]{0,160}draws? (?:a|one) card",
+                RegexOptions.Multiline),
+            // A WINDOW opened by a one-shot, "whenever X THIS TURN, draw a
+            // card" or "UNTIL END OF TURN (or your next turn), whenever X,
+            // draw a card", draws on every X and is this tag, ruled
+            // 2026-11-03 ("CA, si ripete", the same reading as "Si ripete =
+            // CA"): Warhost's Frenzy named, Captain Howler reached and
+            // handed back (3 of 5 reviewed were tagged before, Maeve and
+            // Summon: Leviathan through other rules). The Clone
+            // Saga stays out on the chosen card name, the trigger
+            // difficulty of 2026-09-22 (ADrawYouCannotCount). Read wherever
+            // it sits on the line, behind a kicker clause or a pump.
+            Rx(@"[.,] whenever\b[^.\n]{0,120}\bthis turn, (?:you )?draws? (?:a|one) card"
+                + @"|\buntil (?:end of turn|your next turn), whenever\b[^.\n]{0,120}, (?:you )?draws? (?:a|one) card"),
+            // The window can be a REPLACEMENT that moves the draw to you,
+            // ruled 2026-12-13 (left against the
+            // recommendation): Plagiarize, "Until end of turn, if target
+            // player would draw a card, instead that player skips that
+            // draw and you draw a card", steals every draw of the turn and
+            // is this tag, an exception to the one-shot count. It is not
+            // the replacement of ReplacesTheDraw, which spends a draw of
+            // YOURS on something else: here the card comes to you. Counted:
+            // 1 of 1 reviewed (Plagiarize), nothing else moves. The standing
+            // sibling Notion Thief ("except the first one they draw in each
+            // of their draw steps", unreviewed) is NOT read: it waits on the
+            // opponents' extra draws (ADrawYouCannotCount's opponents'
+            // choice), and the "until end of turn" anchor keeps it out.
+            Rx(@"\buntil end of turn, if target player would draw a card, instead that player skips that draw and you draw a card"),
+            // Three more shapes of the same trigger, each tagged by hand
+            // on the one reviewed card that says it (2026-10-14): an
+            // ENTERS trigger joined to a repeating one, "When this
+            // enchantment enters and whenever you cast a spell …, draw a
+            // card" (Up the Beanstalk); and a draw of YOURS past the 160,
+            // said as "and YOU draw a card" (The Toymaker's Trap) or as a
+            // closing sentence of its own, "Draw a card." (Erestor of the
+            // Council). Not the 260 window rejected above. Orcish
+            // Bowmasters' "whenever an opponent DRAWS" is not "draw a
+            // card"; Ivora's Blood reminder is kept out by the Blood
+            // guard, so a comma written in front of "draw" for it was
+            // MEASURED AND DROPPED.
+            Rx(@"^when [^\n,]{0,60} and (?:whenever|at the beginning of)[^\n]{0,160}\bdraw (?:a|one) card"
+                // …and "Then draw a card." closing a long upkeep trigger
+                // (Fisher's Talent, read 2026-10-16).
+                + @"|^(?:whenever|at the beginning of)[^\n]*(?:\band you draw (?:a|one) card|\. (?:then )?draw (?:a|one) card\.$"
+                // …and the same closing draw behind a condition, "If that
+                // creature's power is 4 or greater, draw a card." (Aradesh,
+                // the Founder, read 2026-10-27: 12 of 14 reviewed written
+                // this way are tagged; Finneas, Ace Archer was corrected by
+                // name and Nael, Avizoa Aeronaut stays Filter). Vetoes for "if
+                // you do" (a loot: the parity guard reads it) and "if you
+                // don't" (Shiko and Narset, behind an ability word) were
+                // tried and moved no card.
+                // "…, YOU draw a card." with a reminder after it is the
+                // same sentence: Anowon, the Ruin Thief's "If the player
+                // mills at least one creature card this way, you draw a
+                // card. (To mill …)", +CardAdvantage by hand (read
+                // 2026-11-28, 1 of 1 reviewed beside Freyalise's Charm).
+                + @"|\. (?:then )?if [^.\n]{0,80}, (?:you )?draw (?:a|one) card\.(?: \([^)\n]*\))?$)",
+                RegexOptions.Multiline),
+            // A combat trigger of your own whose draw sits past the 160 as a
+            // closing sentence, "Then if you control six or more Humans,
+            // draw a card." (Éowyn, Shieldmaiden), or as the vote's tied
+            // branch (Galadriel, Elven-Queen), both tagged by hand (read
+            // 2026-10-16). Oil-Gorger Troll's draw is an enters trigger.
+            Rx(@"^(?:will of the council — )?at the beginning of combat on your turn,[^\n]*(?:\. then if you control [^,\n]{0,40}, draw (?:a|one) card\.$"
+                + @"|guidance gets more votes or the vote is tied, draw (?:a|one) card\.$)",
+                RegexOptions.Multiline),
+            // Arcane Bombardment copies what it exiled and casts any number
+            // of the copies, every first spell of the turn (read 2026-10-16).
+            Rx(@"then copy each card exiled with this \w+\. you may cast any number of the copies"),
+            // An extra upkeep, draw step and everything else every turn:
+            // Shadow of the Second Sun, tagged by hand (read 2026-10-16).
+            Rx(@"there is an additional beginning phase"),
+            // "An ADDITIONAL card" is a card, ruled 2026-09-21. Howling
+            // Mine and Sylvan Library say it and are tagged; the one
+            // card that says it and is not — Anvil of Bogardan — takes
+            // the card straight back ("then discards a card") and the
+            // parity guard already reads that.
+            //
+            // "Draws UP TO n cards" joins it without the "may": that
+            // word is what separates Diminishing Returns, which is
+            // tagged, from Truce and Temporary Truce, where every player
+            // MAY decline and the two of them are not.
+            Rx(@"draws? (?:an|\w+) additional cards?|(?<!may )draws? up to \w+ cards"),
+            // "Draw a card for each creature you control" is multi-card draw
+            // written the other way round, and the count-first wording was
+            // missed entirely: Balance of Power, Baleful Stare, Become the
+            // Avalanche. Worth 24 recovered for 2 wrongly fired.
+            // Not a card for each card the DRAWER discarded, read
+            // 2026-11-06: as many back as were given is a wheel or a
+            // rummage, Filter (Change of Fortune's "you've discarded",
+            // Mishra's Command's "they may discard … then they draw a card
+            // for each card discarded this way"; see the Filter pattern
+            // beside DrawThatManyHandedBack). Syphon Mind's "you draw a
+            // card for each card discarded this way" by the others stays.
+            // A "they draw a card for each" of anything else was tried
+            // and moved no card: none is printed.
+            Rx(@"(?<!\bthey )draws? a card for each(?! card you've discarded)"
+                // …nor "equal to" the cards discarded this way (Borrowed Knowledge's wheel, 2026-12-20).
+                + @"|draws? cards equal to(?! the number of cards discarded this way)"),
+            // Mill a few and put ALL of a kind from among them into your
+            // hand: more than one card kept, a card even once (the
+            // "take more than one" reading). Tazri and Beluna Grandsquall,
+            // both tagged by the human on 2026-09-29, and the only two
+            // cards in the store written this way.
+            Rx(@"\bmills? (?:\w+|x) cards\.? (?:then )?put all [^.\n]{0,100}from among the milled cards into your hand"),
+            // …and the count-first version of the same sentence, where
+            // the "for each" opens it and the draw closes it: Mob
+            // Verdict pays a card per vote you took, Tempt with Bunnies
+            // one per opponent who accepted. Both tagged, and they are
+            // the only two reviewed cards written this way.
+            //
+            // Not "for each opponent who CAN'T, you draw a card", read
+            // 2026-10-16: it follows a discard and pays you only when an
+            // opponent has no card to give, a conditional rider
+            // (Refurbished Familiar, 0 of 1 tagged; hand: Discard alone).
+            // A mana symbol is a word here too, read 2026-10-23: "for each
+            // {U}{U} spent to cast it, draw a card" (Bladecoil Serpent).
+            Rx(@"for each (?![\w '{}]{0,40}\bcan't, )[\w '{}]{0,40}, (?:you )?draws? (?:a|one) card"),
+            // ONE trigger word covering TWO events is two cards, not
+            // one: Cryogen Relic draws when it enters and again when it
+            // leaves, so the artifact replaces itself and pays a card
+            // on the way out. One reviewed card says it, tagged.
+            Rx(@"enters or leaves the battlefield, draws? (?:a|one) card"),
+            // CUMULATIVE UPKEEP paid in CARDS draws one more every turn
+            // it survives, and the draw is written where a cost goes so
+            // no rule was looking there. Psychic Vortex is the only
+            // reviewed card that charges cards this way and it is
+            // tagged (ruled 2026-09-22).
+            Rx(@"cumulative upkeep—draws? "),
+            // BOTH PLAYERS reveal the top of their library and BOTH
+            // take it, every end step. Symmetry is not parity when
+            // everybody gains — this is Howling Mine's reading, which
+            // the human gave by name on 2026-09-22, and the guard that
+            // reads a draw for somebody else has nothing to withdraw
+            // because you are one of the somebodies. Parker Luck is the
+            // one reviewed card written this way and it is tagged.
+            // Said from YOUR side, read 2026-11-13: Keen Duelist's "you and
+            // target opponent each reveal the top card of your library …
+            // You each put the card you revealed into your hand", every
+            // upkeep, the same Howling Mine reading (CardAdvantage by
+            // hand). Counted: 2 reviewed cards, both tagged, no
+            // unreviewed card.
+            Rx(@"each reveal the top card of their library"
+                + @"[^\n]{0,140}each put the card they revealed into their hand"
+                + @"|each reveal the top card of your library"
+                + @"[^\n]{0,140}you each put the card you revealed into your hand"),
+            // A trigger hiding behind a LABEL. The anchored rule above wants
+            // "whenever" at the start of the line, and modern cards put an
+            // ability word or a Siege bullet in front of it — "Eerie —
+            // Whenever ...", "• Jeskai — Whenever ...". Same bug as the
+            // impulse had, and the same fix; reading the trigger word ANYWHERE
+            // instead was measured and loses 11.
+            Rx(@"^(?:• )?[\w' ]{1,28}— ?(?:whenever|at the beginning of)[^\n]{0,160}draws? (?:a|one) card",
+                RegexOptions.Multiline),
+            // A Saga chapter that names TWO numbers fires twice, so the card
+            // it draws was bought once and drawn again — the same reading
+            // SeveralChapters gives the put-into-hand rule. Found
+            // 2026-09-20 on Jecht, Reluctant Guardian, whose "I, II — Jecht
+            // Beam — Each opponent discards a card and you draw a card" is
+            // hand-tagged CardAdvantage and was being missed.
+            // Widened 2026-09-21 to ANY number of numbers and to the draw
+            // written without "you": "I, II, III — Pain — You draw a card"
+            // (Summon: Anima), "I, II — Scry 2, then draw a card" (The
+            // Legend of Kuruk), "II, III — Until end of turn, whenever a
+            // Kraken ... attacks, draw a card" (Summon: Leviathan).
+            //
+            // A chapter naming ONE number stays out. "A Saga chapter that
+            // draws is CardAdvantage" was measured whole on 2026-09-21 and
+            // REJECTED at 7 tagged out of 13 — Founding of Omashu, Leaves
+            // from the Vine, Summon: G.F. Ifrit, The Clone Saga, The Tale
+            // of Tamiyo and Vault 11 all draw a chapter's worth and none is
+            // tagged. So it is the REPETITION that earns the tag here, the
+            // same as everywhere else, and not the chapter.
+            //
+            // And the draw has to be UNCONDITIONAL, which is why the
+            // window forbids the word "if" rather than allowing any
+            // character. A chapter that draws only when something else
+            // went its way is the conditional rider the tag has no
+            // ruling on yet, and both reviewed cards written that way
+            // are untagged: The Tale of Tamiyo draws when two milled
+            // cards happen to share a type, and Vault 11 draws only
+            // when a vote produced no creature — and pays every player
+            // when it does.
+            Rx(@"^[ivx]+(?:, [ivx]+)+ (?:(?!\bif\b)[^\n]){0,140}\b(?:you )?draws? (?:a|one) card",
+                RegexOptions.Multiline),
+            // The top of your library is a second hand, ruled 2026-09-16:
+            // Fblthp, Glarb and the Traveling Chocobo never run out of cards
+            // to play even though they never draw one.
+            // Removed 2026-11-24: every card the pattern here read (two
+            // alternatives, "you may play/cast … top card of your library"
+            // and "play lands/cards … from the top of your library") is
+            // read by SecondHandOnTop below (measured: no proposal moves).
+            // Looking at N and taking MORE THAN ONE is a draw with selection.
+            // Taking exactly one is Filter, which the Filter rules say and
+            // this deliberately does not contradict. Ruled 2026-09-16.
+            // Widened 2026-09-21: the count can be X, the cards can be
+            // named "from among them", and the look can be written the
+            // other way round — Stargaze says "Look at TWICE X cards
+            // FROM THE TOP of your library. Put X cards from among them
+            // into your hand". "Put UP TO two of them" is the same, read
+            // 2026-10-23 (The Mana Rig).
+            Rx(@"look at (?:the top \w+ cards?|twice \w+ cards?) (?:of|from the top of) your library"
+                + @"[^\n]{0,60}put (?:up to )?(?:two|three|four|five|x|\d+) "
+                + @"(?:of them|of those cards|cards? from among them) into your hand"),
+            // …and taking ALL of a kind is more than one too, however many
+            // that turns out to be: Marina Vendrell reveals seven and keeps
+            // every enchantment. Added 2026-09-27, when milling and
+            // revealing to keep one became Filter and this card with it.
+            Rx(@"(?:look at|reveal) the top \w+ cards of your library[^\n]{0,60}"
+                + @"put all [\w ]{1,30}cards from among them into your hand"),
+            // …said "revealed this way", RULED 2026-11-28 ("CA, salvo solo
+            // terre"): every card of a card type, or of the type chosen
+            // first, is this tag even when two are revealed. Winding Way
+            // named (+CardAdvantage by hand on 11-28); Alrund, God of the
+            // Cosmos reached (Filter alone by hand on 11-05, handed back).
+            // LANDS ALONE are not: Wrenn and Seven's +1 is its Ramp, and
+            // Mulch stays out. The type is a card type from a list, so a
+            // printed creature type stays the tribe's (Goblin Ringleader,
+            // Kavu Howler, the tribal ruling of 2026-10-16); a creature
+            // type CHOSEN first is no tribe (Brass Herald, 2026-10-30).
+            Rx(@"(?:look at|reveal) the top \w+ cards of your library[^\n]{0,60}put all "
+                + @"(?:(?:nonland |noncreature )?(?:artifact|creature|enchantment|instant|sorcery|planeswalker|permanent)"
+                + @"[\w ]{0,30}? )?cards (?:of the chosen type )?revealed this way into your hand"),
+            // So is "up to two" or "any number of", revealed rather than
+            // looked at (Torsten, Pieces of the Puzzle, Kruphix's Insight):
+            // no reviewed card says it, and without this they would read
+            // as the keep-one shape the same day made Filter.
+            Rx(@"(?:look at|reveal) the top \w+ cards of your library[^\n]{0,80}"
+                + @"put (?:up to (?:two|three|four|five|x|\d+)|any number of) [\w /,'-]{0,60}cards? "
+                + @"from among them into your hand"),
+            // The same thing counted one card at a time. Memories Returning
+            // says "Put one of them into your hand", then "Then you put one
+            // into your hand", then "Put the other into your hand" — three
+            // cards for a spell, which is advantage by the count and not by
+            // repetition. Written narrowly against the second "Then YOU":
+            // every other reviewed card that reaches into its hand twice
+            // does it CONDITIONALLY ("put two of those cards into your hand
+            // INSTEAD if this spell was kicked" — Consult the Star Charts,
+            // Accumulate Wisdom), and those are Filter and stay Filter.
+            Rx(@"into your hand[^\n]{0,120}then you put one into your hand"),
+            // The top of your library kept as a second hand, and several
+            // cards off a top that you may then play. See SecondHandOnTop
+            // and ExileSeveralAndPlayThem for the measurements.
+            SecondHandOnTop,
+        ];
+
+        private static readonly Regex AttackInvestigatesWhenNotCast = Rx(
+            @"^whenever [\w ,]{0,40}\battacks,[^\n]*if you don't cast a spell this way, investigate",
+            RegexOptions.Multiline);
+
+        // Read 2026-10-16, five shapes the human tagged CardAdvantage by hand
+        // and that no rule read:
+        //  - a reveal-until into the hand under an attack trigger the card
+        //    fires itself: Songbirds' Blessing. Spinner of Souls (a creature
+        //    dying) and House Cartographer (a condition) do not say "attacks";
+        //    they are CardAdvantage since 2026-11-24 by
+        //    RepeatedRevealUntilIntoHand. Nissa (a second resolution)
+        //    stays out for its Elf or Elves.
+        //  - "If you don't cast a spell this way, investigate" on an attack
+        //    trigger: The Seventh Doctor.
+        //  - an Aura that hands the enchanted permanent "{T}: Target player
+        //    adds … The next spell they cast this turn has cascade": Bigger on
+        //    the Inside, read since 2026-10-23 by CascadeMoreThanOnce.
+        //  - gravestorm and a Clue on one spell: Follow the Bodies.
+        //  - the controller of a damaged creature exiling that many off the top
+        //    and playing them: Expedited Inheritance.
+        private static readonly Regex AttackRevealsUntilIntoHand = Rx(
+            @"^whenever [\w ]{0,30}\battacks, reveal cards from the top of your library until you reveal [^.\n]{0,80}\.[^\n]{0,80}\bput (?:that card|it) into your hand",
+            RegexOptions.Multiline);
+
+        // A triggered draw printed INSIDE QUOTES has been handed to a body that
+        // keeps it — Thief's Knife writes it onto the Hero it makes, Herd
+        // Heirloom lends it to a creature for the turn. Neither line carries a
+        // trigger word of its own where the anchored rules look for one. Same
+        // reading DrawGrantedToOtherPermanents gives the self-sacrifice guard;
+        // 5 reviewed cards, 4 tagged.
+        // The lookahead is the loot again: Ninja's Blades hands out "draw a
+        // card, then discard a card", which is parity wherever it is printed.
+        // The monarchy is a card at the end of every turn until somebody takes
+        // it off you, which is the repeatable draw of the 2026-09-11 ruling
+        // with no draw written down anywhere. Asked AFTER the guards, because
+        // the crown outlives the permanent that granted it: Coin of Fate
+        // sacrifices itself to hand it over, and the self-sacrifice guard was
+        // reading that as an ability spent once. One reviewed card grants it
+        // and it is tagged. "TARGET PLAYER becomes the monarch" is you as
+        // often as not (Denethor, Stone Seer, Éomer, King of Rohan, both
+        // tagged, 2026-10-14).
+        private static readonly Regex BecomesTheMonarch = Rx(@"\b(?:you|target player) becomes? the monarch");
+
+        private static readonly Regex CantripThatReturnsToTheHand = Rx(
+            @"\. draw (?:a|one) card\.\n[^\n]*return this card from your graveyard to your hand");
+
+        // CASCADE is one card, once — the discover of 2026-09-29 by another
+        // name — so a card that cascades once is not this tag, ruled 2026-10-23
+        // ("No CA, come discover"): the human had untagged 11 of the 14
+        // reviewed cards that cascade once (Natural Reclamation, Volcanic
+        // Torrent, Boarding Party …) and the three left (Forceful Denial,
+        // Sakashima's Protege, Heralds of Tzeentch) were corrected by name.
+        // It had been tagged by accident, by SecondHandOnTop reading the
+        // reminder. Cascade that comes round again still is: printed more than
+        // once (Apex Devastator), beside a second cast of the card (Into the
+        // Time Vortex's rebound), or handed to your spells (Abaddon, Flamekin
+        // Herald, Dark Apostle, Bigger on the Inside) — 11 reviewed, all 11
+        // tagged. Not "THIS SPELL has cascade as long as" (Bloodbraid
+        // Marauder, once), and not the Vehicles' attack (Smoldering
+        // Stagecoach, TARDIS: untagged, 2026-10-16).
+        private static readonly Regex CascadeMoreThanOnce = Rx(
+            @"^cascade, cascade\b"
+            + @"|^(?!whenever this vehicle attacks\b)[^\n]*?(?<!\bthis spell )\b(?:has|have|gains?) cascade\b",
+            RegexOptions.Multiline);
+
+        //   a SAGA CHAPTER that fires more than once and hands you a card each
+        //     time, or a loot that gains one each time (The Bath Song, An
+        //     Unearthly Child, The Day of the Doctor);
+        private static readonly Regex ChaptersRepeatACard = Rx(
+            @"^[ivx]+(?:, [ivx]+)+ — [^\n]*(?:put that card into your hand|you may play that card|draw two cards, then discard a card)",
+            RegexOptions.Multiline);
+
+        private static readonly Regex ControllerExilesThatManyAndPlays = Rx(
+            @"its controller may exile that many cards from the top of their library\. they may play those cards");
+
+        // COPYING YOUR OWN SPELL is a second copy of a card you only paid for
+        // once — "è CA perché raddoppia la spell" (2026-09-22). Written to
+        // require the copy IMMEDIATELY after the trigger, which is what
+        // separates Taigam, whose second spell each turn is copied outright,
+        // from Mendicant Core, Guidelight, where the copy is behind Max speed
+        // and a further {1} and the card carries no tag. Max speed is NOT a
+        // blanket difficulty: 34 reviewed cards print it and 4 are tagged.
+        // A copied PERMANENT spell is a token, not a second card (Archmage of
+        // Echoes, no tag since the tribal copy ruling of 2026-11-10).
+        // So is a HISTORIC or COLORLESS spell, which is a permanent nearly every
+        // time: ruled 2026-10-14 ("Dipende dal tipo copiato"), The Sixth Doctor
+        // and Echoes of Eternity Redirect alone, while Storm of Saruman copies
+        // any second spell, as Taigam does, and is CardAdvantage. An ADVENTURE
+        // spell is narrow like a tribe, ruled 2026-11-12 (C2, an exception to
+        // "Dipende dal tipo copiato"): Lucky Clover copies only Adventure
+        // instants and sorceries and is Redirect alone by hand.
+        private static readonly Regex CopiesYourOwnSpell = Rx(
+            @"whenever you cast (?:your |a |an )?(?![\w' ]{0,40}\b(?:(?:permanent|historic|colorless) spell|adventure\b))[\w' ]{0,40}, copy it");
+
+        private static readonly Regex D20DrawOnARepeatingTrigger = Rx(
+            @"^(?:whenever|at the beginning of)[^\n]*\broll a d20\.(?:\n[^\n]*)*?\n\d+(?:[–-]\d+)? \| (?:you )?draw (?:a|one) card",
+            RegexOptions.Multiline);
+
+        private static readonly Regex DeathDrawRepeatedByEncore = Rx(
+            @"\bwhen this creature dies, draw (?:a|one) card\b[\s\S]*\bencore\b");
+
+        // Emptying your hand and drawing a fixed number back is not a loot,
+        // because the hand you paid can be empty — Case of the Crimson Pulse
+        // solves itself on "You have no cards in hand" and then draws two for
+        // nothing every upkeep. 3 reviewed cards say it, all 3 tagged.
+        // …and the count read off the board, "draw cards equal to the number
+        // of stash counters", even behind a self-sacrifice (Hoarder's Overflow,
+        // read 2026-10-16; 9 of 9 cards in the family tagged).
+        private static readonly Regex DiscardYourHandThenDrawSeveral = Rx(
+            @"discard your hand, then draws? (?:two|three|four|five|six|seven|x|\d+) cards"
+            // Not the cards discarded counted back, which is a wheel (Filter).
+            + @"|discard your hand, then draws? cards equal to(?! the number of cards discarded this way)"
+            // The wheel of SEVEN stays ahead even when the ability spends its own card (Magus of
+            // the Wheel, Runehorn Hellkite).
+            + @"|\beach player discards their hand, then draws seven cards");
+
+        // Read 2026-12-12, once (a spell, a cost or a standing line), or on a
+        // trigger the card cannot lose:
+        //  - Diviner's Lockbox ("CA a entrambe", OVERTURNING "No CA, è
+        //    difficoltà" of 2026-10-23): "Choose a card name, then reveal the top
+        //    card … If that card has the chosen name, sacrifice this artifact and
+        //    draw three cards" is a draw that counts, minus the card itself. The
+        //    broad "choose a card name" is NOT this tag: 2 tagged to 14 untagged
+        //    among the reviewed (The Clone Saga's creature that has to connect
+        //    stays out through ADrawYouCannotCount), so only the Lockbox's wording
+        //    is read;
+        //  - Mathemagics' "Target player draws 2ˣ cards": the superscript X was
+        //    not a number the draw patterns knew (1 of 1);
+        //  - Memory Jar's "each player exiles all cards from their hand face down
+        //    and draws seven cards" (1 of 1), its end-step discard being the
+        //    hand it takes back (see NotAnAttackOnAHand: no Discard);
+        //  - Guided Passage's "Reveal the cards in your library. An opponent
+        //    chooses from among them a creature card, a land card, and a
+        //    noncreature, nonland card. You put the chosen cards into your hand"
+        //    (three cards for one; the bare "put the chosen cards into your hand"
+        //    stays unread, rejected 2026-11-13);
+        //  - Trade Secrets' "Target opponent draws two cards, then you draw up to
+        //    four cards": only YOUR part counts (2026-11-07), and "up to four"
+        //    is not a number YouDraw reads;
+        //  - Synapse Sliver's "Whenever a Sliver deals combat damage to a player,
+        //    its controller may draw a card": the Sliver's controller is you,
+        //    not the opponent TheirDraw takes "its controller" for;
+        //  - Sprouting Vines' basic land searched out with storm, one for every
+        //    spell cast before it (the storm of Galvanic Relay, 2026-11-07);
+        //  - Yawgmoth's Agenda's static "You may play lands and cast spells from
+        //    your graveyard" (the stream out of the graveyard of 2026-11-07), where
+        //    Wrenn and Realmbreaker's emblem and Walk-In Closet's lands only say
+        //    "permanent spells" and "lands": the line is anchored to its start;
+        //  - Killian's Confidence: a spell that draws and comes back to the hand
+        //    from the graveyard by itself, a cantrip every time. The wider
+        //    "return this card from your graveyard to your hand" is NOT a rule: 4
+        //    of 50 reviewed cards that say it are tagged. Its pump is B2's rider
+        //    (ruled 2026-12-13): CardAdvantage alone.
+        private static readonly Regex DivinersLockboxGuess = Rx(
+            @"choose a card name, then reveal the top card of your library\. "
+            + @"if that card has the chosen name, sacrifice this artifact and draw three cards");
+
+        // A card IN ADDITION to every connive, when the card connives every turn:
+        // Leader, Super-Genius's "if a creature you control would connive,
+        // instead you draw a card, then that creature connives" beside its
+        // connive at each combat (CardAdvantage and Filter by hand, read
+        // 2026-11-29 on the ADDITIONAL card of CardAdvantage.md; 1 of 1). The
+        // connive's loot reminder had withdrawn the draw.
+        private static readonly Regex DrawBeforeEachConnive = Rx(
+            @"\bwould connive, instead you draw a card, then that creature connives");
+
+        // Read 2026-10-27: shapes the human
+        // tagged on the one reviewed card that says them, each a rule this tag
+        // already has in words no rule read (the others — Hakoda, Pip-Boy 3000,
+        // Headliner Scarlett, Neriv, Arvinox, Coram, Aradesh — sit beside the
+        // pattern they widen).
+        //  - an activated draw closing a long line, "If one or more +1/+1
+        //    counters are moved this way, you gain that much life and draw a
+        //    card" (Black Panther, Wakandan King). Every activated draw past
+        //    the 100 window was MEASURED AND REJECTED: 5 tagged, 4 not (Kogla
+        //    and Yidaro, Aladdin's Lamp, Jeweled Bird, Vikya);
+        //  - your spell exiled as it resolves to be cast again, every time
+        //    (rebound's reading): Lilah, Undefeated Slickshot plots it; Forger's
+        //    Foundry, tagged, is the other card written this way;
+        //  - a d20 result that draws, on a trigger that repeats: Mathise, Surge
+        //    Channeler;
+        //  - "each draw half that many cards", granted on a tap (Master of
+        //    Ceremonies' reading, each player drawing again): Sokrates,
+        //    Athenian Teacher.
+        private static readonly Regex DrawClosingAMoveThisWay = Rx(
+            @"^[^\n:]{1,70}:[^\n]*\. if one or more [^.\n]{0,80} this way, [^.\n]{0,40}\band draw (?:a|one) card\.$",
+            RegexOptions.Multiline);
+
+        //   a DRAW MODE you may choose more than once (Riveteers Confluence,
+        //     Season of Weaving);
+        //     "Target player draws a card" is the same mode, pointed at you
+        //     (Unite the Coalition, read 2026-10-23).
+        private static readonly Regex DrawModeChosenAgain = Rx(
+            @"you may choose the same mode more than once[\s\S]{0,200}(?:—|•)\s*(?:you |target player )?draws? a card");
+
+        private static readonly Regex DrawModeEveryTurn = Rx(
+            @"hasn't been chosen this turn[\s\S]{0,200}^\W*draw (?:a|one|two) cards?", RegexOptions.Multiline);
+
+        // A DRAW MODE under any trigger that repeats is a card each time,
+        // ruled 2026-10-13: Glissa Sunslayer, Hylda of the Icy Crown, Black
+        // Market Connections (7 of 9 reviewed; Kastral, the Windcrested
+        // realigned and handed back). Not when the mode is bought with a
+        // permanent (Gorbag of Minas Morgul sacrifices the Orc), nor when each
+        // mode runs once a GAME — "hasn't been chosen" without "this turn"
+        // (Zuko, Conflicted, Silent Hallcreeper).
+        private static readonly Regex DrawModeOnARepeatingTrigger = Rx(
+            @"^(?:[\w ]+ — )?(?:whenever|at the beginning)(?![^\n]*sacrifice)(?![^\n]*hasn't been chosen(?! this turn))"
+            + @"[^\n]*choose one(?: or more)?[^\n]*—(?:\n•[^\n]*)*?\n•\s*(?:[\w ]+ — )?(?:you )?(?:scry \d+, then )?"
+            + @"draw (?:a|one|two) cards?"
+            // A LOOT bullet is no draw mode: Pip-Boy 3000's "Sort Inventory — Draw
+            // a card, then discard a card" on every attack (Filter by hand, read
+            // 2026-10-27; Oracle of Tragedy's loot bullet is untagged too, 0 of 2).
+            + @"(?!, then discard)",
+            RegexOptions.Multiline);
+
+        // …and "draw a card AND repeat this process", read 2026-11-24:
+        // Cultivator Colossus' "you may put a land card from your hand onto the
+        // battlefield tapped. If you do, draw a card and repeat this process" is
+        // a card for every land put down, CardAdvantage and Ramp by hand (1 of 1:
+        // no other card draws and repeats in the same sentence).
+        private static readonly Regex DrawThenRepeat = Rx(
+            @"\byou draw (?:a|one) card\. then repeat this process\b"
+            + @"|\bif you do, draw a card and repeat this process\b");
+
+        //  - a draw of two or more out of the graveyard: the card spent itself
+        //    already and costs nothing more there (Seasoned Cryomancer); a draw
+        //    of one is the card back and no gain;
+        private static readonly Regex DrawsSeveralExilingItselfFromTheGraveyard = Rx(
+            @"^[^\n:]{0,40}exile this card from your graveyard: draw (?:two|three|four) cards\.?$", RegexOptions.Multiline);
+
+        private static readonly Regex DrawsTwoToTheX = Rx(@"\bdraws 2ˣ cards");
+
+        private static readonly Regex EachDrawsHalfThatMany = Rx(@"\beach draw half that many cards");
+
+        private static readonly Regex EachPlayerDrawsEveryTurn = Rx(
+            @"^(?:whenever|at the beginning of)[^\n]*\byou and (?:that|each) player each draw (?:a|one) card",
+            RegexOptions.Multiline);
+
+        // Read 2026-10-23: shapes the human
+        // tagged CardAdvantage on the one or two reviewed cards that say them,
+        // each a rule this tag already has in words no rule read.
+        //  - the same impulse on entering AND on leaving, two cards (Cryogen
+        //    Relic's reading): Experimental Synthesizer;
+        //  - several revealed and kept, when a card TYPE is named rather than a
+        //    creature type (Forging the Anchor, against Karumonix's Rats, Filter
+        //    alone, the tribal reading of 2026-10-16);
+        //  - a card back from a graveyard on every hit: Ghost of Ramirez
+        //    DePietro;
+        //  - a draw repeated by the spell itself: Invoke Despair;
+        //  - the top four exiled every upkeep with a card played from them
+        //    (Fireglass Mentor's reading): Journey to the Lost City;
+        //  - the draw each player takes on a repeating trigger, Howling Mine's
+        //    reading past the 160 window: Master of Ceremonies (Tenuous Truce
+        //    was read already; Sergeant John Benton's "that many", untagged,
+        //    is not reached);
+        //  - squad copies that each draw as they enter (Niko and Nyla's
+        //    reading): Sicarian Infiltrator;
+        //  - a mill handed back to your hand on an activated ability: Sivriss,
+        //    Nightmare Speaker;
+        //  - one card off the top per target, all playable: Soulfire Eruption;
+        //  - a token that taps to draw: Tamiyo's Notebook;
+        //  - a death draw the encore copies repeat: Trove Tracker;
+        //  - a planeswalker's reveal-until into the hand, the attack reading of
+        //    Songbirds' Blessing: Vivien, Nature's Avenger;
+        //  - a land's draw behind a life cost longer than the window: War Room;
+        //  - a cantrip that splices, cast again on every spell: Everdream.
+        // MEASURED AND REJECTED: a repeated MANIFEST of the top card as this
+        // tag, 1 tagged of 9 (Cryptic Pursuit against Abhorrent Oculus,
+        // Hauntwoods Shrieker and six more), left as a known disagreement.
+        private static readonly Regex EntersOrLeavesImpulse = Rx(
+            @"enters or leaves the battlefield, exile the top card of your library\. until end of turn, you may play that card");
+
+        // An enters trigger that lets you sacrifice something and, when you do,
+        // pays a card on top of its other reward: Selfcraft Mechan (tagged by
+        // hand, read 2026-10-16). Unscrupulous Contractor draws two and already
+        // had the tag.
+        private static readonly Regex EntersSacrificeThenDraws = Rx(
+            @"\bwhen this [\w]+ enters, you may sacrifice an? [\w ]{1,20}\. when you do,[^\n]{0,100}\bdraw (?:a|one) card");
+
+        // …and the same pile taken into the hand by an ACTIVATED ability, the
+        // pile named by its counter, read 2026-11-13: Kianne, Dean of Substance's
+        // "{X}{U}{U}, {T}: Exile the top X cards … and put a study counter on each
+        // of them. Then you may put a card you own in exile with a study counter
+        // on it into your hand", on top of its {T} that stocks the same pile
+        // (Tokens, CardAdvantage and Filter by hand; the Filter is the {T}, a
+        // separate ability, C4 of 2026-11-12 and Qiqirn Merchant 2026-09-29).
+        // Counted: 2 reviewed cards put a card exiled with a counter or "with
+        // this" into the hand (Kianne, Wall of Mourning), both tagged, and only
+        // Kianne says it as an activated cost.
+        private static readonly Regex ExiledPileIntoTheHandEachTurn = Rx(
+            @"^(?:[\w ]+ — )?at the beginning of [^\n]{0,120}\bput a card exiled with this \w+ into (?:your|its owner's) hand"
+            + @"|^[^\n:]{1,70}:[^\n]{0,160}\bput a card you own in exile with an? \w+ counter on it into your hand",
+            RegexOptions.Multiline);
+
+        private static readonly Regex ExilesOnePerTargetAndPlays = Rx(
+            @"\bfor each of them, exile the top card of your library\b[^\n]{0,200}\byou may play the exiled cards");
+
+        private static readonly Regex ExilesTheHandAndDrawsSeven = Rx(
+            @"\bexiles all cards from their hand face down and draws seven cards");
+
+        private static readonly Regex FaceDownCardDiesAndIsCast = Rx(
+            @"\bwhenever a face-down creature you control dies, [^.\n]{0,60}\. you may cast that card");
+
+        // An exile or a reveal UNTIL a nonland card, cast free: 3 of 4 reviewed
+        // (Breaching Dragonstorm, Sarevok's Tome, Solstice Revelations), the
+        // fourth Neera, Wild Mage, named. Off an opponent's library too (Nicol
+        // Bolas, God-Pharaoh's +2, named).
+        private static readonly Regex FreeCastUntilANonland = Rx(
+            @"\b(?:reveal|exile)s? cards from the top of [^.\n]* until (?:you|they) (?:reveal|exile) a nonland card\. "
+            + @"(?:until end of turn, )?you may cast (?:that card|it) without paying its mana cost\b");
+
+        // Nothing off the top of a library is Cheat (2026-11-03, "1. CA"): a card
+        // off the top is a CARD ("2. CA", "3. Filter per le singole, CA per le
+        // multiple", "4. CA se si ripetono"), and these are the shapes the
+        // CardAdvantage table reads for it.
+        //
+        // A PILE off the top cast free, 7 of 10 reviewed CardAdvantage; the three
+        // untagged are the ruling's named cards (Dance with Calamity, Plargg and
+        // Nassari, Wand of Wonder, Cheat alone or with Steal). Collected
+        // Conjuring and Forger's Foundry, already CardAdvantage, say it too. Not
+        // cards from OUTSIDE THE GAME, a wish and no top (Spawnsire of Ulamog's
+        // Eldrazi, moved by the first cut).
+        private static readonly Regex FreePileOffTheTop = Rx(
+            @"\bcast (?:any number of |up to \w+ )?(?:[\w/-]+ ){0,4}?spells (?:with mana value [^.\n]{0,20} )?from among "
+            + @"(?![^.\n]{0,60}outside the game)[^.\n]{0,80}without paying their mana costs\b");
+
+        // The same pile exiled once and cast free one spell an attack (Jeleva, Nephalia's Scourge).
+        // The free cast is what tells it from the spells of yours a card holds in exile
+        // (Kylox's Voltstrider, Regrowth).
+        private static readonly Regex FreeSpellFromItsPileOnAttack = Rx(
+            @"\battacks, you may cast an? [^.\n]{0,40}\bspell from among cards exiled with [^.\n]{1,40} without paying its mana cost");
+
+        // Life gained in the same breath is no loss, read 2026-11-24 (the
+        // net count of 2026-11-07): Gates of Istfell's "{2}{W}{U}{U}, {T},
+        // Sacrifice this land: You gain 2 life and draw two cards" is -1 +2 for
+        // the land, CardAdvantage by hand. Only when the line says nothing more:
+        // Path to the World Tree's "You gain 2 life and draw two cards. Target
+        // opponent loses 2 life. …" is Tokens, Removal, Burn and ManaFixing, no
+        // CardAdvantage (a draw beside a six-mana finisher), and the one-card
+        // "gain 1 life and draw a card" of Candy Trail and Bagel and Schmear is
+        // level and untagged. Counted: 1 reviewed card tagged, 1 untagged.
+        private static readonly Regex GainsLifeAndDrawsBySacrificingItself = Rx(
+            @"^[^\n:]{0,60}sacrifice this [\w]+[^\n:]{0,30}: you gain \d+ life and draws? (?:two|three|four|\d+) cards\.?$",
+            RegexOptions.Multiline);
+
+        // MEASURED AND REJECTED, 2026-09-21, and the human explained the split
+        // on 2026-09-22; the "too card-specific" verdict below was OVERTURNED on
+        // 2026-09-27 (DrawModeEveryTurn, DrawModeOnARepeatingTrigger).
+        // Recorded as it stood. A trigger whose draw is printed as a MODAL BULLET
+        // further down reads as a bare draw to the anchored rules, because the
+        // bullet is a line of its own with no trigger word on it — Teval's
+        // Judgment says "Whenever one or more cards leave your graveyard,
+        // choose one … • Draw a card". Asked of the stitched ability (which is
+        // what Abilities() rejoins bullets for) it buys that one card and
+        // costs two.
+        //
+        // The three cards do not disagree, and none of them turns on the
+        // bullet. Each falls to a rule this tag ALREADY has:
+        //
+        //   Teval's Judgment  — "hasn't been chosen THIS TURN", so the choice
+        //                       comes back every turn and the second iteration
+        //                       is a card. Tagged; a known miss until 09-27.
+        //   Monument to End.  — the trigger IS a discard, so the draw is paid
+        //                       for with a card. Parity, and it is Filter.
+        //   Zuko, Conflicted  — "hasn't been chosen", full stop: the mode runs
+        //                       once in the game and then you must pick
+        //                       another. Not repeatable, and untagged.
+        //
+        // So the distinction is readable — "this turn" is right there in the
+        // words — but the human ruled the family too card-specific to encode
+        // ("sono super specifiche"), and no rule is written. Recorded with its
+        // reasons rather than as a bare count, so the option is not re-derived
+        // from scratch and is not mistaken for an inconsistency.
+
+        private static readonly Regex GrantedTriggeredDraw = Rx(
+            "\"[^\"\n]{0,80}(?:whenever|at the beginning of)[^\"\n]{0,140}"
+            + "draws? (?:a|one) card(?![^\"\n]{0,30}discard)");
+
+        //   and REBOUND handed to your spells, each cast twice (Ojer Pakpatiq).
+        //     "Have rebound" (Cast Through Time) is reached already by the
+        //     rebound reminder; MEASURED AND DROPPED.
+        private static readonly Regex GrantsRebound = Rx(@"\bgains? rebound");
+
+        private static readonly Regex GravestormAndAClue = Rx(
+            @"\bgravestorm\b[\s\S]{0,300}\binvestigate\b");
+
+        private static readonly Regex GraveyardCardOnEveryHit = Rx(
+            @"^whenever [^\n]{0,60}deals combat damage to a player, choose up to one target card in a graveyard\b"
+            + @"[^\n]{0,80}\. put that card into its owner's hand",
+            RegexOptions.Multiline);
+
+        // A WINDOW OF ONE TURN on the graveyard, opened once, plays as many cards
+        // as the turn allows and is CardAdvantage beside Regrowth, ruled
+        // 2026-11-07 ("CA come la finestra", the draw window of 2026-11-03):
+        // Gaea's Will and Yawgmoth's Will, The Great Work's chapter III, Past in
+        // Flames' flashback for a turn, Mizzix's Mastery overloaded. It
+        // overturns "Una volta = no CA" of 2026-10-16 for the window only; ONE
+        // card cast from the graveyard this turn stays Regrowth alone, which is
+        // why "spells" is plural and "target card" is not read.
+        private static readonly Regex GraveyardWindowForOneTurn = Rx(
+            // …and the window on THEIR graveyards, read 2026-12-12: Shaman's
+            // Trance's "You may play lands and cast spells from other players'
+            // graveyards this turn" (1 of 1, tagged by hand).
+            @"you may play lands and cast spells from other players' graveyards this turn"
+            + @"|until end of turn, you may (?:play lands and )?cast (?:[\w ]{0,40} )?spells from (?:your|any) graveyards?"
+            + @"|\beach [\w ]{0,40}cards? in your graveyard gains? flashback until end of turn"
+            + @"|exile target card [^\n]{0,40}from your graveyard\. for each card exiled this way, copy it, "
+            + @"and you may cast the copy[^\n]*\noverload\b");
+
+        //   JUNK tokens made again and again or several at once, the Clue count
+        //     again (Rose, Cutthroat Raider at every end of combat, Mister
+        //     Gutsy's X). One Junk made once is a rider (Break Down, Junk Jet).
+        //     "Three Junk tokens" (Junktown), "where X" and "a Junk token for
+        //     each" were MEASURED AND DROPPED: every card saying them is reached
+        //     by another reading already;
+        private static readonly Regex JunkAgainOrSeveral = Rx(
+            @"create x junk tokens"
+            + @"|(?:whenever|at the beginning of|at end of combat)[^\n]{0,200}junk token");
+
+        private static readonly Regex LifePaidForADraw = Rx(
+            @"^[^\n:]{0,40}pay life equal to [^\n:]{0,80}: draw (?:a|one) card",
+            RegexOptions.Multiline);
+
+        // …and the pile REVEALED, with an opponent taking one out of it, read
+        // 2026-11-24: Allure of the Unknown's "Reveal the top six cards
+        // of your library. An opponent exiles a nonland card from among them,
+        // then you put the rest into your hand" is -1 +5 for the spell,
+        // CardAdvantage alone by hand (1 of 1: no other card puts "the rest" of a
+        // reveal into your hand), the count of 2026-11-07 and the same "put the
+        // rest into your hand" the look above already reads.
+        private static readonly Regex LooksAndKeepsTheRest = Rx(
+            @"look at the top \w+ cards? of your library[^\n]{0,200}put the rest into your hand"
+            + @"|reveal the top \w+ cards of your library\. an opponent exiles [^\n.]{0,40}from among them, then you put the rest into your hand");
+
+        private static readonly Regex LoyaltyRevealsUntilIntoHand = Rx(
+            @"^[+−-]?\d+: reveal cards from the top of your library until you reveal [^.\n]{0,80}\.[^\n]{0,80}\bput (?:that card|it) into your hand",
+            RegexOptions.Multiline);
+
+        private static readonly Regex MillHandedBack = Rx(
+            @"^[^\n:]{1,70}:[^\n]{0,60}\byou mill (?:a|one) card, then return that card from your graveyard to your hand",
+            RegexOptions.Multiline);
+
+        //  - a creature card milled and put onto the battlefield by the card
+        //    that mills, on a trigger that comes back: the permanents off the
+        //    top (Colossal Grave-Reaver), the opponent's top included, ruled
+        //    2026-12-20 (Captain N'ghathrod, The Weaver King). Taking what other
+        //    cards milled stays Reanimate (The Master, Transcendent's "milled
+        //    this turn", which these words do not say).
+        private static readonly Regex MilledCardOntoTheBattlefield = Rx(
+            @"\bcreature cards? (?:are put into your graveyard from your library, put one of them onto the battlefield"
+            + @"|(?:in an opponent's|from that player's) graveyard that was put there from their library this turn"
+            + @"(?:\. put it)? onto the battlefield)");
+
+        // Mill a few and take TWO back, once: Greenhouse // Rickety Gazebo
+        // ("return up to two permanent cards from among them"), tagged by hand.
+        // Read 2026-10-16. A one-shot that keeps ONE (Cache Grab, Town Greeter,
+        // Tomakul Scrapsmith) is selection and stays out.
+        private static readonly Regex MillsAndTakesTwoBack = Rx(
+            @"\bmills? \w+ cards?, then return up to (?:two|three|four|five) [\w -]{0,30}cards? from among them to your hand");
+
+        // The CardAdvantage readings of 10-06..10-11, each tagged by
+        // hand on every reviewed card that says it (2026-10-14):
+        //   a PILE off the top of your library, one pile into your hand (Curator
+        //     of Destinies, Intrude on the Mind, Sauron's Ransom). Not a pile of
+        //     graveyard cards (Split the Spoils), which is Regrowth;
+        //   SEVERAL kept out of a look — "put two of those cards", "up to two
+        //     … put them into your hand", a card of each type (Atraxa, Grand
+        //     Unifier, Reality Heist, Sinuous Benthisaur, Hurkyl, Master Wizard).
+        //     "Look at N, take 2" is CardAdvantage alone, ruled 2026-10-13. Not
+        //     the second card a kicker buys "instead" (Consult the Star Charts);
+        //     "three" is the same reading a fortiori (Skyclave Plunder). The
+        //     other numbers, "of them", "of the revealed cards" and "either
+        //     pile" were written first and MEASURED AND DROPPED: no card in the
+        //     dump says them (2026-10-14).
+        private static readonly Regex PileFromTheTopIntoYourHand = Rx(
+            @"(?:top|library)[^\n]{0,200}put (?:that|one) pile into your hand");
+
+        private static readonly Regex PlayLandsAndCastSpellsFromTheGraveyard = Rx(
+            @"^you may play lands and cast spells from your graveyard\.", RegexOptions.Multiline);
+
+        private static readonly Regex RevealsTheLibraryAnOpponentChooses = Rx(
+            @"\breveal the cards in your library\. an opponent chooses from among them a creature card, a land card, "
+            + @"and a noncreature, nonland card\. you put the chosen cards into your hand");
+
+        // …and a sacrifice that buys MORE THAN ONE mode, one of them the draw,
+        // ruled 2026-10-16: Caesar, Legion's Emperor ("you may sacrifice another
+        // creature. When you do, choose TWO —", a draw among the bullets) is
+        // CardAdvantage where Gorbag of Minas Morgul's "choose ONE" is the
+        // sacrifice for a card and stays out. The measure found no other card
+        // written this way.
+        private static readonly Regex SacrificeBuysSeveralModes = Rx(
+            @"^(?:[\w ]+ — )?whenever[^\n]*you may sacrifice[^\n.]*\. when you do, choose (?:two|three)[^\n]*—"
+            + @"(?:\n•[^\n]*)*?\n•\s*(?:you )?draws? (?:a|one|two) cards?",
+            RegexOptions.Multiline);
+
+        private static readonly Regex SacrificesAPileForCards = Rx(
+            @"sacrifice (?:any number of|x) [^.\n]{1,40}, then draw that many cards");
+
+        // A card sacrificed for MORE THAN ONE card is a trade the card wins.
+        // The self-sacrifice guard was written for the one-card case and reads
+        // it correctly — Preferred Selection spends the enchantment to move one
+        // card and gains nothing — but it was also taking out Blitzball,
+        // Qiqirn Merchant and Reverberating Summons, which pay the same
+        // permanent for two or three.
+        //
+        // Two exclusions, both measured rather than assumed. The count must be
+        // READABLE: All-Fates Scroll draws "X cards, where X is the number of
+        // differently named lands you control" and is Ramp alone, which is the
+        // same answer LootDrawsMoreThanItPays gives an unreadable count. And
+        // the line must not hand a card back: Conch Horn draws two and puts one
+        // from your hand on top, which with the artifact itself is level, and
+        // is Filter. With both, 3 fire and 3 are tagged.
+        // The first exclusion is gone, 2026-10-23: the human tagged All-Fates
+        // Scroll CardAdvantage on 2026-10-16, and Infernal Idol's "You draw two
+        // cards" with it — 8 of the 10 reviewed cards that sacrifice
+        // themselves for X or more are tagged, and the two that are not hand a
+        // card back (Conch Horn puts one on top, Starting Column discards one).
+        // A scry or a surveil may come first: Cryptex's "Sacrifice this
+        // artifact: Surveil 3, then draw three cards" is -1 +3, ruled
+        // 2026-11-07 ("CA, via Filter": Ramp and CardAdvantage, the 09-27
+        // exclusivity taking the surveil's Filter off the same ability).
+        private static readonly Regex SelfSacrificeBuysSeveral = Rx(
+            @"^[^\n:]{0,60}sacrifice this [\w]+[^\n:]{0,30}: ?(?:(?:scry|surveil) \d+, then )?"
+            + @"(?:you )?draws? (?:two|three|four|five|six|seven|x|\d+) cards"
+            + @"(?![^\n]{0,80}(?:discard|put (?:a|one|\w+) cards? from your hand))",
+            RegexOptions.Multiline);
+
+        // "Put UP TO TWO of them into your hand" too, read 2026-11-06: Shadow
+        // Prophecy's look at the top X (CardAdvantage alone by hand, 11-03).
+        // One CHOSEN BY YOU for each pair, read 2026-11-13: Niv-Mizzet Reborn's
+        // "reveal the top ten cards … For each color pair, choose a card that's
+        // exactly those colors from among them. Put the chosen cards into your
+        // hand" (CardAdvantage by hand), the several chosen cards of a look into
+        // the hand of Search for Blex and For the Ancestors. Counted: it is the
+        // only card that says "for each …, choose a card … from among them". Not
+        // the bare "put the chosen cards into your hand", which was measured and
+        // rejected: it reaches Guided Passage and Manifold Insights, where an
+        // OPPONENT chooses (0 reviewed, so unread), and Turtles Forever's
+        // tutor.
+        private static readonly Regex SeveralKeptFromALook = Rx(
+            @"put (?:two|three) of those cards into your hand(?![^.\n]{0,20}instead)"
+            + @"|put up to (?:two|three) of them into your hand"
+            // …and a look at three that takes one into the hand AND one to play,
+            // read 2026-11-24 ("Look at N, take 2 is CardAdvantage alone",
+            // 2026-10-13): Expressive Iteration's "put one of them into your hand,
+            // put one of them on the bottom of your library, and exile one of
+            // them. You may play the exiled card this turn" is -1 for the spell
+            // and +2, CardAdvantage alone by hand (1 of 1: no other card puts one
+            // in the hand and exiles one to play from a look).
+            + @"|look at the top three cards of your library\. put one of them into your hand, put one of them on the bottom of your library, "
+            + @"and exile one of them\. you may play the exiled card this turn"
+            + @"|reveal up to two [\w ]{0,30}cards from among them and put them into your hand"
+            + @"|for each card type[^,\n]{0,60}, (?:you may )?put a card of that type from among [^.\n]{0,40}into your hand"
+            + @"|for each [\w ]{1,20}, choose a card [^.\n]{0,60}from among them\. put the chosen cards into your hand");
+
+        // A one-shot that takes SEVERAL of their cards nets more than the card
+        // it costs (the count of 2026-11-07), read 2026-11-10,
+        // 1 of 1 each: every creature card of a graveyard
+        // (Shadow of the Enemy), a spell from EACH opponent's graveyard
+        // (Flotsam // Jetsam), and a villainous choice put to EACH opponent
+        // whose one half gives you the card they dig to (Ensnared by the Mara,
+        // like the villainous draws 5 of 5). Each opponent is two in the 2vs2
+        // cube, as Xander's Pact's "each opponent exiles the top card" was.
+        private static readonly Regex SeveralOfTheirCardsOnce = Rx(
+            @"\bexile all [\w ]{0,30}cards from (?:target|that|an|each) (?:player|opponent)'?s graveyard\. "
+            + @"you may cast spells from among (?:those|them|the exiled) cards"
+            + @"|\byou may cast (?:a|an|one) [\w ]{0,30}spell from each opponent'?s graveyard"
+            + @"|\beach opponent faces a villainous choice — [^\n]{0,120}\byou may (?:cast|play) (?:that card|it)\b");
+
+        // Their top several, taken in one go: a draw-two wearing a different coat
+        // (the "take more than one" reading, as Petty Larceny's two cards and
+        // Black Cat, Cunning Thief's two of nine). Needs no repeat.
+        private static readonly Regex SeveralOffTheirTop = Rx(
+            @"look at the top (?:\w+ )?cards of (?:that|target|each) (?:player|opponent)'?s library"
+            + @"[^\n]{0,60}\bexile (?:those cards|them|(?:two|three|four|five|x|\d+) of them)\b"
+            + @"[^\n]{0,200}\byou may (?:play|cast) (?:those|them|the exiled) cards"
+            // Read 2026-12-12, each tagged by hand (1 of 1): Extract Power's "Look
+            // at the top card of EACH player's library, then exile those cards
+            // face down. You may play them" (Lidless Gaze and Mezzio Mugger, the
+            // same top of every library, are tagged: 3 of 3), and Vulcan Mind-Meld
+            // ("CA invece di Filter": you look at the top two of THEIR
+            // library and exile them, and each may be played; the family of an
+            // opponent's top exiled and playable is 8 reviewed, 8 tagged).
+            + @"|look at the top card of each player's library, then exile those cards face down\. you may play them"
+            + @"|\byou look at the top (?:two|three|four|five|x|\d+) cards of their library, then exile them face down\."
+            + @"[^\n]{0,160}\bmay play it for as long as it remains exiled");
+
+        private static readonly Regex SliverDamageDraw = Rx(
+            @"^whenever a sliver deals combat damage to a player, its controller may draw a card",
+            RegexOptions.Multiline);
+
+        private static readonly Regex SpellExiledToCastAgain = Rx(
+            @"^whenever you cast [^\n]{0,80}, exile that spell instead of putting it into your graveyard as it resolves",
+            RegexOptions.Multiline);
+
+        private static readonly Regex SplicedCantrip = Rx(@"^draw (?:a|one) card\.\s*splice onto\b", RegexOptions.Multiline);
+
+        private static readonly Regex SquadCopiesDraw = Rx(
+            @"\bsquad\b[\s\S]*\bwhen [^,\n]{1,60}\benters\b[^,\n]{0,20}, draw (?:a|one) card");
+
+        private static readonly Regex StormSearchesALandIntoTheHand = Rx(
+            @"\bsearch your library for a basic land card, reveal (?:it|that card), put it into your hand, then shuffle\.\nstorm\b");
+
+        // A card off the top SUSPENDED for you: The Tenth Doctor by hand, and
+        // the two named, Sibylline Soothsayer and The Parting of the Ways.
+        private static readonly Regex SuspendsACardOffTheTop = Rx(
+            @"\b(?:reveal|exile)[^\n]{0,120}\btop\b[^\n]{0,200}gains suspend\b");
+
+        // Cards you do not own, exiled out of an opponent's graveyard and played
+        // from exile on every one of your turns: Tinybones, Bauble Burglar's
+        // stash counters. A standing permission, so it needs no repeat gate.
+        private static readonly Regex TheirCardsFromExile = Rx(
+            @"you may play cards you don't own with [\w ]{1,20} counters on them from exile");
+
+        // …and the same dig cast by a SECOND trigger: Krang & Shredder's "Whenever
+        // Krang & Shredder enter or attack, each opponent exiles cards from the
+        // top of their library until they exile a nonland card" beside its
+        // end-step "you may cast a card exiled with Krang & Shredder", a pile
+        // that grows on every attack. Asked of the whole text, since
+        // TheirTopForYou reads one ability at a time. The broad "cast a card
+        // exiled with" is not read: it reaches Lobelia, Defender of Bag End,
+        // whose one-shot pile is played through a mode bought with an artifact
+        // and is not this tag. Read 2026-12-20.
+        private static readonly Regex TheirDigCastByAnotherTrigger = Rx(
+            @"^whenever [^\n]{0,80}\bexiles cards from the top of their library until they exile a nonland card\.\n"
+            + @"[^\n]*\bat the beginning of [^\n]{0,120}\byou may cast a card exiled with\b",
+            RegexOptions.Multiline);
+
+        // A card EXILED FROM THEIR HAND that YOU may play is a card of yours, as one off their
+        // library is (Kheru Mind-Eater). The permission may be a line of its own.
+        private static readonly Regex TheirHandCardForYou = Rx(
+            @"\bexiles a card from their hand(?: face down)?\.(?:[^\n]*\n)?[^\n]{0,60}"
+            + @"\byou may play (?:that card|lands and cast spells from among those cards)");
+
+        private static readonly Regex TheyDrawTwoYouDrawUpToFour = Rx(
+            @"\btarget opponent draws two cards, then you draw up to four cards");
+
+        private static readonly Regex TokenThatTapsToDraw = Rx(@"\btoken with [^\n]{0,100}""\{t\}: draw (?:a|one) card");
+
+        private static readonly Regex UpkeepExilesSeveralIntoPlay = Rx(
+            @"^at the beginning of your upkeep, exile the top (?:two|three|four|five|\d+) cards of your library\b"
+            + @"[\s\S]{0,120}from among those cards onto the battlefield",
+            RegexOptions.Multiline);
+
+        // WARP is a second cast, so a card that pays you on its way OUT pays you
+        // twice: Anticausal Vestige draws when it leaves, and warp exiles it at
+        // the end of the turn only to let you cast it again later. Ruled
+        // 2026-09-22 with the human's own reason, "utilizzabile due volte, warp
+        // prima e poi cast". Deliberately NOT folded into
+        // CastsItselfASecondTime, which would hand the same reprieve to the 32
+        // reviewed warp cards of which only 5 are tagged; this asks for the
+        // leaves-trigger as well, and one card matches.
+        private static readonly Regex WarpPaysOnTheWayOutTwice = Rx(
+            @"leaves the battlefield, draws?[\s\S]{0,300}\bwarp \{");
+
+        private static readonly Regex[] CardsOnSight =
+        [
+            SelfSacrificeBuysSeveral, GainsLifeAndDrawsBySacrificingItself, DiscardYourHandThenDrawSeveral,
+            EntersSacrificeThenDraws, MillsAndTakesTwoBack, AttackRevealsUntilIntoHand,
+            AttackInvestigatesWhenNotCast, CascadeMoreThanOnce, GravestormAndAClue,
+            ControllerExilesThatManyAndPlays, GrantedTriggeredDraw, BecomesTheMonarch, SacrificesAPileForCards,
+            DrawModeEveryTurn, DrawModeOnARepeatingTrigger, SacrificeBuysSeveralModes, LooksAndKeepsTheRest,
+            WarpPaysOnTheWayOutTwice, CopiesYourOwnSpell, PileFromTheTopIntoYourHand, SeveralKeptFromALook,
+            ChaptersRepeatACard, JunkAgainOrSeveral, DrawModeChosenAgain, GrantsRebound,
+            TheirDigCastByAnotherTrigger, SeveralOffTheirTop, TheirCardsFromExile, TheirHandCardForYou,
+            SeveralOfTheirCardsOnce, EntersOrLeavesImpulse, GraveyardCardOnEveryHit, DrawThenRepeat,
+            UpkeepExilesSeveralIntoPlay, EachPlayerDrawsEveryTurn, SquadCopiesDraw, MillHandedBack,
+            ExilesOnePerTargetAndPlays, TokenThatTapsToDraw, DeathDrawRepeatedByEncore,
+            LoyaltyRevealsUntilIntoHand, LifePaidForADraw, SplicedCantrip, DrawClosingAMoveThisWay,
+            SpellExiledToCastAgain, D20DrawOnARepeatingTrigger, EachDrawsHalfThatMany, GraveyardWindowForOneTurn,
+            ExiledPileIntoTheHandEachTurn, FaceDownCardDiesAndIsCast, DrawBeforeEachConnive, DivinersLockboxGuess,
+            DrawsTwoToTheX, ExilesTheHandAndDrawsSeven, RevealsTheLibraryAnOpponentChooses,
+            TheyDrawTwoYouDrawUpToFour, SliverDamageDraw, StormSearchesALandIntoTheHand,
+            PlayLandsAndCastSpellsFromTheGraveyard, CantripThatReturnsToTheHand,
+            DrawsSeveralExilingItselfFromTheGraveyard, MilledCardOntoTheBattlefield, FreePileOffTheTop,
+            FreeSpellFromItsPileOnAttack, FreeCastUntilANonland, SuspendsACardOffTheTop,
+        ];
+
+        private static readonly Regex DigWhenYourCreatureDies = Rx(
+            @"^whenever (?:another |a )?(?:nontoken )?creature you control dies, (?:you may pay \{1\}\. if you do, )?"
+            + @"reveal cards from the top of your library until you reveal a creature card\. "
+            + @"(?:put that card into your hand and the rest into your graveyard"
+            + @"|if its mana value is less than or equal to the number of lands you control, put it onto the battlefield\. "
+            + @"otherwise, put it into your hand)",
+            RegexOptions.Multiline);
+
+        // The readings of 2026-12-12: the CardAdvantage cards tagged by hand on
+        // 2026-12-09/10 (and Keeper of the Mind)
+        // that no rule read, and the answers of 2026-12-12. Each
+        // is the wording of the one reviewed card that says it (1 of 1, no
+        // reviewed card untagged), under a ruling this record already holds, so
+        // each is a narrow wording and none is a broad rule. The ones that can
+        // come back are asked of the ABILITY with RepeatsWithoutPayingACard.
+        //
+        // Read on an ability that REPEATS ("a draw you can go back to"):
+        //  - Keeper of the Mind's "{U}, {T}: Choose target opponent who has at
+        //    least two more cards in hand than you do as you activate this
+        //    ability. Draw a card." The draw sat past the 100 window;
+        //  - Scrying Glass ("CA a entrambe": a guessed draw IS this tag):
+        //    "Choose a number greater than 0 and a color. Target opponent reveals
+        //    their hand. If that opponent reveals exactly the chosen number of
+        //    cards of the chosen color, you draw a card." Past the 100 window too;
+        //  - Jhoira, Weatherlight Corsair's "target opponent reveals cards …
+        //    until they reveal a historic permanent card. You put that card onto
+        //    the battlefield under your control" on enters and attacks, a
+        //    permanent off their top by an ability that repeats (2026-11-03);
+        //  - Deep Space 9 ("exile the top four cards … Put all permanent cards
+        //    exiled this way onto the battlefield" every upkeep) and Gate to the
+        //    Aether ("Ramp + CardAdvantage, like Deep Space 9": each player's
+        //    top card onto the battlefield when it is a permanent, every upkeep);
+        //  - Eye of Yawgmoth's "Reveal a number of cards … equal to the
+        //    sacrificed creature's power. Put one into your hand and exile the
+        //    rest" (the sacrificed creature is ANOTHER permanent, 10 of 10 tagged);
+        //  - Itazura, Lingering Wick's upkeep exile of the top three, one of them
+        //    cast by the opponent and one "that wasn't cast this way" put into
+        //    your hand;
+        //  - Planeswalker's Mischief's card at random from their hand cast free,
+        //    for {3}{U} every time (the ruling of 2026-10-16: theirs, cast, on an
+        //    ability that repeats);
+        //  - the land searched out and put into your hand again: Weathered
+        //    Wayfarer's tap ability and Hunting Cheetah's damage to an opponent,
+        //    the Land Tax reading of 2026-09-21 for ONE card. Not the land
+        //    searched out by a sacrifice (World Map, Braidwood Sextant, Keys to
+        //    the House, Ominous Parcel: the gate keeps them out), and not Tempest
+        //    Hawk, which fetches a card of its own name (Tutor alone, 09-10).
+        //    The ATTACK is the same trigger as the damage, ruled 2026-12-13
+        //    ("Lynx +CA"): Gloryheath Lynx's "Whenever this creature attacks while
+        //    saddled, search your library for a basic Plains card … into your
+        //    hand" (ManaFixing alone 09-11, CardAdvantage by the answer). The
+        //    triggered form is then 2 of 2 reviewed (Cheetah, Lynx); Trail of
+        //    Mystery's face-down creature ENTERING (unreviewed) is not read;
+        //  - the dig that puts a creature in your hand or onto the battlefield
+        //    when a creature of yours dies ("CA a entrambe": Foster, Part in
+        //    Friendship), the family of Spinner of Souls and Atla Palani, 4 of 4
+        //    reviewed CardAdvantage.
+        private static readonly Regex DrawBehindAHandCount = Rx(
+            @"choose target opponent who has at least \w+ more cards in hand than you do as you activate this ability\. "
+            + @"draw (?:a|one) card\b");
+
+        private static readonly Regex GuessedDrawOfTheOpponentsHand = Rx(
+            @"choose a number greater than 0 and a color\. target opponent reveals their hand\. "
+            + @"if that opponent reveals exactly the chosen number of cards of the chosen color, you draw (?:a|one) card");
+
+        private static readonly Regex LandSearchedIntoTheHandAgain = Rx(
+            @"^whenever [^\n,]{1,40} (?:deals (?:combat )?damage to (?:a player|an opponent)|attacks(?: while saddled)?), "
+            + @"(?:you may )?search your library for "
+            + @"an? (?:basic )?(?:land|forest|plains|island|swamp|mountain) card, reveal (?:it|that card), put it into your hand"
+            + @"|^[^\n:]{1,70}:\s*search your library for a land card, reveal it, put it into your hand",
+            RegexOptions.Multiline);
+
+        // The same look-and-exile-one-to-play, said "exile one of THOSE CARDS and
+        // put the rest on the bottom … You may PLAY the exiled card this turn",
+        // on an ability that REPEATS: an impulse that repeats earns the tag (the
+        // Clue and impulse paragraph at the head of CardAdvantage.md), and one
+        // ability that looks and keeps is this tag alone (2026-09-27, restated
+        // as C4 on 2026-11-12). Read 2026-11-13: Florian, Voldaren Scion, on each
+        // of your postcombat main phases, CardAdvantage alone by hand (it carried
+        // Filter off the look). Counted: 3 reviewed cards say "look at the top …
+        // exile one … you may play/cast" at all; the two that are not Florian
+        // (Nahiri's Warcrafting, Discover the Impossible, Filter by hand) are
+        // one-shots and the repeat gate keeps them out. Not "cast the exiled
+        // card", which ExileAndPlayFromThere read already (Djeru and Hazoret,
+        // Keldon Flamesage); widening ExileAndPlayFromThere to "play the exiled
+        // card" without the gate was measured and rejected: 6 reviewed tagged, 7
+        // untagged (Fight Rigging, Collector's Cage, Clive's Hideaway …).
+        private static readonly Regex LooksExilesOneAndPlaysIt = Rx(
+            @"\blook at the top [\w ]{1,20} cards of your library[^\n]{0,120}\bexile one of those cards"
+            + @" and put the rest on the bottom of your library[^\n]{0,60}\byou may play the exiled card\b");
+
+        // Readings of rules already written in CardAdvantage.md that no
+        // wording reached:
+        //  - the impulse on an ability that repeats (Ark of Hunger's "{T}: Mill
+        //    a card. You may play that card this turn"); Tablet of Discovery
+        //    says it once, as it enters, and stays out;
+        private static readonly Regex MillsOneToPlay = Rx(@"\bmill a card\. you may play that card this turn");
+
+        // A pile of anyone's spells, one of them cast at random every turn
+        // (River Song's Diary's upkeep, read 2026-11-10, 1 of 1): random, but
+        // a card each time the ability comes back.
+        private static readonly Regex OneOfThePileAtRandom = Rx(
+            @"\bcards? exiled with this \w+, choose one of them at random\. you may cast it\b");
+
+        //  - the guessed draw in Liar's Pendulum's words (2026-12-12);
+        private static readonly Regex OpponentGuessesWhatIsInYourHand = Rx(
+            @"\btarget opponent guesses whether a card with that name is in your hand\.[^\n]{0,80}\bdraw a card");
+
+        private static readonly Regex OpponentsTopUntilAHistoricOne = Rx(
+            @"\btarget opponent reveals cards from the top of their library until they reveal an? [\w ]{0,30}card\. "
+            + @"you put that card onto the battlefield under your control");
+
+        private static readonly Regex PermanentsOffTheTopEveryUpkeep = Rx(
+            @"\bexile the top \w+ cards of your library\. put all permanent cards exiled this way onto the battlefield"
+            + @"|^at the beginning of each player's upkeep, that player reveals the top card of their library\. "
+            + @"if it's an artifact, creature, enchantment, or land card, the player may put it onto the battlefield",
+            RegexOptions.Multiline);
+
+        private static readonly Regex RevealsAsManyAsThePowerForOne = Rx(
+            @"\breveal a number of cards from the top of your library equal to [^.\n]{0,60}\. put one into your hand and exile the rest");
+
+        private static readonly Regex TheirCardAtRandomCastFree = Rx(
+            @"\btarget opponent reveals a card at random from their hand\. if it's an? [\w ]{0,40}card, exile it\. "
+            + @"you may cast it without paying its mana cost");
+
+        // A card out of an opponent's GRAVEYARD that you may then cast, under an
+        // ability that repeats, ruled 2026-10-16 (C2). Saruman of Many Colors
+        // copies a spell from their graveyard on every second spell; a
+        // one-shot of ONE card is parity and no tag (Hama, the Bloodbender;
+        // Kotose; no Steal since 2026-11-08), while a one-shot of several is in
+        // by SeveralOfTheirCardsOnce (Shadow of the Enemy). The cards that put
+        // theirs onto the battlefield are Reanimate (Ashen Powder, Fire Nation
+        // Salvagers), even on every turn: Nautiloid Ship -CardAdvantage named
+        // 2026-11-10 ("Solo Reanimate", Virtue of Persistence, Portal to
+        // Phyrexia, Chorale of the Void: 0 of 8 repeated reanimations tagged).
+        //
+        // Read 2026-11-10 (every card
+        // tagged by hand): "you may cast TARGET … card from that player's
+        // graveyard" on every hit (Tinybones, the Pickpocket; Deluxe Dragster;
+        // Memory Vampire behind its collect evidence; 3 of 3 on a trigger,
+        // Wrexial unreviewed — the one-shots Chancellor of the Spires and
+        // Memory Plunder stay out by the gate, Arcane Heist is in by its
+        // cipher), the copy written "If you do, copy it." or "Copy it." from
+        // DEFENDING player's or THEIR graveyard (Blue Mage's Cane, Soundwave),
+        // and a spell cast from among the cards EACH PLAYER milled (Locke,
+        // Treasure Hunter).
+        // Read 2026-11-28, +CardAdvantage by hand on 1 of 1 each: the copy
+        // written "Copy that card." (Wildfire Devils, every upkeep, from the
+        // graveyard of a player chosen at random), and a SPELL of a type cast
+        // from their graveyard on every hit (Whispersteel Dagger; Sorcerous
+        // Squall, Mill alone by hand, says it once and the gate keeps it out).
+        private static readonly Regex TheirGraveyardCardForYou = Rx(
+            @"from (?:(?:an|that|target|each|defending) (?:opponent|player)'?s|their) graveyard\."
+            + @"(?: (?:if you do, )?copy (?:the exiled card|that card|it)\.)? "
+            + @"you may (?:cast|play) (?:the copy|that card|it|the exiled card)\b"
+            + @"|\byou may cast target [^.\n]{0,60}\bcards? from (?:an|that|target|defending) (?:opponent|player)'?s graveyard"
+            + @"|\byou may cast an? [\w ]{0,30}spell from (?:an|that|target|defending) (?:opponent|player)'?s graveyard"
+            + @"|\beach player mills (?:a|one|two|three|\d+) cards?\.[^\n]{0,120}\byou may cast a spell from among (?:those|the milled) cards");
+
+        // A card off the top of an OPPONENT's library that you may play or cast,
+        // under an ability that REPEATS, is CardAdvantage next to Steal. Ruled
+        // 2026-10-16 (C1): the trigger ("whenever", "at the beginning of") or the
+        // activated cost can be paid again, so the pile keeps growing for you,
+        // and the same ruling covers the two wordings the older impulse rules
+        // could not read — "look at the top card of that player's library, then
+        // exile it face down. You may play that card" (Rev, Tithe Extractor,
+        // Blightwing Bandit, Edward Kenway, Dream-Thief's Bandana) and "that
+        // player exiles cards from the top of their library until they exile …
+        // You may cast that card" (Bismuth Mindrender, Gríma, Strago and Relm) —
+        // plus the exile with a price or a count in between (Reno and Rude,
+        // Fire Lord Ozai, Rakdos, the Muscle's mana value in cards).
+        //
+        // Out, by the gate rather than the wording: a one-shot single card
+        // (Crabomination, whose pile is theirs by the graveyard half), a repeat
+        // that spends the card itself (Grinning Totem sacrifices itself), and a
+        // repeat PAID WITH A CARD (Synthesis Pod: "Exile a spell you control" is
+        // a card for a card, parity). A one-shot that takes ONE card from EACH
+        // opponent is two in the 2vs2 cube and is in, by SeveralOfTheirCardsOnce
+        // (Ensnared by the Mara, 2026-11-10).
+        //
+        // Read 2026-11-10 (every card
+        // tagged by hand): the look written "LOOKS at ... and EXILES it face
+        // down. THEY may play" by a trigger that hands the card to the creature's
+        // controller (Gonti, Night Minister), and a permanent off their top put
+        // onto the battlefield on every hit (Fishing Gear), 1 of 1 each.
+        //
+        // Ruled 2026-11-10 ("Thief of Sanity è CA"): ONE of the several looked
+        // at, exiled for you to cast, on every hit — "look at the top three
+        // cards of that player's library, exile one of them face down, then put
+        // the rest into their graveyard. You may cast that card". Counted broad,
+        // "look at their top ... exile <n> of them": 1 reviewed card (Black Cat,
+        // two of nine, CardAdvantage by SeveralOffTheirTop), and of the 4
+        // unreviewed only Thief of Sanity repeats; Gonti, Lord of Luxury and
+        // Siphon Insight run once, Thoughtpicker Witch casts nothing.
+        private static readonly Regex TheirTopForYou = Rx(
+            // The LOOK first, then the exile face down (the sentence about the
+            // play may follow the exile by a sentence of its own).
+            @"look at the top (?:\w+ )?cards? of (?:that|target|each|their) ?(?:player|opponent)?'?s? ?library"
+            + @"[^\n]{0,60}\bexile (?:it|those cards|them|one of them)\b[^\n]{0,120}\byou may (?:play|cast)"
+            // The EXILE of the top card, with a sentence or a price before the
+            // permission: Reno and Rude's "Then you may sacrifice another
+            // creature or artifact. If you do, you may play the exiled card",
+            // Fire Lord Ozai's "Until end of turn, you may play one of those
+            // cards".
+            // The BOTTOM card, face down, is the same card (Arvinox, the Mind
+            // Flail, every end step, tagged, read 2026-10-27, 1 of 1).
+            // "Of THEIR library" too (Robber of the Rich, "if defending player
+            // has more cards in hand than you, exile the top card of their
+            // library. During any turn you attacked with a Rogue, you may cast
+            // that card", CardAdvantage by hand, read 2026-11-12).
+            + @"|\bexile the (?:top|bottom) card of (?:(?:that|target|each) (?:player|opponent)'?s|their) library(?: face down)?\.[^\n]{0,160}\byou may (?:play|cast)"
+            // The attacker's controller plays it: Curse of Hospitality, "that
+            // player exiles the top card of their library. Until end of turn,
+            // that creature's controller may play that card" — you, or your
+            // teammate in the 2vs2 cube (CardAdvantage by hand, read 2026-11-12).
+            + @"|\bexiles the top card of their library\. until end of turn, that creature's controller may play that card"
+            // …as many as the mana value of what was sacrificed (Rakdos, the Muscle).
+            + @"|\bexile cards equal to [^.\n]{0,40} from the top of (?:that|target|each) (?:player|opponent)'?s library\."
+            + @"[^\n]{0,80}\byou may (?:play|cast) those cards"
+            // THEY dig until they find the card, and you cast it. A sentence
+            // of its own for the cast, not the villainous choice's ", then you
+            // may cast" (Ensnared by the Mara, a one-shot read by
+            // SeveralOfTheirCardsOnce).
+            + @"|\bexiles? cards from the top of their library until (?:they|that player) exile [^.\n]{0,80}\. "
+            + @"you may (?:cast|play) (?:that card|it)\b"
+            // The top of EACH of the opponents a trigger names (Breeches, Brazen
+            // Plunderer, read 2026-10-23).
+            + @"|\bexile the top card of each of (?:those|your) opponents'? libraries\.[^\n]{0,40}\byou may play those cards"
+            // …and the one that digs until they exile a nonland card and gives
+            // you the choice of a counter or the cast, on every hit: Black Widow,
+            // Super Spy's "You may put a +1/+1 counter on Black Widow. If you
+            // don't, you may cast the exiled nonland card", read 2026-12-12 (the
+            // "If you don't" in the middle put the cast past the 80 above; 1 of 1
+            // reviewed, tagged; the family of 8 reviewed that exile until a card
+            // and may cast it is all tagged).
+            + @"|\bexiles cards from the top of their library until they exile a nonland card\. "
+            + @"you may put a \+1/\+1 counter on [^.\n]{0,30}\. if you don't, you may cast the exiled nonland card"
+            // The top card PLAYED where it lies, for a turn (Xanathar, Guild
+            // Kingpin's upkeep, +CardAdvantage by hand 2026-11-06).
+            + @"|\byou may play the top card of (?:their|that player's) library"
+            // Gonti, Night Minister (read 2026-11-10, above).
+            + @"|\blooks? at the top card of (?:that|target|each) (?:player|opponent)'?s library and exiles? it face down\. "
+            + @"(?:you|they) may play that card"
+            // Fishing Gear (read 2026-11-10, above).
+            + @"|\bexile the top card of (?:that|target|each|defending) (?:player|opponent)'?s library\. "
+            + @"if it'?s an? [\w ]{0,30}card, you may put it onto the battlefield under your control"
+            // THEY exile as many as the damage and you play them, on every hit
+            // (Dragon's Smile), and a standing trigger that lets you play
+            // whatever your spells and abilities exile from their library (The
+            // Madcap Jester, whose attack exiles their top card): both
+            // +CardAdvantage by hand on 2026-11-28, read the same day (1 of 1
+            // each, the reading of 2026-10-16).
+            + @"|\bexiles? that many cards from the top of their library\. you may play those cards"
+            + @"|\bcauses? one or more cards to be exiled from an opponent'?s library, you may play those cards");
+
+        private static readonly Regex UpkeepExileThreeAndKeepOne = Rx(
+            @"^at the beginning of your upkeep, exile the top \w+ cards of your library\.[^\n]{0,300}"
+            + @"\byou put a card from among them that wasn't cast this way into your hand",
+            RegexOptions.Multiline);
+
+        private static readonly Regex[] CardsEachTime =
+        [
+            TheirTopForYou, TheirGraveyardCardForYou, OneOfThePileAtRandom, LooksExilesOneAndPlaysIt,
+            DrawBehindAHandCount, GuessedDrawOfTheOpponentsHand, OpponentsTopUntilAHistoricOne,
+            PermanentsOffTheTopEveryUpkeep, RevealsAsManyAsThePowerForOne, UpkeepExileThreeAndKeepOne,
+            TheirCardAtRandomCastFree, LandSearchedIntoTheHandAgain, DigWhenYourCreatureDies, MillsOneToPlay,
+            OpponentGuessesWhatIsInYourHand,
+        ];
+
+        // Shapes that LOOK like repeatable or multi-card draw and are not. The
+        // first three (loot, cycling, replacement) are no new ruling — each
+        // follows from one already made, and together they took CardAdvantage from 135 wrong out of 355 fired to 39
+        // out of 263 (precision 62.0% -> 85.2%).
+        //
+        //   A loot draws and discards in the same breath. "Draw then discard is
+        //   Filter alone" was ruled on 2026-09-04 and never applied on this side,
+        //   so Bazaar of Baghdad and every "draw a card, then discard a card"
+        //   vehicle counted as advantage.
+        private static readonly Regex Loot = Rx(
+            @"draws? [\w]+ (?:additional )?cards?, then discards?"
+            + @"|discards? [\w]+ cards?[^\n.]{0,20}(?:if you do, )?draws? [\w]+ cards?"
+            + @"|you may discard a card\. if you do, draw"
+            // The same loot with the halves in a sentence each, which the two
+            // patterns above cannot cross because neither lets a full stop
+            // through. Confirmed as parity on 2026-09-20 by the ruling that put
+            // Brainstorm back in Filter: Rook Turret and Oblivious Bookworm say
+            // "you may draw a card. If you do, discard a card" and neither is
+            // tagged, and Reckless Detective charges the card with a "sacrifice
+            // an artifact or" in front of it.
+            + @"|draws? \w+ cards?\. if you do, discards?"
+            + @"|discards? \w+ cards?\. if you do, draws?"
+            // …and the halves joined by THEN across a full stop, which is the
+            // same sentence pair with the condition left out. Ill-Timed
+            // Explosion draws two and hands two back, and was reading as
+            // advantage on top of the Filter it already had.
+            + @"|draws? \w+ cards?\. then you may discards? \w+ cards?"
+            // Two more named Filter by the human on 2026-09-27: a LAND may stand
+            // in for the card (Highway Robbery), and N for N is still level
+            // (Horrid Shadowspinner draws its power and discards as many).
+            + @"|discards? a card or sacrifice (?:a|an) \w+\. if you do, draws?"
+            + "|" + DrawThatManyHandedBack);
+
+        //   Cycling pays a card to replace itself: exactly parity. It fired only
+        //   because its REMINDER text spells out an activated ability that draws.
+        private static readonly Regex Cycling = Rx(@"discard this card: draw a card");
+
+        //   …and only the draw OF THE CYCLING, read 2026-11-28: a card that draws
+        //   on its own as well keeps that draw — Boon of the Wish-Giver's "Draw
+        //   four cards", Reconnaissance Mission's draw on every hit, both
+        //   +CardAdvantage by hand on 2026-11-27 (2 of 2 reviewed with a draw of
+        //   their own; Ominous Seas and Unpredictable Cyclone, untagged, only
+        //   replace a draw). The card is asked again with the reminder blanked.
+        private static readonly Regex CyclingReminder = Rx(@"\([^)\n]*discard this card: draw a card[^)\n]*\)");
+
+        private static bool DrawsBesidesItsCycling(Card card, string text) =>
+            Classify(new OneAbility(card, CyclingReminder.Replace(text, " "))).HasFlag(CardEffect.CardAdvantage);
+
+        //   And a REPLACEMENT draw adds nothing at all — it spends the draw you
+        //   were going to have anyway on something else. Ruled 2026-09-21: all
+        //   three reviewed cards written this way are untagged, and each is
+        //   tagged for what it swaps the draw FOR instead (Aladdin's Lamp
+        //   Filter, Mangara's Tome and Ring of Ma'rûf Tutor).
+        private static readonly Regex ReplacesTheDraw = Rx(
+            @"the next time you would draw a card");
+
+        //   A DRAW THE CARD CANNOT MAKE HAPPEN BY ITSELF is not in the count,
+        //   ruled 2026-11-07 as part of the definition ("Dentro il conto"): a
+        //   card that never arrives is not a card. It was "la difficoltà di
+        //   trigger" from 2026-09-21, read one card at a time; the shapes below
+        //   are now the principle's three ways and not exceptions. CHANCE —
+        //   a coin flip (Goblin Artisans), a card name to guess (The Clone
+        //   Saga, Diviner's Lockbox), a life swap that has to leave you worse
+        //   off (Mister Negative). A SECOND CARD OF YOURS aimed at it — an
+        //   Aura spell or an activated ability targeting it (Fugitive Druid,
+        //   Professor Hojo). THE OPPONENT'S CHOICE — aiming at the card itself
+        //   (Altanak), paying to free their creature (Hold for Ransom),
+        //   handing your creature back, or attacking their own teammate, which
+        //   in the cube's 2vs2 never happens (Karazikar, the Eye Tyrant).
+        //
+        //   Surrak, Elusive Hunter was the line this did not cross until
+        //   2026-11-12 (C1): an opponent's spell touching your creatures is
+        //   their choice too, and it is in the list below. Not a draw the
+        //   card feeds itself: Avatar Aang's "whenever you ... firebend, draw a
+        //   card" was a difficulty from 2026-09-22 and is CardAdvantage since
+        //   2026-11-07, because its own firebending 2 fires on every attack.
+        //   Nor a common event that other cards bring about (Lich and Marina
+        //   Vendrell's Grimoire draw on any life gained, both CardAdvantage).
+        private static readonly Regex ADrawYouCannotCount = Rx(
+            @"flip a coin[^\n]{0,80}draws? (?:a|one) card"
+            // Mister Negative draws only when the life he swapped left him
+            // WORSE OFF, which is the same "you cannot ask for this" the coin
+            // flip is; he was hand-tagged Steal alone, and is Burn alone since
+            // the swap went to Burn on 2026-11-08.
+            + @"|exchange life totals[^\n]{0,80}draws? that many cards"
+            + @"|becomes? the target of an (?:aura spell|activated ability)[^\n]{0,80}draws? (?:a|one) card"
+            + @"|become the target of an activated ability, draws? (?:a|one) card"
+            // A creature dealing combat damage to its OWNER needs a creature
+            // that was handed to somebody else, a trigger the card cannot count
+            // on (the trigger-difficulty family, one card at a time): The Beast,
+            // Deathless Prince, the one reviewed card that says it, is Steal
+            // alone by hand (read 2026-10-16).
+            + @"|combat damage to its owner,[^\n]{0,40}draws? (?:a|one) card"
+            // Anything of yours becoming the target of an opponent's spell or
+            // ability waits on THEIR choice, ruled 2026-11-12 (C1, under the
+            // definition of 2026-11-07): the card itself (Altanak,
+            // Cactarantula, read 2026-10-16) and the board alike — Battle
+            // Mammoth's "a permanent you control" and Fey Steed's "a creature
+            // or planeswalker", untagged by hand; Surrak, Elusive Hunter and
+            // Elrond, Master of Healing, tagged under the 10-16 reading that
+            // the board "happens by itself", handed back. 0 of 6 reviewed now.
+            // Two cards wait on the same choice: Warden of the Woods' "you may
+            // draw two cards", untagged by hand (read 2026-11-28, 1 of 1).
+            + @"|\bbecomes? the target of a spell or ability an opponent controls, (?:you may )?draws? (?:(?:a|one) card|(?:two|three) cards)"
+            // …and the card becoming the target of a spell YOU control, which
+            // needs a second card of yours aimed at it (Nadu's reading, below):
+            // Stormchaser Drake, untagged by hand, the one reviewed card that
+            // says it (read 2026-11-12).
+            + @"|\bbecomes? the target of a spell you control, (?:you may )?draws? (?:a|one) card"
+            // A hit only a creature TOKEN can bring, on a card that makes none:
+            // Curiosity Crafter, untagged by hand, the one reviewed card that
+            // says it (read 2026-11-12).
+            + @"|\bwhenever a creature token you control deals combat damage to a player, (?:you may )?draws? (?:a|one) card"
+            // Handing a permanent of yours to another player for the card left
+            // this list on 2026-10-14 ("Tutti e due CA"): Discerning Financier
+            // gives away a Treasure and Stiltzkin, Moogle Merchant any permanent,
+            // and both draw. Yes Man, Personal Securitron, tagged, gives ITSELF.
+            // A CHOSEN CARD NAME asks you to name a card and then meet it
+            // (2026-09-22): The Clone Saga draws only if a creature with the
+            // name you picked connects, that same turn. Diviner's Lockbox
+            // guesses the top card by name for three ("No CA, è difficoltà",
+            // 2026-10-23), OVERTURNED 2026-12-12 ("Mettiamo CA ad entrambe"):
+            // it is read by DivinersLockboxGuess, and this alternative never
+            // matched it ("choose a card name," has a comma, no full stop;
+            // measured: it keeps only The Clone Saga out). BENDING
+            // left this list on 2026-11-07, see above.
+            + @"|choose a card name\.[^\n]{0,120}with the chosen name"
+            // An opponent attacking ANOTHER opponent, which the cube's 2vs2
+            // never produces: the two are a team (Karazikar, the Eye Tyrant,
+            // untagged by hand 2026-11-06, read 2026-11-07, "In 2vs2 non scatta").
+            + @"|whenever an opponent attacks another one of your opponents"
+            // A draw an OPPONENT buys for you: Hold for Ransom hands the
+            // creature it holds "{7}: Hold for Ransom's controller sacrifices
+            // it and draws a card", the price of letting it go (Pacify alone
+            // by hand, read 2026-10-23).
+            + @"|'s controller sacrifices it and draws (?:a|one) card");
+
+        //   A LOOT EVERY PLAYER MAY TAKE is parity for each of them, yours
+        //   included: Mog, Moogle Warrior's "each player may discard a card.
+        //   Each player who discarded a card this way draws a card".
+        //
+        //   This was EverybodyDrawsTheSame until 2026-11-07, which also read a
+        //   draw the OTHER SIDE gets in the same breath as parity across the
+        //   table (Tataru Taru, The Legend of Yangchen). OVERTURNED by the
+        //   definition of 2026-11-07, which counts YOUR cards only ("Conto
+        //   netto", against "Carta che l'avversario non ha"): Yangchen's "You
+        //   may have target opponent draw three cards. If you do, draw three
+        //   cards" is +2 for you whatever they draw, like Howling Mine, and
+        //   Tataru Taru's enters draw is a cantrip either way.
+        private static readonly Regex EachPlayerMayLoot = Rx(
+            @"each player[\w ,'-]{0,30}discards?[^\n]{0,60}"
+            + @"each player who discarded[^\n]{0,40}draws?");
+
+        // EXILE AND PLAY IT FROM THERE, in the five wordings the tag could not
+        // read. Ruled 2026-09-21: the human confirmed the whole family is
+        // CardAdvantage, and it was the single biggest hole left — twenty
+        // reviewed cards, every one tagged, every one missed, because each
+        // writes the same idea differently.
+        //
+        //   1. Dig until a nonland card turns up and play it (Solstice
+        //      Revelations, Breaching Dragonstorm). DISCOVER spells the same
+        //      thing out in its reminder text, and joined this pattern until
+        //      2026-09-29 — see Discovers for why it is asked apart now, and
+        //      why this pattern is asked with reminder text blanked.
+        //   2. A standing permission over a growing pile: "you may play cards
+        //      exiled with this creature" (Evendo Brushrazer, Urianger, Wheel of
+        //      Potential, Triple Triad).
+        //   3. The pile going to your HAND instead (Necropotence, Duplicity,
+        //      Knowledge Vault).
+        //   4. Casting from among the exiled cards for free (Kefka, Portent of
+        //      Calamity, Etrata).
+        //   5. The top of SOMEBODY ELSE'S library, which the several-cards rule
+        //      already read for a count but not for one card (Vaan).
+        private static readonly Regex ExileAndPlayFromThere = Rx(
+            // Not a card exiled only to count its mana value as damage (Undying Flames).
+            @"exiles? cards? from the top of your library until you exile a nonland card"
+            + @"(?!\. [^.\n]{0,40}\bdeals damage [^.\n]*\bequal to that card's mana value)"
+            + @"|(?:play|cast) (?:any number of |all |the )?(?:cards?|spells?|them)"
+            + @"[\w ,'-]{0,30}exiled (?:with|this way|by)"
+            // …and the same permission naming the pile in the singular, which
+            // is how a card that exiles ONE card writes it: "you may cast the
+            // exiled card without paying its mana cost" (Etrata).
+            + @"|you may cast the exiled cards?"
+            + @"|exiles? the top card of your library face down[^\n]{0,90}(?:put )?that card into your hand"
+            // "Into their OWNERS' HANDS", the plural, and "exiled with IT":
+            // Connecting the Dots and Expert-Level Safe, CardAdvantage by
+            // hand, were missed on those two words (read 2026-10-16, 2 of 2).
+            // Only "ALL cards exiled with it": Toluz, Clever Conductor returns
+            // what its discards left behind when it dies, and is a Filter.
+            + @"|cards?[\w ]{0,12}exiled with this [\w]+ into (?:your|their owners?'?s?'?) hands?"
+            + @"|all cards exiled with it into (?:your|their owners?'?s?'?) hands?"
+            + @"|(?:cast|play) (?:a |any number of )?(?:spells?|cards?)[\w ,'-]{0,40}"
+            + @"from among (?:the |cards )?exiled"
+            // …and the pile NAMED BY ITS COUNTER, a standing permission to play
+            // lands and cast spells from elsewhere (Kagha, Shadow Archdruid,
+            // read 2026-10-30, 9 of 10), read 2026-11-13: Grolnok, the Omnivore's
+            // "from among cards you own in exile with croak counters on them"
+            // and Draugr Necromancer's "from among cards in exile your opponents
+            // own with ice counters on them" (an opponent's creature, played by
+            // you on every hit, the reading of 2026-11-10), both CardAdvantage by
+            // hand. Counted: 2 reviewed cards say it as a line of its own, 2
+            // tagged, no unreviewed card; Gix, Intellect Devourer and Elder Brain,
+            // tagged, say "exiled this way / with this creature" and were read
+            // already. ONLY as a line of its own: the same permission behind a
+            // trigger is a cast per event, not a standing one — The Dragon-Kami
+            // Reborn's "Whenever this creature or a Dragon you control dies, you
+            // may cast a creature spell from among cards you own in exile with
+            // hatching counters" is Filter alone by hand (read without the
+            // anchor: 5 reviewed right, 1 wrong, and Goliath Daydreamer's attack
+            // trigger, unreviewed, moved with it).
+            + @"|(?<=\n|^)you may (?:play lands and )?cast spells from among cards (?:you own |your opponents own )?in exile "
+            + @"(?:you own |your opponents own )?with \w+ counters on them"
+            // The count is optional here too: Vaan exiles THE TOP CARD of the
+            // player he hit and says "You may cast it", one card at a time and
+            // every combat. "Their library" joins "that player's" because
+            // Outrageous Robbery writes the same sentence that way, and the
+            // permission is allowed a few words of its own ("You may look at
+            // and play those cards").
+            // The window is 40 and not 80, and the permission may not be for
+            // ONE OF the cards. Both were measured: at 80 the pattern reaches
+            // past a price into a permission on the far side of it (Reno and
+            // Rude charges a creature or artifact for the card it exiled and is
+            // Steal), and "you may play ONE of those cards" is the several-for-
+            // one count that ExileSeveralAndChooseOne already rules is a Filter
+            // (Fire Lord Ozai).
+            + @"|exiles? the top (?:\w+ )?cards? of (?:that|target|each|their) ?(?:player|opponent)?'?s? ?library"
+            + @"[^\n]{0,40}(?:you )?may [\w ]{0,25}(?:cast|play)(?! one of those)");
+
+        // A one-card draw on a spell that can be CAST TWICE is two cards for
+        // one, which is the same count Welcome the Dead's flashback makes.
+        // Unending Whisper is "Draw a card." plus harmonize and nothing else.
+        // A SELECTION BEFORE THE ONE CARD is the same count, ruled 2026-11-10
+        // ("Solo CA", asked on Scour All Possibilities against Unending
+        // Whisper): "Scry 2, then draw a card" or one of the top few into the
+        // hand, cast twice, is a certain gain and so this tag alone, Filter
+        // going by the 2026-09-27 rule. Scour All Possibilities, Dreams of
+        // Laguna and Resentful Revelation named (Filter alone by hand, 0 of 3).
+        private static readonly Regex OneDrawButTwoCasts = Rx(
+            @"^(?:(?:scry|surveil) \d+, then )?draw a card\."
+            + @"|^look at the top (?:two|three|four|five|x|\d+) cards of your library\. "
+            + @"put one of them into your hand and the (?:rest|other)\b"
+            // …and one card of a TYPE revealed from among them, read 2026-11-12:
+            // Tapping at the Window's "You may reveal a creature card from among
+            // them and put it into your hand" with flashback (CardAdvantage and
+            // Filter by hand, the one reviewed card; Arcane Infusion, unreviewed,
+            // says the same for an instant or sorcery).
+            + @"|^look at the top (?:two|three|four|five|six|seven|x|\d+) cards of your library\. "
+            + @"you may reveal an? [\w ]{1,30} card from among them and put it into your hand\b"
+            // …and a draw that is CONDITIONAL, read 2026-11-24: Cling to
+            // Dust's "If it was a creature card, you gain 3 life. Otherwise, you
+            // draw a card" with escape is one card for one on the first cast
+            // and a card again on the second, "a one-card draw on a spell that
+            // can be cast twice is two cards for one" (above), CardAdvantage
+            // alone by hand, 1 of 1: no other spell draws only when the card it
+            // exiled is not a creature.
+            + @"|^exile target card from a graveyard\. if it was a creature card, you gain 3 life\. otherwise, you draw a card\.",
+            RegexOptions.Multiline);
+
+        // JUMP-START pays a card from the hand for its second cast, so one card
+        // cast twice is parity under the net count of 2026-11-07: minus one,
+        // plus one, then minus one, plus one. Start the TARDIS is Filter alone
+        // by hand; Radical Idea ("Draw a card." and jump-start, unreviewed)
+        // lost the tag OneDrawButTwoCasts had given it.
+        private static readonly Regex PaysACardForTheSecondCast = Rx(@"^jump-start\b", RegexOptions.Multiline);
+
+        // The same count for ONE CARD FETCHED BACK to the hand, ruled 2026-11-10
+        // ("CA ok"): Inspiration from Beyond, Regrowth alone by hand on 09-23,
+        // returns an instant or sorcery and does it again with its flashback,
+        // minus one, plus one, plus one. It overturns the reading of the cipher
+        // ruling the same day, which had kept Midnight Recovery out on that card
+        // and Charred Graverobber (0 of 2). The noun is a card TYPE or none: a
+        // creature type is the tribal ruling of 2026-10-16, and Charred
+        // Graverobber's "outlaw card" (Assassins, Mercenaries, Pirates, Rogues
+        // and Warlocks) stays Regrowth alone, as the hand left it on 09-25.
+        private static readonly Regex OneRegrowthButTwoCasts = Rx(
+            @"\breturn (?:target|an?|up to one target) "
+            + @"(?:(?:instant or sorcery|creature|artifact|enchantment|land|permanent|nonland) )?"
+            + @"card from your graveyard to your hand\b");
+
+        // …unless the pile is THEIRS. The second wording above reads "you may
+        // cast cards exiled with Azula", and Azula exiles a creature an
+        // opponent controls and a card from their graveyard — Removal alone by
+        // hand, no CardAdvantage (it was Steal too until 2026-11-08, when a card
+        // of theirs played stopped being a theft). Crabomination is the
+        // same card with three zones. What separates them from Vaan and
+        // Outrageous Robbery, which ARE tagged CardAdvantage, is that those two
+        // take the top of an opponent's LIBRARY: cards nobody had yet.
+        private static readonly Regex ThePileIsTheirsAlready = Rx(
+            @"exiles? an? [\w ]{0,20}(?:creature|permanent) they control"
+            // Crabomination reaches three zones in one sentence and puts the
+            // library first, so the graveyard half sits 32 characters in where
+            // 25 were allowed; the hand is the same robbery in a third place.
+            + @"|exiles? [\w ,]{0,60}card at random from their (?:graveyard|hand)"
+            // Their GRAVEYARD said the long way round, which is the commonest
+            // wording of all: "exile up to one card from that player's
+            // graveyard" and then a permission to cast it (Hama, the
+            // Bloodbender). Six reviewed cards reach into a named opponent's
+            // graveyard and not one of them was CardAdvantage when read — they
+            // were Reanimate and Steal, because the card was already somebody's;
+            // the Steal went on 2026-11-08 (Steal.md: a card of theirs played).
+            + @"|cards? from (?:that|target|an) (?:player|opponent)'?s graveyard"
+            // …and their HAND, one card chosen from it: Null Summoner exiles
+            // it as it enters and may cast it later, Discard alone by hand
+            // (read 2026-11-28, Hama's one card once; 0 of 4 reviewed that
+            // choose and exile a card from a revealed hand are tagged).
+            + @"|reveals their hand\. you choose an? [\w ]{0,20}card from it\. exile that card"
+            // …and their SPELL, exiled off the stack and cast for free:
+            // Smirking Spelljacker, the one reviewed card written this way,
+            // is Counter by hand and not CardAdvantage (read 2026-10-16, 0 of 1
+            // tagged). Any target spell too: Gale's Redirection, Counter by hand
+            // (read 2026-10-23). Both were Steal as well until 2026-11-08.
+            + @"|exile target spell\b");
+
+        //   An ability that sacrifices the permanent runs once, so it is not the
+        //   repeatable draw the 2026-09-11 ruling asked for — the same reading
+        //   that keeps a one-shot sacrifice out of the Sacrifice tag.
+        //
+        //   The sacrificing line has to be the line that DRAWS, added
+        //   2026-09-21. Asked of the whole card it billed a draw to whatever
+        //   ability happened to eat the permanent, which is a different ability:
+        //   Cryogen Relic draws when it enters and again when it leaves, and
+        //   separately sacrifices itself to stun a creature, and was losing the
+        //   tag to the stun. Same correction RepeatableWording needed on
+        //   2026-09-20, and for the same reason.
+        private static readonly Regex DrawBySacrificingItself = Rx(
+            @"^[^\n:]{0,60}sacrifice this [\w]+[^\n:]{0,30}:[^\n]{0,90}draw", RegexOptions.Multiline);
+
+        //   …except when the ability is printed INSIDE QUOTES and handed to a
+        //   whole class of permanents, where "this permanent" is a different
+        //   body every time and the card spends none of itself. Mnemonic Sliver
+        //   gives every Sliver "{2}, Sacrifice this permanent: Draw a card" and
+        //   is the only reviewed card written that way; the Clue token's
+        //   identical reminder text is read by the Clue rules instead, which
+        //   already ask whether the card makes one Clue or many. Same reading
+        //   as OnlyPumpsInsideQuotes gives Buff. Added 2026-09-20.
+        private static readonly Regex DrawGrantedToOtherPermanents = Rx(
+            @"(?:(?:all|each) [\w' -]{0,20}|[\w' -]{0,20} you control) ha(?:s|ve) "
+            + @"""[^""]{0,40}sacrifice this [\w]+[^""\n:]{0,20}: ?draw");
+
+        //   …and when the card BUYS ITSELF BACK. Esoteric Duplicator's draw
+        //   sacrifices the artifact, and the trigger above it turns that
+        //   sacrifice into a token copy of the same artifact, so the ability is
+        //   on the table again and the card was never spent. Ruled 2026-09-20
+        //   after it was put to the human as the one card standing against the
+        //   self-sacrifice rule; it is the only reviewed card written this way.
+        private static readonly Regex SacrificeRefundedByACopy = Rx(
+            @"whenever you sacrifice this [\w]+[^\n]{0,120}create a token that's a copy of that");
+
+        // Casting out of a graveyard or out of exile is only advantage when you
+        // can go back to it, ruled 2026-09-16 — one flashback card is one card.
+        // The negative lookahead is what keeps warp and flashback REMINDER text
+        // out: those say "you may cast THIS CARD", and from your hand at that.
+        private static readonly Regex CastsAStreamFromElsewhere = Rx(
+            // "From AMONG CARDS IN your graveyard" is the same permission with
+            // three more words in it, and the Regrowth patterns already read it
+            // that way. Banon, the Returners' Leader casts one creature out of
+            // the graveyard on each of your turns and was missing the tag for
+            // no better reason than the wording (2026-09-20).
+            // The card may be DESCRIBED between its noun and the zone: Seifer
+            // Almasy casts "target instant or sorcery card WITH MANA VALUE 3 OR
+            // LESS from your graveyard" on every hit, and the window stopped at
+            // the noun.
+            // A land may come first: Kagha, Shadow Archdruid's "Once during
+            // each of your turns, you may play a land or cast a permanent
+            // spell from among cards in your graveyard …" (read 2026-10-30).
+            // The land may be described and given its own zone: Serra
+            // Paragon's "play a land from your graveyard or cast", The Eighth
+            // Doctor's "play a historic land or cast", both CardAdvantage since
+            // 2026-11-07 ("Tutti CA": a card every turn).
+            @"you may (?:play a (?:\w+ )?land(?: from your graveyard)? or )?cast (?!this card|it\b)[\w ,'-]{0,40}(?:spells?|cards?)[\w ,'-]{0,40} "
+            + @"from (?:among )?(?:cards in )?your graveyard"
+            // Granting FLASHBACK to a graveyard wholesale is the same standing
+            // permission written as a keyword — Iroh, Grand Lotus gives it to
+            // every instant and sorcery you own during your turn.
+            + @"|cards? in your graveyard ha(?:s|ve) flashback"
+            + @"|you may (?:cast|play) (?!this card|it\b)[\w ,'-]{0,40}(?:spells?|cards?) from exile"
+            + @"|(?:spells?|cards?)[\w ,'-]{0,20}(?:can be cast|may be cast) from your graveyard"
+            // The same stream written as an impulse out of the graveyard rather
+            // than a permission to cast from it: Tersa Lightshatter exiles a
+            // card at random from your graveyard on every attack and lets you
+            // play it. Ruled 2026-09-20 with Tersa's own reason — the loot half
+            // of that card nets nothing and it is this attack trigger that
+            // earns the tag. One reviewed card is written this way and it is
+            // tagged; the shape is kept narrow on purpose, because "exile cards
+            // from your graveyard" is also how escape and delve charge a cost.
+            + @"|exiles? [\w ,'-]{0,30}cards? [\w ,'-]{0,20}from your graveyard"
+            + @"[^\n]{0,60}you may play (?:that card|it)\b"
+            // …and a trigger ON A DISCARD that exiles ONE OF THEM and casts it
+            // (Inti, Seneschal of the Sun and Monument to Endurance, ruled
+            // 2026-10-13: a trigger on a discard that draws or impulses is this
+            // tag), read 2026-11-13: Conspiracy Theorist's "Whenever you discard
+            // one or more nonland cards, you may exile one of them from your
+            // graveyard. If you do, you may cast it this turn" is Containment
+            // Construct's "that card … play" with other nouns (CardAdvantage and
+            // Filter by hand, the Filter being its attack loot). Counted: 1
+            // reviewed card says "exile one of them", tagged. Widening the
+            // existing alternative from "play" to "cast" was measured and
+            // rejected: it reaches Tlincalli Hunter and Radiant Scrollwielder,
+            // Regrowth alone by hand (0 of 2 tagged), and two unreviewed.
+            + @"|exiles? one of them from your graveyard[^\n]{0,60}you may (?:cast|play) (?:that card|it)\b"
+            // The card CHOSEN in your graveyard first and cast after: Conduit
+            // of Worlds, on every tap (tagged, 2026-10-14).
+            + @"|choose target [\w ]{0,30}card in your graveyard[^\n]{0,80}you may cast that card"
+            // Out of ANY graveyard, every turn (Coram, the Undertaker, tagged,
+            // read 2026-10-27, 1 of 1: their graveyard on a repeat is this tag
+            // by the ruling of 2026-10-16, Saruman of Many Colors).
+            + @"|you may (?:play|cast) [\w ,'-]{0,40}(?:spells?|cards?) from among cards in graveyards");
+
+        // "Once during each of your turns" and "During your turn, you may" are
+        // permissions that keep standing, so they are repeatable with no trigger
+        // word for RepeatableWording to find.
+        private static readonly Regex StandingPermission = Rx(
+            @"once during each of your turns|during your turn,|each of your turns");
+
+        // The readings of 2026-11-07, each a card reviewed on 2026-11-06 or a
+        // known disagreement that the net count reads, no ruling asked:
+        //   STORM COPIES AN IMPULSE, one card off the top per copy (Galvanic
+        //   Relay, +CardAdvantage by hand) — StormKeyword beside ImpulseDraw in
+        //   Classify. Read from the text, not card.Keywords: the keyword line is
+        //   printed, and a card built without its keyword list stays readable.
+        //   A PILE EXILED BY THE CARD comes into the hand on a repeating
+        //   trigger (Wall of Mourning's coven end step, two cards in 2vs2).
+        //   THE TOP OF THEIR LIBRARY playable on every upkeep (Xanathar, Guild
+        //   Kingpin) — see TheirTopForYou.
+        //   SEVERAL CREATURE CARDS milled onto the battlefield and RETURNED to
+        //   the hand at the end step, not sacrificed (Random Encounter).
+        //   ONE CARD, THEN TRANSFORM THIS: the ability runs once (Ecstatic
+        //   Awakener, untagged by hand on 2026-11-06), the TransformsItselfAway
+        //   reading of 2026-09-22 asked of the draw.
+        //   A FACE-DOWN CARD THAT DIES and is cast as itself, every time (Cryptic
+        //   Pursuit): the manifest is a body (Tokens, 1 of 11 tagged), the cast
+        //   that follows is the card.
+        private static readonly Regex StormKeyword = Rx(@"^storm(?: \(|$)", RegexOptions.Multiline);
+
+        private static readonly Regex MilledCreaturesBackToHand = Rx(
+            @"\bput each (?:creature|nonland|permanent) card milled this way onto the battlefield\b"
+            + @"[^\n]{0,120}\breturn (?:those|the) creatures to their owner's hand");
+
+        private static readonly Regex DrawsOnceThenTransforms = Rx(
+            @"^[^\n:]{0,80}:[^\n]{0,20}\bdraws? (?:a|one) card, then transforms? this ", RegexOptions.Multiline);
+
+        //   A SELF-SACRIFICE withdraws only the card it pays for: Investigator's
+        //   Journal's "{2}, Sacrifice this artifact: Draw a card" sits under
+        //   "{2}, {T}, Remove a suspect counter from this artifact: Draw a card",
+        //   which comes round once per counter (+CardAdvantage by hand
+        //   2026-11-06). Reminder and quoted text are not the card's own.
+        private static bool AnotherAbilityDrawsAgain(string text) =>
+            Abilities(text).Any(a =>
+            {
+                string own = Quoted.Replace(Parenthetical.Replace(a, " "), " ");
+                return !DrawBySacrificingItself.IsMatch(own) && YouDraw.IsMatch(own)
+                    && AbilityRepeatsAtNoCostToItself(own);
+            });
+
+        //   The counting exception. A loot that draws THREE and discards one is
+        //   not parity, it is a Careful Study with a bonus — the guard was written
+        //   for the 1-for-1 case and was swallowing Emmessi Tome and Casting of
+        //   Bones with it. Only a PROVABLE gain rescues the tag: both counts have
+        //   to parse and the draw has to be the bigger one, so anything unreadable
+        //   stays parity.
+        //   Ruled again 2026-09-19, and this time from BOTH sides: the net is
+        //   the whole answer. Any net gain is CardAdvantage and stops being
+        //   Filter; a net of zero — discard two draw two — is Filter and never
+        //   CardAdvantage. Measured over the reviewed set before the ruling: of
+        //   the 41 cards that net nothing, 38 are Filter and 3 are advantage,
+        //   and of the 4 that net two, 3 are advantage and 1 is Filter.
+        //
+        //   The counts have to be read more loosely than they were. "Draw three
+        //   cards, then discard ONE OF THEM" never parsed because it does not
+        //   repeat the word "card" (Casting of Bones, Soldevi Sage), and a full
+        //   stop between the two halves stopped the match dead (Waterbending
+        //   Lesson, Alpharael). Both now parse; an unreadable count still stays
+        //   parity, which is what keeps "any number of cards" out.
+        //   "If you do," is a third way of joining the two halves, and it comes
+        //   after a full stop, so both counters have to be told about it (added
+        //   2026-09-20 alongside the Loot patterns that read the same shape).
+        private static readonly Regex DrawsThenDiscards = Rx(
+            @"draws? (\w+) cards?[.,]? (?:then |and |if you do, )?(?:you may )?discards? (\w+)(?: of them| cards?)");
+
+        private static readonly Regex DrawsThenPutsBack = Rx(
+            @"draws? (\w+) cards?, then put (\w+) cards? from your hand on (?:top|the bottom) of your library");
+
+        private static readonly Regex DiscardsThenDraws = Rx(
+            @"discards? (\w+) cards?[.,]?(?: if you do,)?[^\n.]{0,30}draws? (\w+) cards?");
+
+        // An impulse whose card may be cast only when it is of the tribe —
+        // "If it's a Goblin creature card, you may cast that card" (Rundvelt
+        // Hordemaster, untagged, read 2026-10-23). Not TribalCard on the whole
+        // ability: Harnesser of Storms triggers on an "Otter spell" and
+        // Daredevil pumps on a "Hero card", and both play any card (tagged).
+        private static readonly Regex ImpulseOnlyForATribe = new(
+            @"\b[Ii]f it's an? " + ACreatureType + @" (?:creature )?card, you may (?:cast|play)\b",
+            RegexOptions.CultureInvariant);
+
+        // Case-sensitive inside a case-blind Rx, for SecondHandOnTop.
+        private const string NotOnlyATribesSpells =
+            @"(?! (?-i:" + ACreatureType + @") (?:creature )?spells from the top)";
+
+        // A DRAW ON CASTING A TRIBE's SPELL is not CardAdvantage, ruled
+        // 2026-11-12 (C3, "Tribale mai CA"): Tyvar Kell's emblem "Whenever you
+        // cast an Elf spell, … you draw two cards", untagged by hand, and
+        // Leaf-Crowned Visionary (Elf) and Rose Noble (Doctor), tagged before
+        // and handed back — 2 of 3 reviewed were CardAdvantage. The type is a
+        // creature type, case-sensitive as in TribalCard; the subtypes of a
+        // spell are no tribe (Storyteller Pixie's Adventure, Pearl-Ear's Aura,
+        // CardAdvantage by hand). Blanked, not vetoed: the card keeps a draw it
+        // has elsewhere (DrawsOnlyForATribesSpell).
+        private static readonly Regex DrawForATribesSpell = new(
+            @"[Ww]henever you cast (?:an? |your first )?(?!(?:Adventure|Lesson|Arcane|Trap|Omen)s?\b)"
+            + ACreatureType + @"(?:(?:,(?: or| and)?| or| and) [A-Z][\w'-]+)* (?:creature )?spells?\b[^\n]*?\bdraws?\b[^\n]*",
+            RegexOptions.CultureInvariant);
+
+        // THE CARD ITSELF IS A CARD. Ruled 2026-09-19 and it completes the
+        // count: Ponder is -1 for the Ponder and +1 for the draw, which is
+        // zero, and Grab the Prize is -1 for the spell, -1 for the discard it
+        // charges and +2 for the draw, which is also zero. A one-shot therefore
+        // has to draw TWO more than it pays before it has gained anything,
+        // while a REPEATABLE ability paid for the card once and never again and
+        // needs only one. That is the whole difference between Emmessi Tome
+        // ("{5}, {T}: Draw two cards, then discard a card", a card every
+        // activation) and Racers' Scoreboard, which prints the same words on an
+        // enters trigger and nets nothing.
+        //
+        // Repeatable means an activated ability you can use again — so an
+        // ability that SACRIFICES the permanent does not count, which is why
+        // Starting Column is read as the one-shot it is.
+        private static bool TheLootRepeats(string text) =>
+            (AnyAbilityWithACost.IsMatch(text) && !DrawBySacrificingItself.IsMatch(text))
+            || RecurringTrigger.IsMatch(text);
+
+        // …and a card that gives ITSELF a second cast is not one card either.
+        // Ruled 2026-09-21, and it is the count again rather than a new idea:
+        // Welcome the Dead draws two and discards one, which is nothing once
+        // the spell is paid for, but with flashback it is cast twice for one
+        // card and the sum is -3 +4. Winternight Stories does the same behind
+        // harmonize, Whispers of the Muse behind buyback.
+        //
+        // This is the OPPOSITE of the Regrowth ruling on the same keywords,
+        // deliberately: there, a card that rebuys itself is not recursion
+        // because nothing was fetched; here, it really is a second helping of
+        // the same draw, so it stops the "the card itself is a card"
+        // subtraction from being charged twice.
+        //
+        // An OMEN is not a second cast, ruled 2026-09-29: its "(Then shuffle
+        // this card into its owner's library.)" sends the card away, it does
+        // not hand it back, so Flush Out's "discard a card. If you do, draw two
+        // cards" nets zero like Abandon Attachments and is Filter alone. The
+        // alternative that read that reminder as a rebuy matched nothing in
+        // the store but the five Omens, and was removed.
+        //
+        // CIPHER is a second cast too, and a third, ruled 2026-11-10 ("Sì,
+        // cipher ripete"): the card is encoded on a creature and cast again on
+        // every hit, as an Equipment's trigger comes back (Arcane Heist named,
+        // against Deluxe Dragster's same cast on combat damage; Last Thoughts
+        // unreviewed). A card fetched back to the hand counts the same, since
+        // 2026-11-10: see OneRegrowthButTwoCasts.
+        private static readonly Regex CastsItselfASecondTime = Rx(
+            @"\b(?:flashback|harmonize|escape|jump-start|aftermath|buyback|rebound|retrace|encore|cipher)\b");
+
+        private static readonly Regex AnyAbilityWithACost = Rx(@"^[^\n:]{1,70}:", RegexOptions.Multiline);
+
+        // Cards paid that the paired draw/discard patterns cannot see, because
+        // they are spent in a different sentence or by a different verb. A
+        // discard charged AS A COST is still a card (ruled 2026-09-19, the
+        // ruling that corrected Krovikan Sorcerer), and so are the lands
+        // Soldevi Sage feeds itself.
+        private static readonly Regex AdditionalCostDiscard = Rx(
+            @"as an additional cost to cast this spell,[^\n.]{0,60}discard");
+
+        // The same thing charged by an ACTIVATION cost rather than a casting
+        // one — "{T}, Discard a black card: Draw two cards, then discard one of
+        // them" pays two cards for two and gains nothing (Krovikan Sorcerer).
+        // Asked of the line, so a discard ability elsewhere on the card cannot
+        // be billed to this loot; the lookahead keeps cycling reminder text out.
+        // The line has to DRAW, too, since 2026-10-14: Chivalric Alliance pays
+        // a card for a Knight and Psychic Frog for a counter, and both lost the
+        // draw on their combat triggers to it (tagged by hand).
+        // Not a LAND card, read 2026-10-23: Soul of Windgrace pays one for its
+        // draw and puts lands back from a graveyard every time it attacks
+        // (tagged; the one other card in the store saying it is unreviewed).
+        private static readonly Regex ActivationCostDiscard = Rx(
+            @"^[^\n:]{0,50}discard (?!this card|a land card\b)(?:a|one|two|three|\w+) (?:\w+ )?cards?[^\n:]{0,30}:(?=[^\n]{0,100}\bdraw)",
+            RegexOptions.Multiline);
+
+        // …but ONE card for TWO, again and again, nets a card each time and is
+        // CardAdvantage, ruled 2026-11-03 on Niambi, Esteemed Speaker ("CA"):
+        // "{1}{W}{U}, {T}, Discard a legendary card: Draw two cards" is "a draw
+        // you can go back to", and Key to the Side-Door, the same ability with a
+        // longer noun, was CardAdvantage already. The cost is mana, a tap and
+        // that one discard and nothing else, and the draw is two and no more:
+        // Krovikan Sorcerer draws two and discards one, Pumpkin Bombs discards
+        // two for three and then hands itself to an opponent, so it runs once
+        // for you and nets zero ("Non è CA perché poi lo passi ad un avversario
+        // e ne perdi il controllo", 2026-11-07; a 2-for-3 that stays yours would
+        // net one each time, like Ormos's 3-for-5, proposed CardAdvantage; the
+        // family is Pumpkin Bombs alone, so no rule reads the handover). Counted
+        // before it was written: Niambi is the only card
+        // in the store whose line has this shape, so the ruling fixes the shape
+        // and not a family.
+        // A PERMANENT sacrificed beside the discard costs nothing, ruled
+        // 2026-11-07 ("No, conta la mano"): Falkenrath Pit Fighter's "Discard a
+        // card, Sacrifice a Vampire: Draw two cards" nets a card each time.
+        private static readonly Regex OneCardForTwoEachTime = Rx(
+            @"^(?:\{[^{}]+\},? ?)*discard (?:a|one) (?:\w+ )?cards?"
+            + @"(?:, sacrifice (?:a|an|another) (?!this\b)[\w ]{1,30}?)?(?: ?,? ?\{[^{}]+\})*: draw two cards(?!, then)",
+            RegexOptions.Multiline);
+
+        private static bool PaysACardPerActivation(string text) =>
+            ActivationCostDiscard.IsMatch(OneCardForTwoEachTime.Replace(text, " "));
+
+        // Whose draw is it? A card that only ever draws for somebody ELSE gives
+        // nothing away for free — Sibilant Spirit and Harbor Guardian pay the
+        // defending player for the privilege of attacking, and Lord of
+        // Tresserhorn hands two cards across the table. "TARGET player" and
+        // "EACH player" are deliberately NOT in this list: you point Ancestral
+        // Recall and Braingeyser at yourself, and 12 of the 21 cards written that
+        // way are tagged. Ruled 2026-09-19 over 10 cards, 8 of them untagged.
+        // The subject sits IMMEDIATELY in front of the verb, with nothing between
+        // but an optional "may". Twenty characters of filler let the rule read
+        // "a creature you control becomes the target of a spell AN OPPONENT
+        // CONTROLS, DRAW a card" (Surrak) as somebody else's draw, when "an
+        // opponent" there is a possessive clause and the drawing is yours —
+        // the same trap GivesControlAway fell into on 2026-09-19.
+        // NB "that player" keeps its "may". Without it the rule reads Howling
+        // Mine's "that player draws an additional card" as somebody else's draw,
+        // when the whole point of the card is that it draws for YOU too.
+        // …and "that player MAY draw" after "each player's step" is Howling Mine
+        // too, the drawback the drawer accepts included: ruled 2026-11-29 ("CA
+        // a entrambe"), Peace in Our Time's "at the beginning of combat on
+        // each player's turn, that player may draw a card. If they do, they
+        // can't attack" and Academy Loremaster's "spells they cast this turn
+        // cost {2} more" (named, +CardAdvantage). Soldevi Sentry's "choose
+        // target opponent … that player may draw" stays theirs.
+        private static readonly Regex TheirDraw = Rx(
+            @"(?:(?:defending player|its controller|an opponent|each opponent|target opponent"
+            + @"|another player)(?: may)?|(?<!\beach player'?s [\w ]{0,20}, )that player may) draws? "
+            + @"(?:a|one|two|three|four|five|x|\d+|that many|cards)"
+            // "At the beginning of each OPPONENT'S draw step, that player
+            // draws an additional card" is Malignant Growth handing the
+            // cards to them. Howling Mine prints the same clause behind
+            // "each PLAYER's draw step" and deals you in, which is why the
+            // step's owner is what this reads rather than the pronoun.
+            + @"|at the beginning of each opponent'?s [\w ]{0,20}step, that player draws"
+            // The player whose permanent was exiled shuffles and draws for what
+            // it lost (The End, Deadly Cover-Up), untagged by hand 2026-10-14.
+            + @"|that player shuffles, then draws"
+            // …and the owner of the permanent shuffled away (Oblation).
+            + @"|\bowner of target [^.\n]{0,60} shuffles it into their library, then draws"
+            // "THAT PLAYER" is an opponent when the sentence before has just
+            // named one: Red Death, Shipwrecker goads a creature "an opponent
+            // controls. That player draws a card", and you add the mana. Read
+            // 2026-10-16 on the one reviewed card written this way (untagged for
+            // it, hand: Ramp). Howling Mine's "that player draws an additional
+            // card" follows "each player's draw step" and is not this.
+            + @"|an opponent controls\. that player draws (?:a|one) card"
+            // …and "THEY" after the opponent who just discarded: Skullknocker
+            // Ogre's "that player discards a card at random. If the player does,
+            // they draw a card", Discard alone by hand (read 2026-11-28, the
+            // Red Death reading; 1 of 1 reviewed written so). Only after a
+            // DISCARD: "whenever a player casts a spell, that player may pay {2}.
+            // If the player does, they draw a card" (Unifying Theory, Horn of
+            // Plenty, unreviewed) deals you in, Howling Mine's reading; the bare
+            // "if the player does, they draw" took both, MEASURED AND REJECTED.
+            + @"|\bdiscards? [^.\n]{0,30}\. if the player does, they draw (?:a|one) card"
+            // …and the player the card just hit, wheeling THEIR hand: Miss
+            // Highwater's "deals combat damage to a player …, they may discard
+            // their hand. If they do, they draw seven cards" (Tokens alone by
+            // hand, read 2026-11-29 on Red Death's reading; 1 of 1). Gix,
+            // Yawgmoth Praetor's "its controller may pay 1 life. If they do,
+            // they draw a card" is your creatures' draw and keeps the tag.
+            + @"|\bthey may discard their hand\. if they do, they draw");
+
+        // Asked by STRIPPING, not by a lookbehind. "Defending player may draw a
+        // card" puts "may " between the subject and the verb, so a lookbehind
+        // sees only "may " and lets the whole phrase through — which is how
+        // Sibilant Spirit and Harbor Guardian survived the first cut of this
+        // rule. Blank out every draw that belongs to somebody else first, then
+        // ask whether any draw is left standing.
+        private static readonly Regex YouDraw = Rx(
+            @"\bdraws? (?:a|one|two|three|four|five|six|seven|x|\d+|that many|cards)");
+
+        // Triggering OFF a draw is not drawing. Underworld Dreams and Clinquant
+        // Skymage wait for a card to be drawn and then do something else; 9 of
+        // the 10 cards written this way carry no tag.
+        // "Whenever ENCHANTED PLAYER draws" is a Curse watching an opponent
+        // (Curse of Fool's Wisdom, Burn alone by hand, read 2026-10-23).
+        private static readonly Regex TriggersOffDrawing = Rx(
+            @"whenever (?:you|an opponent|a player|another player|one or more players|enchanted player) draws?");
+
+        // "Activate only once." closes an ability that runs once a GAME, so the
+        // activated draw is a one-shot, not the repeatable draw of the
+        // 2026-09-11 ruling: Thought Shucker ("Activate only if there are seven
+        // or more cards in your graveyard and only once."), the one reviewed
+        // card whose draw says it, untagged (read 2026-10-16). Asked of the
+        // line that DRAWS: Duggan, Private Detective prints the same words on
+        // its damage ability and keeps the tag from its investigate. "Only
+        // once EACH TURN" does not end the line, so it is not this.
+        private static readonly Regex DrawOnceOnly = Rx(
+            @"^[^\n:]{1,70}:[^\n]*\bdraws? (?:a|one) card[^\n]*\bonly once\.?$", RegexOptions.Multiline);
+
+        // A trigger that waits for a spell or ability to TARGET a creature, with
+        // no opponent named, needs a second card of your own to pull it (the
+        // reading ADrawYouCannotCount gives the Aura and the activated ability):
+        // Nadu, Winged Wisdom hands "whenever this creature becomes the target
+        // of a spell or ability, reveal the top card … put it into your hand" to
+        // every creature and was tagged by the rule that reads a repeated
+        // look-and-take. Read 2026-10-16; Fugitive Druid (untagged) is the
+        // same difficulty said for an Aura, and Nadu is the one reviewed card
+        // written without the opponent (hand: Ramp alone).
+        private static readonly Regex TargetedByYourOwnSecondCard = Rx(
+            @"\bbecomes? the target of a spell or ability,");
+
+        // The sibling of DrawBySacrificingItself, and the same reading: a card
+        // that exiles ITSELF out of your graveyard to draw runs exactly once.
+        // The five identical Surveyors ("Max speed — {3}, Exile this card from
+        // your graveyard: Draw a card") were four of the fifty over-fires.
+        // 27 cards, 25 of them untagged.
+        // Asked of the card with its REMINDER TEXT taken out, because encore
+        // and flashback both spell their cost as "Exile this card from your
+        // graveyard:" inside the brackets, and that is the keyword explaining
+        // itself rather than an ability that draws. Eumidian Wastewaker draws a
+        // card per land its attack buries and was losing the tag to its own
+        // encore reminder (2026-09-21).
+        private static bool SpendsItselfOutOfTheGraveyard(string text) =>
+            DrawByExilingItselfFromGraveyard.IsMatch(Parenthetical.Replace(text, " "));
+
+        private static readonly Regex DrawByExilingItselfFromGraveyard = Rx(
+            @"exile this card from your graveyard[^\n:]{0,30}:");
+
+        // Several cards off the top, or off THEIR top, that you may then play.
+        // The one-card version is the impulse rider and stays out; this is the
+        // draw-two wearing the same coat, which ImpulseOfSeveralCards already
+        // says, plus the version aimed at an opponent's library (Outrageous
+        // Robbery, Laughing Jasper Flint, Kotis). 15 cards, 14 tagged.
+        // The window was 80 characters and Three Wishes puts 108 between the two
+        // halves ("face down. You may look at those cards for as long as they
+        // remain exiled. Until your next turn, you may play those cards").
+        // Widened to 160 on 2026-09-20 and measured: 18 reviewed cards are
+        // written this way, 17 of them tagged, and the one that is not is
+        // Riverwheel Sweep, which ExileSeveralAndChooseOne takes out below.
+        private static readonly Regex ExileSeveralAndPlayThem = Rx(
+            @"exiles? the top (?:two|three|four|five|six|seven|eight|nine|ten|x|\d+) cards?"
+            + @"[^\n]{0,160}(?:you may (?:play|cast)|may play|may cast)"
+            + @"|exiles? the top \w+ cards? of (?:target |that )?(?:opponent|player)"
+            // THAT MANY off the top, the count carried in from the trigger
+            // (Virtue of Courage, tagged, 2026-10-14).
+            + @"|exiles? that many cards from the top of your library[^\n]{0,60}you may play"
+            // …and A NUMBER of them, counted from the board (Neriv, Crackling
+            // Vanguard, on every attack, tagged, read 2026-10-27, 1 of 1), all of
+            // them: End-Blaze Epiphany chooses one, the count of a Filter.
+            + @"|exiles? a number of cards from the top of your library[^\n]{0,160}you may play those cards");
+
+        // A Clue and an impulse draw are both "a card the opponent does not get",
+        // and neither is a draw, so both are asked the same question: is it one
+        // card, once? A single Clue has to be CASHED for {2} and a single impulse
+        // replaces the card that made it, so each is a rider rather than a card.
+        // They earn the tag when the card makes them REPEATEDLY, and an impulse
+        // earns it outright when it exiles more than one card — that is a draw
+        // two wearing a different coat. Ruled 2026-09-15.
+        // Read UNANCHORED, and measured that way 2026-09-19: the trigger word
+        // sits mid-line on half these cards (Obsessive Pursuit says "When this
+        // enchantment enters AND at the beginning of your upkeep"), and
+        // Sharp-Eyed Rookie puts 180 characters of condition between "Whenever"
+        // and "investigate". Loose costs one card — Sophia — and buys five.
+        // 15 fire, 14 tagged; the anchored version found 9.
+        private static readonly Regex RepeatableClue = Rx(
+            @"^[^\n:]{1,70}:[^\n]{0,120}(?:investigate|clue token)"
+            + @"|(?:whenever|at the beginning of)[^\n]{0,200}(?:investigate|clue token)",
+            RegexOptions.Multiline);
+
+        // Several Clues in one breath, the same reading the Treasure got on
+        // 2026-09-18: one has to be cashed for {2} and is a rider, but X of them
+        // is a draw X wearing a different coat. Nyla and Tamiyo Meets the Story
+        // Circle, both tagged.
+        private static readonly Regex SeveralClues = Rx(
+            @"create (?:two|three|four|five|x|\d+) clue tokens"
+            // "Four times" and up are the same count as three: Carnage
+            // Interpreter ("discard your hand, then investigate four times",
+            // CardAdvantage by hand) was missed because only twice, three and
+            // X were listed (read 2026-10-16; the family is 8 of 8 tagged).
+            + @"|investigates? (?:twice|(?:three|four|five|six|seven|eight|nine|ten|x|\d+) times)"
+            + @"|clue tokens?,? where x|investigate for each|clue token for each");
+
+        // A draw AND a Clue in one spell is two cards for one: Deduce, "Draw a
+        // card. Investigate.", is CardAdvantage by hand (read 2026-10-16, 1 of 1
+        // reviewed card written this way). The Clue is the second card, which
+        // is why the single Clue alone stays a rider.
+        private static readonly Regex DrawAndInvestigate = Rx(@"\bdraw a card\. investigate\b");
+
+        // "Draw that many cards" is a draw-for-each written the other way round,
+        // and the count is never one: Niv-Mizzet, Starwinder, Voracious
+        // Bibliophile. Restricted to YOUR draw — "each player draws that many"
+        // is a wheel (Teferi's Puzzle Box, Winds of Change) and pays everybody.
+        // 12 fire, 9 tagged; without the restriction 20 fire and 11 tagged.
+        private static readonly Regex DrawThatMany = Rx(
+            @"you (?:may )?draw that many cards|, draw that many cards");
+
+        // "You may LOOK AT AND play that card" is the same permission (Headliner
+        // Scarlett, every upkeep, tagged, read 2026-10-27; the four reviewed
+        // cards that say it are all tagged).
+        private static readonly Regex ImpulseDraw = Rx(
+            @"exiles? the top [\w ]{0,20}(?:card|cards) of your library"
+            + @"[^\n]{0,90}(?:you may (?:look at and )?(?:play|cast)|may play (?:it|them|that card))");
+
+        // More than one card off the top is a draw two, whatever it costs to cast.
+        // DISCOVER is ONE card off the top, cast for free or kept — the one-card
+        // impulse, which is a card only when the ability comes back. Ruled
+        // 2026-09-29 when the human took CardAdvantage off Geological Appraiser
+        // (discover 3 as it enters) and Hidden Volcano (the land sacrificed for
+        // discover 4), against Long-Range Sensor's charge counters and
+        // Caparocti Sunborn's attack, which repeat and are tagged. Asked of the
+        // ABILITY with the self-consuming costs subtracted, the same gate the
+        // top-few-into-your-hand family uses. "Discover X" is the same keyword
+        // (Monstrous Vortex, Pantlaza).
+        private static readonly Regex Discovers = Rx(@"\bdiscover (?:\d+|x)\b");
+
+        private static readonly Regex DiscardsItselfToPay = Rx(@"^[^\n:]{0,60}\bdiscard this card\b[^\n:]{0,20}:", RegexOptions.Multiline);
+
+        // The same question with the self-consuming costs subtracted: Lupinflower
+        // Village sacrifices itself. The impulse family deliberately does NOT
+        // ask this, because there the cost is often paid by something else:
+        // Junktown makes three Junk tokens and each token sacrifices ITSELF for
+        // a card, which is three cards.
+        //
+        // The card DISCARDED to pay is the same cost, read 2026-11-24 (a
+        // reading of the Filter ruling of 2026-11-06, "Pagata con la carta = Filter", and
+        // of the net count of 2026-11-07, "the card itself is a card"): Waker of
+        // Waves' "{1}{U}, Discard this card: Look at the top two cards of your
+        // library. Put one of them into your hand and the other into your
+        // graveyard" is the one card spent for the one card taken, -1 +1, and
+        // runs once (Filter by hand, 1 of 1: no other card discards itself to
+        // look at the top).
+        private static bool AbilityRepeatsAtNoCostToItself(string ability) =>
+            AbilityRepeats(ability)
+            && !DiscardsItselfToPay.IsMatch(ability)
+            && !DrawBySacrificingItself.IsMatch(ability)
+            && !SacrificesItself.IsMatch(ability)
+            && !TransformsItselfAway.IsMatch(ability)
+            && !SpendsItselfOutOfTheGraveyard(ability);
+
+        // CardAdvantage and Filter on DIFFERENT ABILITIES, ruled 2026-09-29 on
+        // Qiqirn Merchant and Dimir Strandcatcher — "sono due abilità diverse.
+        // Es. looter che se si sacrifica peschi 3": the loot selects and the
+        // sacrifice draws, one ability each, so the card does both. That limits
+        // the 2026-09-27 exclusivity to a card whose selecting and gaining are
+        // the SAME ability (Overlord of the Floodpits draws two and discards
+        // one in one breath). Each ability is classified ALONE, the one reading
+        // that already knows every rule of both tags. And the ability that
+        // selects has to REPEAT, like the looter the ruling names: a selection
+        // made once beside what the card is for is the noise ruled out on
+        // 2026-09-27 (Case of the Crimson Pulse's enters rummage, Kaho's
+        // search, a hideaway), which the exclusivity had been hiding. That is
+        // also what keeps a SPELL whole, since its lines neither trigger nor
+        // cost: a separate "never split a spell" was measured and moved only
+        // Quicksilver Sea, a Plane whose two abilities are really two.
+        // A CONDITIONAL GAIN is both tags, ruled 2026-11-06 — "Guadagno
+        // condizionato = CA+Filter" ("Filter c'è sempre, ogni tanto c'è CA"):
+        // the selection happens every time and the extra card only when the
+        // condition holds, so the exclusivity above does not take Filter away.
+        // A gain that is CERTAIN stays CardAdvantage alone (Mirror of
+        // Galadriel's "Scry 1, then draw a card", Serum Sovereign: 33 of 33
+        // reviewed). Two shapes.
+        //
+        // "DRAW, THEN DISCARD UNLESS" ("Ovunque, come …"): a loot when the
+        // condition fails, and a card when it holds. Asked of the ability with
+        // the condition MET and with it FAILED, through every rule of both
+        // tags: a card only when met is the conditional gain. It was a
+        // PLANESWALKER's exception from 2026-10-13 (Kaito Shizuki, Teferi Akosa
+        // of Zhalfir, Tezzeret, Betrayer of Flesh), and it now holds for any
+        // card: Shoreline Looter, Wonderscape Sage, Chakra Meditation and
+        // Arm-Mounted Anchor's loots that come again and Tainted Indulgence's
+        // spell (named +CardAdvantage), Winternight Stories and Rush of
+        // Inspiration (named +Filter). An enters loot is no card met or not —
+        // Steamcore Scholar's and Alpharael's draw two, discard one is parity
+        // on a creature, Splitskin Doll's draw one is Wall of Omens — and is
+        // the loot made once (see OneLootOnAPermanent). Waterbending
+        // Lesson's draw three, discard one is a card either way: CardAdvantage
+        // alone.
+        private static readonly Regex DrawThenDiscardUnless = Rx(
+            @"\b(draws? (?:a|one|two|three|four|x) cards?)[.,] then (discards? (?:a|one|two|three|x) cards?)"
+            + @"(?: at random)? unless ([^.\n]*)\.?");
+
+        // The same conditional gain said with INSTEAD, read 2026-11-28
+        // ("Ovunque, come …"): a loot when the condition fails and a card when
+        // it holds. Rix Maadi Reveler's enters loot, "If this creature's
+        // spectacle cost was paid, instead discard your hand, then draw three
+        // cards" (CardAdvantage and Filter by hand, 2026-11-28), and The Destined
+        // Thief's combat loot, "If you have a full party, instead draw three
+        // cards" (Filter alone by hand on 10-26, before 2026-11-06, REACHED +CardAdvantage).
+        // 2 of 2 reviewed cards carry Filter. On entering the loot met is no rider:
+        // the price paid makes it a card (unlike the rider ruled 2026-11-06, met at parity).
+        private static readonly Regex LootInsteadDrawsMore = Rx(
+            @"(?:draw a card, then discard a card|discard a card, then draw a card)\. if [^.\n]{1,80}, instead "
+            + @"(?:discard your hand, then )?draw (?:two|three|four|x|\d+) cards"
+            // The same gain on a loot that spends the spell: level as printed, a card ahead when
+            // the condition is met (Compulsive Research; Careful Consideration, ruled 2026-12-24).
+            + @"|\bdraws three cards\. then that player discards two cards unless they discard a land card"
+            // The rummage of a loyalty ability, a card ahead when the right type goes (Lord Windgrace's
+            // land, Lukka's creature): you choose what to discard, and it comes round every turn.
+            + @"|\bdraw a card\. if an? \w+ card (?:is|was) discarded this way, draw (?:an additional card|two cards instead)"
+            + @"|\bdraws four cards, then discards three cards\. if [^.\n]{1,60}, instead that player draws four cards, then discards two cards");
+
+        private static bool DrawThenDiscardUnlessGainsWhenMet(Card card, string text) =>
+            Abilities(text).Any(a =>
+            {
+                Match m = DrawThenDiscardUnless.Match(a);
+                if (!m.Success)
+                {
+                    return false;
+                }
+
+                // "Unless you discard an artifact card" discards that one card
+                // instead of the two; any other condition discards nothing.
+                // Rewritten as the loot is printed, with a comma: "draw a card.
+                // Then discard a card." reads as a draw to the loot rules.
+                string met = m.Groups[3].Value.StartsWith("you discard ", StringComparison.OrdinalIgnoreCase)
+                    ? m.Groups[1].Value + ", then discard a card."
+                    : m.Groups[1].Value + ".";
+                string failed = m.Groups[1].Value + ", then " + m.Groups[2].Value + ".";
+
+                return Classify(new OneAbility(card, a.Remove(m.Index, m.Length).Insert(m.Index, met)))
+                           .HasFlag(CardEffect.CardAdvantage)
+                    && !Classify(new OneAbility(card, a.Remove(m.Index, m.Length).Insert(m.Index, failed)))
+                           .HasFlag(CardEffect.CardAdvantage);
+            });
+
+        // A PERMANENT OR A CARD for the draw, ruled 2026-11-07 with "a permanent
+        // paid is not a card" ("No, conta la mano"): "sacrifice an artifact or
+        // discard a card. If you do, draw" gains when the permanent is paid and
+        // breaks even when the card is, the conditional gain of 2026-11-06, so
+        // both tags. Chandra, Spark Hunter's +2 and Reckless Detective's attack
+        // repeat and draw one; Highway Robbery and Demand Answers are spells and
+        // draw two. Asked as DrawThenDiscardUnless is, by classifying the card
+        // twice, once with each payment.
+        private static readonly Regex PermanentOrACard = Rx(
+            @"\bsacrifice (?<permanent>an? (?!card\b)[\w ]{1,25}?) or discard (?:a|one) card\b"
+            + @"|\bdiscard (?:a|one) card or sacrifice (?<permanent>an? [\w ]{1,25}?)\b");
+
+        // ONE CARD OF EACH KEYWORD out of the top seven, read 2026-11-24 (a
+        // reading of the Filter ruling of 2026-11-06, "guadagno condizionato = CA+Filter"):
+        // Selective Adaptation puts one chosen card onto the battlefield and the
+        // others into your hand, so what it gains depends on how many of the
+        // twelve keywords the seven revealed cards happen to carry — a selection
+        // every time, the cards only sometimes. CardAdvantage and Filter by hand
+        // (1 of 1: no other card chooses a card per keyword).
+        private static readonly Regex OneOfEachKeywordFromTheTop = Rx(
+            @"reveal the top seven cards of your library\. choose from among them a card with flying, a card with first strike, and so on for\b");
+
+        private static bool PaysAPermanentOrACardForTheDraw(Card card, string text)
+        {
+            Match m = PermanentOrACard.Match(text);
+            if (!m.Success)
+            {
+                return false;
+            }
+
+            string permanent = text.Remove(m.Index, m.Length).Insert(m.Index, "sacrifice " + m.Groups["permanent"].Value);
+            string aCard = text.Remove(m.Index, m.Length).Insert(m.Index, "discard a card");
+
+            return Classify(new OneAbility(card, permanent)).HasFlag(CardEffect.CardAdvantage)
+                && !Classify(new OneAbility(card, aCard)).HasFlag(CardEffect.CardAdvantage);
+        }
+
+        // The surveil that hands back the card it binned when it fits, on a
+        // trigger that comes back, decides the card by itself: no other rule
+        // calls it a card (Enlightened Confidant's end step).
+        private static readonly Regex SurveilKeepsWhatFits = Rx(
+            @"\bsurveil (?:\d+|x)\. if you put [^.\n]{0,120} into your graveyard this way, (?:you may )?put (?:that card|it) into your hand");
+
+        private static bool SurveilsEveryTimeKeepsWhatFits(string text) =>
+            Abilities(text).Any(a => SurveilKeepsWhatFits.IsMatch(a) && RepeatsWithoutPayingACard(a));
+
+        // The same two abilities when the parity guard has already taken the
+        // draw away: a loot on one ability and a draw that is a card on its own
+        // on ANOTHER, which repeats. First written for a draw of two or more
+        // (a YouDrawSeveral regex: The Royal Scions' "+1: Draw a card, then
+        // discard a card" beside its "−8: Draw four cards", read 2026-10-30;
+        // 2 of 2 reviewed written so are tagged, Qiqirn Merchant the other),
+        // widened 2026-11-13 to ANY draw of the kind, which subsumes it: with the
+        // regex removed no card moved (measured, exact match 12770 both ways).
+        // The ruling is a repeatable loot beside a separate draw being both,
+        // Qiqirn Merchant 2026-09-29; C4 of 2026-11-12. Suspicious Stowaway's
+        // day face loots on combat damage and its night
+        // face "draws a card" on the same hit (CardAdvantage and Filter by hand).
+        // Asked of each other ability ALONE, the one reading that knows every
+        // rule of the tag, as SelectsAndGainsOnDifferentAbilities does; an
+        // ability that discards, or is itself a loot, is not asked, which also
+        // keeps the question from calling itself. Counted: the only reviewed
+        // card with a loot beside a separate repeating draw of one is Stowaway;
+        // three unreviewed cards of the same shape move with it (Enclave
+        // Cryptologist, Raving Visionary, Conqueror's Galleon).
+        private static bool AnotherAbilityDrawsOnItsOwn(Card card, string text)
+        {
+            List<string> abilities = [.. Abilities(text).Where(a => a.Trim().Length > 0)];
+
+            return abilities.Count >= 2
+                && abilities.Any(a => !Loot.IsMatch(Parenthetical.Replace(a, " "))
+                    && !a.Contains("discard", StringComparison.OrdinalIgnoreCase) && AbilityRepeatsAtNoCostToItself(a)
+                    && Classify(new OneAbility(card, a)).HasFlag(CardEffect.CardAdvantage));
+        }
+
+        // Singular or plural: two made at once say "They're artifacts with",
+        // and Falkenrath Celebrants was still reading as two cards.
+        private static readonly Regex BloodReminder = Rx(
+            @"\((?:it's an artifact|they're artifacts) with ""\{1\}, \{t\}, discard a card, sacrifice this token: draw a card\.""\)");
+
+        // The reminder may open "To have this creature explore," (Deepfathom
+        // Echo, Filter by hand, 2026-10-14).
+        private static readonly Regex ExploreReminder = Rx(
+            @"\((?:to have [^,)]{0,40}explore, )?reveal the top card of your library\. put that card into your hand if it's a land\.[^)]*\)");
+
+        // The card may be qualified, read 2026-11-13, but only on an ability that
+        // REPEATS: Plargg, Dean of Chaos' "{4}{R}, {T}: Reveal cards … until you
+        // reveal a NONLEGENDARY, nonland card WITH MANA VALUE 3 OR LESS. You may
+        // cast that card without paying its mana cost", named in the ruling of
+        // 2026-11-03 (CardAdvantage, and Filter for the loot by C4 of
+        // 2026-11-12). Said once, it is a discover once and not this tag: "one
+        // cascade is a discover" (ruled 2026-10-23, RevealsANonlandAndCastsItOnce)
+        // and "a discover made ONCE is not CardAdvantage" (2026-09-29): Treasure
+        // Keeper's death trigger, unreviewed, stays out. Counted: the four
+        // reviewed cards of FreeCastUntilANonland all repeat or are flashed back
+        // (Breaching Dragonstorm, Sarevok's Tome, Solstice Revelations, Neera) and
+        // Plargg is the one qualified; the qualifier on a one-shot moved only
+        // Treasure Keeper.
+        private static readonly Regex FreeCastUntilAQualifiedNonland = Rx(
+            @"\b(?:reveal|exile)s? cards from the top of [^.\n]* until (?:you|they) (?:reveal|exile) a (?:nonlegendary, )?nonland card with mana value [^.\n]{0,20}\. "
+            + @"(?:until end of turn, )?you may cast (?:that card|it) without paying its mana cost\b");
+
+        // ONE card off the top cast or played free, by an ability that REPEATS
+        // (Temporal Aperture, named; Urza, Lord High Artificer), after "shuffle
+        // your library, then reveal / exile the top card", the one wording the
+        // impulse rules do not read. A one-shot is not asked (Unexpected
+        // Results, a sorcery). The plain "look at / reveal / exile the top card
+        // of your library" was read here too, with a guard for a card only a
+        // creature TYPE may cast (Descendants' Path, Leaf-Crowned Elder), and
+        // moved no card: every one it reached (Caves of Chaos Adventurer,
+        // Planetarium of Wan Shi Tong, Galvanoth) is CardAdvantage through the
+        // impulse rules already (checked by Dump, 2026-11-03).
+        private static readonly Regex FreeCardOffTheTop = Rx(
+            @"\bshuffle your library, then (?:reveal|exile) the top card\b");
+
+        // MORE THAN ONE nonland card off the top put onto the battlefield ("CA
+        // per le multiple"): Majestic Genesis, Over the Top, Hew the Entwood,
+        // Vorinclex's milled pair and Tezzeret, Master of the Bridge's −8, named;
+        // Gilgamesh, Master-at-Arms' Equipment reached. Not LANDS, which are Ramp
+        // (Expand the Sphere, Famished Worldsire, Rampant Frogantua, all three Ramp
+        // by hand), nor a CAP, Filter by the 2026-10-13 "qualunque tetto"
+        // (Knickknack Ouphe's "artifact cards with total mana value"): the noun
+        // list has no land and the noun must be followed by "from among", so a
+        // guard for both was written, moved no card and went (2026-11-03). Nor a
+        // MASS SWAP of your own permanents for as many
+        // off the top, a card for a card (Mass Polymorph, Synthetic Destiny,
+        // Glimpse of Tomorrow, moved by the first cut).
+        private static readonly Regex MassSwap = Rx(
+            @"\bexile all creatures you control\b|\bshuffle all permanents you own into your library\b");
+
+        private static readonly Regex SeveralPutFromAmongThem = Rx(
+            @"\bputs? (?:any number of|up to (?:two|three|four|five|x)|all) "
+            + @"[^.\n]{0,40}\b(?:creature|permanent|artifact|enchantment|nonland|equipment|planeswalker|aura)s? cards? "
+            + @"(?:from among (?:them|those cards|the (?:milled|revealed|exiled) cards)|(?:they |you )?(?:revealed|chosen) this way)"
+            + @"[^.\n]{0,20} onto the battlefield");
+
+        // A creature or another permanent off the top put onto the battlefield
+        // by an ability that REPEATS ("CA se si ripetono"): Call of the Wild and
+        // Atla Palani, Nest Tender named, Hans Eriksson by hand. Not once (Aspiring
+        // Champion's "sacrifice it", Gamekeeper, Madcap Experiment), and not a
+        // SWAP of one of your own for it, which is a card for a card (Identity
+        // Echo, Fireflux Squad, Audacious Reshapers, Dreamshaper Shaman, Jace,
+        // Multiverse Architect's −3; Shifting Shadow's "destroy this creature" is
+        // quoted and not read, and the alternative written for it moved no card).
+        // A land is Ramp (Nadu, Galadriel of Lothlórien). Doors of Durin says
+        // "if a creature card is revealed this way", on every attack (reached,
+        // the only reviewed card with that wording).
+        // The card may be qualified AFTER its noun, read 2026-11-13: Bag of
+        // Tricks' "until you reveal a creature card WITH MANA VALUE EQUAL TO THE
+        // RESULT. Put that card onto the battlefield" on "{4}{G}, {T}:" is the
+        // creature off the top by an ability that repeats, the ruling of
+        // 2026-11-03 (CardAdvantage by hand). Counted: 4 reviewed cards say
+        // "until you reveal … card [with …]. Put", 3 tagged (Atla Palani, Esika,
+        // Bag of Tricks) and Aspiring Champion's once, which the repeat gate
+        // keeps out; "with" alone reaches Bag of Tricks and no other reviewed
+        // card.
+        private static readonly Regex RevealedOntoTheBattlefield = Rx(
+            @"\breveal the top card of your library\. if (?:it's a (?:creature|permanent|artifact) card|(?:a|an) (?:creature|permanent|artifact) card is revealed this way), put it onto the battlefield"
+            + @"|\buntil you reveal an? (?:creature|permanent|nonland|artifact|planeswalker)[^.\n]{0,40}card(?: with [^.\n]{0,40})?\. put (?:that card|it) onto the battlefield"
+            // …and an EQUIPMENT attached to the creature that exerted, read
+            // 2026-11-24 ("twin of Songbirds' Blessing, CA by hand like Atla
+            // Palani and Esika: a non-land onto the battlefield on a repeated
+            // free trigger is CA 3/3"): Rohirrim Chargers, REACHED, 1 of 1.
+            + @"|\buntil you reveal an equipment card\. put that card onto the battlefield attached to that creature"
+            // …and the creature put in by the player whose upkeep it is, ruled
+            // 2026-12-06 ("CardAdvantage"): Oath of Druids' "The first
+            // player may reveal cards … until they reveal a creature card. If
+            // the first player does, that player puts that card onto the
+            // battlefield" every upkeep, named (Filter by hand before; in an
+            // Oath deck the condition almost always holds). 1 of 1: no other
+            // card says it.
+            + @"|\buntil they reveal a creature card\. if the first player does, that player puts that card onto the battlefield");
+
+        private static readonly Regex SwapsYourOwn = Rx(
+            @"\bsacrifice (?:a|an|another) |\bexile (?:another )?target [\w ]{0,40}you control\b");
+
+        // ONE card CHOSEN off the top and put onto the battlefield by an ability
+        // that REPEATS is CardAdvantage too, ruled 2026-11-03 ("Si ripete = CA",
+        // asked with Arthur, Marigold Knight, whose creature also comes back to
+        // the hand): Web of Life and Destiny, Owlbear Cub and Armored Skyhunter,
+        // Filter by hand and named; Ureni of the Unwritten reached. Once, it stays
+        // Filter (OneChosenFromAMillOrReveal, the looks). A land is Ramp
+        // (Freestrider Lookout, Shigeki), a swap is a card for a card (Industrial
+        // Advancement sacrifices a creature first). Guild Feud's "target
+        // opponent reveals" is the opponent's choice (Filter, 2026-11-06:
+        // only your own cards), and its "You do the same with the top three
+        // cards of your library" every upkeep is the one chosen again, read the
+        // same day (unreviewed; it had been Filter off the opponent's half).
+        private static readonly Regex OneChosenOffTheTop = Rx(
+            @"\b(?:look at|reveal|mill) (?:the top )?(?:\w+ )?cards?\b[^\n]{0,120}?\bput (?:a|an|one) "
+            + @"(?![\w ]{0,20}\bland cards?\b)[\w ,-]{0,40}?cards? from among (?:them|those cards|the milled cards|the revealed cards)"
+            + @"[^.\n]{0,60}onto the battlefield"
+            + @"|\bput (?:a|an) [\w ]{0,20}card from among them onto the battlefield[^\n]*\byou do the same with the top \w+ cards of your library");
+
+        // SEVERAL under a CAP, on an ability that REPEATS, read 2026-11-06: Ayesha
+        // Tanaka, Armorer's "any number of artifact cards with mana value less
+        // than or equal to Ayesha Tanaka's power from among them" on every
+        // attack (CardAdvantage alone by hand, 11-03). Only repeating: once,
+        // a cap is Filter by the 2026-10-13 "qualunque tetto" (Ao, the Dawn Sky,
+        // Kayla's Reconstruction, Knickknack Ouphe, Storm the Festival, United
+        // Battlefront, all reached by the first cut, which read it everywhere).
+        private static readonly Regex SeveralCappedFromAmongThem = Rx(
+            @"\bputs? (?:any number of|up to (?:two|three|four|five|x)) [^.\n]{0,40}\bcards? with [^.\n]{0,60}?"
+            + @"from among (?:them|those cards)[^.\n]{0,20} onto the battlefield");
+
+        // A creature put for a turn and SACRIFICED at the end step leaves no card
+        // behind, ruled 2026-11-03 on Killer Instinct ("Solo Burn"; unreviewed).
+        private static readonly Regex SacrificedAtTheEndStep = Rx(
+            @"\bsacrifice (?:it|that creature|them|those creatures) at the beginning of the next end step");
+
+        // Three draws named CardAdvantage by the human on 2026-09-27, each
+        // against a reading that had them as selection or as nothing:
+        //   SACRIFICING a pile of permanents for as many cards turns board into
+        //   hand (Pitiless Carnage) — the "sacrificing another permanent to draw
+        //   is advantage" of 2026-09-22, counted;
+        //   a DRAW MODE that comes back EVERY TURN, which overturns the "too
+        //   card-specific to encode" of 2026-09-22: Monument to Endurance and
+        //   Teval's Judgment both say "hasn't been chosen THIS TURN", Zuko,
+        //   Conflicted has no reset and stays out;
+        //   and looking at a few and KEEPING THEM ALL (Make Your Own Luck plots
+        //   one and puts the rest into your hand), which chose nothing.
+        // OFFSPRING makes a token copy that enters too, so an enters trigger
+        // fires twice — the "one trigger, two events" of Cryogen Relic. Thundertrap
+        // Trainer looks at four and keeps one each time, and the human ruled it
+        // CardAdvantage alone on 2026-09-27.
+        private static readonly Regex Offspring = Rx(@"^offspring\b", RegexOptions.Multiline);
+
+        private static bool EntersTwiceWithOffspring(string text, string ability) =>
+            Offspring.IsMatch(text) && EntersTrigger.IsMatch(ability);
+
+        // The card SACRIFICES ITSELF, so the ability runs once, whatever it
+        // fetches and whether the sacrifice is a cost or an effect. Added
+        // 2026-09-21 for the effect, which has no colon for
+        // DrawBySacrificingItself to find: Preferred Selection looks at two
+        // cards every upkeep but only keeps one by saying "You may sacrifice
+        // this enchantment and pay {2}{G}{G}". Measured 2026-11-01: without it
+        // 16 cards turn CardAdvantage (10 reviewed, none tagged), and 15 of
+        // them sacrifice themselves in a COST line that DrawBySacrificingItself
+        // does not read, with no draw within 90 characters of the colon
+        // ("{1}{W}, {T}, Sacrifice this land: Look at the top six cards",
+        // Lupinflower Village; the Hidden Caves' discover).
+        private static readonly Regex SacrificesItself = Rx(
+            @"sacrifice this (?:creature|permanent|artifact|enchantment|land|token|card)\b");
+
+        // "Look at the top few cards of your library and put one INTO YOUR
+        // HAND." Ruled 2026-09-20, and the ruling is the repeatable one again:
+        // the one-shot version pays a card to move a card and nets nothing, so
+        // it is Filter, while the ability you can use every turn bought the
+        // card once and hands you one more each time. The four cards asked
+        // about split exactly on that line — Browse and Beastrider Vanguard and
+        // Water Tribe Rallier all have a cost and a colon, and Morbius the
+        // Living Vampire prints the same words behind "Exile this card from
+        // your graveyard", which is once.
+        //
+        // This was measured and REJECTED a day earlier, on 8 tagged against 9
+        // untagged, and the ruling is what changed: asked of one ability rather
+        // than of the whole card, the split stops being 8/9 and becomes 9 cards
+        // that repeat — 5 of them already tagged — against 11 one-shots, 10 of
+        // them untagged. The only card the rule still misses is Memories
+        // Returning, which is a one-shot that puts THREE cards in your hand and
+        // is therefore advantage by the count, not by repetition.
+        // "THAT MANY CARDS FROM THE TOP of your library" is the same look with
+        // the count carried in from the trigger, and the rule could not read it:
+        // Symbiote Spider-Man, Choco and Stargaze all say it. Added 2026-09-21.
+        // The COUNT is optional, added 2026-09-21. "Look at the top CARD of
+        // your library and put it into your hand" every upkeep is the same
+        // second hand the plural version is, and four of the tag's misses said
+        // it that way: Darkstar Augur, Traveling Botanist, Bison Whistle and
+        // Phyrexian Portal, the last of which digs ten and says "looks at"
+        // because it makes an OPPONENT do the looking. Measured asked of one
+        // ability and gated the same way: 13 reviewed cards are written this
+        // way and 11 are tagged. The two that are not are Morbius, which the
+        // exile-from-graveyard guard already takes out, and Sidequest: Catch a
+        // Fish, which is Traveling Botanist word for word and is the human's
+        // own one card of drift.
+        // MILLING the few instead of looking at them is the same second hand,
+        // added 2026-09-27 once milling and keeping one was ruled selection:
+        // Ballad of the Black Flag's three chapters and Sludge Titan's attacks
+        // mill and keep one again and again, and all three reviewed cards that
+        // say it that way (Six too) are hand-tagged CardAdvantage.
+        private static readonly Regex TopFewIntoYourHand = Rx(
+            @"(?:(?:looks? at|reveals?) (?:the top (?:\w+ )?cards?|that many cards|twice \w+ cards) "
+            // Read 2026-10-16: "mill A card" (Leyline Dowser, Sparring Dummy),
+            // "mill THAT MANY cards" (Nashi, Searcher in the Dark) and the
+            // keep said as "from among THOSE CARDS" (Ripples of Undeath) or
+            // "a card milled this way" (Leyline Dowser), all repeating.
+            + @"(?:of|from the top of) your library|\bmills? (?:(?:\w+|x|that many) cards?|a card))"
+            // 200, not 160: Radagast the Brown qualifies the card at length ("a
+            // creature card that doesn't share a creature type with a creature
+            // you control from among those cards"), tagged by the human on
+            // 2026-09-29.
+            + @"[^\n]{0,200}put (?:one of them|it|that card|[\w /,'-]{0,80}from among (?:them|those cards|the cards milled this way)|[\w /,'-]{0,60} milled this way"
+            // "Exile one of them and put THE OTHER into your hand" (Ashiok,
+            // Wicked Manipulator's +1, tagged, 2026-10-14).
+            + @"|\w+ of those cards|the other(?: one)?) into your hand");
+
+        // The same second hand reached with a SEARCH rather than a look, and
+        // only when the ability repeats. Land Tax puts three basic lands in
+        // your hand every upkeep and was the tag's oldest miss; Gift of Estates
+        // says the identical words on a one-shot sorcery and is Ramp alone,
+        // which is what the repeat gate is for. 1 fires, 1 tagged.
+        private static readonly Regex SearchesSeveralIntoYourHand = Rx(
+            @"search your library for (?:up to )?(?:two|three|four|five|six|seven|x|\d+) "
+            + @"[\w -]{0,30}cards?[^\n]{0,60}put them into your hand");
+
+        // A look at the top with ONE card CAST FREE from among them, asked of an
+        // ability that repeats: a card each time, CardAdvantage alone, as the
+        // exiled card played again and again (2026-12-20: Velomachus Lorehold,
+        // Svella, Perception Bobblehead).
+        private static readonly Regex LooksAndCastsOneFree = Rx(
+            @"look at the top [^.\n]{0,60}cards? of your library[^.\n]{0,60}\. you may cast [^.\n]{0,120}from among them without paying");
+
+        private static readonly Regex OwnCascade = Rx(@"^cascade\b", RegexOptions.Multiline);
+
+        // SEVERAL TOKENS THAT EACH DRAW, which is the Clue count in a costume
+        // the Clue rules cannot read: Niko makes two Shards and each one cashes
+        // for a card, so the card spent is one and the cards bought are two.
+        // The human put the arithmetic exactly that way on 2026-09-22, "-1 +2 =
+        // +1". Two reviewed cards are written this way and both are tagged.
+        private static readonly Regex SeveralTokensThatDraw = Rx(
+            "create (?:two|three|four|five|x|\\d+) [\\w ]{0,25}tokens[^\n]{0,80}"
+            + "\"[^\"\n]{0,90}draws? (?:a|one) card");
+
+        // A draw the card spends ITSELF on, written without a colon so
+        // DrawBySacrificingItself cannot see the cost line. Lim-Dûl's Paladin
+        // sacrifices itself to draw one on an upkeep it will only reach once,
+        // and Preferred Selection sacrifices itself to move one card into your
+        // hand. Two reviewed cards say it; neither is tagged.
+        //
+        // …and "sacrifice this Aura. If you do, draw a card": the optional
+        // sacrifice of Curse of Silence (untagged by hand, 2026-11-05) and
+        // Dreamcatcher (unreviewed), 2 of 2 in the store, the same one-shot
+        // as "Sacrifice this artifact: Draw a card" ("an ability that
+        // sacrifices its own permanent runs once", ruling of 2026-09-11). The
+        // broader "sacrifice X. If you do, draw" splits 6 tagged to 6 untagged
+        // (the tagged ones sacrifice OTHER permanents: Benthic Criminologists,
+        // Vampire Gourmand, Sephiroth), so it is "this <permanent>" only.
+        private static readonly Regex SpendsItselfWithoutAColon = Rx(
+            @"sacrifice this \w+ and (?:pay|draw)|sacrifice this \w+\. if you do, (?:you )?draws? (?:a|one) card\b");
+
+        // A draw bought by EXILING THE PERMANENT ITSELF is the same one-shot,
+        // read 2026-11-05 on Lantern of the Lost ("{1}, {T}, Exile this
+        // artifact: Exile all cards from all graveyards, then draw a card",
+        // untagged by hand): the graveyard-hate cantrips Relic of Progenitus
+        // and Cranial Archive (unreviewed) say it in the same words, 3 of 3
+        // in the store. One card only: Lost Isle Calling's "Draw a card FOR
+        // EACH verse counter" is tagged by hand and stays.
+        private static readonly Regex DrawByExilingItself = Rx(
+            @"^[^\n:]{0,60}exile this (?:artifact|creature|permanent|enchantment|land|vehicle|equipment)\b[^\n:]{0,30}:"
+            + @"[^\n]{0,120}\bdraws? (?:a|one) card\b(?! for each)",
+            RegexOptions.Multiline);
+
+        // One card drawn ONCE: when the card enters, or when it sacrifices
+        // itself. Never alone a card ("An ETB fires once and is a cantrip",
+        // "an ability that sacrifices its own permanent runs once"), but
+        // UNEARTH and ENCORE SUM the entries, ruled 2026-11-05 as for Tokens
+        // (EntriesOf): Scrapwork Rager (CardAdvantage by hand) against
+        // First-Sphere Gargantua, the same text, and Combat Courier's
+        // "{2}, Sacrifice this creature: Draw a card" twice. A loot is not
+        // here, a discard on the ability keeps it parity (Scrapwork Mutt).
+        private static readonly Regex OneDrawOnce = Rx(
+            @"^(?:[^—\n]{1,40}— )?(?:when [^,\n]{1,60}\benters, (?:you )?draw (?:a|one) card\b"
+            + @"|[^\n:]{0,60}sacrifice this \w+[^\n:]{0,30}: ?(?:you )?draw (?:a|one) card\b)(?! for each)(?!, then)",
+            RegexOptions.Multiline);
+
+        // TWO such draws on two abilities sum the same way, read 2026-11-28:
+        // Spare Supplies draws as it enters and again as it sacrifices itself,
+        // CardAdvantage by hand on 2026-11-27 (1 of 1 reviewed).
+        private static bool OneDrawOnceIsSeveral(string text)
+        {
+            string own = Parenthetical.Replace(text, " ");
+            int oneShotDraws = Abilities(own).Count(a => OneDrawOnce.IsMatch(a)
+                && !a.Contains("discard", StringComparison.OrdinalIgnoreCase));
+            return oneShotDraws >= 2 || (oneShotDraws == 1 && EntriesOf(text) >= 2);
+        }
+
+        // RUMMAGING for as many as you threw away is selection at no gain:
+        // Fable of the Mirror-Breaker's chapter II, "discard up to two cards.
+        // If you do, draw that many cards" (Filter by hand, 2026-10-14). The
+        // DrawThatMany count is not asked of it. Fable is the only card in the
+        // dump that says it, so it is read as Fable says it.
+        // RULED 2026-11-28 ("-CA, Filter e Ramp",
+        // and a rule by the shape, not by the name): "discard ANY NUMBER of
+        // cards. If you do, draw that many" is the same parity, on a trigger
+        // that comes back too. Neheb, Dreadhorde Champion named; 5 of 7
+        // reviewed rummages of any number were untagged already, and Brass's
+        // Tunnel-Grinder's "that many cards PLUS ONE" stays a card.
+        // The WHOLE hand is the same parity, read 2026-12-23 (Forgotten
+        // Creation), on a trigger that comes back too.
+        private static readonly Regex RummagesThatMany = Rx(
+            @"discard (?:(?:up to \w+|any number of) cards|all the cards in your hand)\. if you do, draw that many(?! cards plus)");
+
+        // A card that sacrifices ITSELF BY NAME to draw one card runs once,
+        // the same as "Sacrifice this artifact: Draw a card" — Stone of Erech
+        // and Five Hundred Year Diary, untagged by hand (2026-10-14). Only a
+        // bare "Draw a card." closing the line: Hylda's Crown of Winter draws
+        // one for each tapped creature and ED-E, Lonesome Eyebot one per
+        // counter more, and both are tagged.
+        /// <summary>The card's CardAdvantage comes only from a draw on casting a
+        /// tribe's spell (DrawForATribesSpell): asked again with that sentence
+        /// blanked.</summary>
+        private static bool DrawsOnlyForATribesSpell(Card card, string text) =>
+            DrawForATribesSpell.IsMatch(text)
+            && !Classify(new OneAbility(card, DrawForATribesSpell.Replace(text, " "))).HasFlag(CardEffect.CardAdvantage);
+
+        private static bool DrawsOnceBySacrificingItsName(Card card, string text) =>
+            CostSacrificingItsName(card) is string cost
+            && Regex.IsMatch(text, cost + @"[^\n:]{0,30}:[^\n]{0,60}\bdraw a card\.?$", ByNameOptions);
+
+        /// <summary>The start of a cost line that sacrifices the card BY ITS
+        /// NAME (ShortName), or null for a card without one. Shared by
+        /// DrawsOnceBySacrificingItsName and WithoutSelfSacrificeByName, each
+        /// adding its own end, with <see cref="ByNameOptions"/>.</summary>
+        private static string? CostSacrificingItsName(Card card)
+        {
+            string name = ShortName(card);
+            return name.Length == 0 ? null : @"^[^\n:]{0,60}sacrifice " + Regex.Escape(name);
+        }
+
+        private const RegexOptions ByNameOptions =
+            RegexOptions.IgnoreCase | RegexOptions.Multiline | RegexOptions.CultureInvariant;
+
+        // "Until end of turn, WHENEVER …" on an instant or a sorcery is a window
+        // of one turn, not an ability that comes back: Waltz of Rage exiles a
+        // card for each creature of yours that dies this turn and lets you play
+        // it, and it is a rider on a Wipe (hand: Wipe alone, read 2026-10-16).
+        // The word is blanked for a SPELL before the repeat gate is asked. A
+        // Saga's chapter II, III does repeat (Summon: Leviathan keeps the tag
+        // by its own chapters), and so does a permanent's.
+        private static readonly Regex ForOneTurnOnly = Rx(@"(?<=until end of turn, )whenever ");
+
+        // A card type JOINED to a creature type — "an artifact or Human spell"
+        // (Arcade Gannon, tagged) — is open to more than the tribe, so the
+        // tribal strip is not asked of it. Ruled 2026-10-16 with the tribal
+        // graveyard cast (C6); case-sensitive on the type, as TribalCard is.
+        private static readonly Regex TribeOrACardType = new(
+            @"\b(?:artifact|enchantment|instant|sorcery|planeswalker|land|permanent) (?:or|and/or) [A-Z]",
+            RegexOptions.CultureInvariant);
+
+        // Exiling a creature YOU CONTROL and playing that card back is the same
+        // card returning, not a card gained: Norin, Swift Survivalist exiles
+        // the creature that was blocked and lets you play it from exile this
+        // turn (untagged, read 2026-10-16, 0 of 1).
+        private static readonly Regex ExilesYourOwnAndPlaysItBack = Rx(
+            @"\byou control\b[^.\n]{0,60}, you may exile it\. you may (?:play|cast) that card from exile");
+
+        // A flashback (or a cast) bought by SACRIFICING A CLUE trades a card for
+        // a card: The Fugitive Doctor, hand Regrowth alone (read 2026-10-16,
+        // 0 of 1). Written for that wording only — "you may sacrifice a Clue.
+        // When you do, … gains flashback" — and measured not to move Lazav,
+        // Piper Wright, Alquist Proft, Lonis or Unshakable Tail.
+        private static readonly Regex PaysAClueForTheCast = Rx(
+            @"you may sacrifice a clue\. when you do,[^\n]{0,120}\b(?:flashback|cast)\b");
+
+        // A cast out of a graveyard that CHARGES OTHER CARDS FROM THAT GRAVEYARD
+        // (forage, escape) was vetoed here from 2026-10-16 to 2026-11-07, 0 of
+        // 11 reviewed (The Grim Captain's Locker, Osteomancer Adept). WITHDRAWN
+        // 2026-11-07 ("Tutti CA"): the count is the hand, so graveyard cards
+        // paid cost nothing, as a permanent paid does, and a stream that comes
+        // round every turn is a card each time however it is paid.
+        // An ability paid by sacrificing the card BY ITS SHORT NAME runs once,
+        // like "Sacrifice this artifact:" does — and the self-sacrifice veto
+        // (DrawBySacrificingItself) reads only the words "this artifact",
+        // so Vohar, Vodalian Desecrator's "{2}, Sacrifice Vohar: You may cast
+        // target instant or sorcery card from your graveyard this turn" was
+        // taken for a stream of casts. Hand: Filter, Burn, Regrowth, no
+        // CardAdvantage (read 2026-10-16, 0 of 1 tagged). The line is blanked
+        // and the cast stream asked again, so a card that casts on another
+        // line keeps the tag.
+        private static string WithoutSelfSacrificeByName(Card card, string text) =>
+            CostSacrificingItsName(card) is string cost
+                ? Regex.Replace(text, cost + @"\b[^\n:]{0,30}:[^\n]*$", " ", ByNameOptions)
+                : text;
+
+        // An ability printed INSIDE QUOTES and handed to the creature the card
+        // equips: the creature keeps it and triggers it again, the same reading
+        // GrantedTriggeredDraw gives a draw (Blue Mage's Cane, 2026-11-10).
+        private static IEnumerable<string> GrantedAbilities(string text) =>
+            Quoted.Matches(text).Select(m => m.Value.Trim('"'));
+
+        // A repeat that does not pay a CARD for the card: the ability repeats at
+        // no cost to the permanent itself, and its cost does not exile a spell
+        // or card or discard one (Synthesis Pod).
+        private static readonly Regex PaysACardToRepeat = Rx(
+            @"^[^\n:]{0,80}\b(?:exile an? (?:[\w ]{0,20} )?(?:spell|card)|discard (?:a|an|\w+) cards?)\b[^\n:]{0,40}:",
+            RegexOptions.Multiline);
+
+        // Reminder text and quoted abilities are not the card's own cost: Rev,
+        // Tithe Extractor's Treasure reminder sacrifices "this token", and
+        // Strago and Relm's creature is sacrificed at the end step.
+        private static bool RepeatsWithoutPayingACard(string ability)
+        {
+            string own = Quoted.Replace(Parenthetical.Replace(ability, " "), " ");
+            return AbilityRepeatsAtNoCostToItself(own) && !PaysACardToRepeat.IsMatch(own);
+        }
+
+        // A card searched out and EXILED to be cast is the tutor's one card,
+        // not one more: Beseech the Mirror (Tutor alone by hand, 2026-10-14).
+        // "Exile that card, then shuffle. You may cast the exiled card" in a
+        // sentence of its own (Evolving Door, Sacrifice and Tutor by hand, read
+        // 2026-10-23).
+        private static readonly Regex TutoredIntoExile = Rx(
+            @"search your library for [^.\n]{0,40}exile it"
+            + @"|search your library for [^.\n]{0,120}\. exile that card, then shuffle\. you may cast the exiled card");
+
+        // A SPELL that reveals until a nonland card and casts it free is a
+        // discover, once: the spell for the card it finds, a count of zero
+        // (one cascade is a discover, ruled 2026-10-23). Creative Technique,
+        // untagged by hand, read 2026-11-12, the one spell in the store that
+        // says it; Neera, Wild Mage does it on every spell and stays.
+        private static readonly Regex RevealsANonlandAndCastsItOnce = Rx(
+            @"reveal cards from the top of (?:it|your library) until you reveal a nonland card\. exile that card"
+            + @"[^\n]{0,80}\. you may cast the exiled card without paying");
+
+        // The cards may be of a type CHOSEN first (For the Ancestors, kept
+        // CardAdvantage on 2026-10-30: a chosen type is no tribe), where a
+        // printed one is TribalCard's Filter (Karumonix's Rats).
+        // …and "any number of them" put into your hand off a LOOK, read
+        // 2026-11-12: Search for Blex's "Look at the top five cards of your
+        // library. You may put any number of them into your hand", 3 life each
+        // (CardAdvantage alone by hand, the one card in the store that says it).
+        private static readonly Regex RevealsAnyNumberIntoHand = Rx(
+            @"reveal any number of [\w ,/-]{0,40}cards (?:of the chosen (?:creature )?type )?from among them and put (?:them|the revealed cards) into your hand"
+            + @"|\blook at the top \w+ cards of your library\. you may put any number of them into your hand\b");
+
+        // The same dig to the HAND on a trigger that comes back and costs
+        // nothing, ruled 2026-11-24 ("proposta accettata"): a card every time,
+        // CardAdvantage. Spinner of Souls ("Whenever another nontoken creature
+        // you control dies, you may reveal … a creature card") and House
+        // Cartographer ("At the beginning of your second main phase, if this
+        // creature is tapped, reveal … a land card", which keeps its ManaFixing)
+        // are REACHED (untagged by hand). Only "whenever" and "at the beginning
+        // of": an activation pays something (Sacred Guide sacrifices itself,
+        // Filter on 2026-11-24) and a one-off enters or level-up is the Filter of the
+        // definition (Yuna's Whistle, Artificer Class). Not a TRIBE's card (Nissa,
+        // Resurgent Animist's "an Elf or Elemental card", Ramp by hand: the tribal
+        // ruling of 2026-10-16, "Tribale = niente CA").
+        private static readonly Regex RepeatedRevealUntilIntoHand = Rx(
+            @"^(?:[\w ]{1,20} — )?(?:whenever|at the beginning of)\b",
+            RegexOptions.Multiline);
+
+        //  - a copy of an exiled card cast again and again (Isochron Scepter,
+        //    Zethi, Arcane Blademaster's attack), the impulse cast free; a
+        //    spell's window of one turn is not asked (Surge to Victory);
+        private static readonly Regex CastsACopyOfTheExiledCard = Rx(
+            @"\bcopy (?:the|each) exiled card[^.\n]{0,40}\. (?:if you do, )?you may cast the cop(?:y|ies)");
+
+        //  - every card of a card type kept out of a mill (Glamdring, Foe-hammer's
+        //    Adventure), the reveal of 2026-11-28; a tribe and lands stay out;
+        private static readonly Regex KeepsEveryCardOfATypeFromAMill = Rx(
+            @"\bmill \w+ cards, then put all (?!land cards)([\w ,]{0,40}) cards from among them into your hand");
+
+        /// <summary>The number a card-count word stands for, or 0 when it is not
+        /// a number at all ("draws cards equal to", "discards their hand").</summary>
+        private static int CardCount(string word) => word.ToLowerInvariant() switch
+        {
+            "a" or "an" or "one" => 1,
+            "two" => 2,
+            "three" => 3,
+            "four" => 4,
+            "five" => 5,
+            "six" => 6,
+            "seven" => 7,
+            _ => int.TryParse(word, out int parsed) ? parsed : 0,
+        };
+
+        //   AND A LOOT THAT IS NOT YOURS. "Each opponent discards a card AND YOU
+        //   DRAW a card" is two different players doing two different things,
+        //   not one player trading. Jecht, Reluctant Guardian is Discard and
+        //   CardAdvantage and nothing else. The carve-out is deliberate and
+        //   matches the one CardAdvantage already makes: "TARGET player" and
+        //   "EACH player" stay in, because you can point Forget at yourself and
+        //   because Flux loots everybody including you — both were put to the
+        //   human on 2026-09-20 and both keep the tag.
+        private static readonly Regex TheirDiscardYourDraw = Rx(
+            @"(?:each opponent|target opponent|an opponent|each other player|each player other than you)"
+            + @"[\w ,'-]{0,30}discards?[\w ,'-]{0,40}(?:and|then) you draw");
+    }
+}

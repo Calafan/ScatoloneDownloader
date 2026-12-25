@@ -1872,7 +1872,7 @@ public sealed partial class EffectClassifierTests
         + "Time travel, then time travel.\nIII — For each opponent, destroy up to one target artifact that "
         + "player controls.")]
     // ONE card off the top cast or played free by an ability that repeats
-    // (FreeCardOffTheTop, CastsItFree): Temporal Aperture, named; Urza, Lord High
+    // (FreeCardOffTheTop): Temporal Aperture, named; Urza, Lord High
     // Artificer's shuffle-then-exile.
     [InlineData("Temporal Aperture", "Artifact",
         "{5}, {T}: Shuffle your library, then reveal the top card. Until end of turn, for as long as that "
@@ -4031,5 +4031,29 @@ public sealed partial class EffectClassifierTests
     public void Classify_YourOwnSpellCastAgainOnAnAttack_IsNotCardAdvantage(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // Storm copies no card when the spell is no impulse.
+    [InlineData("Grapeshot", "Sorcery",
+        "Grapeshot deals 1 damage to any target.\nStorm (When you cast this spell, copy it for each spell "
+        + "cast before it this turn. You may choose new targets for the copies.)")]
+    // The draw waits on a life swap that leaves you worse off.
+    [InlineData("Mister Negative", "Legendary Creature — Human Villain",
+        "Vigilance, lifelink\nDarkforce Inversion — When Mister Negative enters, you may exchange life totals "
+        + "with target opponent. If you lost life this way, draw that many cards.")]
+    public void Classify_AStormOrADrawThatGainsNoCard_IsNotCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Fact]
+    public void Classify_ADrawBesideABloodToken_IsCardAdvantage()
+    {
+        Card card = MakeCard("Pointed Discussion", "Sorcery",
+            "You draw two cards, lose 2 life, then create a Blood token. (It's an artifact with \"{1}, {T}, "
+            + "Discard a card, Sacrifice this token: Draw a card.\")");
+
+        Assert.True(EffectClassifier.Classify(card).HasFlag(CardEffect.CardAdvantage));
     }
 }
