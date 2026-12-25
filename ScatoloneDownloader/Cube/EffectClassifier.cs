@@ -49,6 +49,9 @@ namespace ScatoloneDownloader.Cube
             @"(?:target player|target opponent|each opponent|an opponent|that player|each player"
             + @"|defending player|its controller|opponents?)";
 
+        // Read by Tutor and LandDestruction.
+        private const string BasicLandType = @"\b(?:plains|islands?|swamps?|mountains?|forests?)\b";
+
         /// <summary>Every way the game names a FACE as the thing damage lands
         /// on. "Any target" is in it because a card that may point at a player
         /// is Burn as well as Removal, which is the ruling Burn has carried
@@ -339,12 +342,15 @@ namespace ScatoloneDownloader.Cube
                 }
             }
 
-            // An INSTANT that ends the turn takes their spell off the stack. See
-            // EndsTheTurn. Before the ritual rider below, which asks for Counter.
-            if (EndsTheTurn.IsMatch(text)
-                && (card.TypeLine ?? string.Empty).Contains("Instant", StringComparison.OrdinalIgnoreCase))
+            // Counter and Steal come before the ritual rider below, which asks for them.
+            if (IsCounter(card, text))
             {
                 result |= CardEffect.Counter;
+            }
+
+            if (IsSteal(text))
+            {
+                result |= CardEffect.Steal;
             }
 
             // A land tapping for its own mana is not Ramp (it is just a land —
@@ -918,13 +924,9 @@ namespace ScatoloneDownloader.Cube
                 if (!RegrowthPatterns.Any(p => p.IsMatch(WithoutTribalRegrowth(yourOwnCards)))) { result &= ~CardEffect.Regrowth; }
             }
 
-            // A mill made ONCE has to take three cards or more, ruled 2026-11-12;
-            // repeated, one card is enough. Blanked line by line and asked again.
-            // See AFewMilledOnce. What a token the card makes mills is the token's,
-            // not the card's (TokenMills, 2026-12-13).
-            if (result.HasFlag(CardEffect.Mill) && !MillPatterns.Any(p => p.IsMatch(WithoutAFewMilledOnce(TokenMills.Replace(text, " ")))))
+            if (IsMill(text))
             {
-                result &= ~CardEffect.Mill;
+                result |= CardEffect.Mill;
             }
 
             // The same tribal guard for Cheat, ruled the same day: a type card
@@ -955,14 +957,10 @@ namespace ScatoloneDownloader.Cube
             // with the redefinition ("1. CA"): nothing off the top is Cheat, so
             // neither question is asked any more.
 
-            // Added after that guard, and asked as a pair. See
-            // ExiledCardOntoTheBattlefield for why it cannot live in the table:
-            // Reanimate when the card exiled the dead, Steal when it exiled a
-            // permanent somebody else controlled and puts it under yours.
-            if (ExiledCardOntoTheBattlefield.IsMatch(text))
+            // Added after that guard. See ExiledCardOntoTheBattlefield for why it cannot live in the table.
+            if (ExiledCardOntoTheBattlefield.IsMatch(text) && ExiledFromTheDead.IsMatch(text))
             {
-                if (ExiledFromTheDead.IsMatch(text)) { result |= CardEffect.Reanimate; }
-                else if (ExiledThenPutUnderYourControl.IsMatch(text) && !ExilesYourOwn.IsMatch(text)) { result |= CardEffect.Steal; }
+                result |= CardEffect.Reanimate;
             }
 
             // Burn, both ways round. The old punishers name a face as "that
@@ -1505,35 +1503,19 @@ namespace ScatoloneDownloader.Cube
                 result &= ~CardEffect.Pacify;
             }
 
-            if (result.HasFlag(CardEffect.Disenchant) && !AnswersAnArtifactOrEnchantment(text))
+            if (IsDisenchant(text))
             {
-                result &= ~CardEffect.Disenchant;
+                result |= CardEffect.Disenchant;
             }
 
-            if (result.HasFlag(CardEffect.LandDestruction) && !AnswersALand(text))
+            if (IsLandDestruction(text))
             {
-                result &= ~CardEffect.LandDestruction;
+                result |= CardEffect.LandDestruction;
             }
 
-            if (result.HasFlag(CardEffect.Tutor) && !FetchesSomethingWorthFetching(text))
+            if (IsTutor(text))
             {
-                result &= ~CardEffect.Tutor;
-            }
-
-            // Stripping the donation and re-asking, rather than a lookbehind: the
-            // subject and the verb are not adjacent ("that player MAY gain control
-            // of this artifact"), which is the same trap TheirDraw fell into.
-            if (result.HasFlag(CardEffect.Steal) && GivesControlAway.IsMatch(GrantedToEnchantedCreature.Replace(text, " "))
-                && !StealPatterns.Any(p => p.IsMatch(GivesControlAway.Replace(text, " "))))
-            {
-                result &= ~CardEffect.Steal;
-            }
-
-            // No re-ask after the strip, unlike the donation above: no card both
-            // makes a thieving token and steals in its own words.
-            if (result.HasFlag(CardEffect.Steal) && TokenSteals.IsMatch(text))
-            {
-                result &= ~CardEffect.Steal;
+                result |= CardEffect.Tutor;
             }
 
             // Blood made again and again is a stream of rummages. See MakesBlood.
