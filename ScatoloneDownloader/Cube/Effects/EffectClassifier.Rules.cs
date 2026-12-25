@@ -226,8 +226,8 @@ namespace ScatoloneDownloader.Cube
                     // (Removal by hand, 27 of 29 reviewed with that phrase untagged
                     // Wipe), and the 2/2 left face down is Pacify's.
                     Rx(@"shuffles? (?:each|all) [\w ]{0,20}(?:permanents?|creatures?)[^.\n]{0,40} into (?:its owner's|their owners'|their) librar"
-                        // The hand named before the permanents (The Great Aurora).
-                        + @"|\bshuffles all cards from their hand and all permanents they own into their library"
+                        // The hand named before the permanents (The Great Aurora, Sway of the Stars).
+                        + @"|\bshuffles [^.\n]{0,60}\ball permanents they own into their library"
                         + @"|\bdestroy the rest\b"),
                     // ONE creature each is an edict and is Removal, ruled 2026-09-27
                     // after the hand tags split three to two on the same sentence
@@ -832,6 +832,8 @@ namespace ScatoloneDownloader.Cube
                         // One permanent of EACH type, the creature among them (Catch // Release). A
                         // choice between types closes with "or" and is no creature edict.
                         + @"|each player sacrifices an? [\w-]+, a creature,(?![^.\n]*\bor\b)"
+                        // The creature further down the list of what each player loses (Smallpox).
+                        + @"|each player loses [^.\n]{1,60}, sacrifices a creature of their choice"
                         + @"|(?:each|target) opponent chooses (?:a|an|one) [\w ,-]{0,30}creature they control and (?:exiles|sacrifices) it"
                         + @"|(?:each|target) opponent chooses (?:a|an|one) [\w ,-]{0,30}creature they control\. (?:destroy|exile) that creature"
                         // "THEY sacrifice" is the same villainous choice, read

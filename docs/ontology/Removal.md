@@ -110,7 +110,8 @@ a token's one-point ping.
   2026-12-25). Not the punisher that takes any nonland PERMANENT, which is seldom a creature
   (Tergrid's Lantern, Rottenmouth Viper).
 - One permanent of EACH type sacrificed by each player takes a creature for certain (Catch //
-  Release; 2026-12-25), where a choice BETWEEN types does not.
+  Release; 2026-12-25), where a choice BETWEEN types does not. So does a creature in the list of
+  what each player loses (Smallpox; 2026-12-25).
 - A QUALIFIED edict (Papalymo Totolymo), "then sacrifices a nontoken creature" (Vile Mutilator), the
   creature with the least power (Drop of Honey, Wipe too), the most votes (Vault 11: Voter's
   Dilemma), and "chooses and sacrifices one of those creatures" between two targets (Retribution)

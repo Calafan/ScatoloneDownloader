@@ -37,9 +37,9 @@ the two combat shapes.
   Desynchronization; Cyclonic Rift overloaded), the hand counted before the board it sweeps (Noetic
   Scales' "return to its owner's hand each creature that player controls with power greater than the
   number of cards in their hand", Engulf the Shore, Profaner of the Dead; 2026-12-08); shuffled into
-  the libraries (Collision of Realms, Warp World; 2026-11-08), the hand with it (The Great Aurora;
-  2026-12-25), or put on their bottom (Terminus, Hallowed Burial; 2026-11-29); airbend all, which is
-  exile all (2026-09-27).
+  the libraries (Collision of Realms, Warp World; 2026-11-08), the hand with it (The Great Aurora,
+  Sway of the Stars; 2026-12-25), or put on their bottom (Terminus, Hallowed Burial; 2026-11-29);
+  airbend all, which is exile all (2026-09-27).
 - PHASED OUT for as long as the card stays (Out of Time, Removal's lasting phasing spread over the
   whole board; 2026-11-12), or while "permanents can't phase in" holds it there (The City on the
   Edge of Forever's chapter I, Disciple of Caelus Nin, which leaves each player five permanents as

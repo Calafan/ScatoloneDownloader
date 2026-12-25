@@ -823,6 +823,10 @@ public sealed partial class EffectClassifierTests
         "Each player shuffles all cards from their hand and all permanents they own into their library, then "
         + "draws that many cards. Each player may put any number of land cards from their hand onto the "
         + "battlefield. Exile The Great Aurora.")]
+    // The hand and the graveyard listed before the permanents.
+    [InlineData("Sway of the Stars", "Sorcery",
+        "Each player shuffles their hand, graveyard, and all permanents they own into their library, then "
+        + "draws seven cards. Each player's life total becomes 7.")]
     public void Classify_HandAndPermanentsShuffledAway_IsWipe(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));

@@ -1554,4 +1554,18 @@ public sealed partial class EffectClassifierTests
         Assert.True(result.HasFlag(CardEffect.Removal));
         Assert.True(result.HasFlag(CardEffect.LandDestruction));
     }
+
+    [Theory]
+    // One creature each is an edict wherever the list puts it.
+    [InlineData("Smallpox", "Sorcery",
+        "Each player loses 1 life, discards a card, sacrifices a creature of their choice, then sacrifices a "
+        + "land of their choice.")]
+    public void Classify_ACreatureInTheListOfWhatEachPlayerLoses_IsRemoval(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Removal));
+        Assert.True(result.HasFlag(CardEffect.LandDestruction));
+        Assert.False(result.HasFlag(CardEffect.Wipe));
+    }
 }
