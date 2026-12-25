@@ -52,81 +52,6 @@ namespace ScatoloneDownloader.Cube
         // Read by Tutor and LandDestruction.
         private const string BasicLandType = @"\b(?:plains|islands?|swamps?|mountains?|forests?)\b";
 
-        /// <summary>Every way the game names a FACE as the thing damage lands
-        /// on. "Any target" is in it because a card that may point at a player
-        /// is Burn as well as Removal, which is the ruling Burn has carried
-        /// since 2026-09-15.</summary>
-        private const string BurnTarget =
-            @"(?:any (?:other )?target|target player|target opponent|each player|each opponent"
-            + @"|each other (?:player|opponent)|that player|defending player|the player|them"
-            + @"|each of (?:up to )?(?:[\dX]+|\w+) targets|the controller of|its controller"
-            // 2026-10-14: Chandra, Hope's Beacon's "each of UP TO TWO targets"
-            // and Invasion of Regatha's "another target BATTLE OR opponent".
-            + @"|(?:another )?target battle or opponent"
-            // 2026-10-16: Aurelia, the Law Above's "to each of your opponents".
-            + @"|each of your opponents"
-            // 2026-10-23: Coalborn Entity's "target creature token, player, or
-            // planeswalker".
-            + @"|target creature token, player"
-            // 2026-11-05: a player in an "EACH OF UP TO" list of separate targets,
-            // "it deals 1 damage to each of up to one target creature, up to one
-            // target player, and/or up to one target planeswalker" (Volatile
-            // Arsonist, Burn by hand, reviewed 11-05), read under the Coalborn
-            // Entity / Soulfire Eruption rulings above. Family of one by wording.
-            + @"|each of up to \w+ target [\w ]{1,20}, up to \w+ target player"
-            // 2026-11-05: the player a card CHOSE earlier, "choose another target
-            // player. The Lord of Pain deals damage equal to that spell's mana value
-            // to the chosen player" (Burn by hand, reviewed 10-26). Family: 3 cards
-            // deal damage to "the chosen player" (Saskia the Unyielding and Stuffy
-            // Doll, unreviewed, gain Burn); Sawhorn Nemesis (reviewed, untagged)
-            // only DOUBLES damage dealt to the chosen player and never matches.
-            + @"|the chosen player"
-            // 2026-11-10, two faces the list did not name, each tagged Burn by hand
-            // on 11-06 and a family of one: "UP TO ONE target player" on a loyalty
-            // ability that comes again (Chandra, Dressed to Kill's +1), and "an
-            // opponent CHOSEN AT RANDOM" (Zaffai, Thunder Conductor's 10 damage).
-            + @"|up to one target (?:player|opponent)|an opponent chosen at random"
-            // 2026-12-08: Oath of Mages' "The first
-            // player may have this enchantment deal 1 damage to THE SECOND
-            // PLAYER", every upkeep, Burn by hand on 12-06 (a point that comes
-            // again). Family of one: Cruel Entertainment names "the second
-            // player" and deals no damage.
-            + @"|the second player)";
-
-        /// <summary>The players a life-loss clause can name, with room for the
-        /// relative clause the modern templating puts between the subject and
-        /// the verb — "each opponent WHO DOESN'T loses 2 life" (Fandaniel),
-        /// "each opponent sacrifices a creature of their choice AND loses 3
-        /// life" (Summon: Anima), "each player WHO OWNS A SPELL YOU CAST THIS
-        /// WAY loses life equal to its mana value" (Kefka). A clause opened by
-        /// "who" or "dealt" may run longer (Gollum, Obsessed Stalker's "each
-        /// opponent DEALT COMBAT DAMAGE THIS GAME BY A CREATURE NAMED …", 2026-10-14);
-        /// widening every subject to 90 instead reached Scarring Memories'
-        /// "sacrifices …, discards a card, and loses 3 life", then untagged and
-        /// ruled Burn on 2026-10-23 — that list has a rule of its own in the
-        /// Burn table, so the subjects stay at 45. "Its
-        /// OWNER" joined the same day, for a spell cast from an opponent's
-        /// library (The Ruinous Powers). "Half their life" is read apart, with a
-        /// narrower subject list — see the Burn table.</summary>
-        private const string LosesLifeSubject =
-            @"(?:each opponent|target opponent|target player|that player|that opponent|each player"
-            + @"|its controller|its owner|they|defending player|the chosen player|that spell's controller"
-            // 2026-11-29 (A, "Burn, come ogni punitore", asked on Revenge of
-            // Ravens): the controller of the creature that attacks you, blocks or
-            // dies is a face. Revoked that afternoon on Baneblade Scoundrel and
-            // ruled again the same session, narrower: "se è grande o ripetuto e
-            // non su attacco o blocco specifico" — never on the card's OWN combat,
-            // see OwnCombatPunisher.
-            + @"|that creature's controller)"
-            + @"(?: (?:who|dealt)\b[\w ,'-]{0,90}|[\w ,'-]{0,45})\b";
-
-        /// <summary>Keyword abilities that map directly to an effect regardless of
-        /// oracle wording (e.g. an "Indestructible" creature with no rules text).</summary>
-        private static readonly Dictionary<string, CardEffect> KeywordEffects = new(StringComparer.OrdinalIgnoreCase)
-        {
-            ["detain"] = CardEffect.Pacify,
-        };
-
         /// <summary>The line every ante card opens with. See the veto at the top
         /// of <see cref="Classify"/> for why it answers for the whole card.</summary>
         private static readonly Regex PlayedForAnte = Rx(@"if you're not playing for ante");
@@ -235,17 +160,6 @@ namespace ScatoloneDownloader.Cube
                 }
             }
 
-            if (card.Keywords != null)
-            {
-                foreach (string keyword in card.Keywords)
-                {
-                    if (keyword != null && KeywordEffects.TryGetValue(keyword, out CardEffect kwEffect))
-                    {
-                        result |= kwEffect;
-                    }
-                }
-            }
-
             // Counter and Steal come before the ritual rider below, which asks for them.
             if (IsCounter(card, text))
             {
@@ -267,351 +181,27 @@ namespace ScatoloneDownloader.Cube
                 result |= CardEffect.Steal;
             }
 
-            // A land tapping for its own mana is not Ramp (it is just a land —
-            // structural, tracked by MacroType). Its ManaFixing, if any, still stands.
-            if (card.MacroType == MacroType.Land)
+            if (IsRemoval(card, text))
             {
-                result &= ~CardEffect.Ramp;
-
-                // …unless it makes more mana than it costs, every turn. See
-                // LandTapsForMoreThanOne (Combat.cs) for why the self-sacrificing
-                // ones stay out.
-                // Entering tapped is deliberately NOT asked here, though it is
-                // asked of the sacrifice-for-mana rule below. Tried on
-                // 2026-09-18 to catch Teferi's Isle and reverted: it took the
-                // five Karoo lands with it, then still Ramp. Teferi's Isle is
-                // caught since 2026-09-29 by its PHASING instead, and the
-                // Karoos since 2026-10-13 by the land they hand back — see
-                // LandThatDoesNotGainEveryTurn.
-                // …or counts the board for it, or saves it up (LandCountsTheBoard,
-                // StorageLand, 2026-12-08).
-                if ((LandTapsForMoreThanOne.IsMatch(text) || LandCountsTheBoard.IsMatch(text) || StorageLand.IsMatch(text))
-                    && !LandThatDoesNotGainEveryTurn.IsMatch(text))
-                {
-                    result |= CardEffect.Ramp;
-                }
-
-                // …or sacrifices itself for two lands. See LandFetchesTwoLands.
-                if (LandFetchesTwoLands.IsMatch(text))
-                {
-                    result |= CardEffect.Ramp;
-                }
+                result |= CardEffect.Removal;
             }
 
-            // …and so is the LAND FACE of a modal double-faced card. See
-            // WithoutALandFace. The table's tap rule is asked again without it.
-            string nonLandText = WithoutALandFace(card, text);
-            if (nonLandText != text && result.HasFlag(CardEffect.Ramp) && !TapAddsMana.IsMatch(nonLandText))
+            if (IsBurn(card, text))
             {
-                result &= ~CardEffect.Ramp;
+                result |= CardEffect.Burn;
             }
 
-            // Added AFTER the land strip, because Crystal Vein is a land and is
-            // exactly the card this rule is for. See SacrificesForMana (Combat.cs).
-            // A spell's mana counts when it is the spell's point, not when it
-            // rides on an answer. See SpellAddsMana, AnswersARitualRidesOn and
-            // ManaAfterADestroy.
-            // A land sacrificing something else for one mana is not asked. See
-            // LandSacrificesAnotherForOne.
-            bool spell = card.MacroType == MacroType.Spell;
-            // Nor is the reminder of a Gold token, whose mana is the token's; the activated abilities
-            // below are asked without it too (The First Iroan Games).
-            string sacrificedFor = TreasureReminderText.Replace(
-                card.MacroType == MacroType.Land ? LandSacrificesAnotherForOne.Replace(text, " ") : text, " ");
-            if ((SacrificesForMana.IsMatch(sacrificedFor) || RitualAddsMana.IsMatch(SagaChapterLine.Replace(text, " "))
-                    || (spell && SpellAddsMana.IsMatch(Quoted.Replace(Parenthetical.Replace(text, " "), " "))))
-                && !LandEntersTapped.IsMatch(text)
-                && !(spell && ((result & AnswersARitualRidesOn) != CardEffect.None || ManaAfterADestroy.IsMatch(text))))
+            if (IsRamp(card, text, result))
             {
                 result |= CardEffect.Ramp;
             }
 
-            // The eight families ruled 2026-09-18, all after the land strip for
-            // the same reason. Each is documented on its own pattern in Combat.cs.
-            // A trigger or a grant the card cannot fire itself is asked
-            // without it (OnSomebodyElsesExplore, GrantedToTokens).
-            // The table's tap rule is asked again without the grant, as it is
-            // without a land face above. One mana granted to lands is blanked
-            // the same way (OneManaGrantedToLands).
-            string ownMana = OneManaNotASource.Replace(OneManaGrantedToLands.Replace(
-                MakesTokens.IsMatch(nonLandText) ? nonLandText : GrantedToTokens.Replace(nonLandText, " "), " "), " ");
-            if (ownMana != nonLandText && result.HasFlag(CardEffect.Ramp) && !TapAddsMana.IsMatch(ownMana))
+            if (IsManaFixing(card, text))
             {
-                result &= ~CardEffect.Ramp;
+                result |= CardEffect.ManaFixing;
             }
 
-            string ownLandDrops = OnSomebodyElsesExplore.Replace(text, " ");
-
-            if (CostsLessToCast.IsMatch(TribalCostReduction.Replace(CostsLessForItself.Replace(text, " "), " "))
-                || (card.MacroType != MacroType.Land && ActivatedManaAbility.IsMatch(TreasureReminderText.Replace(ownMana, " ")))
-                || (card.MacroType != MacroType.Land && NonlandTapsAsALand.IsMatch(text))
-                || ExtraLandDrop.IsMatch(text)
-                || (ManaMultiplier.IsMatch(text) && !ManaOnlyForUpkeep.IsMatch(text))
-                || (card.MacroType == MacroType.Land && LandPutsItselfFromHand.IsMatch(text))
-                || (card.MacroType != MacroType.Spell
-                    && Quoted.Replace(text, " ").Split('\n').Any(line => TriggeredMana.IsMatch(line) && (!OnAnAttack.IsMatch(line) || AttackManaKeptTheTurn.IsMatch(line))))
-                || (card.MacroType != MacroType.Spell && ModeAddsManaOnATrigger.IsMatch(text))
-                || LandFromHandToPlay.IsMatch(ownLandDrops)
-                || UntapsLands.IsMatch(text)
-                || TheirLandsTappedForYou.IsMatch(text)
-                || (card.MacroType != MacroType.Land
-                    && LandOntoTheBattlefield.IsMatch(ownLandDrops)
-                    && !LandForSomebodyElse.IsMatch(text) && !PaysALandForTheLand.IsMatch(text)
-                    && !SwapsLandsForLands.IsMatch(text) && !LandOutOfTheirHand.IsMatch(text))
-                || LandsBackAfterFillingTheGraveyard.IsMatch(text)
-                || (MakesAPowerstone.IsMatch(text) && !PowerstoneForSomebodyElse.IsMatch(text))
-                || TreasureAlsoRamps(text)
-                || ActivatedManaTokenMaker.IsMatch(text)
-                || ManaRichToken.IsMatch(text)
-                || ManaKeptForGood.IsMatch(text))
-            {
-                result |= CardEffect.Ramp;
-            }
-
-            // …and mana that costs mana adds nothing. Late, so it can withdraw
-            // the tag whichever rule above granted it, and asked of the whole
-            // card so that one free ability elsewhere keeps it.
-            // The one mana GRANTED to lands is not a line of the card's own mana
-            // (Mystic Skull's paid tap beside "Lands you control have '{T}: Add
-            // one mana of any color'", ruled 2026-11-24, see EveryManaAbilityIsPaidAndPoor).
-            if (result.HasFlag(CardEffect.Ramp) && EveryManaAbilityIsPaidAndPoor(OneManaGrantedToLands.Replace(text, " ")))
-            {
-                result &= ~CardEffect.Ramp;
-            }
-
-            // …nor a card typed Treasure cracking itself. See TreasureItself;
-            // the card is asked again without that line.
-            if (result.HasFlag(CardEffect.Ramp) && IsATreasure(card) && TreasureItself.IsMatch(text)
-                && !Classify(new OneAbility(card, TreasureItself.Replace(text, " "))).HasFlag(CardEffect.Ramp))
-            {
-                result &= ~CardEffect.Ramp;
-            }
-
-            // …nor a land of yours traded for one land token. See LandTokenForYourLand.
-            if (LandTokenForYourLand.IsMatch(text))
-            {
-                result &= ~CardEffect.Ramp;
-            }
-
-            // Removal's two blind spots, added after the table because both need
-            // to look at the whole card rather than one sentence.
-            // A target that is a creature on the battlefield OR a card in a
-            // graveyard (Savior of Ollenbock) is only half a graveyard target:
-            // see BattlefieldOrGraveyard.
-            if (KillsAcrossCommas.IsMatch(HauntingACreature.Replace(text, " ")) && !ReturnsItToPlay.IsMatch(text)
-                && !TargetsAGraveyard.IsMatch(BattlefieldOrGraveyard.Replace(text, "creature from the battlefield")))
-            {
-                result |= CardEffect.Removal;
-            }
-
-            if (DamageEqualTo.IsMatch(text))
-            {
-                result |= CardEffect.Removal;
-            }
-
-            // A shrink that takes toughness off one named creature. See the two
-            // patterns in Combat.cs (ShrinksOneCreature, ShrinkCounters) for why the zero
-            // and the single target both matter.
-            if (ShrinksOneCreature.IsMatch(text) || ShrinkCounters.IsMatch(text))
-            {
-                result |= CardEffect.Removal;
-            }
-
-            // Late, so it can take the tag back off whatever granted it: a card
-            // that can only answer what is already blocking it. See
-            // OnlyWhatIsInCombatWithIt in Combat.cs; nothing else on these cards points outward.
-            if (result.HasFlag(CardEffect.Removal) && OnlyWhatIsInCombatWithIt.IsMatch(text))
-            {
-                result &= ~CardEffect.Removal;
-            }
-
-            // …nor damage to the creature that attacks you. See
-            // DamageToWhatAttacksYou; the card is asked again without it.
-            if (result.HasFlag(CardEffect.Removal) && DamageToWhatAttacksYou.IsMatch(text)
-                && !Classify(new OneAbility(card, DamageToWhatAttacksYou.Replace(text, " "))).HasFlag(CardEffect.Removal))
-            {
-                result &= ~CardEffect.Removal;
-            }
-
-            // …and the same question asked of whose creature it is. Every aimed
-            // clause on the card is read, and the tag only comes off when ALL of
-            // them point at your own creature or at a graveyard — a card that
-            // kills one of theirs and blinks one of yours keeps it. And the card
-            // is asked again without those clauses, so a tag earned by DAMAGE
-            // somewhere else stays: Immersturm blinks any creature and also
-            // turns every creature that enters into a bite (2026-10-14).
-            if (result.HasFlag(CardEffect.Removal) && OnlyAnswersNobody(text)
-                && !Classify(new OneAbility(card, AimedAtACreature.Replace(text, " "))).HasFlag(CardEffect.Removal))
-            {
-                result &= ~CardEffect.Removal;
-            }
-
-            // …nor a SPELL whose damage waits on the next spells you cast. See
-            // SpellDamageOnYourNextCasts; the card is asked again without it.
-            if (result.HasFlag(CardEffect.Removal) && card.MacroType == MacroType.Spell
-                && SpellDamageOnYourNextCasts.IsMatch(text)
-                && !Classify(new OneAbility(card, SpellDamageOnYourNextCasts.Replace(text, " "))).HasFlag(CardEffect.Removal))
-            {
-                result &= ~CardEffect.Removal;
-            }
-
-            // …nor the one-point ping of a token it makes. See TokenPing.
-            if (result.HasFlag(CardEffect.Removal) && TokenPing.IsMatch(text)
-                && !Classify(new OneAbility(card, TokenPing.Replace(text, " "))).HasFlag(CardEffect.Removal))
-            {
-                result &= ~CardEffect.Removal;
-            }
-
-            // …nor a creature that is only the SUBJECT of "and this creature
-            // assigns no combat damage". See AndThisCreatureAssigns.
-            if (result.HasFlag(CardEffect.Removal) && AndThisCreatureAssigns.IsMatch(text)
-                && !Classify(new OneAbility(card, AndThisCreatureAssigns.Replace(text, " "))).HasFlag(CardEffect.Removal))
-            {
-                result &= ~CardEffect.Removal;
-            }
-
-            // …nor a target limited to a creature TYPE. See
-            // TargetLimitedToACreatureType; the card is asked again without it.
-            if (result.HasFlag(CardEffect.Removal) && TargetLimitedToACreatureType.IsMatch(text)
-                && !Classify(new OneAbility(card, TargetLimitedToACreatureType.Replace(text, " "))).HasFlag(CardEffect.Removal))
-            {
-                result &= ~CardEffect.Removal;
-            }
-
-            // …nor damage that only another member of a TRIBE, or a spell of it,
-            // turns on: it needs a tribal deck, for this tag as for Burn (ruled
-            // 2026-12-20). See BurnOnATribe and BurnOnATribeCard.
-            if (result.HasFlag(CardEffect.Removal) && BurnsOnATribeItDoesNotMake(card, text)
-                && !Classify(new OneAbility(card, BurnOnATribe.Replace(text, " "))).HasFlag(CardEffect.Removal))
-            {
-                result &= ~CardEffect.Removal;
-            }
-
-            if (result.HasFlag(CardEffect.Removal) && BurnOnATribeCard.IsMatch(text)
-                && !Classify(new OneAbility(card, BurnOnATribeCard.Replace(text, " "))).HasFlag(CardEffect.Removal))
-            {
-                result &= ~CardEffect.Removal;
-            }
-
-            // …nor an exile that ends when the card UNTAPS: that is a tapper's
-            // lock, Pacify's. See ExileEndsOnUntap.
-            if (result.HasFlag(CardEffect.Removal) && ExileEndsOnUntap.IsMatch(text)
-                && !Classify(new OneAbility(card, ExileEndsOnUntap.Replace(text, " "))).HasFlag(CardEffect.Removal))
-            {
-                result &= ~CardEffect.Removal;
-                result |= CardEffect.Pacify;
-            }
-
-            // …nor one that ends with the SAGA that made it, which is Pacify's
-            // (it reads as Pacify through PacifyOutward). See ExileEndsWithTheSaga.
-            if (result.HasFlag(CardEffect.Removal) && ExileEndsWithTheSaga.IsMatch(text)
-                && !Classify(new OneAbility(card, ExileEndsWithTheSaga.Replace(text, " "))).HasFlag(CardEffect.Removal))
-            {
-                result &= ~CardEffect.Removal;
-            }
-
-            // …nor an exile that comes back by SUSPEND, which is Bounce's. See
-            // ExileWithTimeCounters.
-            if (result.HasFlag(CardEffect.Removal) && ExileWithTimeCounters.IsMatch(text)
-                && !Classify(new OneAbility(card, ExileWithTimeCounters.Replace(text, " "))).HasFlag(CardEffect.Removal))
-            {
-                result &= ~CardEffect.Removal;
-            }
-
-            // REMINDER TEXT does not lock anybody down. Primal Clay explains
-            // defender with "(A creature with defender can't attack.)" and
-            // Balduvian Shaman prints a worked EXAMPLE of text-changing that
-            // quotes "black creatures can't attack" twice. Asked by stripping
-            // the brackets and re-asking, the way the Filter and Burn guards
-            // are, so a card that detains on one line keeps what it earned.
-            if (result.HasFlag(CardEffect.Pacify))
-            {
-                string plain = Parenthetical.Replace(text, " ");
-
-                if (plain != text && !PacifyPatterns.Any(p => p.IsMatch(plain)))
-                {
-                    result &= ~CardEffect.Pacify;
-                }
-            }
-
-            // A Wall is not a Pacify effect. See SelfCantAttack (Combat.cs). Unless it
-            // hands a lock to what it blocks (Mindbender Spores).
-            if (result.HasFlag(CardEffect.Pacify) && SelfCantAttack.IsMatch(text) && !OutwardCantAttack.IsMatch(text)
-                && !GrantsAnUntapLock.IsMatch(text))
-            {
-                result &= ~CardEffect.Pacify;
-            }
-
-            // Nor a Fog for you, cast once. See PreventsDamageToYouOnce.
-            if (result.HasFlag(CardEffect.Pacify) && card.MacroType == MacroType.Spell
-                && PreventsDamageToYouOnce.IsMatch(text) && !BuybackSpell.IsMatch(text)
-                && !PacifyPatterns.Any(p => p.IsMatch(PreventsDamageToYouOnce.Replace(text, " "))))
-            {
-                result &= ~CardEffect.Pacify;
-            }
-
-            // Nor a tap fired at sorcery speed. See TapOnAnEnchantmentEntering.
-            if (result.HasFlag(CardEffect.Pacify) && TapOnAnEnchantmentEntering.IsMatch(text)
-                && !PacifyPatterns.Any(p => p.IsMatch(TapOnAnEnchantmentEntering.Replace(text, " "))))
-            {
-                result &= ~CardEffect.Pacify;
-            }
-
-            // The same question one more time, for the three shapes that name a
-            // victim and still point the wrong way. See TapsACreatureYouControl,
-            // YourOwnCreaturesCantAttack and PhasesOutYourOwn (Combat.cs).
-            if (result.HasFlag(CardEffect.Pacify) && OnlyRestrainsYourOwn(text))
-            {
-                result &= ~CardEffect.Pacify;
-            }
-
-            // …and the four shapes where the card is paying its own way or
-            // swinging for one turn. See OnlyACombatTrickOrItsOwnPrice.
-            if (result.HasFlag(CardEffect.Pacify) && OnlyACombatTrickOrItsOwnPrice(card))
-            {
-                result &= ~CardEffect.Pacify;
-            }
-
-            // …and a tap that clears a blocker on your own turn the same way.
-            // See BareTap.
-            if (result.HasFlag(CardEffect.Pacify) && OnlyATapAtSorcerySpeed(card))
-            {
-                result &= ~CardEffect.Pacify;
-            }
-
-            // Prevention aimed at one of your own, asked the same way: blank the
-            // prevention out and see whether anything else on the card locks
-            // somebody down. See PreventionAimedAtYourOwn (Combat.cs).
-            if (result.HasFlag(CardEffect.Pacify)
-                && PreventsWhatACreatureDeals.IsMatch(text)
-                && (PreventionAimedAtYourOwn.IsMatch(text) || TheyCanPayToIgnoreIt.IsMatch(text))
-                && !PacifyOutward.Where(p => p != PreventsWhatACreatureDeals)
-                                 .Any(p => p.IsMatch(PreventsWhatACreatureDeals.Replace(text, " ")))
-                && !AnyUntapLock.IsMatch(text))
-            {
-                result &= ~CardEffect.Pacify;
-            }
-
-            // A big one-shot shrink on an INSTANT stops an attacker. Granted
-            // after the vetoes above, which read a one-turn trick. See
-            // BigShrinkOnAnInstant.
-            if (IsCastInResponse(card)
-                && ((card.MacroType == MacroType.Spell && BigShrinkOnAnInstant.IsMatch(text))
-                    || VariableShrinkAtFlashSpeed.IsMatch(text) || SmallBaseForTheTurn.IsMatch(text)))
-            {
-                result |= CardEffect.Pacify;
-            }
-
-            // …and a blink that puts the target back tapped, at instant speed.
-            // See BlinkBackTapped.
-            if (IsInstantSpeed(card) && BlinkBackTapped.IsMatch(text))
-            {
-                result |= CardEffect.Pacify;
-            }
-
-            // …and a flicker of anybody's creature at instant speed. See
-            // FlickerOfAnyCreature.
-            if (FlickersSomebodyAtInstantSpeed(card))
+            if (IsPacify(card, text))
             {
                 result |= CardEffect.Pacify;
             }
@@ -624,60 +214,6 @@ namespace ScatoloneDownloader.Cube
             if (IsDiscard(text))
             {
                 result |= CardEffect.Discard;
-            }
-
-            // Mana you may only spend on one thing is not fixing — it buys the one
-            // card the designer had in mind. The test is per LINE, because a card
-            // with one restricted ability and one free one (Hermitic Herbalist)
-            // still fixes. A LAND is exempt, ruled 2026-10-13: Great Hall of the
-            // Citadel, Secluded Courtyard, White Lotus Hideout and the other
-            // restricted lands are ManaFixing by hand (8 of 8), where every
-            // restricted non-land is not (0 of 8) — a land's colour is all it
-            // gives you, whatever it may be spent on.
-            if (result.HasFlag(CardEffect.ManaFixing) && card.MacroType != MacroType.Land && AllManaIsRestricted(text))
-            {
-                result &= ~CardEffect.ManaFixing;
-            }
-
-            // …and neither is mana you get for nothing but a tap, or for any
-            // price that is not mana. See BareTapAdds and EveryFixerIsASource.
-            if (result.HasFlag(CardEffect.ManaFixing)
-                && card.MacroType != MacroType.Land
-                && EveryFixerIsASource(nonLandText))
-            {
-                result &= ~CardEffect.ManaFixing;
-            }
-
-            // …nor a permission to spend mana as though it were any type,
-            // beside what the card does. See SpendAsThoughAny.
-            if (result.HasFlag(CardEffect.ManaFixing) && SpendAsThoughAny.IsMatch(text)
-                && !SpendAsThoughIsTheAbility.IsMatch(text)
-                && !ManaFixingPatterns.Any(p => p.IsMatch(SpendAsThoughAny.Replace(text, " "))))
-            {
-                result &= ~CardEffect.ManaFixing;
-            }
-
-            // …nor a Treasure a token the card creates will make: that is the
-            // token's. Blanked and asked again, so a card that also fixes on a
-            // line of its own keeps the tag. See TreasureATokenMakes, and
-            // TreasureForSomebodyElse for one handed to another player.
-            if (result.HasFlag(CardEffect.ManaFixing)
-                && (TreasureATokenMakes.IsMatch(text) || TreasureForSomebodyElse.IsMatch(text) || TreasureForATurn.IsMatch(text)))
-            {
-                string own = TreasureForATurn.Replace(TreasureForSomebodyElse.Replace(TreasureATokenMakes.Replace(text, " "), " "), " ");
-
-                if (!ManaFixingPatterns.Any(p => p.IsMatch(own)))
-                {
-                    result &= ~CardEffect.ManaFixing;
-                }
-            }
-
-            // …nor mana of the very colour the ability is paid in, nor one mana
-            // of any colour tacked on as a rider. See NoColourFixed.
-            if (result.HasFlag(CardEffect.ManaFixing) && NoColourFixed.IsMatch(text)
-                && !ManaFixingPatterns.Any(p => p.IsMatch(NoColourFixed.Replace(text, " "))))
-            {
-                result &= ~CardEffect.ManaFixing;
             }
 
             if (IsTokens(card, text))
@@ -698,92 +234,6 @@ namespace ScatoloneDownloader.Cube
             if (IsMill(text))
             {
                 result |= CardEffect.Mill;
-            }
-
-            // Burn, both ways round. The old punishers name a face as "that
-            // permanent's controller", and a card that killed the permanent
-            // first is charging for the kill rather than burning. See the two
-            // patterns for the ruling and the seven cards it turns on. A shield on
-            // the card itself is none: see ShieldAgainstTargetingTheCard.
-            if (DamageToTheirController.IsMatch(ShieldAgainstTargetingTheCard.Replace(text, " "))
-                && !ChargesForAKillItJustMade.IsMatch(text))
-            {
-                result |= CardEffect.Burn;
-            }
-
-            // The creature that is really a burn spell. See GoneAtEndOfTheTurn.
-            if (card.MacroType == MacroType.Creature)
-            {
-                string itsOwnText = Quoted.Replace(text, " ");
-
-                if ((GoneAtEndOfTheTurn.IsMatch(itsOwnText) && Hasty.IsMatch(itsOwnText))
-                    || card.Keywords?.Any(HastyAndGoneKeywords.Contains) == true)
-                {
-                    result |= CardEffect.Burn;
-                }
-            }
-
-            // …and what a TOKEN does is the token's. Asked by stripping and
-            // re-asking, so a card that makes a pinging token AND burns on a
-            // line of its own keeps the tag it earned on the second.
-            if (result.HasFlag(CardEffect.Burn) && DamageFromSomethingItMade.IsMatch(text))
-            {
-                string itsOwnDamage = DamageFromSomethingItMade.Replace(text, " ");
-
-                if (!BurnPatterns.Any(p => p.IsMatch(itsOwnDamage))
-                    && !(DamageToTheirController.IsMatch(itsOwnDamage)
-                        && !ChargesForAKillItJustMade.IsMatch(itsOwnDamage)))
-                {
-                    result &= ~CardEffect.Burn;
-                }
-            }
-
-            // …nor damage or a drain that waits on another member of a TRIBE.
-            // See BurnOnATribe.
-            if (result.HasFlag(CardEffect.Burn) && BurnsOnATribeItDoesNotMake(card, text)
-                && !BurnPatterns.Any(p => p.IsMatch(BurnOnATribe.Replace(text, " "))))
-            {
-                result &= ~CardEffect.Burn;
-            }
-
-            // …nor the EXCESS of a kill handed to the controller. See
-            // ExcessDamageToTheController; the card is asked again without it.
-            if (result.HasFlag(CardEffect.Burn) && ExcessDamageToTheController.IsMatch(text)
-                && !Classify(new OneAbility(card, ExcessDamageToTheController.Replace(text, " "))).HasFlag(CardEffect.Burn))
-            {
-                result &= ~CardEffect.Burn;
-            }
-
-            // …nor the charge on a player beside a kill. See ChargeBesideAKill.
-            if (result.HasFlag(CardEffect.Burn) && ChargeBesideAKill.IsMatch(text)
-                && !Classify(new OneAbility(card, WithoutTheChargeBesideAKill(text))).HasFlag(CardEffect.Burn))
-            {
-                result &= ~CardEffect.Burn;
-            }
-
-            // …nor a punisher on the card's own combat. See OwnCombatPunisher.
-            if (result.HasFlag(CardEffect.Burn) && OwnCombatPunisher.IsMatch(text)
-                && !Classify(new OneAbility(card, OwnCombatPunisher.Replace(text, " "))).HasFlag(CardEffect.Burn))
-            {
-                result &= ~CardEffect.Burn;
-            }
-
-            // …nor one behind a card of a tribe revealed or cast. See BurnOnATribeCard.
-            if (result.HasFlag(CardEffect.Burn) && BurnOnATribeCard.IsMatch(text)
-                && !BurnPatterns.Any(p => p.IsMatch(BurnOnATribeCard.Replace(text, " "))))
-            {
-                result &= ~CardEffect.Burn;
-            }
-
-            // …nor a player paid in cards for the life. See DrawsForTheLife.
-            // A punisher on an opponent's own SACRIFICE was vetoed here from
-            // 2026-10-16 ("0 of 3", but two of the three drained nobody) until
-            // 2026-11-06, when it was ruled Burn like every other punisher
-            // ("Burn, veto tolto": Vengeful Tracker against Nazgûl Battle-Mace).
-            if (result.HasFlag(CardEffect.Burn) && DrawsForTheLife.IsMatch(text)
-                && !BurnPatterns.Any(p => p.IsMatch(DrawsForTheLife.Replace(text, " "))))
-            {
-                result &= ~CardEffect.Burn;
             }
 
             // Shapes that look like selection and are not. Asked by STRIPPING and
@@ -1090,17 +540,6 @@ namespace ScatoloneDownloader.Cube
                 result |= CardEffect.Sacrifice;
             }
 
-            // Pacify is the third reading of the same question, and it is asked
-            // the same way: a mana rock that will not untap has taxed ITSELF, and
-            // taxing yourself neutralises nobody. Kept separate from
-            // AimsOnlyAtItself because the evidence runs the other way round —
-            // there is no subject in front of "doesn't untap" to inspect, so the
-            // test is whether the clause names the card as the thing held down.
-            if (result.HasFlag(CardEffect.Pacify) && OnlyLocksItself(text))
-            {
-                result &= ~CardEffect.Pacify;
-            }
-
             if (IsProtection(card, text))
             {
                 result |= CardEffect.Protection;
@@ -1131,38 +570,6 @@ namespace ScatoloneDownloader.Cube
             if (Explores.IsMatch(Parenthetical.Replace(text, " ")))
             {
                 result |= CardEffect.Filter;
-            }
-
-            // A land kept out of the few you looked at fixes the mana base. Added
-            // here, after the bare-tap guard, because nothing on the card taps.
-            if (LandFromAmongThemToHand.IsMatch(text))
-            {
-                result |= CardEffect.ManaFixing;
-            }
-
-            // The permission to spend mana as any type IS the fixing when it is
-            // the whole activation (North Star). See SpendAsThoughAny.
-            if (SpendAsThoughIsTheAbility.IsMatch(text))
-            {
-                result |= CardEffect.ManaFixing;
-            }
-
-            // A land that fetches a land fixes, and so does one of a chosen
-            // colour, and one tapping for two colours at once. See
-            // LandFetchesALand, LandOfAChosenColour and LandTapsForTwoColours.
-            if (card.MacroType == MacroType.Land
-                && (LandFetchesALand.IsMatch(text) || LandOfAChosenColour.IsMatch(text) || LandTapsForTwoColours.IsMatch(text)))
-            {
-                result |= CardEffect.ManaFixing;
-            }
-
-            // Lands made every type, one land swapped for one, and a card
-            // typed Treasure fix too. See LandsOfEveryType,
-            // PaysALandForTheLand and TreasureItself.
-            if (LandsOfEveryType.IsMatch(text) || LandsGainABasicType.IsMatch(text) || PaysALandForTheLand.IsMatch(text)
-                || (IsATreasure(card) && TreasureItself.IsMatch(text)))
-            {
-                result |= CardEffect.ManaFixing;
             }
 
             CardEffect besideTheSelection = result & ~CardEffect.Filter & ~CardEffect.CardAdvantage;

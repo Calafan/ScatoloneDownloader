@@ -2912,17 +2912,6 @@ namespace ScatoloneDownloader.Cube
             @"^(?:[\w ]{1,20} — )?(?:whenever|at the beginning of)\b",
             RegexOptions.Multiline);
 
-        // A LAND dug up to the hand, ruled 2026-12-06 ("CA + ManaFixing"):
-        // Hermit Druid's "{G}, {T}: Reveal … until you reveal a basic land card.
-        // Put that card into your hand and all other cards revealed this way
-        // into your graveyard", named, is House Cartographer's dig (11-27) on an
-        // activation that pays mana and a tap, no card: CardAdvantage when the
-        // ability repeats without paying a card, and ManaFixing always (the
-        // rule of 2026-10-16, which reads this field). Counted: 2 reviewed cards
-        // dig a land into the hand, both CardAdvantage and ManaFixing.
-        private static readonly Regex LandDugUpIntoHand = Rx(
-            @"until you reveal an? (?:basic )?land card\. put that card into your hand");
-
         private static readonly Regex LoyaltyRevealsUntilIntoHand = Rx(
             @"^[+−-]?\d+: reveal cards from the top of your library until you reveal [^.\n]{0,80}\.[^\n]{0,80}\bput (?:that card|it) into your hand",
             RegexOptions.Multiline);

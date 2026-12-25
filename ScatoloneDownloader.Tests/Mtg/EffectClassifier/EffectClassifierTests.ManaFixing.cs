@@ -737,4 +737,15 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
+
+    [Fact]
+    // Mana for one purpose fixes nothing, though its second ability turns mana into any colour.
+    public void Classify_ANonlandWhoseManaIsAllRestricted_IsNotManaFixing()
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard("Hydro-Channeler", "Creature — Merfolk Wizard",
+            "{T}: Add {U}. Spend this mana only to cast an instant or sorcery spell.\n{1}, {T}: Add one mana of any color. "
+            + "Spend this mana only to cast an instant or sorcery spell."));
+
+        Assert.False(result.HasFlag(CardEffect.ManaFixing));
+    }
 }
