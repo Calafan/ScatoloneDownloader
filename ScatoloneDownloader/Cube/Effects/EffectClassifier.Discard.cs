@@ -64,7 +64,12 @@ namespace ScatoloneDownloader.Cube
                 + @"|look at target (?:player|opponent)'s hand and exile"
                 // The exile as a second sentence, even when its owner may still play the card, because you
                 // chose it (Elite Spellbinder).
-                + @"|look at target (?:player|opponent)'s hand\. you may exile [^.\n]{0,40}\bfrom it"),
+                + @"|look at target (?:player|opponent)'s hand\. you may exile [^.\n]{0,40}\bfrom it"
+                // Its owner puts it into the library, third from the top (Lost Hours) or at the bottom
+                // (Vendilion Clique).
+                + @"|\bhand\b[^\n]{0,40}\. you (?:may )?choose an? [\w ]{0,20}card (?:from it|revealed this way)\."
+                + @"[^.\n]{0,12}\bthat player (?:reveals the chosen card, )?puts (?:it|that card|the chosen card) "
+                + @"(?:into|on (?:top|the bottom) of) their library"),
             // A hand shuffled away (Timetwister). "Each player may shuffle" is a choice (Step Between
             // Worlds).
             Rx(@"\b(?:each player|target player|target opponent|each opponent|that player) shuffles "

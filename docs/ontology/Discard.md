@@ -29,10 +29,12 @@ that only watches a discard; a card they lose and may still play; a hand reset b
 
 - YOU, from a hand you looked at: this tag even when the card goes back on their library or they may
   still play it (Painful Memories, Agonizing Memories, Invasion of Gobakhan, Elite Spellbinder;
-  2026-10-15), the chosen card discarded by a PRONOUN ("you choose a nonland card from it … they
-  discard it": Binding Negotiation, Leshrac's Sigil; 2026-09-28), and the card chosen from their
-  GRAVEYARD OR HAND after they reveal it, "you choose a nonland card from that player's graveyard or
-  hand and exile it" (Memory Leak, Covetous Urge, Never Happened, Psychic Intrusion; 2026-11-29).
+  2026-10-15), whoever's hands move it there and wherever in the library it goes, also when they
+  draw after it (Lost Hours, Psychotic Episode, Vendilion Clique; 2026-12-25), the chosen card
+  discarded by a PRONOUN ("you choose a nonland card from it … they discard it": Binding
+  Negotiation, Leshrac's Sigil; 2026-09-28), and the card chosen from their GRAVEYARD OR HAND after
+  they reveal it, "you choose a nonland card from that player's graveyard or hand and exile it"
+  (Memory Leak, Covetous Urge, Never Happened, Psychic Intrusion; 2026-11-29).
 - THEY do, once the card names them: "they discard a card" after a player is named (Sonic Shrieker;
   2026-09-28), a discard in a LIST however long its first item ("sacrifices a creature, discards a
   card": Scarring Memories; "sacrifices a creature or planeswalker of their choice, discards a

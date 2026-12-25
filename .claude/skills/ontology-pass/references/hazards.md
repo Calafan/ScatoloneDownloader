@@ -38,7 +38,7 @@ there.
 `!! NULL AT READ TIME` for a field, right after adding a shared pattern to an
 array.
 
-**Cause:** `EffectClassifier` is a partial class with one file per tag. Field
+**Cause:** `EffectClassifier` is a partial class with a file or more per tag. Field
 initialisers run in **textual order within a file**, and in **unspecified order
 across the files** of a partial class. So an array that reads a field declared
 lower in the same file is built before that field exists.

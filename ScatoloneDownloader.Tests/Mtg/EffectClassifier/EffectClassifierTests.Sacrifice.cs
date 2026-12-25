@@ -265,4 +265,25 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Sacrifice));
     }
+
+    [Theory]
+    // Your own sacrifice repeats, whatever the opponents sacrifice on the same
+    // card.
+    [InlineData("Priest of Forgotten Gods", "Creature — Human Cleric",
+        "{T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a "
+        + "creature of their choice. You add {B}{B} and draw a card. (Activate only as an instant.)")]
+    [InlineData("Eradicator Valkyrie", "Creature — Angel Berserker",
+        "Flying, lifelink, hexproof from planeswalkers\nBoast — {1}{B}, Sacrifice a creature: Each opponent "
+        + "sacrifices a creature or planeswalker. (Activate only if this creature attacked this turn and only "
+        + "once each turn.)")]
+    [InlineData("Baron Vladimir Harkonnen", "Legendary Creature — Human Noble",
+        "Whenever an opponent sacrifices a nontoken creature, you draw a card.\n{T}, Sacrifice another "
+        + "legendary creature: Target opponent sacrifices a nontoken creature of their choice and loses 3 life.")]
+    [InlineData("Greater Harvester", "Creature — Horror",
+        "At the beginning of your upkeep, sacrifice a permanent.\nWhenever this creature deals combat damage "
+        + "to a player, that player sacrifices two permanents of their choice.")]
+    public void Classify_ASacrificeOfYoursBesideAnEdict_IsSacrifice(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Sacrifice));
+    }
 }
