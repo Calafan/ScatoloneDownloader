@@ -52,51 +52,23 @@ namespace ScatoloneDownloader.Cli.Cube
         private string masterDir = string.Empty;
         private string[] effectNames = [];
 
+        private const string HtmlType = "text/html; charset=utf-8";
+        private const string JsonType = "application/json; charset=utf-8";
+        private const string ImagePath = "/img/";
+
         protected override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
         {
-            masterDir = settings.ResolveSourceDirectory();
-            metadataDir = settings.ResolveDirectory();
-
-            List<(Card Card, string FilePath)>? scanned = await CardImageMatcher.ScanAndMatchAsync(masterDir);
-            if (scanned is null)
+            if (!await LoadCardsAsync(settings))
             {
                 return 0;
             }
 
-            matched = scanned;
-
-            AnsiConsole.MarkupLine($"[green]Matched {matched.Count} cards.[/]");
-            if (matched.Count == 0) return 0;
-
-            // Rating/status/effects are authored here and loaded straight from the
-            // metadata directory's tier files, never from the image files.
-            metadata = CubeMetadataStore.Load(metadataDir);
-            MetadataJsonSynchronizer.SyncFromJson(matched.Select(m => m.Card), metadata);
-
-            effectNames = EffectResolver.ToNames((CardEffect)~0).ToArray();
-
-            // Guard the effect-to-hotkey mapping: the page assigns EFFECT_KEYS[i]
-            // to effect i, so a new CardEffect beyond the available keys would get
-            // no hotkey and could only be toggled by mouse. Fail loudly at startup
-            // rather than shipping a silently un-keyable effect.
-            if (effectNames.Length > EffectHotkeys.Length)
+            if (!EveryEffectHasAHotkey())
             {
-                AnsiConsole.MarkupLine(
-                    $"[red]Error: {effectNames.Length} effects but only {EffectHotkeys.Length} hotkeys in TagCommand.EffectHotkeys.[/]");
-                AnsiConsole.MarkupLine(
-                    "[yellow]Add more keys to EffectHotkeys (avoid the page's own keys: 0-5, n/b/t/j/c, / and the characters already in EffectHotkeys).[/]");
                 return 1;
             }
 
-            int tagged = matched.Count(m => m.Card.Effects != CardEffect.None);
-            // The review queue is every card no human has confirmed: untagged AND
-            // auto-tagged together, because classify writes effects only when it has
-            // a suggestion, so a card it read and found nothing for stays effect-less.
-            // The page's default filter inverts the same Reviewed flag.
-            int pending = matched.Count(m => !m.Card.Reviewed);
-            AnsiConsole.MarkupLine($"[cyan]Already tagged:[/] {tagged} / {matched.Count}");
-            AnsiConsole.MarkupLine(
-                $"[cyan]To review:[/] {pending} / {matched.Count} [grey](untagged + auto-tagged — the tagger's default filter)[/]");
+            PrintProgress();
 
             string[] prefixes;
             try
@@ -110,7 +82,80 @@ namespace ScatoloneDownloader.Cli.Cube
             }
 
             using HttpListener listener = new();
-            string url = prefixes[0];
+            if (!TryStart(listener, prefixes))
+            {
+                return 1;
+            }
+
+            await ServeUntilEnterAsync(listener, prefixes, cancellationToken);
+            return 0;
+        }
+
+        /// <summary>Fills the in-memory state from the library and the store. False when
+        /// there is no card to tag.</summary>
+        private async Task<bool> LoadCardsAsync(Settings settings)
+        {
+            masterDir = settings.ResolveSourceDirectory();
+            metadataDir = settings.ResolveDirectory();
+
+            List<(Card Card, string FilePath)>? scanned = await CardImageMatcher.ScanAndMatchAsync(masterDir);
+            if (scanned is null)
+            {
+                return false;
+            }
+
+            matched = scanned;
+
+            AnsiConsole.MarkupLine($"[green]Matched {matched.Count} cards.[/]");
+            if (matched.Count == 0)
+            {
+                return false;
+            }
+
+            // Rating/status/effects are authored here and loaded straight from the
+            // metadata directory's tier files, never from the image files.
+            metadata = CubeMetadataStore.Load(metadataDir);
+            MetadataJsonSynchronizer.SyncFromJson(matched.Select(m => m.Card), metadata);
+
+            effectNames = EffectResolver.ToNames((CardEffect)~0).ToArray();
+            return true;
+        }
+
+        /// <summary>
+        /// Guards the effect-to-hotkey mapping: the page assigns EFFECT_KEYS[i] to
+        /// effect i, so a new CardEffect beyond the available keys would get no hotkey
+        /// and could only be toggled by mouse. Fails loudly at startup rather than
+        /// shipping a silently un-keyable effect.
+        /// </summary>
+        private bool EveryEffectHasAHotkey()
+        {
+            if (effectNames.Length <= EffectHotkeys.Length)
+            {
+                return true;
+            }
+
+            AnsiConsole.MarkupLine(
+                $"[red]Error: {effectNames.Length} effects but only {EffectHotkeys.Length} hotkeys in TagCommand.EffectHotkeys.[/]");
+            AnsiConsole.MarkupLine(
+                "[yellow]Add more keys to EffectHotkeys (avoid the page's own keys: 0-5, n/b/t/j/c, / and the characters already in EffectHotkeys).[/]");
+            return false;
+        }
+
+        private void PrintProgress()
+        {
+            int tagged = matched.Count(m => m.Card.Effects != CardEffect.None);
+            // The review queue is every card no human has confirmed: untagged AND
+            // auto-tagged together, because classify writes effects only when it has
+            // a suggestion, so a card it read and found nothing for stays effect-less.
+            // The page's default filter inverts the same Reviewed flag.
+            int pending = matched.Count(m => !m.Card.Reviewed);
+            AnsiConsole.MarkupLine($"[cyan]Already tagged:[/] {tagged} / {matched.Count}");
+            AnsiConsole.MarkupLine(
+                $"[cyan]To review:[/] {pending} / {matched.Count} [grey](untagged + auto-tagged — the tagger's default filter)[/]");
+        }
+
+        private static bool TryStart(HttpListener listener, string[] prefixes)
+        {
             foreach (string prefix in prefixes)
             {
                 listener.Prefixes.Add(prefix);
@@ -119,40 +164,46 @@ namespace ScatoloneDownloader.Cli.Cube
             try
             {
                 listener.Start();
+                return true;
             }
             catch (HttpListenerException ex)
             {
-                AnsiConsole.MarkupLine($"[red]Could not start web server on {url}: {ex.Message}[/]");
+                AnsiConsole.MarkupLine($"[red]Could not start web server on {prefixes[0]}: {ex.Message}[/]");
+                PrintStartAdvice(prefixes);
+                return false;
+            }
+        }
 
-                if (prefixes.Length > 1)
-                {
-                    // A named host needs a one-time reservation — and so does localhost
-                    // once the port has one, because reserving any URL on a port revokes
-                    // the implicit grant that lets any user register
-                    // http://localhost:<port>/ there. Reserving only the named hosts
-                    // therefore BREAKS the prefix that already worked, which is why the
-                    // whole set is printed rather than just the new ones.
-                    AnsiConsole.MarkupLine(
-                        "[yellow]These prefixes need a one-time reservation. In an ADMIN terminal, ALL of them:[/]");
-                    foreach (string prefix in prefixes)
-                    {
-                        AnsiConsole.MarkupLine(
-                            $"[grey]  netsh http add urlacl url={prefix} user={Environment.UserDomainName}\\{Environment.UserName}[/]");
-                    }
-                }
-                else
-                {
-                    AnsiConsole.MarkupLine("[yellow]Try a different port with -p, e.g. `tag -p 8790`.[/]");
-                }
-
-                return 1;
+        private static void PrintStartAdvice(string[] prefixes)
+        {
+            if (prefixes.Length == 1)
+            {
+                AnsiConsole.MarkupLine("[yellow]Try a different port with -p, e.g. `tag -p 8790`.[/]");
+                return;
             }
 
+            // A named host needs a one-time reservation — and so does localhost
+            // once the port has one, because reserving any URL on a port revokes
+            // the implicit grant that lets any user register
+            // http://localhost:<port>/ there. Reserving only the named hosts
+            // therefore BREAKS the prefix that already worked, which is why the
+            // whole set is printed rather than just the new ones.
+            AnsiConsole.MarkupLine(
+                "[yellow]These prefixes need a one-time reservation. In an ADMIN terminal, ALL of them:[/]");
+            foreach (string prefix in prefixes)
+            {
+                AnsiConsole.MarkupLine(
+                    $"[grey]  netsh http add urlacl url={prefix} user={Environment.UserDomainName}\\{Environment.UserName}[/]");
+            }
+        }
+
+        private async Task ServeUntilEnterAsync(HttpListener listener, string[] prefixes, CancellationToken cancellationToken)
+        {
             Task serverLoop = Task.Run(() => ServeAsync(listener), cancellationToken);
 
-            TryOpenBrowser(url);
+            TryOpenBrowser(prefixes[0]);
 
-            AnsiConsole.MarkupLine($"[green]Tagger running at[/] [underline]{url}[/]");
+            AnsiConsole.MarkupLine($"[green]Tagger running at[/] [underline]{prefixes[0]}[/]");
             foreach (string prefix in prefixes.Skip(1))
             {
                 AnsiConsole.MarkupLine($"[green]Also answering to[/] [underline]{prefix}[/]");
@@ -166,7 +217,6 @@ namespace ScatoloneDownloader.Cli.Cube
             await serverLoop;
 
             AnsiConsole.MarkupLine("[green]Tagger stopped.[/]");
-            return 0;
         }
 
         private async Task ServeAsync(HttpListener listener)
@@ -189,7 +239,7 @@ namespace ScatoloneDownloader.Cli.Cube
                 }
                 catch (Exception ex)
                 {
-                    TryWrite(ctx, 500, "text/plain", Encoding.UTF8.GetBytes(ex.Message));
+                    WriteText(ctx, 500, "text/plain", ex.Message);
                 }
             }
         }
@@ -197,136 +247,147 @@ namespace ScatoloneDownloader.Cli.Cube
         private void Route(HttpListenerContext ctx)
         {
             string path = ctx.Request.Url?.AbsolutePath ?? "/";
+            bool isPost = ctx.Request.HttpMethod == "POST";
 
-            if (path == "/")
+            switch (path)
             {
-                TryWrite(ctx, 200, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(GetPageHtml()));
+                case "/":
+                    WriteText(ctx, 200, HtmlType, GetPageHtml());
+                    break;
+                case "/stats":
+                    WriteText(ctx, 200, HtmlType, GetStatsPageHtml());
+                    break;
+                case "/api/stats":
+                    SendStats(ctx);
+                    break;
+                case "/api/report.html":
+                    SendHtmlReport(ctx);
+                    break;
+                case "/api/report.md":
+                    SendMarkdownReport(ctx);
+                    break;
+                case "/api/cards":
+                    SendCards(ctx);
+                    break;
+                case "/api/save" when isPost:
+                    WriteJson(ctx, new { ok = ApplySave(ReadBody<SaveRequest>(ctx)) });
+                    break;
+                case "/api/rate" when isPost:
+                    WriteJson(ctx, new { ok = ApplyRate(ReadBody<RateRequest>(ctx)) });
+                    break;
+                case string when path.StartsWith(ImagePath, StringComparison.Ordinal):
+                    SendImage(ctx, path[ImagePath.Length..]);
+                    break;
+                default:
+                    WriteNotFound(ctx);
+                    break;
+            }
+        }
+
+        // Recomputed per request from the live cards: requests are served one
+        // at a time, so no save can land halfway through the tally.
+        private StatsPayload BuildStats() => StatsPayload.Build(matched.Select(m => m.Card));
+
+        private void SendStats(HttpListenerContext ctx)
+        {
+            byte[] bytes = JsonSerializer.SerializeToUtf8Bytes(BuildStats(), StatsPayload.JsonOptions);
+            TryWrite(ctx, 200, JsonType, bytes);
+        }
+
+        /// <summary>The stats page frozen with its data, as a download. Its Markdown twin
+        /// is <see cref="SendMarkdownReport"/>. In both, one clock reading names and dates
+        /// the file.</summary>
+        private void SendHtmlReport(HttpListenerContext ctx)
+        {
+            DateTime now = DateTime.Now;
+            string body = StatsReport.RenderHtml(BuildStats(), StatsDocument.ForCube(now), now);
+
+            AddDownloadName(ctx, StatsReport.FileStem(now) + ".html");
+            WriteText(ctx, 200, HtmlType, body);
+        }
+
+        private void SendMarkdownReport(HttpListenerContext ctx)
+        {
+            DateTime now = DateTime.Now;
+            string body = StatsMarkdown.Render(BuildStats(), StatsDocument.ForCube(now));
+
+            AddDownloadName(ctx, StatsReport.FileStem(now) + ".md");
+            WriteText(ctx, 200, "text/markdown; charset=utf-8", body);
+        }
+
+        private static void AddDownloadName(HttpListenerContext ctx, string fileName)
+        {
+            ctx.Response.AddHeader("Content-Disposition", $"attachment; filename=\"{fileName}\"");
+        }
+
+        private void SendCards(HttpListenerContext ctx)
+        {
+            // The glossary rides alongside the names, same order, so the
+            // page can index it without knowing anything about the enum.
+            WriteJson(ctx, new
+            {
+                effects = effectNames,
+                glossary = EffectGlossary.DescribeAll(effectNames),
+                // The card types in the order the type filter lists them.
+                cardTypes = CardTypeResolver.All,
+                cards = matched.Select((m, i) => PageCard(i, m.Card, m.Path)),
+            });
+        }
+
+        /// <summary>One card as the page reads it.</summary>
+        private object PageCard(int index, Card card, string filePath)
+        {
+            return new
+            {
+                index,
+                name = card.Name,
+                rating = card.Rating,
+                status = card.Status.ToString(),
+                effects = EffectResolver.ToNames(card.Effects),
+                // The coarse type, for the page's type filter. Sent as the
+                // enum NAME rather than its int so the page reads as the
+                // ontology does and a reordered enum cannot silently
+                // re-point the filter at a different bucket.
+                macro = card.MacroType.ToString(),
+                // Every card type on every face, for the finer type filter.
+                types = CardTypeResolver.Resolve(card.TypeLine),
+                // Colour and cost are sent as display names ("2 Azorius",
+                // and the cost bucket), which the page filters on directly.
+                color = ColorCategoryClassifier.NumberedName(card.ColorCategory),
+                // The stats page's two colour views: the one-column split the
+                // analyzer uses ("Multi" for every gold card) and the raw identity
+                // letters ("BG", "" for colourless) for "any card with this colour".
+                column = CardAnalyzer.EffectColumn(card.ColorCategory),
+                identity = string.Concat(card.ColorIdentity),
+                cost = CostBucket.Of(card.Cmc),
+                // What the compare view prints next to the image. The oracle
+                // text of a multi-face card is its faces' texts, one per line.
+                cmc = card.Cmc,
+                manaCost = card.ManaCost,
+                typeLine = card.TypeLine,
+                oracle = card.OracleText,
+                turns = ReadingTurns(card),
+                reviewed = card.Reviewed,
+                folder = RelativeFolder(masterDir, filePath),
+            };
+        }
+
+        private void SendImage(HttpListenerContext ctx, string index)
+        {
+            bool known = int.TryParse(index, out int i) && i >= 0 && i < matched.Count && File.Exists(matched[i].Path);
+            if (!known)
+            {
+                WriteNotFound(ctx);
                 return;
             }
 
-            if (path == "/stats")
-            {
-                TryWrite(ctx, 200, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(GetStatsPageHtml()));
-                return;
-            }
+            TryWrite(ctx, 200, "image/png", File.ReadAllBytes(matched[i].Path));
+        }
 
-            if (path == "/api/stats")
-            {
-                // Recomputed per request from the live cards: requests are served one
-                // at a time, so no save can land halfway through the tally.
-                byte[] bytes = JsonSerializer.SerializeToUtf8Bytes(
-                    StatsPayload.Build(matched.Select(m => m.Card)), StatsPayload.JsonOptions);
-                TryWrite(ctx, 200, "application/json; charset=utf-8", bytes);
-                return;
-            }
-
-            // The two downloads of the stats page, built from the live cards like
-            // /api/stats: the page frozen with its data, and the Markdown twin
-            // with the same numbers. One clock reading names and dates both.
-            if (path == "/api/report.html" || path == "/api/report.md")
-            {
-                DateTime now = DateTime.Now;
-                StatsPayload payload = StatsPayload.Build(matched.Select(m => m.Card));
-                StatsDocument document = StatsDocument.ForCube(now);
-                bool html = path == "/api/report.html";
-
-                string body = html
-                    ? StatsReport.RenderHtml(payload, document, now)
-                    : StatsMarkdown.Render(payload, document);
-
-                ctx.Response.AddHeader("Content-Disposition",
-                    $"attachment; filename=\"{StatsReport.FileStem(now)}{(html ? ".html" : ".md")}\"");
-                TryWrite(ctx, 200, html ? "text/html; charset=utf-8" : "text/markdown; charset=utf-8",
-                    Encoding.UTF8.GetBytes(body));
-                return;
-            }
-
-            if (path == "/api/cards")
-            {
-                var dto = matched.Select((m, i) => new
-                {
-                    index = i,
-                    name = m.Card.Name,
-                    rating = m.Card.Rating,
-                    status = m.Card.Status.ToString(),
-                    effects = EffectResolver.ToNames(m.Card.Effects),
-                    // The coarse type, for the page's type filter. Sent as the
-                    // enum NAME rather than its int so the page reads as the
-                    // ontology does and a reordered enum cannot silently
-                    // re-point the filter at a different bucket.
-                    macro = m.Card.MacroType.ToString(),
-                    // Every card type on every face, for the finer type filter.
-                    types = CardTypeResolver.Resolve(m.Card.TypeLine),
-                    // Colour and cost are sent as display names ("2 Azorius",
-                    // and the cost bucket), which the page filters on directly.
-                    color = ColorCategoryClassifier.NumberedName(m.Card.ColorCategory),
-                    // The stats page's two colour views: the one-column split the
-                    // analyzer uses ("Multi" for every gold card) and the raw identity
-                    // letters ("BG", "" for colourless) for "any card with this colour".
-                    column = CardAnalyzer.EffectColumn(m.Card.ColorCategory),
-                    identity = string.Concat(m.Card.ColorIdentity),
-                    cost = CostBucket.Of(m.Card.Cmc),
-                    // What the compare view prints next to the image. The oracle
-                    // text of a multi-face card is its faces' texts, one per line.
-                    cmc = m.Card.Cmc,
-                    manaCost = m.Card.ManaCost,
-                    typeLine = m.Card.TypeLine,
-                    oracle = m.Card.OracleText,
-                    turns = ReadingTurns(m.Card),
-                    reviewed = m.Card.Reviewed,
-                    folder = RelativeFolder(masterDir, m.Path),
-                });
-                // The glossary rides alongside the names, same order, so the
-                // page can index it without knowing anything about the enum.
-                WriteJson(ctx, new
-                {
-                    effects = effectNames,
-                    glossary = EffectGlossary.DescribeAll(effectNames),
-                    // The card types in the order the type filter lists them.
-                    cardTypes = CardTypeResolver.All,
-                    cards = dto,
-                });
-                return;
-            }
-
-            if (path.StartsWith("/img/", StringComparison.Ordinal))
-            {
-                if (int.TryParse(path.AsSpan("/img/".Length), out int idx)
-                    && idx >= 0 && idx < matched.Count
-                    && File.Exists(matched[idx].Path))
-                {
-                    TryWrite(ctx, 200, "image/png", File.ReadAllBytes(matched[idx].Path));
-                }
-                else
-                {
-                    TryWrite(ctx, 404, "text/plain", Encoding.UTF8.GetBytes("not found"));
-                }
-                return;
-            }
-
-            if (path == "/api/save" && ctx.Request.HttpMethod == "POST")
-            {
-                using StreamReader reader = new(ctx.Request.InputStream, ctx.Request.ContentEncoding);
-                string body = reader.ReadToEnd();
-                SaveRequest? req = JsonSerializer.Deserialize<SaveRequest>(body, JsonOpts);
-
-                bool ok = ApplySave(req);
-                WriteJson(ctx, new { ok });
-                return;
-            }
-
-            if (path == "/api/rate" && ctx.Request.HttpMethod == "POST")
-            {
-                using StreamReader reader = new(ctx.Request.InputStream, ctx.Request.ContentEncoding);
-                string body = reader.ReadToEnd();
-                RateRequest? req = JsonSerializer.Deserialize<RateRequest>(body, JsonOpts);
-
-                bool ok = ApplyRate(req);
-                WriteJson(ctx, new { ok });
-                return;
-            }
-
-            TryWrite(ctx, 404, "text/plain", Encoding.UTF8.GetBytes("not found"));
+        private static T? ReadBody<T>(HttpListenerContext ctx)
+        {
+            using StreamReader reader = new(ctx.Request.InputStream, ctx.Request.ContentEncoding);
+            return JsonSerializer.Deserialize<T>(reader.ReadToEnd(), JsonOpts);
         }
 
         // Anything that would make a --host value something other than a bare name.
@@ -466,13 +527,9 @@ namespace ScatoloneDownloader.Cli.Cube
                 return false; // cannot key an entry without an oracle_id
             }
 
-            CardEffect flags = EffectResolver.Parse(req.Effects ?? []);
-            CardStatus status = StatusResolver.Parse(req.Status);
-            int rating = Math.Clamp(req.Rating, 0, 5);
-
-            card.Rating = rating;
-            card.Status = status;
-            card.Effects = flags;
+            card.Rating = Math.Clamp(req.Rating, 0, 5);
+            card.Status = StatusResolver.Parse(req.Status);
+            card.Effects = EffectResolver.Parse(req.Effects ?? []);
             // Saved means a human looked at it; the live /stats page counts Reviewed,
             // so it must not wait for the next reload to notice.
             card.Reviewed = true;
@@ -480,46 +537,42 @@ namespace ScatoloneDownloader.Cli.Cube
             lock (saveLock)
             {
                 metadata.Cards.TryGetValue(card.OracleId, out CardMetadataEntry? existing);
-                int? previousRating = existing?.Rating;
 
-                CardMetadataEntry updated = new()
-                {
-                    Name = card.Name,
-                    Rating = rating,
-                    ScryfallId = card.Id,
-                    Status = StatusResolver.ToName(status),
-                    Effects = EffectResolver.ToNames(flags),
-                    // A human saved this card: record the manual-review instant.
-                    ReviewedAt = DateTimeOffset.UtcNow,
-                };
+                CardMetadataEntry updated = EntryOf(card);
+                updated.ReviewedAt = DateTimeOffset.UtcNow;
                 metadata.Cards[card.OracleId] = updated;
 
                 // Persist just this card: rewrites only the tier file(s) it belongs
                 // in, and reloads them from disk first, so a huge unrated backlog is
                 // not re-serialized per keystroke and a concurrent external edit to
                 // other entries is not clobbered by this in-memory snapshot.
-                CubeMetadataStore.SaveEntry(metadataDir, card.OracleId, updated, previousRating);
+                CubeMetadataStore.SaveEntry(metadataDir, card.OracleId, updated, existing?.Rating);
 
-                // Record what the reviewer was shown against what they left. On a
-                // first pass "before" is the classifier's proposal, which is the
-                // only moment it can be captured — SaveEntry has just overwritten
-                // it. See ReviewLog for why this is a side file.
-                IReadOnlyList<string> before = existing?.Effects ?? [];
-                IReadOnlyList<string> after = updated.Effects ?? [];
-                ReviewLog.Append(metadataDir, new ReviewLog.Entry
-                {
-                    At = updated.ReviewedAt ?? DateTimeOffset.UtcNow,
-                    OracleId = card.OracleId,
-                    Name = card.Name ?? string.Empty,
-                    Before = before,
-                    After = after,
-                    FirstReview = existing?.ReviewedAt == null,
-                    Changed = !before.OrderBy(e => e, StringComparer.Ordinal)
-                        .SequenceEqual(after.OrderBy(e => e, StringComparer.Ordinal), StringComparer.Ordinal),
-                });
+                LogReview(metadataDir, card.OracleId, existing, updated);
             }
 
             return true;
+        }
+
+        // Records what the reviewer was shown against what they left. On a first
+        // pass "before" is the classifier's proposal, and the entry just replaced
+        // is the last place it could be read from. See ReviewLog for why this is a
+        // side file.
+        private static void LogReview(string metadataDir, string oracleId, CardMetadataEntry? existing, CardMetadataEntry updated)
+        {
+            List<string> before = existing?.Effects ?? [];
+
+            ReviewLog.Append(metadataDir, new ReviewLog.Entry
+            {
+                At = updated.ReviewedAt ?? DateTimeOffset.UtcNow,
+                OracleId = oracleId,
+                Name = updated.Name,
+                Before = before,
+                After = updated.Effects,
+                FirstReview = existing?.ReviewedAt == null,
+                Changed = !before.OrderBy(e => e, StringComparer.Ordinal)
+                    .SequenceEqual(updated.Effects.OrderBy(e => e, StringComparer.Ordinal), StringComparer.Ordinal),
+            });
         }
 
         /// <summary>Wire shape of a <c>POST /api/save</c> body: the full evaluation
@@ -636,7 +689,7 @@ namespace ScatoloneDownloader.Cli.Cube
                 ctx.Response.AddHeader("Content-Encoding", "gzip");
             }
 
-            TryWrite(ctx, 200, "application/json; charset=utf-8", bytes);
+            TryWrite(ctx, 200, JsonType, bytes);
         }
 
         /// <summary>Whether a request's <c>Accept-Encoding</c> lists gzip. Every
@@ -657,6 +710,11 @@ namespace ScatoloneDownloader.Cli.Cube
 
             return output.ToArray();
         }
+
+        private static void WriteNotFound(HttpListenerContext ctx) => WriteText(ctx, 404, "text/plain", "not found");
+
+        private static void WriteText(HttpListenerContext ctx, int status, string contentType, string text) =>
+            TryWrite(ctx, status, contentType, Encoding.UTF8.GetBytes(text));
 
         private static void TryWrite(HttpListenerContext ctx, int status, string contentType, byte[] body)
         {
