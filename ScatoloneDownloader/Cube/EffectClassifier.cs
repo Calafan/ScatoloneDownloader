@@ -339,10 +339,8 @@ namespace ScatoloneDownloader.Cube
                 }
             }
 
-            // An INSTANT that ends the turn takes their spell off the stack. See
-            // EndsTheTurn. Before the ritual rider below, which asks for Counter.
-            if (EndsTheTurn.IsMatch(text)
-                && (card.TypeLine ?? string.Empty).Contains("Instant", StringComparison.OrdinalIgnoreCase))
+            // Before the ritual rider below, which asks for Counter.
+            if (IsCounter(card, text))
             {
                 result |= CardEffect.Counter;
             }
