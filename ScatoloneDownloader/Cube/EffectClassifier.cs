@@ -348,6 +348,11 @@ namespace ScatoloneDownloader.Cube
                 result |= CardEffect.Counter;
             }
 
+            if (IsRegrowth(card, text))
+            {
+                result |= CardEffect.Regrowth;
+            }
+
             if (IsSteal(text))
             {
                 result |= CardEffect.Steal;
@@ -885,70 +890,19 @@ namespace ScatoloneDownloader.Cube
                 result &= ~CardEffect.ManaFixing;
             }
 
-            // A land out of the graveyard rebuilds a mana base; it reanimates
-            // nothing. Done by BLANKING the phrase and asking whether the rule
-            // still matches, so a card that returns a creature AND a land keeps
-            // its tag. See LandOutOfTheGraveyard. The card's ways of bringing
-            // ITSELF back are blanked for both tags (SelfRecursionWording,
-            // ruled 2026-10-13), and a creature put back for somebody else for
-            // Reanimate (ReanimatedForSomebodyElse), and one only a creature TYPE
-            // can use (WithoutTribalRecursion), and for Regrowth a card of a
-            // creature type returned TO HAND (2026-11-06) or cast out of a
-            // graveyard (2026-11-08): WithoutTribalRegrowth.
-            if (result.HasFlag(CardEffect.Reanimate) || result.HasFlag(CardEffect.Regrowth))
+            if (IsReanimate(card, text))
             {
-                string aimed = LandOutOfTheGraveyard.Replace(text, " ");
+                result |= CardEffect.Reanimate;
+            }
 
-                string ownRecursion = WithoutSelfRecursion(card, aimed);
-
-                // …and, for Reanimate, what died this turn returned by a card held
-                // up, which is Protection alone (WithoutHeldUpUndo, 2026-11-12).
-                if (!ReanimatePatterns.Any(p => p.IsMatch(WithoutTribalRecursion(ReanimatedForSomebodyElse.Replace(WithoutHeldUpUndo(ownRecursion), " "))))) { result &= ~CardEffect.Reanimate; }
-
-                // …and, for Regrowth, an opponent's card handed back to THEM
-                // (OpponentsCardsBackToTheirHand, 2026-12-12).
-                string yourOwnCards = OpponentsCardsBackToTheirHand.Replace(ownRecursion, " ");
-
-                if (!RegrowthPatterns.Any(p => p.IsMatch(WithoutTribalRegrowth(yourOwnCards)))) { result &= ~CardEffect.Regrowth; }
+            if (IsCheat(text))
+            {
+                result |= CardEffect.Cheat;
             }
 
             if (IsMill(text))
             {
                 result |= CardEffect.Mill;
-            }
-
-            // The same tribal guard for Cheat, ruled the same day: a type card
-            // or a cost only that type pays (TribalCard, TribalCost).
-            if (result.HasFlag(CardEffect.Cheat)
-                && (TribalCard.IsMatch(NoncreatureOrATribe.Replace(text, " ")) || TribalCost.IsMatch(text))
-                && !CheatPatterns.Any(p => p.IsMatch(WithoutTribalRecursion(text))))
-            {
-                result &= ~CardEffect.Cheat;
-            }
-
-            // A creature that GOES BACK TO THE HAND is not cheated in, ruled
-            // 2026-11-03 ("toglierei Cheat ad entrambe perché la carta torna in
-            // mano", Anzrag's Rampage and Random Encounter), wherever it came
-            // from. Asked by blanking the line that returns it and re-asking the
-            // table, so Cauldron Dance keeps the tag through its OTHER line (a
-            // creature from the hand, sacrificed at the end step). See
-            // PutThenReturnedToHand for the cards.
-            if (result.HasFlag(CardEffect.Cheat) && PutThenReturnedToHand.IsMatch(text)
-                && !CheatPatterns.Any(p => p.IsMatch(PutThenReturnedToHand.Replace(text, " "))))
-            {
-                result &= ~CardEffect.Cheat;
-            }
-
-            // The two Cheat lines on a card off the TOP of a library that stood
-            // here, the 2026-11-03 "Mai Cheat" veto on one cast once and the Caves
-            // and Gríma rule adding one cast again and again, went the same day
-            // with the redefinition ("1. CA"): nothing off the top is Cheat, so
-            // neither question is asked any more.
-
-            // Added after that guard. See ExiledCardOntoTheBattlefield for why it cannot live in the table.
-            if (ExiledCardOntoTheBattlefield.IsMatch(text) && ExiledFromTheDead.IsMatch(text))
-            {
-                result |= CardEffect.Reanimate;
             }
 
             // Burn, both ways round. The old punishers name a face as "that

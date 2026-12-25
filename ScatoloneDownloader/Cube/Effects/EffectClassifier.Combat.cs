@@ -2153,33 +2153,6 @@ namespace ScatoloneDownloader.Cube
             // Gerrard, Wreck Hunter), none of which says "each player returns".
             + @"|\beach player returns to the battlefield all [\w ,]{0,60}cards in their graveyard that (?:was|were) put there from the battlefield this turn\b");
 
-        // RULED 2026-11-12 ("Solo Protection"): what died THIS TURN brought back
-        // from your graveyard by a card you HOLD UP is a save after the fact and
-        // nothing else — not Reanimate, though it returns to the battlefield.
-        // Brought Back, Othelm, Gerrard's Hourglass Pendant and Salvager of Ruin
-        // were Protection alone by hand; Revivify (Reanimate and Protection, 11-11)
-        // is reached and handed back, and Faith's Reward, proposed both, loses
-        // Reanimate. A TRIGGER is not held up, so it stays Reanimate: Gerrard,
-        // Weatherlight Hero's "When Gerrard dies" and Moira, Urborg Haunt's
-        // "Whenever Moira deals combat damage" (the line starts with when,
-        // whenever or at). Nor are the cards in ANOTHER graveyard put under your
-        // control (Thrilling Encore, Grim Return: "your
-        // graveyard" is not in their line). Blanked for Reanimate's re-ask: the
-        // line, and, on a card that has one, a line returning "those cards",
-        // "them" or "it" to the battlefield (Revivify's 15-20 row).
-        private static readonly Regex HeldUpUndoOfThisTurn = Rx(
-            @"^(?!(?:when|whenever|at)\b)[^\n]*\bin your graveyard that (?:was|were) put there from the battlefield this turn\b[^\n]*",
-            RegexOptions.Multiline);
-
-        private static readonly Regex ThoseCardsBackToTheBattlefield = Rx(
-            @"^[^\n]*\breturn (?:those cards|them|it|that card)\b[^\n]*\bto the battlefield\b[^\n]*",
-            RegexOptions.Multiline);
-
-        private static string WithoutHeldUpUndo(string text) =>
-            HeldUpUndoOfThisTurn.IsMatch(text)
-                ? ThoseCardsBackToTheBattlefield.Replace(HeldUpUndoOfThisTurn.Replace(text, " "), " ")
-                : text;
-
         // The lines a Protection effect can be held up from without being an
         // instant or having flash: an ACTIVATED ability, a card turned FACE UP
         // (a special action, taken any time — Essence of Antiquity, Forum
