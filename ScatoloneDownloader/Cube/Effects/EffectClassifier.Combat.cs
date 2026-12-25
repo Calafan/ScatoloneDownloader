@@ -619,17 +619,6 @@ namespace ScatoloneDownloader.Cube
         // ExileEndsWithTheSaga took Disenchant from it).
         private static readonly Regex SagaGivesTheExiledBack = Rx(ExileReturnedAtALaterChapter);
 
-        // An exile with TIME COUNTERS, "exile target creature and put two time
-        // counters on it. If it doesn't have suspend, it gains suspend", is
-        // Bounce and not Removal, ruled 2026-11-24 (Suspend, Bounce by hand): the
-        // owner casts it again for free when the last counter comes off. Sinister
-        // Concierge's "exile UP TO ONE target creature and put three time counters
-        // on it" goes with it, ruled the same day ("Concierge Bounce", Removal by
-        // hand since 2026-10-11); the two are the only cards worded so.
-        // Blanked and the card asked again, so a card that does more keeps the tag.
-        private static readonly Regex ExileWithTimeCounters = Rx(
-            @"exile (?:up to one )?target (?:creature|nonland permanent) and put \w+ time counters on it");
-
         // It comes back: a blink is not an answer.
         // "Return THE EXILED CARDS to the battlefield", read 2026-11-24 with the
         // Removal definition (gone for good): Disorder in the Court's X creatures
@@ -2190,44 +2179,6 @@ namespace ScatoloneDownloader.Cube
             HeldUpUndoOfThisTurn.IsMatch(text)
                 ? ThoseCardsBackToTheBattlefield.Replace(HeldUpUndoOfThisTurn.Replace(text, " "), " ")
                 : text;
-
-        // Three returns to hand that answer nobody, found 2026-09-29, each
-        // untagged on every reviewed card: a permanent YOU CONTROL or own (0 of
-        // 7 — Exosuit Savior, Stickytongue Sentinel, Essence Reliquary, the
-        // Auras on Scarab of the Unseen's own permanent; saving it in response is
-        // Protection's, Sunpearl Kirin), a LAND (0 of 5 — Active Volcano and
-        // Flash Flood's "return target Island", which the human tags
-        // RemovePermanent alone, as Omen of Fire's every Island), and a card
-        // EXILED WITH the card coming back (Nyla), which is no permanent at all.
-        // The "you control" must sit between the verb and the hand, so "return
-        // target creature to its owner's hand, then return a land you control"
-        // still bounces the first; and the clause must not ALSO name one of
-        // theirs ("target permanent you control and target permanent you DON'T
-        // control" — Aether Tradewinds) nor be about the AURAS you own on it
-        // (Word of Undoing). Measured over the broad reading: 3 of 31 reviewed
-        // cards that return your own permanent are tagged, and those three are
-        // taken to the human as probable slips. Blanked and the Bounce patterns
-        // asked again.
-        // Two more read 2026-11-08 under the definition (a PERMANENT goes back,
-        // docs/ontology/Bounce.md): every card exiled with the card, "return ALL
-        // cards exiled with" (Bag of Holding, untagged by hand; Asmodeus,
-        // Northampton Farm), and a CARD from a graveyard (Disturbing Plot, Pulse
-        // of Murasa, Saprazzan Bailiff: Regrowth, not this; 10 proposed, none
-        // reviewed). "All creatures ON THE BATTLEFIELD and all creature cards in
-        // graveyards" (Soulquake) still returns the board.
-        private static readonly Regex NotAnAnswerToHand = Rx(
-            @"\breturn (?:(?!to (?:its|their) owners?'?s? hands?|don'?t control|opponents? controls?|auras? you (?:control|own))[^.\n]){0,60}"
-            + @"\byou (?:control|own)\b"
-            + @"(?:(?!to (?:its|their) owners?'?s? hands?|don'?t control|opponents? controls?)[^.\n]){0,60}to (?:its|their) owners?'?s? hands?"
-            + @"|\breturn target (?:island|swamp|mountain|forest|plains|land)\b[^.\n]*"
-            + @"|\breturn (?:target|all|each other) cards? exiled with[^.\n]*"
-            + @"|\breturn (?:(?!battlefield)[^.\n]){0,50}?\bcards? (?:from|in) [^.\n]{0,30}?graveyards?[^.\n]{0,20}?to (?:its|their) owners?'?s? hands?"
-            // …and a SPELL the owner puts back in the library is a counter, ruled
-            // 2026-11-24 (Subtlety, Counter by hand): "choose up to one target
-            // creature spell or planeswalker spell. Its owner puts it on their
-            // choice of the top or bottom". Aether Gust's "target spell or
-            // PERMANENT that's red or green" can be a permanent and stays Bounce.
-            + @"|\bchoose up to one target [\w ]{0,50}spell\.\s*its owner puts it[^.\n]*");
 
         // The lines a Protection effect can be held up from without being an
         // instant or having flash: an ACTIVATED ability, a card turned FACE UP

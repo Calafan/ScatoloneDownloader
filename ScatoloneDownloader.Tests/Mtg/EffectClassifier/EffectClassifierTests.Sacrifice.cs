@@ -249,4 +249,20 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Sacrifice));
     }
+
+    [Theory]
+    // An edict on a trigger that repeats: the shape is an outlet's, the board it empties
+    // is somebody else's.
+    [InlineData("Goblin Assassin", "Creature — Goblin Assassin",
+        "Whenever this creature or another Goblin enters, each player flips a coin. Each player whose coin "
+        + "comes up tails sacrifices a creature of their choice.")]
+    [InlineData("Osseous Sticktwister", "Artifact Creature — Scarecrow",
+        "Lifelink\nDelirium — At the beginning of your end step, if there are four or more card types among "
+        + "cards in your graveyard, each opponent may sacrifice a nonland permanent of their choice or discard "
+        + "a card. Then this creature deals damage equal to its power to each opponent who didn't sacrifice a "
+        + "permanent or discard a card this way.")]
+    public void Classify_AnEdictThatRepeats_IsNotSacrifice(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Sacrifice));
+    }
 }

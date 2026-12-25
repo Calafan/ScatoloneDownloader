@@ -821,27 +821,14 @@ namespace ScatoloneDownloader.Cube
                 result &= ~CardEffect.Wipe;
             }
 
-            // Returns to hand that answer nobody. See NotAnAnswerToHand.
-            if (result.HasFlag(CardEffect.Bounce))
+            if (IsBounce(text))
             {
-                string answers = NotAnAnswerToHand.Replace(text, " ");
-
-                if (answers != text && !BouncePatterns.Any(p => p.IsMatch(answers)))
-                {
-                    result &= ~CardEffect.Bounce;
-                }
+                result |= CardEffect.Bounce;
             }
 
-            // Shapes that name a player beside "discard" and attack nobody's
-            // hand. See NotAnAttackOnAHand.
-            if (result.HasFlag(CardEffect.Discard))
+            if (IsDiscard(text))
             {
-                string hand = NotAnAttackOnAHand.Replace(text, " ");
-
-                if (hand != text && !DiscardPatterns.Any(p => p.IsMatch(hand)))
-                {
-                    result &= ~CardEffect.Discard;
-                }
+                result |= CardEffect.Discard;
             }
 
             // Mana you may only spend on one thing is not fixing — it buys the one
@@ -1348,14 +1335,10 @@ namespace ScatoloneDownloader.Cube
                 result &= ~CardEffect.CardAdvantage;
                 result |= CardEffect.Filter;
             }
-            // Sacrifice, asked the same way: whose creature, and can you do it
-            // again? A card that only lets an OPPONENT sacrifice is an edict, and
-            // one that sacrifices once — to cast, as it enters, as a spell —
-            // pays and is gone. Neither is an outlet.
-            if (result.HasFlag(CardEffect.Sacrifice)
-                && (SomebodyElseSacrifices.IsMatch(OpponentSacrificesInReturn.Replace(text, " ")) || !IsSacrificeOutlet(text)))
+
+            if (IsSacrifice(text))
             {
-                result &= ~CardEffect.Sacrifice;
+                result |= CardEffect.Sacrifice;
             }
 
             // Buff and Protection need a beneficiary that is not the card itself.
