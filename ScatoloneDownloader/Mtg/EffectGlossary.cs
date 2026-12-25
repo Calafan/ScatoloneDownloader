@@ -24,7 +24,7 @@
         {
             [CardEffect.Tokens] =
                 "CREATURE bodies on your side besides the card (Lingering Souls): tokens, for a turn too, "
-                + "earthbend, manifest, cloak, animated land, artifact, enchantment or token, a copy of a creature "
+                + "earthbend, manifest, cloak, an animated land, other noncreature or token, a copy of a creature "
                 + "or creature SPELL. A noncreature card or a spell face needs one; a CREATURE three at once or a "
                 + "repeat. No Treasure, Clue or Food, nor a tribe's trigger.",
 

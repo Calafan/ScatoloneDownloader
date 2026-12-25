@@ -7,14 +7,14 @@ date of the decision that holds it; how it got there is in the git history of th
 ## Definition
 
 CREATURE BODIES added to YOUR side, other than a creature face of the card itself: a creature token;
-a land, artifact, enchantment or token made a creature, the card itself too; a card face down as a
-2/2; a copy of a creature or of a creature spell; for good or for a turn (2026-12-17). From a
-NONCREATURE card, or from a card's instant, sorcery, Adventure or Omen face, one body is enough; a
-CREATURE must make three at once, or make them again and again (2026-09-24). Lingering Souls is the
-card; Bitterblossom shows the repeat and Siege-Gang Commander the three at once. Out, each with its
-why below: a Treasure, Clue, Food or Lander token; a Vehicle; a copy of a noncreature; a card that
-transforms into a creature; a body handed to somebody else; a Lieutenant; a body on a tribe's
-trigger the card cannot set off by itself.
+a land, artifact, enchantment, planeswalker or token made a creature, the card itself too; a card
+face down as a 2/2; a copy of a creature or of a creature spell; for good or for a turn
+(2026-12-17). From a NONCREATURE card, or from a card's instant, sorcery, Adventure or Omen face,
+one body is enough; a CREATURE must make three at once, or make them again and again (2026-09-24).
+Lingering Souls is the card; Bitterblossom shows the repeat and Siege-Gang Commander the three at
+once. Out, each with its why below: a Treasure, Clue, Food or Lander token; a Vehicle; a copy of a
+noncreature; a card that transforms into a creature; a body handed to somebody else; a Lieutenant; a
+body on a tribe's trigger the card cannot set off by itself.
 
 ## What a body is
 
@@ -55,9 +55,13 @@ trigger the card cannot set off by itself.
   permanent" (the Hidden, Opal and Veiled cycles, Veil of Birds); an enchantment with no printed
   size, its power and toughness set by a characteristic (Beorn's Hospitality, Cacophony Unleashed,
   Lurking Evil, Ride the Shoopuf, Myth Realized).
+- So is a PLANESWALKER that becomes a creature (2026-12-25): by a loyalty ability (Gideon Jura,
+  Gideon, the Oathsworn, Sarkhan, the Dragonspeaker), during your turn (Gideon Blackblade), or while
+  it has loyalty counters (Kaito, Bane of Nightmares, Grand Master of Flowers). Not one that becomes
+  a copy of a creature you already have (Oko, the Trickster).
 - A noncreature card that TRANSFORMS into a creature is no body (2026-12-17): its creature face is
   the card itself, and the counts already take it as a creature, since they read every face of the
-  type line, while a land, artifact or enchantment that animates itself counts as one only here.
+  type line, while a noncreature permanent that animates itself counts as one only here.
   Skin Invasion's Aura, the Sagas that turn into a creature (Kumano Faces Kakkazan), the Invasion
   battles. The bodies such a card makes on its way still count (Fable of the Mirror-Breaker).
 - The size may come after the word creature or as an X: Mimic and Dire Mimic's base power and

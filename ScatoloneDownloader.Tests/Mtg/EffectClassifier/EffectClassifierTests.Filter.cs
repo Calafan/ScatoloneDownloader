@@ -1660,6 +1660,29 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // You choose what to discard, so the extra card is there almost every turn.
+    [InlineData("Lord Windgrace", "Legendary Planeswalker — Windgrace",
+        "+2: Discard a card, then draw a card. If a land card is discarded this way, draw an additional "
+        + "card.\n−3: Return up to two target land cards from your graveyard to the battlefield.\n−11: Destroy up "
+        + "to six target nonland permanents, then create six 2/2 green Cat Warrior creature tokens with "
+        + "forestwalk.\nLord Windgrace can be your commander.")]
+    [InlineData("Mila, Crafty Companion // Lukka, Wayward Bonder", "Legendary Creature — Fox // Legendary Planeswalker — Lukka",
+        "Whenever an opponent attacks one or more planeswalkers you control, put a loyalty counter on each "
+        + "planeswalker you control.\nWhenever a permanent you control becomes the target of a spell or ability "
+        + "an opponent controls, you may draw a card.\n+1: You may discard a card. If you do, draw a card. If a "
+        + "creature card was discarded this way, draw two cards instead.\n−2: Return target creature card from "
+        + "your graveyard to the battlefield. It gains haste. Exile it at the beginning of your next "
+        + "upkeep.\n−7: You get an emblem with \"Whenever a creature you control enters, it deals damage equal to "
+        + "its power to any target.\"")]
+    public void Classify_ALoyaltyRummageThatDrawsMoreForTheRightCard_IsCardAdvantageAndFilter(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.CardAdvantage));
+        Assert.True(result.HasFlag(CardEffect.Filter));
+    }
+
+    [Theory]
     // Read 2026-11-28. A delayed trigger fires once, so Charming Prince's flicker
     // mode returning at the next end step does not make its enters Scry 2 come
     // again: the one-shot rider of 09-27 (untagged by hand). And the mutate dig

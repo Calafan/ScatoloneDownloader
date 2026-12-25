@@ -785,4 +785,46 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
     }
+
+    [Theory]
+    // The Abyss at half the speed: the board empties one creature at a time.
+    [InlineData("Drop of Honey", "Enchantment",
+        "At the beginning of your upkeep, destroy the creature with the least power. It can't be regenerated. "
+        + "If two or more creatures are tied for least power, you choose one of them.\nWhen there are no "
+        + "creatures on the battlefield, sacrifice this enchantment.")]
+    [InlineData("Porphyry Nodes", "Enchantment",
+        "At the beginning of your upkeep, destroy the creature with the least power. It can't be regenerated. "
+        + "If two or more creatures are tied for least power, you choose one of them.\nWhen there are no "
+        + "creatures on the battlefield, sacrifice this enchantment.")]
+    public void Classify_TheWeakestCreatureDestroyedAtEachUpkeepOfYours_IsRemovalAndWipe(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Wipe));
+        Assert.True(result.HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // Two damage a turn leave the bigger creatures where they are.
+    [InlineData("Purging Scythe", "Artifact",
+        "At the beginning of your upkeep, this artifact deals 2 damage to the creature with the least "
+        + "toughness. If two or more creatures are tied for least toughness, you choose one of them.")]
+    public void Classify_DamageToTheWeakestCreatureEachUpkeep_IsNotWipe(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.False(result.HasFlag(CardEffect.Wipe));
+        Assert.True(result.HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // The board goes into the libraries together with the hand.
+    [InlineData("The Great Aurora", "Sorcery",
+        "Each player shuffles all cards from their hand and all permanents they own into their library, then "
+        + "draws that many cards. Each player may put any number of land cards from their hand onto the "
+        + "battlefield. Exile The Great Aurora.")]
+    public void Classify_HandAndPermanentsShuffledAway_IsWipe(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
+    }
 }

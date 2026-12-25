@@ -103,7 +103,8 @@ selects nothing for you (2026-12-13).
   Sanctuary; 2026-11-28), and a choice between paying a permanent or a card (Highway Robbery,
   Chandra, Spark Hunter, Reckless Detective; 2026-11-07), and the spell that loots level as printed
   and a card ahead when its condition is met (Compulsive Research, Careful Consideration;
-  2026-12-24).
+  2026-12-24), and the loyalty rummage that draws one more for the right type discarded (Lord
+  Windgrace, Lukka, Wayward Bonder; 2026-12-25).
 - A selection and a gain on SEPARATE abilities are both tags: a repeatable loot beside a draw
   (Qiqirn Merchant's loot beside its sacrifice for three, Dimir Strandcatcher, Veronica, Dissident
   Scribe, Glarb, Calamity's Augur, Arcade Gannon, Conspiracy Theorist, Suspicious Stowaway, Kianne,

@@ -2754,7 +2754,9 @@ namespace ScatoloneDownloader.Cube
             // hand on 2026-11-06; the one reviewed card written so).
             + @"|(?:whenever|when) you attack(?: a player| an opponent)?,[^\n]{0,40}tap (?:up to one )?target[\w ,'-]{0,40}creature"
             + @"|(?:whenever|when)[^\n]{0,60}attacks?, choose target[\w ,'-]{0,40}creature"
-            + @"[^\n]{0,20}tap it\b");
+            + @"[^\n]{0,20}tap it\b"
+            // The twiddle of any permanent, whoever swings at the cursed player (Curse of Inertia).
+            + @"|\battacks?(?: enchanted player[^,\n]{0,40})?,[^\n]{0,40}\btap or untap target permanent");
 
         // A small base for the turn on the card's own attack trigger is the same
         // trick as the tap above, read 2026-11-24 under the base 0-2 ruling
@@ -2873,7 +2875,9 @@ namespace ScatoloneDownloader.Cube
         // something with it. Same question as everywhere else: whose creature?
         private static readonly Regex TapsACreatureYouControl = Rx(
             @"\btaps? (?:up to [\w ]{0,12}|another|each|[\dXx]+|\w+ )?target[\w ,'-]{0,30}"
-            + @"(?:creature|permanent|artifact)s? you control");
+            + @"(?:creature|permanent|artifact)s? you control"
+            // All of a tribe of yours at once (Master of the Wild Hunt's Wolves).
+            + @"|\btaps? all [\w '-]{0,35}creatures you control");
 
         // And "creatures you control can't attack" (Akron Legionnaire, Evil Eye of
         // Orms-by-Gore) is a drawback the card charges you, not a lock on them.
@@ -3604,7 +3608,9 @@ namespace ScatoloneDownloader.Cube
         // the land it fetches as it enters.
         private static readonly Regex SwapsLandsForLands = Rx(
             @"^sacrifice any number of lands\.[^\n]*\bland cards chosen this way onto the battlefield"
-            + @"|^sacrifice any number of lands\. search your library for up to that many land cards",
+            + @"|^sacrifice any number of lands\. search your library for up to that many land cards"
+            // Every permanent shuffled away and as many cards revealed (Warp World).
+            + @"|^each player shuffles all permanents they own into their library, then reveals that many cards",
             RegexOptions.Multiline);
 
         // See the ManaFixing rule-table entry for the ruling these two carry.

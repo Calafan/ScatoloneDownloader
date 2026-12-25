@@ -226,6 +226,8 @@ namespace ScatoloneDownloader.Cube
                     // (Removal by hand, 27 of 29 reviewed with that phrase untagged
                     // Wipe), and the 2/2 left face down is Pacify's.
                     Rx(@"shuffles? (?:each|all) [\w ]{0,20}(?:permanents?|creatures?)[^.\n]{0,40} into (?:its owner's|their owners'|their) librar"
+                        // The hand named before the permanents (The Great Aurora).
+                        + @"|\bshuffles all cards from their hand and all permanents they own into their library"
                         + @"|\bdestroy the rest\b"),
                     // ONE creature each is an edict and is Removal, ruled 2026-09-27
                     // after the hand tags split three to two on the same sentence
@@ -279,6 +281,10 @@ namespace ScatoloneDownloader.Cube
                     // SweepsOnlyWhatIsInCombat). The one card written so.
                     Rx(@"at the beginning of each (?:player's )?upkeep, (?:that player sacrifices [\w ,-]{0,40}(?:creature|permanent)"
                         + @"|destroy target[^.\n]{0,40}creature that player controls)"
+                        // The weakest creature of anybody's at your upkeep only empties the board
+                        // too, at half the speed (Drop of Honey, Porphyry Nodes). It has to die:
+                        // Purging Scythe's 2 damage does not empty a board.
+                        + @"|at the beginning of your upkeep, destroy the creature with the least power"
                         + @"|at the beginning of each player's end step, if no creatures attacked this turn, that player sacrifices (?:a|an|one) [\w -]{0,25}creature"),
                     // The old-set sweepers take everything printed in one expansion,
                     // however they word the kill — Golgothian Sylex and City in a
@@ -823,6 +829,9 @@ namespace ScatoloneDownloader.Cube
                     // 12-06; Wei Assassins, unreviewed, is written so too).
                     Rx(@"(?:target player|target opponent|each opponent|each other player|(?<!unless )defending player)[\w ,]{0,30}(?:sacrifices?|exiles?) (?:a|an|one)[\w -]{0,25}(?<!non)(?<!non-)creature"
                         + @"|each player sacrifices (?:a|an|one|the) [\w -]{0,25}(?<!non)(?<!non-)creature"
+                        // One permanent of EACH type, the creature among them (Catch // Release). A
+                        // choice between types closes with "or" and is no creature edict.
+                        + @"|each player sacrifices an? [\w-]+, a creature,(?![^.\n]*\bor\b)"
                         + @"|(?:each|target) opponent chooses (?:a|an|one) [\w ,-]{0,30}creature they control and (?:exiles|sacrifices) it"
                         + @"|(?:each|target) opponent chooses (?:a|an|one) [\w ,-]{0,30}creature they control\. (?:destroy|exile) that creature"
                         // "THEY sacrifice" is the same villainous choice, read
@@ -870,6 +879,8 @@ namespace ScatoloneDownloader.Cube
                         + @"|choose two target creatures controlled by the same (?:opponent|player)\. exile one of those creatures"
                         + @"|secretly choose a creature that player controls\.[^\n]*?that player sacrifices those creatures"
                         + @"|\bunless (?:they|that player) sacrifices? (?:a|an|another) (?:nontoken )?creature\b(?!,)"
+                        // The discard offered beside the creature changes nothing (Polygraph Orb).
+                        + @"|\bunless (?:they|that player) discards? [\w ]{1,12}cards? or sacrifices? an? (?:nontoken )?creature\b(?!,)"
                         + @"|that player may sacrifice a [\w ]{0,25}(?<!non)creature of their choice\. if that player doesn't"
                         // The edict on COMBAT DAMAGE, ruled 2026-11-24 ("Removal"):
                         // the trigger is only the
@@ -2318,15 +2329,12 @@ namespace ScatoloneDownloader.Cube
                     Rx(@"\btoken that's a copy of [^\n""]{0,100}?\bhaste and ""at the beginning of (?:the|your) end step, "
                         + @"(?:sacrifice|exile) (?:this|that) token\.""|\btoken that's a copy of [^\n]{0,100}?\bhaste\b[^\n""]{0,40}"
                         + @"\. exile it at end of combat\."""),
-                    // …a LIFE TOTAL set to a count of creatures, ruled 2026-12-12
-                    // (Biorhythm, Burn by hand 12-10, "come Captive Audience"): the
-                    // wording "becomes the number of" is measured at 1 of 1. The
-                    // wider "each player's life total becomes" (Worldfire, Repay in
-                    // Kind, Sway of the Stars, Arbiter of Knollridge, unreviewed)
-                    // is NOT read: it sets a total to a number nobody counted in the
-                    // review, and Captive Audience's own "your life total becomes 4"
-                    // stays a known disagreement (Burn.md, 2026-11-28).
-                    Rx(@"\beach player's life total becomes the number of\b"),
+                    // …everybody's LIFE TOTAL brought down: to a count of creatures (Biorhythm), to a
+                    // single digit (Sway of the Stars, Worldfire), to the lowest one (Repay in Kind).
+                    // Not to the highest, which only gains life (Arbiter of Knollridge).
+                    // Captive Audience's "your life total becomes 4" stays a known disagreement
+                    // (Burn.md).
+                    Rx(@"\beach player's life total becomes (?:the number of\b|the lowest\b|\d\b)"),
                     // …and the damage a source "would deal to you" sent back at its
                     // CONTROLLER, ruled 2026-12-12 (New Way Forward, Burn by hand
                     // 12-09): "deals that much damage to that source's controller",

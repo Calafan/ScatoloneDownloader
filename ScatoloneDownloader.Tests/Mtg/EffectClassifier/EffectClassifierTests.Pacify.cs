@@ -1290,4 +1290,36 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
+
+    [Theory]
+    // Your own tribe tapped as a cost, a loyalty ability, a twiddle on the attack.
+    [InlineData("Master of the Wild Hunt", "Creature — Human Shaman",
+        "At the beginning of your upkeep, create a 2/2 green Wolf creature token.\n{T}: Tap all untapped Wolf "
+        + "creatures you control. Each Wolf tapped this way deals damage equal to its power to target creature. "
+        + "That creature deals damage equal to its power divided as its controller chooses among any number of "
+        + "those Wolves.")]
+    [InlineData("Ral Zarek", "Legendary Planeswalker — Ral",
+        "+1: Tap target permanent, then untap another target permanent.\n−2: Ral Zarek deals 3 damage to any "
+        + "target.\n−7: Flip five coins. Take an extra turn after this one for each coin that comes up heads.")]
+    [InlineData("Curse of Inertia", "Enchantment — Aura Curse",
+        "Enchant player\nWhenever a player attacks enchanted player with one or more creatures, that attacking "
+        + "player may tap or untap target permanent of their choice.")]
+    [InlineData("Ghostly Touch", "Enchantment — Aura",
+        "Enchant creature\nEnchanted creature has \"Whenever this creature attacks, you may tap or untap target "
+        + "permanent.\"")]
+    public void Classify_ATapThatStopsNoAttacker_IsNotPacify(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
+    }
+
+    [Theory]
+    // A creature that does not untap is stopped at any speed.
+    [InlineData("Dovin, Architect of Law", "Legendary Planeswalker — Dovin",
+        "+1: You gain 2 life and draw a card.\n−1: Tap target creature. It doesn't untap during its "
+        + "controller's next untap step.\n−9: Tap all permanents target opponent controls. That player skips "
+        + "their next untap step.")]
+    public void Classify_ALoyaltyTapWithALock_IsPacify(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
+    }
 }

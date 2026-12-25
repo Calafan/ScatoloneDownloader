@@ -177,6 +177,16 @@ namespace ScatoloneDownloader.Cube
             // reached.
             + @"|\bthis enchantment becomes an? [^.\n]{0,60}\bcreature\b");
 
+        // A PLANESWALKER that becomes a creature is the same body as the land that animates itself:
+        // by a loyalty ability (Gideon Jura), during your turn (Gideon Blackblade), or while it has
+        // its loyalty counters (Kaito, Bane of Nightmares; Grand Master of Flowers). Not a COPY of a
+        // creature you already have (Oko, the Trickster).
+        private static readonly Regex PlaneswalkerAnimatesItself = Rx(
+            @"^[+−-]?\d+: until end of turn, [\w' ]{1,40} becomes an? (?!copy\b)[^.\n]{0,60}\bcreature\b"
+            + @"|\bis an? [^.\n]{0,40}\bcreature\b[^.\n]{0,40} that's still a planeswalker"
+            + @"|\bloyalty counters on (?:him|her|it|them), (?:he|she|it|they)(?:'s| is|'re| are) an? [^.\n]{0,60}\bcreature\b",
+            RegexOptions.Multiline);
+
         // An ARTIFACT animated by the card is a body like the land, ruled
         // 2026-10-15 ("Tokens, come le terre"): the hand tags were split 6 to
         // 7 on identical wordings — Majestic Metamorphosis tagged, Relic's

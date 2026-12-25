@@ -39,7 +39,7 @@ land; a choice of types left to the victim; one land back in its owner's hand.
 - A land EDICT, the victim clause in between included (Desolation; 2026-09-19), after "sacrifices
   all" in a type list (Wave of Vitriol), after "an artifact and" (Structural Collapse), and
   following a creature edict, ", then sacrifices a land" (Din of the Fireherd, Smallpox)
-  (2026-10-16).
+  (2026-10-16), and one permanent of each type, the land among them (Catch // Release; 2026-12-25).
 - A land edict on the controller of the creature that died (Burning Sands, Earthlink) or on the
   defending player (Thresher Beast) (2026-12-23). Not a land they MAY sacrifice, the price of a copy
   (Chain of Vapor).

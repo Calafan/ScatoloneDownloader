@@ -1132,6 +1132,31 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // Set to a low number or to the lowest total, life goes down.
+    [InlineData("Sway of the Stars", "Sorcery",
+        "Each player shuffles their hand, graveyard, and all permanents they own into their library, then "
+        + "draws seven cards. Each player's life total becomes 7.")]
+    [InlineData("Worldfire", "Sorcery",
+        "Exile all permanents. Exile all cards from all hands and graveyards. Each player's life total "
+        + "becomes 1.")]
+    [InlineData("Repay in Kind", "Sorcery",
+        "Each player's life total becomes the lowest life total among all players.")]
+    public void Classify_EverybodysLifeTotalBroughtDown_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // The highest total only gains life.
+    [InlineData("Arbiter of Knollridge", "Creature — Giant Wizard",
+        "Vigilance\nWhen this creature enters, each player's life total becomes the highest life total among "
+        + "all players.")]
+    public void Classify_EverybodysLifeTotalBroughtUp_IsNotBurn(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
     // Read 2026-12-12: New Way Forward, Burn by hand; the face is the
     // controller of the source.
     [InlineData("New Way Forward", "Instant",

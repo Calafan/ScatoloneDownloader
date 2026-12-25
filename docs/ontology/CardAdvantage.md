@@ -83,9 +83,10 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
   Chakra Meditation, Arm-Mounted Anchor, Tainted Indulgence, Kaito Shizuki); a selection made every
   time with the card gained only sometimes (Territory Culler, Palantír of Orthanc, Selective
   Adaptation, Enlightened Confidant's surveil that keeps the card when it fits); a loot that draws
-  three "instead" under a condition (Rix Maadi Reveler, The Destined Thief); a choice between paying
-  a permanent or a card (Highway Robbery, Demand Answers, Reckless Detective, Chandra, Spark Hunter;
-  2026-11-07).
+  three "instead" under a condition (Rix Maadi Reveler, The Destined Thief); a loyalty rummage that
+  draws one more when the right type is discarded, since you choose what goes (Lord Windgrace,
+  Lukka, Wayward Bonder; 2026-12-25); a choice between paying a permanent or a card (Highway
+  Robbery, Demand Answers, Reckless Detective, Chandra, Spark Hunter; 2026-11-07).
 - A selection and a gain on SEPARATE abilities are both tags: a repeatable loot beside a draw
   (Qiqirn Merchant, Suspicious Stowaway, Conspiracy Theorist, Kianne, Dean of Substance, Plargg,
   Dean of Chaos, Alrund's scry beside its reveal). ONE ability that looks and keeps is this tag
@@ -173,7 +174,8 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
   Zethi, Arcane Blademaster's attack); a spell's window of one turn is not (Surge to Victory).
 - A GROWING PILE of exiled cards you may play, or that goes to your hand, is this tag: Necropotence,
   Duplicity, Knowledge Vault, Evendo Brushrazer, Urianger, Triple Triad, Draugr Necromancer, Grolnok
-  (2026-11-13).
+  (2026-11-13). So is a pile exiled once and cast free one spell an attack (Jeleva, Nephalia's
+  Scourge; 2026-12-25). Not your own spells cast again from it (Kylox's Voltstrider, Regrowth).
 - EXILE SEVERAL AND PLAY ONE is Filter (Riverwheel Sweep, Heroes' Hangout, Case of the Burning
   Masks, Vault 112: Sadistic Simulation, Feral Encounter) unless it repeats, which makes it this tag
   alone (Fireglass Mentor, Florian, Voldaren Scion, Journey to the Lost City, Tectonic Giant: 3 of 3

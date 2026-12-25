@@ -106,10 +106,15 @@ a token's one-point ping.
 - The edict offered as a VILLAINOUS CHOICE, "they sacrifice a nontoken creature" too (Damocles Base,
   Sword of Kang; 2026-11-29), and the PUNISHER that lets them keep the creature for life or another
   price (Bellowing Mauler, Fandaniel, Fatal Lore, Pillar Tombs of Aku, Mogis, Tomb Blade, Unnatural
-  Hunger; 2026-10-16).
+  Hunger; 2026-10-16), a discard offered beside it included (Remorseless Punishment, Polygraph Orb;
+  2026-12-25). Not the punisher that takes any nonland PERMANENT, which is seldom a creature
+  (Tergrid's Lantern, Rottenmouth Viper).
+- One permanent of EACH type sacrificed by each player takes a creature for certain (Catch //
+  Release; 2026-12-25), where a choice BETWEEN types does not.
 - A QUALIFIED edict (Papalymo Totolymo), "then sacrifices a nontoken creature" (Vile Mutilator), the
-  creature with the least power (Drop of Honey), the most votes (Vault 11: Voter's Dilemma), and
-  "chooses and sacrifices one of those creatures" between two targets (Retribution) (2026-10-16).
+  creature with the least power (Drop of Honey, Wipe too), the most votes (Vault 11: Voter's
+  Dilemma), and "chooses and sacrifices one of those creatures" between two targets (Retribution)
+  (2026-10-16).
 - The edict between two targets of the same player, "sacrifices one of them" (Incriminate), the
   creature you and the opponent each choose secretly among theirs (Malik, Grim Manipulator), ONE
   creature each player chooses (The Horus Heresy), and one creature per opponent named by its power,

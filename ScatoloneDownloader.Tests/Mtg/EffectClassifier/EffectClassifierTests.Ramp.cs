@@ -1385,4 +1385,20 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
+
+    [Theory]
+    // Each player gets back as many cards as they shuffled away, all their own.
+    [InlineData("Warp World", "Sorcery",
+        "Each player shuffles all permanents they own into their library, then reveals that many cards from "
+        + "the top of their library. Each player puts all artifact, creature, and land cards revealed this way "
+        + "onto the battlefield, then does the same for enchantment cards, then puts all cards revealed this "
+        + "way that weren't put onto the battlefield on the bottom of their library.")]
+    public void Classify_LandsThatReplaceTheOnesShuffledAway_IsWipeAlone(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.False(result.HasFlag(CardEffect.Ramp));
+        Assert.True(result.HasFlag(CardEffect.Wipe));
+        Assert.False(result.HasFlag(CardEffect.Steal));
+    }
 }

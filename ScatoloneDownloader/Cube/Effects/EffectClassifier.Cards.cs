@@ -2281,6 +2281,9 @@ namespace ScatoloneDownloader.Cube
             // The same gain on a loot that spends the spell: level as printed, a card ahead when
             // the condition is met (Compulsive Research; Careful Consideration, ruled 2026-12-24).
             + @"|\bdraws three cards\. then that player discards two cards unless they discard a land card"
+            // The rummage of a loyalty ability, a card ahead when the right type goes (Lord Windgrace's
+            // land, Lukka's creature): you choose what to discard, and it comes round every turn.
+            + @"|\bdraw a card\. if an? \w+ card (?:is|was) discarded this way, draw (?:an additional card|two cards instead)"
             + @"|\bdraws four cards, then discards three cards\. if [^.\n]{1,60}, instead that player draws four cards, then discards two cards");
 
         private static bool DrawThenDiscardUnlessGainsWhenMet(Card card, string text) =>
@@ -2547,6 +2550,12 @@ namespace ScatoloneDownloader.Cube
             @"\bcast (?:any number of |up to \w+ )?(?:[\w/-]+ ){0,4}?spells (?:with mana value [^.\n]{0,20} )?from among "
             + @"(?![^.\n]{0,60}outside the game)[^.\n]{0,80}without paying their mana costs\b");
 
+        // The same pile exiled once and cast free one spell an attack (Jeleva, Nephalia's Scourge).
+        // The free cast is what tells it from the spells of yours a card holds in exile
+        // (Kylox's Voltstrider, Regrowth).
+        private static readonly Regex FreeSpellFromItsPileOnAttack = Rx(
+            @"\battacks, you may cast an? [^.\n]{0,40}\bspell from among cards exiled with [^.\n]{1,40} without paying its mana cost");
+
         // An exile or a reveal UNTIL a nonland card, cast free: 3 of 4 reviewed
         // (Breaching Dragonstorm, Sarevok's Tome, Solstice Revelations), the
         // fourth Neera, Wild Mage, named. Off an opponent's library too (Nicol
@@ -2710,7 +2719,7 @@ namespace ScatoloneDownloader.Cube
             @"\bsacrifice (?:it|that creature|them|those creatures) at the beginning of the next end step");
 
         private static bool OffTheTopIsACard(string text) =>
-            FreePileOffTheTop.IsMatch(text) || FreeCastUntilANonland.IsMatch(text)
+            FreePileOffTheTop.IsMatch(text) || FreeSpellFromItsPileOnAttack.IsMatch(text) || FreeCastUntilANonland.IsMatch(text)
             || SuspendsACardOffTheTop.IsMatch(text) || (SeveralPutFromAmongThem.IsMatch(text) && !MassSwap.IsMatch(text))
             || Abilities(text).Any(a =>
             {

@@ -4010,4 +4010,26 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
     }
+
+    [Theory]
+    // A pile exiled on entering, cast free one spell an attack.
+    [InlineData("Jeleva, Nephalia's Scourge", "Legendary Creature — Vampire Wizard",
+        "Flying\nWhen Jeleva enters, each player exiles the top X cards of their library, where X is the "
+        + "amount of mana spent to cast Jeleva.\nWhenever Jeleva attacks, you may cast an instant or sorcery "
+        + "spell from among cards exiled with Jeleva without paying its mana cost.")]
+    public void Classify_AFreeSpellFromItsExiledPileOnEveryAttack_IsCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // The spell comes from a graveyard and is paid for: Regrowth.
+    [InlineData("Kylox's Voltstrider", "Artifact — Vehicle",
+        "Collect evidence 6: This Vehicle becomes an artifact creature until end of turn.\nWhenever this "
+        + "Vehicle attacks, you may cast an instant or sorcery spell from among cards exiled with it. If that "
+        + "spell would be put into a graveyard, put it on the bottom of its owner's library instead.\nCrew 2")]
+    public void Classify_YourOwnSpellCastAgainOnAnAttack_IsNotCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
 }

@@ -539,7 +539,8 @@ namespace ScatoloneDownloader.Cube
             // inconsistency rather than a distinction, and the ruling settles it.
             if (Earthbend.IsMatch(text) || LandsBecomeCreatures.IsMatch(text)
                 || MakesABodyByKeyword.IsMatch(text) || AnimatesANoncreature.IsMatch(text)
-                || SelfAnimates.IsMatch(text) || FaceDownBodiesFromALibrary.IsMatch(text)
+                || SelfAnimates.IsMatch(text) || PlaneswalkerAnimatesItself.IsMatch(text)
+                || FaceDownBodiesFromALibrary.IsMatch(text)
                 || AnimatesAnArtifact.IsMatch(text)
                 || AmassesAnArmy.IsMatch(Parenthetical.Replace(text, " "))
                 || FaceDownFromYourSide.IsMatch(Parenthetical.Replace(text, " "))

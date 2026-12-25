@@ -1331,4 +1331,61 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
+
+    [Theory]
+    // A body like the land that animates itself: by a loyalty ability, during your
+    // turn, or while it has loyalty counters.
+    [InlineData("Gideon Jura", "Legendary Planeswalker — Gideon",
+        "+2: During target opponent's next turn, creatures that player controls attack Gideon Jura if "
+        + "able.\n−2: Destroy target tapped creature.\n0: Until end of turn, Gideon Jura becomes a 6/6 Human "
+        + "Soldier creature that's still a planeswalker. Prevent all damage that would be dealt to him this "
+        + "turn.")]
+    [InlineData("Gideon, the Oathsworn", "Legendary Planeswalker — Gideon",
+        "Whenever you attack with two or more non-Gideon creatures, put a +1/+1 counter on each of those "
+        + "creatures.\n+2: Until end of turn, Gideon becomes a 5/5 white Soldier creature that's still a "
+        + "planeswalker. Prevent all damage that would be dealt to him this turn. (He can't attack if he was "
+        + "cast this turn.)\n−9: Exile Gideon and each creature your opponents control.")]
+    [InlineData("Gideon, Champion of Justice", "Legendary Planeswalker — Gideon",
+        "+1: Put a loyalty counter on Gideon for each creature target opponent controls.\n0: Until end of "
+        + "turn, Gideon becomes a Human Soldier creature with power and toughness each equal to the number of "
+        + "loyalty counters on him and gains indestructible. He's still a planeswalker. Prevent all damage that "
+        + "would be dealt to him this turn.\n−15: Exile all other permanents.")]
+    [InlineData("Gideon Blackblade", "Legendary Planeswalker — Gideon",
+        "During your turn, Gideon Blackblade is a 4/4 Human Soldier creature with indestructible that's still "
+        + "a planeswalker.\nPrevent all damage that would be dealt to Gideon Blackblade during your turn.\n+1: Up "
+        + "to one other target creature you control gains your choice of vigilance, lifelink, or indestructible "
+        + "until end of turn.\n−6: Exile target nonland permanent.")]
+    [InlineData("Kaito, Bane of Nightmares", "Legendary Planeswalker — Kaito",
+        "Ninjutsu {1}{U}{B} ({1}{U}{B}, Return an unblocked attacker you control to hand: Put this card onto "
+        + "the battlefield from your hand tapped and attacking.)\nDuring your turn, as long as Kaito has one or "
+        + "more loyalty counters on him, he's a 3/4 Ninja creature and has hexproof.\n+1: You get an emblem with "
+        + "\"Ninjas you control get +1/+1.\"\n0: Surveil 2. Then draw a card for each opponent who lost life this "
+        + "turn.\n−2: Tap target creature. Put two stun counters on it.")]
+    [InlineData("Grand Master of Flowers", "Legendary Planeswalker — Bahamut",
+        "As long as Grand Master of Flowers has seven or more loyalty counters on him, he's a 7/7 Dragon God "
+        + "creature with flying and indestructible.\n+1: Target creature without first strike, double strike, or "
+        + "vigilance can't attack or block until your next turn.\n+1: Search your library and/or graveyard for a "
+        + "card named Monk of the Open Hand, reveal it, and put it into your hand. If you search your library "
+        + "this way, shuffle.")]
+    [InlineData("Sarkhan, the Dragonspeaker", "Legendary Planeswalker — Sarkhan",
+        "+1: Until end of turn, Sarkhan becomes a legendary 4/4 red Dragon creature with flying, "
+        + "indestructible, and haste. (He doesn't lose loyalty while he's not a planeswalker.)\n−3: Sarkhan "
+        + "deals 4 damage to target creature.\n−6: You get an emblem with \"At the beginning of your draw step, "
+        + "draw two additional cards\" and \"At the beginning of your end step, discard your hand.\"")]
+    public void Classify_APlaneswalkerThatBecomesACreature_IsTokens(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
+    }
+
+    [Theory]
+    // A copy of a creature you already have adds no body.
+    [InlineData("Oko, the Trickster", "Legendary Planeswalker — Oko",
+        "+1: Put two +1/+1 counters on up to one target creature you control.\n0: Until end of turn, Oko "
+        + "becomes a copy of target creature you control. Prevent all damage that would be dealt to him this "
+        + "turn.\n−7: Until end of turn, each creature you control has base power and toughness 10/10 and gains "
+        + "trample.")]
+    public void Classify_APlaneswalkerThatBecomesACopyOfYourCreature_IsNotTokens(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
+    }
 }

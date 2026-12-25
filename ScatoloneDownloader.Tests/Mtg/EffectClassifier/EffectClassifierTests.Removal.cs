@@ -1524,4 +1524,34 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
+
+    [Theory]
+    // The punisher keeps the tag when a discard is offered beside the creature.
+    [InlineData("Remorseless Punishment", "Sorcery",
+        "Target opponent loses 5 life unless that player discards two cards or sacrifices a creature or "
+        + "planeswalker of their choice. Repeat this process once.")]
+    [InlineData("Polygraph Orb", "Artifact",
+        "When this artifact enters, look at the top four cards of your library. Put two of them into your "
+        + "hand and the rest into your graveyard. You lose 2 life.\n{2}, {T}, Collect evidence 3: Each opponent "
+        + "loses 3 life unless they discard a card or sacrifice a creature. (To collect evidence 3, exile cards "
+        + "with total mana value 3 or greater from your graveyard.)")]
+    public void Classify_ACreatureOrADiscardUnlessTheyLoseLife_IsRemoval(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
+    }
+
+    [Theory]
+    // One creature and one land each: two edicts at once.
+    [InlineData("Catch // Release", "Sorcery // Sorcery",
+        "Gain control of target permanent until end of turn. Untap it. It gains haste until end of turn.\nFuse "
+        + "(You may cast one or both halves of this card from your hand.)\nEach player sacrifices an artifact, a "
+        + "creature, an enchantment, a land, and a planeswalker of their choice.\nFuse (You may cast one or both "
+        + "halves of this card from your hand.)")]
+    public void Classify_OnePermanentOfEachTypeSacrificed_IsRemovalAndLandDestruction(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Removal));
+        Assert.True(result.HasFlag(CardEffect.LandDestruction));
+    }
 }

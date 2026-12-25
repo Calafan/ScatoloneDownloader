@@ -59,10 +59,10 @@ namespace ScatoloneDownloader.Cube
             // The same on every land (Price of Glory).
             Rx(@"\bwhenever a player taps a land for mana\b[^.\n]{0,60}, destroy that land\b"),
             // An edict, the clause that picks the victim in between (Desolation), or after a creature
-            // edict (Smallpox). Not a land that closes a choice of types (Braids, Cabal Minion), nor a
+            // edict (Smallpox), or one permanent of each type (Catch // Release). Not a land that closes a choice of types (Braids, Cabal Minion), nor a
             // comparison, "more cards than each opponent, you may sacrifice" (Akuta, Born of Ash).
             Rx(@"(?<!\bthan )(?:target (?:player|opponent)|each player|that player|each opponent)"
-                + @"[\w ,'\-]{0,60}sacrifices? (?:[\w-]+,? ){0,5}(?<!\bor )(?:lands?\b|" + BasicLandType + @")"
+                + @"[\w ,'\-]{0,60}sacrifices? (?:[\w-]+,? ){0,7}(?<!\bor )(?:lands?\b|" + BasicLandType + @")"
                 + @"|, then sacrifices (?:[\w-]+ ){0,3}(?:lands?\b|" + BasicLandType + @")"
                 // Not "may sacrifice a land", the price of a copy (Chain of Vapor).
                 + @"|\b(?:that creature's controller|defending player) sacrifices an? land\b"),

@@ -254,6 +254,7 @@ attack or combat damage only what outlasts the combat counts (2026-12-13).
   2026-11-12), a Powerstone handed to the controller of what was destroyed (Cityscape Leveler;
   2026-10-13), and lands an opponent alone may put from their hand (Metamorphose, Tempting Wurm;
   2026-12-20). "Each player" includes you and stays (Show and Tell).
+- Lands that only replace the ones shuffled away are no gain (Warp World; 2026-12-25).
 
 ## Other borders
 

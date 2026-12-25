@@ -75,7 +75,8 @@ target"), beside Wipe when a sweeper catches the players too.
   Soul Conduit; 2026-11-08), and so is the totals REDISTRIBUTED among any number of players
   (Reverse the Sands; 2026-12-19).
 - A life total that BECOMES THE NUMBER of creatures each player controls (Biorhythm, Shaman of
-  Forgotten Ways; 2026-12-12).
+  Forgotten Ways; 2026-12-12), a low number (Sway of the Stars, Worldfire) or the LOWEST total
+  (Repay in Kind) (2026-12-25). Not the highest, which only gains life (Arbiter of Knollridge).
 
 ## Upkeeps
 
@@ -282,5 +283,3 @@ Recorded so that they are not measured again.
   per permanent controlled but not owned), Yurlok of Scorch Thrash (unspent mana), Deadpool, Trading
   Card ("you lose 3 life", reaching an opponent only through the exchange of text boxes), Captive
   Audience ("your life total becomes 4", read from the opponent who receives it) (2026-11-28).
-- "Each player's life total becomes" a number is not read: no card with it has been reviewed
-  (Worldfire, Repay in Kind, Sway of the Stars, Arbiter of Knollridge; 2026-12-12).

@@ -20,9 +20,10 @@ when the stop can save one of yours (phasing, a flicker).
 ## Whose creature
 
 - The victim is SOMEBODY ELSE'S creature (2026-09-15). Untapping a creature is not tapping it
-  (Nature's Chosen, Infuse); tapping a creature you control as a cost neutralises nobody (Energy
-  Tap); a card that stops YOUR OWN creatures attacking (Akron Legionnaire), or a tribe of your own
-  (Doomed Artisan's Sculptures; 2026-10-27), only pays its drawback.
+  (Nature's Chosen, Infuse); tapping creatures you control, one or a whole tribe, neutralises nobody
+  (Master of the Wild Hunt, Energy Tap); a card that stops YOUR OWN creatures attacking (Akron
+  Legionnaire), or a tribe of your own (Doomed Artisan's Sculptures; 2026-10-27), only pays its
+  drawback.
 - THE CARD ITSELF is a stat line, not an effect. "This creature can't attack" is defender, and
   "can't attack unless defending player controls an Island" a drawback (2026-09-15); "<this
   creature> can't attack or block unless …" is the price of its statline, also where an older card
@@ -152,14 +153,16 @@ when the stop can save one of yours (phasing, a flicker).
   a creature (Court Street Denizen, Binding Mummy) (2026-11-28); a CREATURE SPELL you cast, because
   a creature is cast at sorcery speed (Onslaught; 2026-12-06); your own upkeep (Piercing Rays'
   forecast, Harrier Griffin); an ability usable only on your turn (Zhalfirin Decoy's "Activate only
-  if you had a creature enter the battlefield under your control this turn"; 2026-11-28).
+  if you had a creature enter the battlefield under your control this turn"; 2026-11-28); a LOYALTY
+  ability (Ral Zarek, Mu Yanling's −10; 2026-12-25).
 - ON THE CARD'S OWN ATTACK a tap is a combat trick that clears one blocker for a swing already
   happening (2026-10-27): the attack trigger (Seasoned Marshal, Sidar Jabari, Conformer Shuriken,
   Thunder Lasso, Web-Shooters, and Kimahri's "at the beginning of combat on your turn"), "attacks
   alone" (Imperial Subduer), a boast or "activate only if <name> is attacking" (Goldmaw Champion,
   Gerrard Capashen; 2026-11-05), "whenever you attack a player, tap target creature that player
   controls" (Karazikar, the Eye Tyrant; 2026-11-12), a tap of up to two (Cho-Arrim Bruiser;
-  2026-12-06).
+  2026-12-06), a twiddle of any permanent on the attack (Curse of Inertia, Ghostly Touch;
+  2026-12-25).
 - A tap at the END STEP stops nobody (Angel's Trumpet's "tap all untapped creatures that player
   controls that didn't attack this turn"; 2026-12-12), and a tap that makes the creature deal its
   damage belongs to the damage (Deadshot; 2026-10-16).

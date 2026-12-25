@@ -37,8 +37,9 @@ the two combat shapes.
   Desynchronization; Cyclonic Rift overloaded), the hand counted before the board it sweeps (Noetic
   Scales' "return to its owner's hand each creature that player controls with power greater than the
   number of cards in their hand", Engulf the Shore, Profaner of the Dead; 2026-12-08); shuffled into
-  the libraries (Collision of Realms, Warp World; 2026-11-08) or put on their bottom (Terminus,
-  Hallowed Burial; 2026-11-29); airbend all, which is exile all (2026-09-27).
+  the libraries (Collision of Realms, Warp World; 2026-11-08), the hand with it (The Great Aurora;
+  2026-12-25), or put on their bottom (Terminus, Hallowed Burial; 2026-11-29); airbend all, which is
+  exile all (2026-09-27).
 - PHASED OUT for as long as the card stays (Out of Time, Removal's lasting phasing spread over the
   whole board; 2026-11-12), or while "permanents can't phase in" holds it there (The City on the
   Edge of Forever's chapter I, Disciple of Caelus Nin, which leaves each player five permanents as
@@ -97,8 +98,11 @@ the two combat shapes.
 - The SAME EDICT EVERY TURN for every player is this tag, an exception to "at once": no creature
   outlives the turns, each player losing one of theirs at each of their own upkeeps, a Wrath by
   instalments, even where the words say "target" for the victim's choice (Dystopia, this tag alone;
-  The Abyss; Woebringer Demon, Magus of the Abyss, Smokestack; 2026-12-15). One permanent a round,
-  at your upkeep only, the cheapest of anybody's, is not (Culling Scales, RemovePermanent alone).
+  The Abyss; Woebringer Demon, Magus of the Abyss, Smokestack; 2026-12-15). The weakest creature of
+  anybody's destroyed at each upkeep of yours is the same Wrath at half the speed, this tag and
+  Removal (Drop of Honey, Porphyry Nodes; 2026-12-25). Two damage to it are not (Purging Scythe,
+  Removal alone), nor is one PERMANENT a round, the cheapest of anybody's (Culling Scales,
+  RemovePermanent alone).
 - The same edict at each player's END STEP on a turn with no attack is this tag alone (Keldon
   Twilight; 2026-12-19): it asks whether the player attacked, not which creatures stayed home, the
   combat shape below.
