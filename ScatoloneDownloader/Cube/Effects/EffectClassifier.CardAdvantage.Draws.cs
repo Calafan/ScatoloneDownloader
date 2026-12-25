@@ -452,9 +452,10 @@ namespace ScatoloneDownloader.Cube
             _ => int.TryParse(word, out int parsed) ? parsed : 0,
         };
 
-        // Two players doing one thing each are not trading (Jecht, Reluctant Guardian).
+        // Two players doing one thing each are not trading (Jecht, Reluctant Guardian), "that player" being
+        // the one just hit (Dimir Cutpurse).
         private static readonly Regex TheirDiscardYourDraw = Rx(
-            @"(?:each opponent|target opponent|an opponent|each other player|each player other than you)"
+            @"(?:each opponent|target opponent|an opponent|that player|each other player|each player other than you)"
             + @"[\w ,'-]{0,30}discards?[\w ,'-]{0,40}(?:and|then) you draw");
     }
 }

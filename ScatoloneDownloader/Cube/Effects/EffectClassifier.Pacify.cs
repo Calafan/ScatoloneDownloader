@@ -227,6 +227,8 @@ namespace ScatoloneDownloader.Cube
                 + @"(?:creature|permanent)"),
             // The tap is the price of the shot (Deadshot).
             Rx(@"\btaps? target[\w ,'-]{0,35}(?:creature|permanent)(?!\. it deals damage)"),
+            // The creature just shot (Stun Sniper).
+            Rx(@"damage to target creature\. tap that creature\b"),
             // Not the creatures that did not attack: at the end step it stops nobody (Angel's Trumpet).
             Rx(@"\btaps? all [\w ,'-]{0,35}creatures(?![^.\n]{0,50}\bdidn'?t attack this turn)"
                 + @"|\btaps? all (?:untapped )?permanents\b"),

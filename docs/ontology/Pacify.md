@@ -133,7 +133,8 @@ when the stop can save one of yours (phasing, a flicker).
   Strings, Chain Stasis, Granite Witness, Tidal Bore, Tolarian Kraken; 2026-12-12); the activations
   of Storm Elemental, Sunstar Chaplain, Sterling Keykeeper and Starport Security; Ivory Charm's
   mode; a tap of "one or two target creatures" (Gaze in Wonder, Amazing Acrobatics' mode;
-  2026-12-20).
+  2026-12-20); the creature an activation has just shot, "Tap that creature" (Stun Sniper, Removal
+  too; 2026-12-25).
 - A BARE TAP MUST COME AT INSTANT SPEED (2026-10-27): a tap on your own turn only clears a blocker,
   one at instant speed stops an attacker. Instant speed is an instant, a flash, an activation, a
   sorcery cast "as though it had flash" (Breaking Wave), a CAST trigger (Devoted Grafkeeper,

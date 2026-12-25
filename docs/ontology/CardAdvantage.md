@@ -176,6 +176,8 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
   Duplicity, Knowledge Vault, Evendo Brushrazer, Urianger, Triple Triad, Draugr Necromancer, Grolnok
   (2026-11-13). So is a pile exiled once and cast free one spell an attack (Jeleva, Nephalia's
   Scourge; 2026-12-25). Not your own spells cast again from it (Kylox's Voltstrider, Regrowth).
+- ONE OF THE TOP FEW each upkeep IN PLACE OF THE DRAW, the draw step being skipped, is one card a
+  turn as before, better chosen: Filter alone (Taigam, Sidisi's Hand; 2026-12-25).
 - EXILE SEVERAL AND PLAY ONE is Filter (Riverwheel Sweep, Heroes' Hangout, Case of the Burning
   Masks, Vault 112: Sadistic Simulation, Feral Encounter) unless it repeats, which makes it this tag
   alone (Fireglass Mentor, Florian, Voldaren Scion, Journey to the Lost City, Tectonic Giant: 3 of 3
@@ -277,7 +279,9 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
 - SYMMETRY is not parity when everybody gains: Howling Mine, Sylvan Library, Parker Luck, Keen
   Duelist, Master of Ceremonies (2026-11-13).
 - The loot is read with somebody else's discard blanked out: "each opponent discards a card and you
-  draw a card" is their Discard beside your draw (Jecht, Reluctant Guardian; 2026-09-20).
+  draw a card" is their Discard beside your draw (Jecht, Reluctant Guardian; 2026-09-20), and so is
+  "that player discards a card and you draw a card" of the player just hit (Dimir Cutpurse;
+  2026-12-25).
 
 ## Tribes
 

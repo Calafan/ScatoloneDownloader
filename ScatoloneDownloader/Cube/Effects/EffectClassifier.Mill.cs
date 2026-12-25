@@ -68,6 +68,8 @@ namespace ScatoloneDownloader.Cube
             Rx(@"^(?![^\n]*(?:\n[^\n]*)?" + TheRestBackInTheirLibrary + @")"
                 + @"[^\n]*?\bexile the top (?:three|four|five|six|seven|eight|nine|ten|x) cards of target (?:player|opponent)'s library",
                 RegexOptions.Multiline),
+            // The whole library but its last cards (Nicol Bolas, the Arisen).
+            Rx(@"\bexiles? all but the bottom (?:\w+ )?cards? of (?:target (?:player|opponent)'s|each opponent's|their) library"),
             // Three cards or more searched out of their library and exiled (Denying Wind).
             Rx(@"\bsearch target (?:player|opponent)'s library for (?:up to )?(?:three|four|five|six|seven|eight|nine|ten|x|\d+) cards"
                 + @"[^.\n]*?(?:,|\band) exile (?:them|those cards)"),

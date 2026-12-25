@@ -160,12 +160,13 @@ does; a small pump said beside a shield (Protection); a team base, which sets ra
   (Quandrix Charm's 5/5 beside its counter and its Disenchant, Perfected Theory's 4/5 beside its
   1/1, Pacify), except on a card that is Protection (2026-12-20).
 - Out: a base power under three, the creature taken down (Metamorphic Blast's 0/1, Eccentric
-  Apprentice's 1/1 Bird; 2026-11-05); a base that is one mode of a Protection spell (Secret
-  Identity; 2026-10-27); a base with defender or the loss of every ability, which is Pacify (Stasis
-  Field; 2026-10-14); a base on the creature the card steals, the theft's contour (Coerced to Kill;
-  2026-09-25); a base a CREATURE hands another every turn until end of turn, an extra of the body
-  like its small repeated pump (Omnibian's "{T}: Target creature becomes a Frog with base power and
-  toughness 3/3 until end of turn"; 2026-12-13).
+  Apprentice's 1/1 Bird; 2026-11-05), on an Aura too (Reduce in Stature's 0/2, Pacify; 2026-12-25);
+  a base that is one mode of a Protection spell (Secret Identity; 2026-10-27); a base with defender
+  or the loss of every ability, which is Pacify (Stasis Field; 2026-10-14); a base on the creature
+  the card steals, the theft's contour (Coerced to Kill; 2026-09-25); a base a CREATURE hands
+  another every turn until end of turn, an extra of the body like its small repeated pump
+  (Omnibian's "{T}: Target creature becomes a Frog with base power and toughness 3/3 until end of
+  turn"; 2026-12-13).
 - A TEAM base, "creatures you control have base power and toughness X/X", stays out because it sets
   rather than adds: it raises the small and lowers the big (0 of 9 reviewed tagged: Candlekeep
   Inspiration, The Meep, Sephiroth, Fallen Hero, Katara, Water Tribe's Hope, Graaz, The Capitoline
@@ -184,6 +185,8 @@ does; a small pump said beside a shield (Protection); a team base, which sets ra
   creature token, Caretaker's Talent, Crescent Island Temple, Unfortunate Accident, We Ride at Dawn;
   2026-09-25). The type of the tokens the card makes itself is a tribe too (Gisa, Arahbo, Krenko,
   Baron of Tin Street, Corpses of the Lost, Baru, Vault 12: The Necropolis; 2026-10-27).
+- The pump of a KICKER on the one token the spell makes is a larger token, Tokens alone of the two
+  (Elemental Appeal; 2026-12-25).
 - The tribe in other words: a STATE in front of it (Gornog's "Attacking Warriors you control";
   2026-09-25); a list ("Ninja and Rogue creatures"), "each Rat you control gets", "target Halfling
   or Treefolk", "each Warrior creature", "if it's a Spider, put" (Silver-Fur Master, Ogre

@@ -1333,4 +1333,17 @@ public sealed partial class EffectClassifierTests
 
         Assert.False(result.HasFlag(CardEffect.Pacify));
     }
+
+    [Theory]
+    // The tap names its victim as the creature just damaged, and an activation
+    // comes at instant speed.
+    [InlineData("Stun Sniper", "Creature — Human Archer",
+        "{1}, {T}: This creature deals 1 damage to target creature. Tap that creature.")]
+    public void Classify_TheCreatureItShootsTapped_IsPacify(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Removal));
+        Assert.True(result.HasFlag(CardEffect.Pacify));
+    }
 }

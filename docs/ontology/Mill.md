@@ -87,6 +87,11 @@ serves another effect; what a token does.
   library" to compare mana values (Timesifter; 2026-12-12), and the four cards Ensnared by the Mara
   exiles to deal their total mana value as damage (2026-11-28).
 
+- The whole library but its LAST cards, "exile all but the bottom card of target player's library",
+  is this tag however hard the ability is to reach (Nicol Bolas, the Arisen's −12; Jace, Reality
+  Sculptor's, which asks for twenty-five loyalty counters), from each player too (Doomsday
+  Excruciator) (2026-12-25).
+
 ## Searched
 
 - THREE cards or more SEARCHED out of another player's library and exiled are Mill, the cards being

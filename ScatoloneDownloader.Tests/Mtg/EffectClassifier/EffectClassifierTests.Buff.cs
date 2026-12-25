@@ -1599,4 +1599,32 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
+
+    [Theory]
+    // A base power under three takes the creature down.
+    [InlineData("Reduce in Stature", "Enchantment — Aura",
+        "Enchant creature\nEnchanted creature has base power and toughness 0/2.")]
+    [InlineData("Illusory Wrappings", "Enchantment — Aura",
+        "Enchant creature\nEnchanted creature has base power and toughness 0/2.")]
+    public void Classify_ASmallBaseOnTheEnchantedCreature_IsPacifyAndNotBuff(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.False(result.HasFlag(CardEffect.Buff));
+        Assert.True(result.HasFlag(CardEffect.Pacify));
+    }
+
+    [Theory]
+    // The spell only makes its own token larger.
+    [InlineData("Elemental Appeal", "Sorcery",
+        "Kicker {5} (You may pay an additional {5} as you cast this spell.)\nCreate a 7/1 red Elemental "
+        + "creature token with trample and haste. Exile it at the beginning of the next end step. If this spell "
+        + "was kicked, that creature gets +7/+0 until end of turn.")]
+    public void Classify_AKickedPumpOnTheTokenItMakes_IsNotBuff(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.False(result.HasFlag(CardEffect.Buff));
+        Assert.True(result.HasFlag(CardEffect.Tokens));
+    }
 }

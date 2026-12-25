@@ -277,7 +277,7 @@ namespace ScatoloneDownloader.Cube
             + @"|each of up to [\dX]+ targets"
             + @"|that creature(?!'s)"
             + @"|the creature an opponent controls)"
-            + @"|(?<!\beach(?: [\w-]{1,15}){0,3} creature )deals? damage to (?:itself|any (?:other )?target|that creature(?!'s)"
+            + @"|(?<!\beach(?: [\w-]{1,15}){0,3} creature )deals? damage to (?:itself|any (?:other )?target|that creature(?!'s)(?: and that player)?"
             + @"|target[\w ,'-]{0,30}creature(?: or planeswalker)?) equal to");
 
         // The toughness has to go down: "-2/-0" is Pacify's. One creature, because "each creature gets -1/-1"

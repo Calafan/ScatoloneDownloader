@@ -31,7 +31,8 @@ a token's one-point ping.
   controls", "to up to one other target creature", "to each of two other target creatures", "to any
   other target" (2026-09-19). Divided among targets too (Captain America, First Avenger; Orca, Siege
   Demon; 2026-10-27), and "to you and any target", the damage to you being the price (Ian the
-  Reckless; 2026-12-08).
+  Reckless; 2026-12-08). "To that creature and that player" hits both (Friendly Fire, Burn too;
+  2026-12-25).
 - The AMOUNT may be written any way: "half X damage, rounded down" (Banshee), "X plus 1 damage"
   (Meteor Shower), "X damage to each of X targets" (Firestorm) (2026-09-19); "that much" and "twice
   that much" (2026-10-14); "that amount of" and "twice X" (Fear of Burning Alive, Torch the
@@ -243,8 +244,8 @@ a token's one-point ping.
 - A list that goes on past the type into a plain creature is not limited (Thraben Exorcism's "exile
   target Spirit, creature with disturb, or enchantment"), and a "non-Type" target or edict is not
   limited to a type (Gelatinous Cube's "target non-Ooze creature", Pharika's Spawn's "a non-Gorgon
-  creature", Anowon, the Ruin Sage) (2026-11-24). A list that ends on the type stays out ("target
-  Human creature").
+  creature", Anowon, the Ruin Sage, Wipe too) (2026-12-25). A list that ends on the type stays out
+  ("target Human creature").
 - DAMAGE THAT ONLY ANOTHER CARD OF A TRIBE TURNS ON is out, for this tag as for Burn: another member
   entering (Dragon Tempest's Dragon, Vigilante Justice's Human) or a spell of the tribe cast (Lys
   Alana Bowmaster's Elf) waits on cards the card is not, and needs a tribal deck. The exceptions are

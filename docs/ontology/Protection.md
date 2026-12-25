@@ -183,6 +183,9 @@ itself destroys; a shield for one tribe or for tokens, read as tribes are read f
   paid as a COST is not (Familiar's Ruse; 2026-09-28). A blink answers nobody and is no Removal
   (Flicker of Fate; 2026-11-05). A blink that can only take a creature "an opponent controls" saves
   nothing of yours and is Pacify alone (Mystifying Maze; 2026-12-24).
+- ANY permanent exiled at instant speed whose owner may cast it again WITHOUT PAYING saves one of
+  yours at no cost, and is Bounce and this tag (Release to the Wind). Where the spell has to be paid
+  for again it is Bounce alone (Soul Partition) (2026-12-25).
 - One of YOURS returned to hand together with one of THEIRS, at instant speed, is Bounce and this
   tag (Aether Tradewinds, Rite of Undoing, Peel from Reality; 2026-12-24).
 - An UNSUMMON of your own at instant speed (2026-09-29): a flash creature's enters trigger (Ambrosia

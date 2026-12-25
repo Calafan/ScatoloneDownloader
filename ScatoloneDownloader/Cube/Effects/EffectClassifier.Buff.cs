@@ -29,8 +29,13 @@ namespace ScatoloneDownloader.Cube
                 && !OnlyPumpsATribe(text) && !OnlyPumpsInsideQuotes(text) && !OnlyPumpsItsOwnCopies(card, text)
                 && !OnlyPumpsWhatItPacifies(text) && !ControlPassesEveryUpkeep.IsMatch(text)
                 && StillPumps(CountersOnWhatItAnimated.Replace(text, " "))
+                && StillPumps(PumpOnTheTokenItMade.Replace(text, " "))
                 && StillPumps(WithoutPumpsOfAnotherEffect(text));
         }
+
+        // The token made by the same spell, larger when it is kicked (Elemental Appeal).
+        private static readonly Regex PumpOnTheTokenItMade = Rx(
+            @"(?<=\bcreate an? [^.\n]{0,80}\bcreature token\b[^\n]*)\bif this spell was kicked, that creature gets \+[^.\n]*");
 
         private static bool StillPumps(string text) =>
             BuffPatterns.Any(p => p.IsMatch(text)) || HandsSomebodyElseAPump(text);
@@ -80,8 +85,9 @@ namespace ScatoloneDownloader.Cube
                 + @"|\b(?:those|these) creatures gain [\w ,]{0,30}double strike"),
             // A new base for what the card is attached to, or X/X for somebody, with the beneficiary in a
             // lookbehind again. The bare phrase mostly shrinks or animates. With defender or the loss of
-            // every ability the creature is locked away (Stasis Field).
-            Rx(@"(?:enchanted|equipped) creature has base power and toughness(?![^.\n]*\b(?:has defender|loses all))"
+            // every ability the creature is locked away (Stasis Field), and a base power under three takes it
+            // down (Reduce in Stature).
+            Rx(@"(?:enchanted|equipped) creature has base power and toughness(?! [0-2]/)(?![^.\n]*\b(?:has defender|loses all))"
                 + @"|(?<=base power and toughness of [\w ,'-]{0,60})becomes? [xX]/[xX]"),
             PumpDoubles,
         ];

@@ -1963,4 +1963,41 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
     }
+
+    [Theory]
+    // Every player may discard and draw, you too, at each end step of yours.
+    [InlineData("Mog, Moogle Warrior", "Legendary Creature — Moogle Warrior",
+        "Lifelink\nDance — At the beginning of your end step, each player may discard a card. Each player who "
+        + "discarded a card this way draws a card. If a creature card was discarded this way, you create a 1/2 "
+        + "white Moogle creature token with lifelink. Then if a noncreature card was discarded this way, put a "
+        + "+1/+1 counter on each Moogle you control.")]
+    public void Classify_ALootForEachPlayerThatComesAgain_IsFilter(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Filter));
+        Assert.True(result.HasFlag(CardEffect.Tokens));
+        Assert.False(result.HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // Made once it is a rider: for the whole team, with the draw before the
+    // discard, or behind an ability word.
+    [InlineData("Azra Bladeseeker", "Creature — Azra Warrior",
+        "When this creature enters, each player on your team may discard a card, then each player who "
+        + "discarded a card this way draws a card.")]
+    [InlineData("Salvage Drone", "Creature — Eldrazi Drone",
+        "Devoid (This card has no color.)\nIngest (Whenever this creature deals combat damage to a player, "
+        + "that player exiles the top card of their library.)\nWhen this creature dies, you may draw a card. If "
+        + "you do, discard a card.")]
+    [InlineData("Lamplighter of Selhoff", "Creature — Zombie Horror",
+        "When this creature enters, if you control another Zombie, you may draw a card. If you do, discard a "
+        + "card.")]
+    [InlineData("Shipwreck Looter", "Creature — Human Pirate",
+        "Raid — When this creature enters, if you attacked this turn, you may draw a card. If you do, discard "
+        + "a card.")]
+    public void Classify_ALootMadeOnceByACreature_IsNotFilter(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));
+    }
 }

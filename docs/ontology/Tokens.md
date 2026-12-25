@@ -136,7 +136,9 @@ body on a tribe's trigger the card cannot set off by itself.
   on entry, a basic land type too (Unctus's Retrofitter, Awakener Druid's Forest; 2026-12-20).
 - REPEATS: dash makes an enters trigger repeat (Riders of Rohan; 2026-10-13); a die's table rows
   ("1—14 | Create …") belong to the roll above them, so a body made on an attack trigger is made on
-  every attack (Delina, Wild Mage, Swarming Goblins; 2026-11-12); encore GRANTED to every card of a
+  every attack (Delina, Wild Mage, Swarming Goblins; 2026-11-12), and so is the attacking copy of a
+  creature card exiled from your graveyard, gone at the end of the combat (Gyrus, Waker of Corpses,
+  as Sauron, the Necromancer; 2026-12-25); encore GRANTED to every card of a
   kind in your graveyard (Graywater's Fixer, Wire Surgeons, Sliver Gravemother; 2026-11-10).
 - The bodies of ONE LIFE are counted together (2026-12-06): as the creature enters and as it dies
   (Specimen Collector's Squirrel and Crab, then a token copied as it dies: three), and one trigger

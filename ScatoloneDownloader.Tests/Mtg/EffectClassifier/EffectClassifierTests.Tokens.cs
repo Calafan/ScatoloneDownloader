@@ -1388,4 +1388,23 @@ public sealed partial class EffectClassifierTests
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
+
+    [Theory]
+    // The token leaves at the end of the combat, but one comes at every attack.
+    [InlineData("Gyrus, Waker of Corpses", "Legendary Creature — Hydra",
+        "Gyrus enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast "
+        + "it.\nWhenever Gyrus attacks, you may exile target creature card with lesser power from your "
+        + "graveyard. If you do, create a token that's a copy of that card and that's tapped and attacking. "
+        + "Exile the token at end of combat.")]
+    [InlineData("Sauron, the Necromancer", "Legendary Creature — Avatar Horror",
+        "Menace\nWhenever Sauron attacks, exile target creature card from your graveyard. Create a tapped and "
+        + "attacking token that's a copy of that card, except it's a 3/3 black Wraith with menace. At the "
+        + "beginning of the next end step, exile that token unless Sauron is your Ring-bearer.")]
+    public void Classify_ACopyOfACardInTheGraveyardOnEveryAttack_IsTokens(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Tokens));
+        Assert.True(result.HasFlag(CardEffect.Reanimate));
+    }
 }
