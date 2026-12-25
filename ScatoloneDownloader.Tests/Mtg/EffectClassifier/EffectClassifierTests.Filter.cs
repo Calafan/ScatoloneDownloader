@@ -87,6 +87,10 @@ public sealed partial class EffectClassifierTests
         + "put it into your graveyard.)")]
     [InlineData("Wildgrowth Walker", "Creature — Elemental",
         "Whenever a creature you control explores, put a +1/+1 counter on this creature and you gain 3 life.")]
+    // The scry beside a pump is a rider, as beside any other effect.
+    [InlineData("Titan's Strength", "Instant",
+        "Target creature gets +3/+1 until end of turn. Scry 1. (Look at the top card of your library. You may "
+        + "put that card on the bottom.)")]
     public void Classify_ASelectionMadeOnceInPassing_IsNotFilter(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Filter));

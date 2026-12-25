@@ -38,15 +38,15 @@ there.
 `!! NULL AT READ TIME` for a field, right after adding a shared pattern to an
 array.
 
-**Cause:** `EffectClassifier` is a partial class split across six files. Field
+**Cause:** `EffectClassifier` is a partial class with one file per tag. Field
 initialisers run in **textual order within a file**, and in **unspecified order
 across the files** of a partial class. So an array that reads a field declared
 lower in the same file is built before that field exists.
 
 **Fix:** declare the shared pattern **above** the array that consumes it, with a
 comment saying the placement is load-bearing — the next person will otherwise
-tidy it back. The rule table itself avoids this with a static constructor, which
-is the one place the order is guaranteed, and that is why it exists.
+tidy it back. A pattern that a field of another file needs while it is built is a
+`const string` (`DrawThatManyHandedBack`), which has no order.
 
 ## The guard was asked of the whole card
 

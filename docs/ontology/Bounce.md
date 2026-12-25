@@ -26,10 +26,10 @@ spells; CARDS in a graveyard or in exile; the bottom of the library or a shuffle
   Elements) (2026-12-23). Not lands alone, which are LandDestruction (Plow Under;
   2026-12-23).
 - NEAR the top: second or third from the top (Deem Inferior, Lost Days, Riptide Gearhulk;
-  2026-09-29), an Aura's creature put third from the top (Shattered Ego; 2026-11-08), and just
-  beneath the top X cards (Underdark Rift, Quarry Colossus, Unexpectedly Absent; 2026-11-24). It is
-  a target of the card: not the card itself, as the God-Eternals put themselves back, nor a card
-  from a hand (Lost Hours; 2026-09-29).
+  2026-09-29) or fourth (Lost to Legend; 2026-10-14), an Aura's creature put third from the top
+  (Shattered Ego; 2026-11-08), and just beneath the top X cards (Underdark Rift, Quarry Colossus,
+  Unexpectedly Absent; 2026-11-24). It is a target of the card: not the card itself, as the
+  God-Eternals put themselves back, nor a card from a hand (Lost Hours; 2026-09-29).
 - The top or the bottom by the owner's choice, "the owner of target … puts it on their choice of the
   top or bottom" (Riverwalk Technique, Sudden Setback; 2026-09-29). The bottom alone, or a shuffle,
   is gone for good (2026-11-08).

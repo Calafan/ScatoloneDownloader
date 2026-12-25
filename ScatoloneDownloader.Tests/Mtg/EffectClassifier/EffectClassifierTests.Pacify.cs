@@ -1322,4 +1322,15 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
+
+    [Fact]
+    // Both locks are on the card itself: it does not untap, and it cannot attack without a Mountain.
+    public void Classify_ACreatureThatRestrainsOnlyItself_IsNotPacify()
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard("Goblin Rock Sled", "Creature — Goblin",
+            "Trample\nThis creature doesn't untap during your untap step if it attacked during your last turn.\nThis creature "
+            + "can't attack unless defending player controls a Mountain."));
+
+        Assert.False(result.HasFlag(CardEffect.Pacify));
+    }
 }

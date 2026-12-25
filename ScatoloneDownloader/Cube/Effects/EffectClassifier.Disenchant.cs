@@ -88,5 +88,9 @@ namespace ScatoloneDownloader.Cube
         // the creature, not of the Aura (Miracle Worker).
         private static readonly Regex DisenchantsYourOwn = Rx(
             @"(?:destroy|exile) (?:up to \w+ |another |x |\d+ )?target(?:(?!attached to\b)[\w ,'\-]){0,40}you control");
+
+        // Given back at a later chapter (The Measure of a Man). Not "until this Saga leaves": Vault 13:
+        // Dweller's Journey gives back only two of what it took.
+        private static readonly Regex SagaGivesTheExiledBack = Rx(ExileReturnedAtALaterChapter);
     }
 }

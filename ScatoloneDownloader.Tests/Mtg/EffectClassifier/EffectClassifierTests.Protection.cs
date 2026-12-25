@@ -150,6 +150,11 @@ public sealed partial class EffectClassifierTests
     [InlineData("Gilded Light", "Instant",
         "You gain shroud until end of turn. (You can't be the target of spells or abilities.)\nCycling {2} "
         + "({2}, Discard this card: Draw a card.)")]
+    // Damage prevented for others counts only when it can be held up.
+    [InlineData("Emmara Tandris", "Legendary Creature — Elf Shaman",
+        "Prevent all damage that would be dealt to creature tokens you control.")]
+    [InlineData("Divine Light", "Sorcery",
+        "Prevent all damage that would be dealt this turn to creatures you control.")]
     public void Classify_AStaticShieldNotOverAnArea_IsNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));

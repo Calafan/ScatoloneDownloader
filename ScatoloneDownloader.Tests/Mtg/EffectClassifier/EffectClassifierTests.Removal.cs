@@ -1568,4 +1568,15 @@ public sealed partial class EffectClassifierTests
         Assert.True(result.HasFlag(CardEffect.LandDestruction));
         Assert.False(result.HasFlag(CardEffect.Wipe));
     }
+
+    [Fact]
+    // On a permanent every cast is a shot. On a spell the same words only set up the next ones (Season of
+    // the Bold).
+    public void Classify_APermanentThatShootsWheneverYouCast_IsRemoval()
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard("Dreamstalker Manticore", "Enchantment Creature — Manticore",
+            "Whenever you cast your first spell during each opponent's turn, this creature deals 1 damage to any target."));
+
+        Assert.True(result.HasFlag(CardEffect.Removal));
+    }
 }
