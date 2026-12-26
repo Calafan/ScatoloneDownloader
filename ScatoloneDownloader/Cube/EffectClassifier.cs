@@ -226,6 +226,26 @@ namespace ScatoloneDownloader.Cube
                 result |= CardEffect.LifeGain;
             }
 
+            if (IsLifeGainAffinity(text))
+            {
+                result |= CardEffect.LifeGainAffinity;
+            }
+
+            if (IsDeathAffinity(card, text))
+            {
+                result |= CardEffect.DeathAffinity;
+            }
+
+            if (IsExtraTurn(text))
+            {
+                result |= CardEffect.ExtraTurn;
+            }
+
+            if (IsClone(card, text))
+            {
+                result |= CardEffect.Clone;
+            }
+
             return result;
         }
 

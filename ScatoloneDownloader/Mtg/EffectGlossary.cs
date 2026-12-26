@@ -190,6 +190,25 @@
                 "You gain life again and again, even 1 (Soul Warden), or four or more at once, or an amount that grows. Lifelink "
                 + "printed or given for good. Not one to three life once, lifelink for a turn or a small token's, Food, "
                 + "or life an opponent gains (Swords to Plowshares).",
+
+            [CardEffect.LifeGainAffinity] =
+                "Pays you for gaining life (Ajani's Pridemate, Archangel of Thune): each time you gain it, if you gained some this "
+                + "turn, as much as you gained, more life gained than written, or a life total of 25 or more. Gaining life alone is "
+                + "LifeGain. Not what the opponents gain, nor an amount equal to your life total.",
+
+            [CardEffect.DeathAffinity] =
+                "Pays you when other permanents die or are sacrificed, whoever they belong to (Blood Artist, Mayhem Devil), or for "
+                + "what died this turn (morbid). Making somebody sacrifice is Sacrifice. Not what only leaves the battlefield "
+                + "(revolt), the card's own death, the enchanted creature's, one this card killed, or a tribe's.",
+
+            [CardEffect.ExtraTurn] =
+                "One more turn (Time Walk) or one more combat phase (Relentless Assault), also if you lose the game later. "
+                + "Not a turn given to an opponent, an extra upkeep or end step, or a creature that only untaps.",
+
+            [CardEffect.Clone] =
+                "A copy of another permanent or card on the battlefield: it enters or becomes a copy, also for a turn (Clone, "
+                + "Mirrorweave), or a token copies another card (Rite of Replication; Tokens too). Not a token copy of the card itself "
+                + "or of a token (Esika's Chariot, populate): Tokens alone. Not a copy of a spell (Twincast).",
         };
 
         /// <summary>The line for one effect, or an empty string when a member has

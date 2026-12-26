@@ -180,7 +180,7 @@ the first line instead of as a mysteriously empty store.
    The queue is **shuffled by default**; the "shuffle the queue" checkbox
    switches to library order. The filters and the shuffle have no keys: every
    letter is worth more as an effect hotkey (cut around the effects' initials,
-   `n/b/t/j/c` aside), and `0`-`5` set the rating. Cards arrive in `Directory.GetFiles` order, i.e. year
+   `c` aside; a capital is the letter with Shift), and `0`-`5` set the rating. Cards arrive in `Directory.GetFiles` order, i.e. year
    folders ascending, so working the queue from the top reviews 1993, then
    1994, and so on — which is how the first 65 reviewed cards ended up being
    entirely Alpha and Arabian Nights, a sample far too era-skewed to tune the

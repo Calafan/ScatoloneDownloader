@@ -35,37 +35,41 @@
     /// (docs/ontology/Removal.md, …).
     /// </summary>
     [Flags]
-    public enum CardEffect
+    public enum CardEffect : long
     {
         None            = 0,
-        Tokens          = 1 << 0,   // rulings: docs/ontology/Tokens.md
-        Removal         = 1 << 1,   // rulings: docs/ontology/Removal.md
-        Counter         = 1 << 2,   // rulings: docs/ontology/Counter.md
-        RemovePermanent = 1 << 3,   // rulings: docs/ontology/RemovePermanent.md
-        Wipe            = 1 << 4,   // rulings: docs/ontology/Wipe.md
-        Bounce          = 1 << 5,   // rulings: docs/ontology/Bounce.md
-        Ramp            = 1 << 6,   // rulings: docs/ontology/Ramp.md
-        Disenchant      = 1 << 7,   // rulings: docs/ontology/Disenchant.md
-        Discard         = 1 << 8,   // rulings: docs/ontology/Discard.md
-        CardAdvantage   = 1 << 9,   // rulings: docs/ontology/CardAdvantage.md
-        Filter          = 1 << 10,  // rulings: docs/ontology/Filter.md
-        Reanimate       = 1 << 11,  // rulings: docs/ontology/Reanimate.md
-        Buff            = 1 << 12,   // rulings: docs/ontology/Buff.md
-        Protection      = 1 << 13,   // rulings: docs/ontology/Protection.md
-        Burn            = 1 << 14,   // rulings: docs/ontology/Burn.md
-        Sacrifice       = 1 << 15,   // rulings: docs/ontology/Sacrifice.md
-        Steal           = 1 << 16,   // rulings: docs/ontology/Steal.md
-        Tutor           = 1 << 17,   // rulings: docs/ontology/Tutor.md
-        ManaFixing      = 1 << 18,   // rulings: docs/ontology/ManaFixing.md
-        Pacify          = 1 << 19,   // rulings: docs/ontology/Pacify.md
-        LandDestruction = 1 << 20,   // rulings: docs/ontology/LandDestruction.md
-        Mill            = 1 << 21,   // rulings: docs/ontology/Mill.md
-        Regrowth        = 1 << 22,  // rulings: docs/ontology/Regrowth.md
-        Redirect        = 1 << 23,   // rulings: docs/ontology/Redirect.md
-        Cheat           = 1 << 24,   // rulings: docs/ontology/Cheat.md
-        Fog             = 1 << 25,   // rulings: docs/ontology/Fog.md
-        GraveyardHate   = 1 << 26,   // rulings: docs/ontology/GraveyardHate.md
-        Tax             = 1 << 27,   // rulings: docs/ontology/Tax.md
-        LifeGain        = 1 << 28,   // rulings: docs/ontology/LifeGain.md
+        Tokens          = 1L << 0,   // rulings: docs/ontology/Tokens.md
+        Removal         = 1L << 1,   // rulings: docs/ontology/Removal.md
+        Counter         = 1L << 2,   // rulings: docs/ontology/Counter.md
+        RemovePermanent = 1L << 3,   // rulings: docs/ontology/RemovePermanent.md
+        Wipe            = 1L << 4,   // rulings: docs/ontology/Wipe.md
+        Bounce          = 1L << 5,   // rulings: docs/ontology/Bounce.md
+        Ramp            = 1L << 6,   // rulings: docs/ontology/Ramp.md
+        Disenchant      = 1L << 7,   // rulings: docs/ontology/Disenchant.md
+        Discard         = 1L << 8,   // rulings: docs/ontology/Discard.md
+        CardAdvantage   = 1L << 9,   // rulings: docs/ontology/CardAdvantage.md
+        Filter          = 1L << 10,  // rulings: docs/ontology/Filter.md
+        Reanimate       = 1L << 11,  // rulings: docs/ontology/Reanimate.md
+        Buff            = 1L << 12,   // rulings: docs/ontology/Buff.md
+        Protection      = 1L << 13,   // rulings: docs/ontology/Protection.md
+        Burn            = 1L << 14,   // rulings: docs/ontology/Burn.md
+        Sacrifice       = 1L << 15,   // rulings: docs/ontology/Sacrifice.md
+        Steal           = 1L << 16,   // rulings: docs/ontology/Steal.md
+        Tutor           = 1L << 17,   // rulings: docs/ontology/Tutor.md
+        ManaFixing      = 1L << 18,   // rulings: docs/ontology/ManaFixing.md
+        Pacify          = 1L << 19,   // rulings: docs/ontology/Pacify.md
+        LandDestruction = 1L << 20,   // rulings: docs/ontology/LandDestruction.md
+        Mill            = 1L << 21,   // rulings: docs/ontology/Mill.md
+        Regrowth        = 1L << 22,  // rulings: docs/ontology/Regrowth.md
+        Redirect        = 1L << 23,   // rulings: docs/ontology/Redirect.md
+        Cheat           = 1L << 24,   // rulings: docs/ontology/Cheat.md
+        Fog             = 1L << 25,   // rulings: docs/ontology/Fog.md
+        GraveyardHate   = 1L << 26,   // rulings: docs/ontology/GraveyardHate.md
+        Tax             = 1L << 27,   // rulings: docs/ontology/Tax.md
+        LifeGain        = 1L << 28,   // rulings: docs/ontology/LifeGain.md
+        LifeGainAffinity  = 1L << 29,   // rulings: docs/ontology/LifeGainAffinity.md
+        DeathAffinity     = 1L << 30,   // rulings: docs/ontology/DeathAffinity.md
+        ExtraTurn         = 1L << 31,   // rulings: docs/ontology/ExtraTurn.md
+        Clone             = 1L << 32,   // rulings: docs/ontology/Clone.md
     }
 }

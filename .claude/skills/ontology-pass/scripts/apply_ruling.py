@@ -42,7 +42,7 @@ DEFAULT_STORE = Path(r"E:\Working\Repos\ScatoloneQuintet\metadata")
 ORDER = ("Tokens Removal Counter RemovePermanent Wipe Bounce Ramp Disenchant Discard "
          "CardAdvantage Filter Reanimate Buff Protection Burn Sacrifice Steal Tutor "
          "ManaFixing Pacify LandDestruction Mill Regrowth Redirect Cheat Fog "
-         "GraveyardHate Tax LifeGain").split()
+         "GraveyardHate Tax LifeGain LifeGainAffinity DeathAffinity ExtraTurn Clone").split()
 RANK = {name: i for i, name in enumerate(ORDER)}
 
 
