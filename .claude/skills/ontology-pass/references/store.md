@@ -77,7 +77,8 @@ written with `newline=""`.
 ```
 Tokens Removal Counter RemovePermanent Wipe Bounce Ramp Disenchant Discard
 CardAdvantage Filter Reanimate Buff Protection Burn Sacrifice Steal Tutor
-ManaFixing Pacify LandDestruction Mill Regrowth Redirect Cheat
+ManaFixing Pacify LandDestruction Mill Regrowth Redirect Cheat Fog
+GraveyardHate Tax LifeGain LifeGainAffinity DeathAffinity ExtraTurn Clone
 ```
 
 `scripts/apply_ruling.py` (which `store_pass.py` calls) already does all of this. Hand-editing the JSON does not.
