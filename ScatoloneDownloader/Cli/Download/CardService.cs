@@ -150,7 +150,7 @@ namespace ScatoloneDownloader.Cli.Download
             if (req.Mode == Mode.Lands)
             {
                 AnsiConsole.MarkupLine("Validating basic lands.");
-                cards = CardFilter.ValidateBasicLands(cards);
+                cards = LibrarySelector.BasicLandArtworks(cards, await getManager.GetDefaultCards());
             }
             else if (req.Mode != Mode.Files && !libraryRules)
             {

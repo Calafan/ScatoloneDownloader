@@ -175,15 +175,16 @@ public sealed class CardFactoryTests
 
         Assert.Collection(
             card.SeparateCards,
-            front => AssertForest(front, "https://test/front.png"),
-            rear => AssertForest(rear, "https://test/rear.png"));
+            front => AssertForest(front, "https://test/front.png", "front-art"),
+            rear => AssertForest(rear, "https://test/rear.png", "rear-art"));
 
-        static void AssertForest(ScatoloneDownloader.Mtg.Card land, string png)
+        static void AssertForest(ScatoloneDownloader.Mtg.Card land, string png, string illustration)
         {
             Assert.Equal(png, Assert.IsType<SingleFaceCard>(land).ImageUri);
             Assert.Equal("Forest", land.Name);
             Assert.Equal("Basic Land — Forest", land.TypeLine);
             Assert.Equal("forest-oracle", land.OracleId);
+            Assert.Equal(illustration, land.IllustrationId);
             Assert.Equal("REX", land.Set);
             Assert.True(land.IsBasicLand);
         }
@@ -293,8 +294,8 @@ public sealed class CardFactoryTests
         json.TypeLine = null;
         json.CardFaces =
         [
-            new JsonCardFace { Name = "Forest", OracleId = "forest-oracle", TypeLine = typeLine, ImageUris = MakePngUri("https://test/front.png") },
-            new JsonCardFace { Name = "Forest", OracleId = "forest-oracle", TypeLine = typeLine, ImageUris = MakePngUri("https://test/rear.png") },
+            new JsonCardFace { Name = "Forest", OracleId = "forest-oracle", TypeLine = typeLine, ImageUris = MakePngUri("https://test/front.png"), IllustrationId = "front-art" },
+            new JsonCardFace { Name = "Forest", OracleId = "forest-oracle", TypeLine = typeLine, ImageUris = MakePngUri("https://test/rear.png"), IllustrationId = "rear-art" },
         ];
         return json;
     }

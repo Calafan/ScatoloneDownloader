@@ -82,6 +82,10 @@ namespace ScatoloneDownloader.Mtg
         /// <summary>Scryfall <c>collector_number</c> (may carry letters or a star, e.g. "12a", "★").</summary>
         internal string CollectorNumber { get; init; }
 
+        /// <summary>Scryfall <c>illustration_id</c>: the same on every printing of one artwork.
+        /// Empty when Scryfall lists none.</summary>
+        internal string IllustrationId { get; init; }
+
         /// <summary><c>oracle_id</c> of the first card face; reversible cards carry the
         /// oracle id only on their faces, so <see cref="OracleId"/> is empty for them.
         /// Empty when there are no faces.</summary>
@@ -159,6 +163,7 @@ namespace ScatoloneDownloader.Mtg
             Name = jsonCard.Name ?? string.Empty;
             Id = jsonCard.Id ?? string.Empty;
             OracleId = jsonCard.OracleId ?? string.Empty;
+            IllustrationId = jsonCard.IllustrationId ?? string.Empty;
             Language = jsonCard.Language ?? string.Empty;
             Layout = jsonCard.Layout ?? string.Empty;
 

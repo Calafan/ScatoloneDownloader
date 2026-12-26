@@ -179,8 +179,8 @@ namespace ScatoloneDownloader.Filtering
         /// <summary>
         /// Collection rule for the <c>lands</c> command: keep every English paper basic
         /// land. Unlike <see cref="IsDownloadable"/> this applies no reprint/variant
-        /// gate — the goal is the full set of printed basic-land artworks (one per
-        /// unique illustration, as the Unique Artwork dataset already provides).
+        /// gate — the goal is the full set of printed basic-land artworks, one per
+        /// illustration (see <see cref="LibrarySelector.BasicLandArtworks"/>).
         /// A land legal in no format is a playtest card (Barry's Land), not a real basic.
         /// </summary>
         internal static bool IsCollectibleBasicLand(Card card)
