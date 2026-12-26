@@ -193,13 +193,13 @@ public sealed class CubeMetadataStoreTests : IDisposable
         Assert.Single(ReadTierFile("bench.json").Cards);
 
         CubeMetadataStore.SaveEntry(tempDir, "oracle-1",
-            new CardMetadataEntry { Name = "Mover", Rating = 1 }, previousRating: 2);
+            new CardMetadataEntry { Name = "Mover", Rating = 1 });
 
         Assert.Empty(ReadTierFile("bench.json").Cards);
         Assert.Equal(1, Assert.Single(ReadTierFile("fringe.json").Cards).Value.Rating);
 
         CubeMetadataStore.SaveEntry(tempDir, "oracle-1",
-            new CardMetadataEntry { Name = "Mover", Rating = 2 }, previousRating: 1);
+            new CardMetadataEntry { Name = "Mover", Rating = 2 });
 
         Assert.Empty(ReadTierFile("fringe.json").Cards);
         Assert.Equal(2, Assert.Single(ReadTierFile("bench.json").Cards).Value.Rating);
@@ -208,7 +208,7 @@ public sealed class CubeMetadataStoreTests : IDisposable
     [Fact]
     public void LegacyLayout_Rating2InFringeFile_LoadsAndSaveMovesItToBench()
     {
-        // Before 2026-11-12 fringe.json held ratings 1 and 2, and bench.json did not exist.
+        // A store with no bench.json keeps its rating-2 cards in fringe.json.
         WriteTierFile("fringe.json",
             ("oracle-r1", new CardMetadataEntry { Name = "Rated One", Rating = 1 }),
             ("oracle-r2", new CardMetadataEntry { Name = "Rated Two", Rating = 2 }));
@@ -385,7 +385,7 @@ public sealed class CubeMetadataStoreTests : IDisposable
     public void SaveEntry_NewEntry_WritesOnlyItsTier_LeavesOthersUntouched()
     {
         CubeMetadataStore.SaveEntry(tempDir, "oracle-1",
-            new CardMetadataEntry { Name = "Pool Card", Rating = 5 }, previousRating: null);
+            new CardMetadataEntry { Name = "Pool Card", Rating = 5 });
 
         Assert.Equal("Pool Card", Assert.Single(ReadTierFile("pool.json").Cards).Value.Name);
         // Incremental: a pool-card save must not spawn empty bench/fringe/unrated files.
@@ -403,7 +403,7 @@ public sealed class CubeMetadataStoreTests : IDisposable
 
         // Promote 0 -> 4 incrementally (the tagger's rating change).
         CubeMetadataStore.SaveEntry(tempDir, "oracle-1",
-            new CardMetadataEntry { Name = "Mover", Rating = 4 }, previousRating: 0);
+            new CardMetadataEntry { Name = "Mover", Rating = 4 });
 
         Assert.Empty(ReadTierFile("unrated.json").Cards);
         CardMetadataEntry moved = Assert.Single(ReadTierFile("pool.json").Cards).Value;
@@ -423,7 +423,7 @@ public sealed class CubeMetadataStoreTests : IDisposable
         // Edit the pool card staying in pool (4 -> 5): the ~26k-style unrated tier
         // must not be rewritten at all (the whole point of the incremental save).
         CubeMetadataStore.SaveEntry(tempDir, "oracle-pool",
-            new CardMetadataEntry { Name = "Pool Card", Rating = 5 }, previousRating: 4);
+            new CardMetadataEntry { Name = "Pool Card", Rating = 5 });
 
         Assert.Equal(unratedBefore, File.ReadAllBytes(Path.Combine(tempDir, "unrated.json")));
         Assert.Equal(5, ReadTierFile("pool.json").Cards["oracle-pool"].Rating);
@@ -446,12 +446,25 @@ public sealed class CubeMetadataStoreTests : IDisposable
         // SaveEntry updates only A; because it reloads the tier from disk first,
         // B's external edit must survive rather than being clobbered.
         CubeMetadataStore.SaveEntry(tempDir, "oracle-A",
-            new CardMetadataEntry { Name = "Card A", Rating = 5, Effects = ["Burn"] }, previousRating: 5);
+            new CardMetadataEntry { Name = "Card A", Rating = 5, Effects = ["Burn"] });
 
         CubeMetadata pool = ReadTierFile("pool.json");
         Assert.Equal("Card B EDITED", pool.Cards["oracle-B"].Name);
         Assert.Equal(["Ramp"], pool.Cards["oracle-B"].Effects);
         Assert.Equal(["Burn"], pool.Cards["oracle-A"].Effects);
+    }
+
+    [Fact]
+    public void SaveEntry_RemovesACopyLeftInAnyOtherTier()
+    {
+        WriteTierFile("pool.json", ("oracle-1", new CardMetadataEntry { Name = "Mover", Rating = 4 }));
+        WriteTierFile("bench.json", ("oracle-1", new CardMetadataEntry { Name = "Mover", Rating = 2 }));
+
+        CubeMetadataStore.SaveEntry(tempDir, "oracle-1", new CardMetadataEntry { Name = "Mover", Rating = 1 });
+
+        Assert.Empty(ReadTierFile("pool.json").Cards);
+        Assert.Empty(ReadTierFile("bench.json").Cards);
+        Assert.Equal(1, CubeMetadataStore.Load(tempDir).Cards["oracle-1"].Rating);
     }
 
     [Fact]
@@ -462,7 +475,7 @@ public sealed class CubeMetadataStoreTests : IDisposable
 
         Assert.Throws<InvalidDataException>(() =>
             CubeMetadataStore.SaveEntry(tempDir, "oracle-1",
-                new CardMetadataEntry { Name = "X", Rating = 5 }, previousRating: null));
+                new CardMetadataEntry { Name = "X", Rating = 5 }));
 
         // The corrupt file is left intact, never overwritten.
         Assert.Equal("{ broken json", File.ReadAllText(Path.Combine(tempDir, "pool.json")));

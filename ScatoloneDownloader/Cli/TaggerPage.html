@@ -89,6 +89,7 @@
              flex:none; height:84px; overflow-y:auto; }
   #effhint b { color:#e6edf3; }
   #effhint.empty { color:var(--muted); font-style:italic; }
+  .effhead { grid-column:1 / -1; font-size:11px; color:var(--muted); padding-top:4px; }
   .eff { display:flex; align-items:center; gap:9px; padding:7px 9px; border:1px solid var(--line); border-radius:8px; cursor:pointer; user-select:none; font-size:14px; }
   .eff.active { background:var(--on); border-color:var(--on); }
   .key { display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px; padding:0 5px; border-radius:5px; background:#0d0f14; color:var(--accent); font-weight:700; font-size:12px; }
@@ -355,12 +356,15 @@ const LIST_CAP = 300;
 let cards = [], effects = [], glossary = [], order = [], pos = 0;
 
 // The order the effect list is DISPLAYED in — alphabetical, so a name is easy to
-// find in a grid of two dozen. It holds indices into `effects`, never names,
+// find in the grid, with the affinities in a group of their own after the rest. It holds indices into `effects`, never names,
 // because the hotkey is EFFECT_KEYS[i] for effect i: the server sends both in
 // enum declaration order, so sorting the names directly would silently reassign
 // every key. Each effect keeps the key it has always had, and only the position
 // on screen changes.
 let effectOrder = [];
+const AFFINITY_HEAD = "Affinities";
+const isAffinity = name => name.endsWith("Affinity");
+const firstAffinity = () => effectOrder.find(i => isAffinity(effects[i]));
 let filterMode = 0, ratingMode = 0, filterFellBack = false;
 // The effect axis is a set of names plus how to combine them, or one of the two
 // pseudo-questions a name cannot ask (see effectMatch). Ticking a pseudo clears
@@ -592,7 +596,8 @@ async function boot() {
   const data = await r.json();
   effects = data.effects;
   glossary = data.glossary || [];
-  effectOrder = effects.map((_, i) => i).sort((a, b) => effects[a].localeCompare(effects[b]));
+  effectOrder = effects.map((_, i) => i).sort((a, b) =>
+    isAffinity(effects[a]) - isAffinity(effects[b]) || effects[a].localeCompare(effects[b]));
   cardTypes = data.cardTypes || [];
   cards = data.cards.map(c => ({
     ...c, effects: new Set(c.effects), types: new Set(c.types || []), folder: c.folder || "",
@@ -828,7 +833,10 @@ function buildEffectBox() {
   list.innerHTML = "";
   addPickOption(list, EFFECT_NONE, "— no effect at all —", true, onEffectTick);
   addPickOption(list, EFFECT_SOME, "— any effect at all —", true, onEffectTick);
-  effectOrder.forEach(i => addPickOption(list, effects[i], effects[i], false, onEffectTick));
+  effectOrder.forEach(i => {
+    if (i === firstAffinity()) addPickHead(list, AFFINITY_HEAD);
+    addPickOption(list, effects[i], effects[i], false, onEffectTick);
+  });
   syncEffectBox();
 }
 
@@ -944,6 +952,7 @@ function render() {
   effectOrder.forEach(i => {
     const name = effects[i];
     const active = c.effects.has(name);
+    if (i === firstAffinity()) box.appendChild(textDiv("effhead", AFFINITY_HEAD));
     const div = document.createElement("div");
     div.className = "eff" + (active ? " active" : "");
     div.innerHTML = `<span class="key">${keyLabel(EFFECT_KEYS[i]||"")}</span><span>${name}</span>`;
@@ -1113,7 +1122,7 @@ function setRating(r) {
 }
 
 // Status is mutually exclusive (None/Banned/Reference/Jolly), so this always
-// assigns the new value; pressing "n" is how you clear it back to None.
+// assigns the new value; clicking None is how you clear it.
 function setStatus(name) {
   const c = cur();
   c.status = name;
@@ -1125,19 +1134,34 @@ function setStatus(name) {
 function showSaveError() { document.getElementById("saveErr").hidden = false; }
 function clearSaveError() { document.getElementById("saveErr").hidden = true; }
 
+// The server answers with what it saved. A value that differs from the one sent
+// was changed on disk by a script: take it, unless it was edited again meanwhile.
+function adoptSaved(c, sent, saved) {
+  if (saved.rating !== sent.rating && c.rating === sent.rating) c.rating = saved.rating;
+  if (saved.status !== sent.status && c.status === sent.status) c.status = saved.status;
+  const same = (a, b) => a.length === b.length && a.every(n => b.includes(n));
+  if (!same(saved.effects, sent.effects) && same([...c.effects], sent.effects)) c.effects = new Set(saved.effects);
+  c.reviewed = saved.reviewed;
+}
+
 async function save(c) {
+  const sent = { index: c.index, rating: c.rating, status: c.status || "None", effects: [...c.effects] };
   try {
     const r = await fetch("/api/save", {
       method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({ index: c.index, rating: c.rating, status: c.status, effects: [...c.effects] })
+      body: JSON.stringify(sent)
     });
     // fetch does NOT reject on HTTP 500, and the server can also answer 200
     // with {ok:false} (e.g. a card with no oracle_id). Treat both as failures
     // so a silent save error can never masquerade as a saved edit.
-    let ok = r.ok;
-    if (ok) { try { const j = await r.json(); ok = !j || j.ok !== false; } catch { ok = false; } }
-    if (!ok) { c.reviewed = false; showSaveError(); render(); return; }
+    let saved = null;
+    if (r.ok) { try { saved = await r.json(); } catch { saved = null; } }
+    if (!saved || !saved.ok) { c.reviewed = false; showSaveError(); render(); return; }
     clearSaveError();
+    const shownState = () => JSON.stringify([c.rating, c.status, [...c.effects], c.reviewed]);
+    const before = shownState();
+    adoptSaved(c, sent, saved);
+    if (shownState() !== before) render();
   } catch (e) {
     // network/server unreachable: mark unsaved and surface it, don't swallow.
     c.reviewed = false; showSaveError(); render();
@@ -1294,15 +1318,18 @@ async function rateFromCompare(c, r, cell) {
   const err = cell.querySelector(".cerr");
   rate.classList.add("busy");
   err.hidden = true;
+  const sent = { rating: r, status: c.status || "None", effects: [...c.effects] };
   try {
     const res = await fetch("/api/rate", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ index: c.index, rating: r }),
     });
-    let ok = res.ok;
-    if (ok) { try { const j = await res.json(); ok = !j || j.ok !== false; } catch { ok = false; } }
-    if (!ok) throw new Error("not saved");
+    let saved = null;
+    if (res.ok) { try { saved = await res.json(); } catch { saved = null; } }
+    if (!saved || !saved.ok) throw new Error("not saved");
     c.rating = r;
+    adoptSaved(c, sent, saved);
+    cell.querySelector(".ceff").textContent = compareEffects(c);
     rate.replaceWith(compareRating(c, cell));
   } catch {
     err.textContent = "Rating not saved — the old rating is kept.";
