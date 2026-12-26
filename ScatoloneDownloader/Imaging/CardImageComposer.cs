@@ -47,7 +47,7 @@ namespace ScatoloneDownloader.Imaging
             using (SKPaint paint = new() { Color = border.Color, BlendMode = SKBlendMode.Src, IsAntialias = false })
             {
                 canvas.Clear(border.Color);
-                canvas.DrawBitmap(card, 0, 0);
+                canvas.DrawBitmap(card, 0, 0, SKSamplingOptions.Default);
 
                 canvas.DrawRect(0, 0, border.Left, opaque.Height, paint);
                 canvas.DrawRect(opaque.Width - border.Right, 0, border.Right, opaque.Height, paint);
@@ -240,7 +240,7 @@ namespace ScatoloneDownloader.Imaging
             SKBitmap doubleCard = new(canvasWidth, canvasHeight);
 
             using (SKCanvas canvas = new(doubleCard))
-            using (SKPaint paint = new() { FilterQuality = SKFilterQuality.High, IsAntialias = true })
+            using (SKPaint paint = new() { IsAntialias = true })
             {
                 canvas.Clear(background);
                 DrawCentered(canvas, rearRotated, margin, margin, boxWidth, boxHeight, scale, paint);
@@ -258,7 +258,7 @@ namespace ScatoloneDownloader.Imaging
             using (SKCanvas canvas = new(cropped))
             {
                 canvas.Clear(border.Color);
-                canvas.DrawBitmap(face, -border.Left, -border.Top);
+                canvas.DrawBitmap(face, -border.Left, -border.Top, SKSamplingOptions.Default);
             }
 
             return cropped;
@@ -282,7 +282,7 @@ namespace ScatoloneDownloader.Imaging
                 width,
                 height);
 
-            canvas.DrawBitmap(bitmap, destination, paint);
+            canvas.DrawBitmap(bitmap, destination, new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear), paint);
         }
 
         /// <summary>Adds the proportional outer border in the given colour and encodes PNG.</summary>
@@ -304,7 +304,7 @@ namespace ScatoloneDownloader.Imaging
             using (SKCanvas canvas = new(bordered))
             {
                 canvas.Clear(color);
-                canvas.DrawBitmap(bitmap, horizontalBorder, verticalBorder);
+                canvas.DrawBitmap(bitmap, horizontalBorder, verticalBorder, SKSamplingOptions.Default);
             }
 
             return bordered;
@@ -326,7 +326,7 @@ namespace ScatoloneDownloader.Imaging
             {
                 canvas.Translate(newWidth / 2f, newHeight / 2f);
                 canvas.RotateDegrees(degrees);
-                canvas.DrawBitmap(source, -source.Width / 2f, -source.Height / 2f);
+                canvas.DrawBitmap(source, -source.Width / 2f, -source.Height / 2f, SKSamplingOptions.Default);
             }
 
             return rotated;

@@ -6,11 +6,7 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Theory]
-    // ONE creature each is an edict, ruled Removal on 2026-09-27 ("un singolo
-    // sacrifice lo mettiamo removal"); the hand tags had split three to two.
-    // OVERTURNS Classify_ASymmetricEdict_IsNotRemoval, which pinned Abyssal
-    // Gatekeeper as NOT Removal on the reading that the edict costs you one too;
-    // it was removed the same day and Abyssal Gatekeeper is pinned here instead.
+    // ONE creature each is an edict, and it is Removal even when it costs you one too (Abyssal Gatekeeper).
     [InlineData("Abyssal Gatekeeper", "Creature — Horror",
         "When this creature dies, each player sacrifices a creature of their choice.")]
     [InlineData("Accursed Marauder", "Creature — Zombie Warrior",
@@ -30,8 +26,8 @@ public sealed partial class EffectClassifierTests
     [Fact]
     public void Classify_AnEdictThatExiles_IsRemovalNotWipe()
     {
-        // Ruled 2026-09-28: Sothera's edict comes back every time one of yours
-        // dies, but it only ever lands on the opponents, so it is Removal.
+        // Sothera's edict comes back every time one of yours dies, but it only ever lands on the opponents,
+        // so it is Removal.
         CardEffect result = EffectClassifier.Classify(MakeCard("Sothera, the Supervoid", "Legendary Enchantment",
             "Whenever a creature you control dies, each opponent chooses a creature they control and exiles "
             + "it.\nAt the beginning of your end step, if a player controls no creatures, sacrifice Sothera, then "
@@ -43,8 +39,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A shrink is an answer — a creature at zero toughness is as dead as a
-    // destroyed one, in both vocabularies. Ruled 2026-09-15.
+    // A shrink is an answer: a creature at zero toughness is as dead as a destroyed one, in both
+    // vocabularies.
     [InlineData("Locust Spray", "Instant",
         "Target creature gets -1/-1 until end of turn.\nCycling {B} ({B}, Discard this card: Draw a card.)")]
     [InlineData("Grandmother Sengir", "Legendary Creature — Human Wizard",
@@ -152,8 +148,7 @@ public sealed partial class EffectClassifierTests
     // Fight is the same act with the damage delegated; an edict never says "target".
     [InlineData("Prey Upon", "Sorcery", "Target creature you control fights target creature you don't control.")]
     [InlineData("Diabolic Edict", "Instant", "Target player sacrifices a creature.")]
-    // An edict aimed at DEFENDING PLAYER on every attack, tagged Removal by the
-    // human on 2026-09-29.
+    // An edict aimed at DEFENDING PLAYER on every attack.
     [InlineData("Witch-king, Bringer of Ruin", "Legendary Creature — Wraith Noble",
         "Flying\nWhenever Witch-king attacks, defending player sacrifices a creature with the least power "
         + "among creatures they control.")]
@@ -170,8 +165,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Explosive Shot", "Instant", "Explosive Shot deals 4 damage to target creature.")]
     [InlineData("Thunder Salvo", "Instant",
         "Thunder Salvo deals X damage to target creature, where X is 2 plus the number of other spells you've cast this turn.")]
-    // A player named only as the controller of the creature hit is no face: the
-    // human took Burn off Lothlórien Blade on 2026-09-29.
+    // A player named only as the controller of the creature hit is no face (Lothlórien Blade).
     [InlineData("Lothlórien Blade", "Artifact — Equipment",
         "Whenever equipped creature attacks, it deals damage equal to its power to target creature defending "
         + "player controls.\nEquip Elf {2}\nEquip {5}")]
@@ -184,8 +178,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Fact]
-    // A SPELL that only sets up damage on your next casts removes nothing by
-    // itself (Season of the Bold, 2026-10-13: "deve aggiungere un altro effetto").
+    // A SPELL that only sets up damage on your next casts removes nothing by itself (Season of the Bold).
     public void Classify_ASpellDamagingOnYourNextCasts_IsNotRemoval()
     {
         CardEffect result = EffectClassifier.Classify(MakeCard("Season of the Bold", "Sorcery",
@@ -198,8 +191,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Attempted Murder's two -1/-1 counters per even result on the creature chosen
-    // first, Removal by hand (2026-10-27).
+    // Attempted Murder puts two -1/-1 counters per even result on the creature chosen first.
     [InlineData("Attempted Murder", "Sorcery",
         "Choose target creature. Roll X six-sided dice. For each even result, put two -1/-1 counters on that "
         + "creature. For each odd result, create a 1/2 blue Bird creature token with flying named Storm Crow.")]
@@ -209,9 +201,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Removal, widened 2026-09-19. "Equal to" is how the game writes a creature
-    // hitting another creature, and the rule read one word order, one length of
-    // filler and four destinations.
+    // "Equal to" is how the game writes a creature hitting another creature.
     [InlineData("Repentance", "Instant", "Target creature deals damage to itself equal to its power.")]
     [InlineData("Allies at Last", "Sorcery",
         "Affinity for Allies (This spell costs {1} less to cast for each Ally you control.)\n"
@@ -239,8 +229,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Immolation", "Enchantment — Aura", "Enchant creature\nEnchanted creature gets +2/-2.")]
     [InlineData("Serrated Biskelion", "Artifact Creature — Construct",
         "{T}: Put a -1/-1 counter on this creature and a -1/-1 counter on target creature.")]
-    // ANY toughness malus counts, ruled 2026-09-19 — the size is not the question
-    // and neither is what happens to the power.
+    // ANY toughness malus counts: the size is not the question and neither is what happens to the power.
     [InlineData("Funeral Charm", "Instant",
         "Choose one —\n• Target player discards a card.\n• Target creature gets +2/-1 until end of turn.\n"
         + "• Target creature gains swampwalk until end of turn.")]
@@ -291,9 +280,8 @@ public sealed partial class EffectClassifierTests
     // A fight has to name what it fights: "Fight Crime" is the name of a mode.
     [InlineData("School Daze", "Instant",
         "Choose one —\n• Do Homework — Draw three cards.\n• Fight Crime — Counter target spell. Draw a card.")]
-    // A COLOUR-restricted permanent kill is RemovePermanent, not this: the
-    // breadth is the point, exactly as it is for Vindicate. Ruled 2026-09-20,
-    // reversing the reading of the day before.
+    // A COLOUR-restricted permanent kill is RemovePermanent, not this: the breadth is the point, exactly as
+    // it is for Vindicate.
     [InlineData("Northern Paladin", "Creature — Human Knight",
         "{W}{W}, {T}: Destroy target black permanent.")]
     // "That creature's CONTROLLER" is a face, not the creature.
@@ -395,9 +383,8 @@ public sealed partial class EffectClassifierTests
     [InlineData("Sugar Coat", "Enchantment — Aura",
         "Flash\nEnchant creature or Food\nEnchanted permanent is a colorless Food artifact with \"{2}, {T}, "
         + "Sacrifice this artifact: You gain 3 life\" and loses all other card types and abilities.")]
-    // An Aura that can exile what it holds; a phasing that lasts as long as
-    // the card does. (The Phasing of Zhalfir, a nonland PERMANENT phased out so,
-    // moved on 2026-11-08 to RemovePermanent alone, in that tag's file.)
+    // An Aura that can exile what it holds; a phasing that lasts as long as the card does. A nonland
+    // PERMANENT phased out so is RemovePermanent alone (The Phasing of Zhalfir).
     [InlineData("Cooped Up", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature can't attack or block.\n{2}{W}: Exile enchanted creature.")]
     [InlineData("Oubliette", "Enchantment",
@@ -413,7 +400,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Weapons Manufacturing", "Enchantment",
         "Whenever a nontoken artifact you control enters, create a colorless artifact token named Munitions "
         + "with \"When this token leaves the battlefield, it deals 2 damage to any target.\"")]
-    public void Classify_TheOctoberRemovalGaps_AreRemoval(string name, string typeLine, string oracle)
+    public void Classify_ShufflesEdictsTransformationsAndOtherDamageWordings_AreRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
@@ -465,19 +452,16 @@ public sealed partial class EffectClassifierTests
         + "beginning of the next end step, return that card to the battlefield under its owner's control. If "
         + "you do, return the other cards exiled this way to the battlefield under their owners' control "
         + "attached to that creature.")]
-    public void Classify_TheOctoberRemovalGaps_AreNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_GraveyardCardsBlinksAndATokensPing_AreNotRemoval(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // The Removal pass of 2026-10-16. PUNISHER: an opponent or each player
-    // choosing between a creature and something else is an edict (Fandaniel, Fatal
-    // Lore, Bellowing Mauler; Mogis, Tomb Blade, Unnatural Hunger, Demanding
-    // Dragon; Pillar Tombs of Aku). Chandra's emblem. A removal ability
-    // granted for one turn (Dead Before Sunrise, Vorinclex, Gaze of Pain). Chaos
-    // Charm and Reign of Chaos stay on their other clause. The majority
-    // outliers the code already proposed, and the twenty readings.
+    // PUNISHER: an opponent or each player choosing between a creature and something else is an edict
+    // (Fandaniel, Fatal Lore, Bellowing Mauler; Mogis, Tomb Blade, Unnatural Hunger, Demanding Dragon; Pillar
+    // Tombs of Aku). Also Chandra's emblem, and a removal ability granted for one turn (Dead Before Sunrise,
+    // Vorinclex, Gaze of Pain). Chaos Charm and Reign of Chaos stay on their other clause.
     [InlineData("Fandaniel, Telophoroi Ascian", "Legendary Creature — Elder Wizard",
         "Whenever you cast an instant or sorcery spell, surveil 1.\nAt the beginning of your end step, each "
         + "opponent may sacrifice a nontoken creature of their choice. Each opponent who doesn't loses 2 life "
@@ -634,8 +618,6 @@ public sealed partial class EffectClassifierTests
     [InlineData("Retribution", "Sorcery",
         "Choose two target creatures controlled by the same opponent. That player chooses and sacrifices one "
         + "of those creatures. Put a -1/-1 counter on the other.")]
-    // Rush of Dread's half moved to Wipe on 2026-11-08, see
-    // Classify_TheNovember8Ruling_SeveralCreaturesFromOneSide_IsWipeNotRemoval.
     [InlineData("Soltari Guerrillas", "Creature — Soltari Soldier",
         "Shadow (This creature can block or be blocked by only creatures with shadow.)\n{0}: The next time "
         + "this creature would deal combat damage to an opponent this turn, it deals that damage to target "
@@ -654,28 +636,23 @@ public sealed partial class EffectClassifierTests
         + "sacrifices a nontoken creature of their choice.")]
     [InlineData("Winter Blast", "Sorcery",
         "Tap X target creatures. Winter Blast deals 2 damage to each of those creatures with flying.")]
-    // Paid in LIFE it is the same Aura, ruled 2026-10-16 'Removal, no Pacify'
-    // (Decomposition).
+    // Paid in LIFE it is the same Aura: Removal, not Pacify (Decomposition).
     [InlineData("Decomposition", "Enchantment — Aura",
         "Enchant black creature\nEnchanted creature has \"Cumulative upkeep—Pay 1 life.\" (At the beginning of "
         + "its controller's upkeep, that player puts an age counter on it, then sacrifices it unless they pay "
         + "its upkeep cost for each age counter on it.)\nWhen enchanted creature dies, its controller loses 2 "
         + "life.")]
-    public void Classify_TheOctober16RemovalPassGains_AreRemoval(string name, string typeLine, string oracle)
+    public void Classify_PunisherEdictsEmblemsAndGrantedRemoval_AreRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // The Removal pass of 2026-10-16, what stays out. A target limited to a
-    // creature type is never Removal (Rashida Scalebane, Phoenix Down, Tunnel,
-    // Word of Blasting, King Suleiman, Human Frailty; Thraben Exorcism was here
-    // until 2026-11-24 and is in the theory for that ruling).
-    // Goblin Vandal's own creature is not a second victim (Floral Spuzzem as it
-    // was). Tomb of Annihilation asks for a card or a creature, artifact or land.
-    // Neighbours: Mogg Cannon and Stone Giant sentence a creature YOU
-    // control, Plasma Caster chooses only the creature blocking it, Sail into the
-    // West votes on a mode. Misfortune and Withering Wisps are the pure Wipe pins.
+    // A target limited to a creature type is never Removal (Rashida Scalebane, Phoenix Down, Tunnel, Word of
+    // Blasting, King Suleiman, Human Frailty). Goblin Vandal's own creature is not a second victim (as with
+    // Floral Spuzzem). Tomb of Annihilation asks for a card or a creature, artifact or land. Neighbours: Mogg
+    // Cannon and Stone Giant sentence a creature YOU control, Plasma Caster chooses only the creature
+    // blocking it, Sail into the West votes on a mode. Misfortune and Withering Wisps are the pure Wipe pins.
     [InlineData("Rashida Scalebane", "Legendary Creature — Human Soldier",
         "{T}: Destroy target attacking or blocking Dragon. It can't be regenerated. You gain life equal to "
         + "its power.")]
@@ -720,20 +697,17 @@ public sealed partial class EffectClassifierTests
         "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this "
         + "enchantment.\n{B}: This enchantment deals 1 damage to each creature and each player. Activate no more "
         + "times each turn than the number of snow Swamps you control.")]
-    public void Classify_TheOctober16RemovalPassRemovals_AreNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_TribeOnlyTargetsAndYourOwnCreatures_AreNotRemoval(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Read 2026-10-27, every card tagged Removal
-    // by hand: damage EQUAL TO something divided among targets (Captain America,
-    // Orca); a target chosen first and hit after, 'damage to it' (Grisly Sigil),
-    // 'the chosen permanent' (Quag Feast), 'each of the chosen creatures' (Mega
-    // Flare); the edict between two targets of the same PLAYER (Incriminate), the
-    // secret choice among theirs (Malik), one creature each player chooses (The
-    // Horus Heresy) and one per opponent by its power (Highcliff Felidar); and the
-    // Aura shrink of an 'artifact or creature' (Clawing Torment).
+    // Damage EQUAL TO something divided among targets (Captain America, Orca); a target chosen first and hit
+    // after, 'damage to it' (Grisly Sigil), 'the chosen permanent' (Quag Feast), 'each of the chosen
+    // creatures' (Mega Flare); the edict between two targets of the same PLAYER (Incriminate), the secret
+    // choice among theirs (Malik), one creature each player chooses (The Horus Heresy) and one per opponent
+    // by its power (Highcliff Felidar); and the Aura shrink of an 'artifact or creature' (Clawing Torment).
     [InlineData("Captain America, First Avenger", "Legendary Creature — Human Soldier Hero",
         "Throw ... — {3}, Unattach an Equipment from Captain America: He deals damage equal to that "
         + "Equipment's mana value divided as you choose among one, two, or three targets.\n... Catch — At the "
@@ -772,18 +746,15 @@ public sealed partial class EffectClassifierTests
     [InlineData("Clawing Torment", "Enchantment — Aura",
         "Enchant artifact or creature\nAs long as enchanted permanent is a creature, it gets -1/-1 and can't "
         + "block.\nEnchanted permanent has \"At the beginning of your upkeep, you lose 1 life.\"")]
-    public void Classify_TheOctober27RemovalPass_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_AChosenTargetHitAfterOrAnEdictAmongTargets_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Read 2026-10-27: a blink whose return follows 'If you do,' (Astral Drift,
-    // Protection alone by hand); an exile its owner may play 'for as long as that
-    // card remains exiled' (Prowl, Bounce by hand); a FIGHTER limited to a
-    // creature type, with the tribal rulings (Ayula, untagged); and ANNIHILATOR,
-    // ruled not Removal on 2026-10-27 (Nazgul Battle-Mace corrected by name, 6 of
-    // the 7 reviewed untagged).
+    // A blink whose return follows 'If you do,' (Astral Drift); an exile its owner may play 'for as long as
+    // that card remains exiled' (Prowl); a FIGHTER limited to a creature type, as with the tribal targets
+    // (Ayula); and ANNIHILATOR (Nazgul Battle-Mace).
     [InlineData("Astral Drift", "Enchantment",
         "Whenever you cycle this card or cycle another card while this enchantment is on the battlefield, you "
         + "may exile target creature. If you do, return that card to the battlefield under its owner's control "
@@ -803,7 +774,7 @@ public sealed partial class EffectClassifierTests
         + "nontoken permanent, put that card onto the battlefield under your control unless that player pays 3 "
         + "life.\" (Whenever a creature with annihilator 1 attacks, defending player sacrifices a permanent of "
         + "their choice.)\nEquip {3}")]
-    public void Classify_TheOctober27RemovalPass_IsNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_ADelayedBlinkAPlayableExileOrAnnihilator_IsNotRemoval(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
@@ -814,19 +785,17 @@ public sealed partial class EffectClassifierTests
         "{T}: Add {C}.\n{T}, Sacrifice a creature: Add one mana of any color.\n{X}{2}, {T}, Sacrifice a Desert: "
         + "Exile target creature card with mana value X from your graveyard. Create a token that's a copy of "
         + "it, except it's a 4/4 black Zombie. Activate only as a sorcery.")]
-    public void Classify_TheOctober16Pass_ATargetCreatureCard_IsNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_ATargetCreatureCard_IsNotRemoval(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Read 2026-11-05: the statistic edict (Fall of the Impostor: the creature
-    // with the greatest power among those a target opponent controls), loyalty
-    // counters taken off a planeswalker an opponent controls (Confront the Past),
-    // and a target that may be a creature on the battlefield OR a card in a
-    // graveyard (Savior of Ollenbock, so the graveyard half does not make the
-    // whole an answer to nobody). The edict by piles read the same day (Make an
-    // Example) moved to Wipe on 2026-11-08.
+    // The statistic edict (Fall of the Impostor: the creature with the greatest power among those a target
+    // opponent controls), loyalty counters taken off a planeswalker an opponent controls (Confront the Past),
+    // and a target that may be a creature on the battlefield OR a card in a graveyard (Savior of Ollenbock,
+    // so the graveyard half does not make the whole an answer to nobody). The edict by piles is Wipe (Make an
+    // Example).
     [InlineData("Fall of the Impostor", "Enchantment — Saga",
         "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Put "
         + "a +1/+1 counter on up to one target creature.\nIII — Exile a creature with the greatest power among "
@@ -839,23 +808,20 @@ public sealed partial class EffectClassifierTests
         + "counter on this creature.)\nWhenever this creature trains, exile up to one other target creature from "
         + "the battlefield or creature card from a graveyard.\nWhen this creature leaves the battlefield, put "
         + "the exiled cards onto the battlefield under their owners' control.")]
-    public void Classify_TheNovember5RemovalPass_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_AStatisticEdictALoyaltyLossOrATargetInEitherZone_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // RULED 2026-11-05, corrected 2026-11-06: an Aura that makes any nonland
-    // permanent a Treasure that loses all other abilities is RemovePermanent and
-    // not Removal (Minimus Containment): "è sia removal che remove permanent ma
-    // basta solo questo secondo me per l'ontologia attuale". Its "not Pacify"
-    // was OVERTURNED 2026-11-24 ("Pacify a tutte": the Aura holds it only while
-    // it stays), so the theory now asserts Pacify.
+    // An Aura that makes any nonland permanent a Treasure that loses all other abilities is RemovePermanent
+    // and not Removal (Minimus Containment). It is Pacify too: the Aura holds the permanent only while it
+    // stays.
     [InlineData("Minimus Containment", "Enchantment — Aura",
         "Enchant nonland permanent\nEnchanted permanent is a Treasure artifact with \"{T}, Sacrifice this "
         + "artifact: Add one mana of any color,\" and it loses all other abilities. (If it was a creature, it's "
         + "no longer a creature.)")]
-    public void Classify_TheNovember5Ruling_MinimusContainment_IsRemovePermanentAndPacifyNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_MinimusContainment_IsRemovePermanentAndPacifyNotRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -865,11 +831,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-06 with the Burn definition (Steal + Removal): a creature
-    // stolen and sacrificed at the next end step is gone from its owner for good,
-    // a kill beside the theft; the attack itself is Act of Treason's and no Burn.
-    // In Thrall to the Pit sacrifices only when kicked and was handed back with
-    // the tag.
+    // A creature stolen and sacrificed at the next end step is gone from its owner for good, a kill beside
+    // the theft (Steal + Removal); the attack itself is Act of Treason's and no Burn. In Thrall to the Pit,
+    // which sacrifices only when kicked, counts too.
     [InlineData("Slave of Bolas", "Sorcery",
         "Gain control of target creature. Untap that creature. It gains haste until end of turn. Sacrifice it "
         + "at the beginning of the next end step.")]
@@ -877,7 +841,7 @@ public sealed partial class EffectClassifierTests
         "Kicker {2}{B} (You may pay an additional {2}{B} as you cast this spell.)\nGain control of target "
         + "creature until end of turn. Untap that creature. It gains haste until end of turn. If this spell was "
         + "kicked, sacrifice that creature at the beginning of the next end step.")]
-    public void Classify_TheNovember6Ruling_AStolenCreatureSacrificed_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_AStolenCreatureSacrificed_IsRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -886,24 +850,22 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-10: 'exile target creature or Equipment card ... from your
-    // graveyard' is a card already dead, as 'target creature card' (Nahiri, the
-    // Unforgiving, Removal never tagged by hand; AnswersNobody).
+    // 'exile target creature or Equipment card ... from your graveyard' is a card already dead, as 'target
+    // creature card' is (Nahiri, the Unforgiving).
     [InlineData("Nahiri, the Unforgiving", "Legendary Planeswalker — Nahiri",
         "Compleated ({R/W/P} can be paid with {R}, {W}, or 2 life. If life was paid, this planeswalker enters "
         + "with two fewer loyalty counters.)\n+1: Until your next turn, up to one target creature attacks a "
         + "player each combat if able.\n+1: Discard a card, then draw a card.\n0: Exile target creature or "
         + "Equipment card with mana value less than Nahiri's loyalty from your graveyard. Create a token that's "
         + "a copy of it. That token gains haste. Exile it at the beginning of the next end step.")]
-    public void Classify_TheNovember10Reading_ACreatureOrOtherCardInAGraveyard_IsNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_ACreatureOrOtherCardInAGraveyard_IsNotRemoval(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Read 2026-11-12: a type list closing on the planeswalker, any number of
-    // planeswalkers, a colour that turns the answer into an exile, and a chosen
-    // target all your big creatures hit.
+    // A type list closing on the planeswalker, any number of planeswalkers, a colour that turns the answer
+    // into an exile, and a chosen target all your big creatures hit.
     [InlineData("Fracture", "Instant",
         "Destroy target artifact, enchantment, or planeswalker.")]
     [InlineData("The Elderspell", "Sorcery",
@@ -919,28 +881,27 @@ public sealed partial class EffectClassifierTests
         + "creatures you control have base power and toughness 4/4.\nIII — Choose up to one target creature or "
         + "planeswalker. Each creature with power 4 or greater you control deals damage equal to its power to "
         + "that permanent.")]
-    public void Classify_TheNovember12Readings_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_APlaneswalkerListAColourExileOrASharedTarget_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Read 2026-11-12: a fight with a target of one tribe (Sawblade Slinger) and
-    // each creature dealing its power to itself, a Wipe (Solar Blaze).
+    // A fight with a target of one tribe (Sawblade Slinger) and each creature dealing its power to itself, a
+    // Wipe (Solar Blaze).
     [InlineData("Sawblade Slinger", "Creature — Human Archer",
         "When this creature enters, choose up to one —\n• Destroy target artifact an opponent controls.\n• This "
         + "creature fights target Zombie an opponent controls.")]
     [InlineData("Solar Blaze", "Sorcery",
         "Each creature deals damage to itself equal to its power.")]
-    public void Classify_TheNovember12Readings_IsNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_ATribalFightOrCreaturesDamagingThemselves_IsNotRemoval(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Read 2026-11-24, Removal by hand: a hyphen in the type that is left out of
-    // the target or of the edict (Gelatinous Cube's non-Ooze creature, Pharika's
-    // Spawn's non-Gorgon creature).
+    // A hyphen in the type that is left out of the target or of the edict (Gelatinous Cube's non-Ooze
+    // creature, Pharika's Spawn's non-Gorgon creature).
     [InlineData("Gelatinous Cube", "Creature — Ooze",
         "Engulf — When this creature enters, exile target non-Ooze creature an opponent controls until this "
         + "creature leaves the battlefield.\nDissolve — {X}{B}: Put target creature card with mana value X "
@@ -949,30 +910,27 @@ public sealed partial class EffectClassifierTests
         "Escape—{5}{B}, Exile three other cards from your graveyard. (You may cast this card from your "
         + "graveyard for its escape cost.)\nThis creature escapes with two +1/+1 counters on it. When it enters "
         + "this way, each opponent sacrifices a non-Gorgon creature of their choice.")]
-    public void Classify_TheNovember24Readings_AHyphenInTheType_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_AHyphenInTheType_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Read 2026-11-24 with the hyphen of Pharika's Spawn, on the each-player
-    // edict: Anowon, the Ruin Sage, unreviewed, makes each player sacrifice a non-
-    // Vampire creature.
+    // The hyphen on the each-player edict: Anowon, the Ruin Sage makes each player sacrifice a non-Vampire
+    // creature.
     [InlineData("Anowon, the Ruin Sage", "Legendary Creature — Vampire Shaman",
         "At the beginning of your upkeep, each player sacrifices a non-Vampire creature of their choice.")]
-    public void Classify_TheNovember24Reading_ANonTypeEdictOnEveryPlayer_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_ANonTypeEdictOnEveryPlayer_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Ruled 2026-11-24 (overturns the Removal pass of 2026-10-16 for this card):
-    // Thraben Exorcism's list goes on past the Spirit into a plain creature with
-    // disturb and an enchantment, so it is not limited to a creature type.
-    // Removal and Disenchant by hand.
+    // Thraben Exorcism's list goes on past the Spirit into a plain creature with disturb and an enchantment,
+    // so it is not limited to a creature type.
     [InlineData("Thraben Exorcism", "Instant",
         "Exile target Spirit, creature with disturb, or enchantment.")]
-    public void Classify_TheNovember24Ruling_AListThatContinuesIntoAnyCreature_IsRemovalAndDisenchant(string name, string typeLine, string oracle)
+    public void Classify_AListThatContinuesIntoAnyCreature_IsRemovalAndDisenchant(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -981,14 +939,11 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The Removal definition of 2026-11-24: one creature or planeswalker of theirs
-    // gone for good, aimed at or one each by a rule. 'Removal a tutte': damage
-    // at a creature of the player your source has just hit, the condition only the
-    // trigger (Chandra's Incinerator named, The Sea Devils since 10-15).
-    // 'Removal': the edict on combat damage, like Witch-king's on the attack
-    // (Demon of Loathing named; Cabal Executioner follows). Fiend Hunter's O-Ring
-    // returns 'the exiled card' when it leaves and stays Removal: the blink
-    // reading of the same day takes the plural only.
+    // Removal is one creature or planeswalker of theirs gone for good, aimed at or one each by a rule. So are
+    // damage at a creature of the player your source has just hit, the condition being only the trigger
+    // (Chandra's Incinerator, The Sea Devils), and the edict on combat damage, like Witch-king's on the
+    // attack (Demon of Loathing, Cabal Executioner). Fiend Hunter's O-Ring returns 'the exiled card' when it
+    // leaves and stays Removal: the blink reading takes the plural only.
     [InlineData("Chandra's Incinerator", "Creature — Elemental",
         "This spell costs {X} less to cast, where X is the total amount of noncombat damage dealt to your "
         + "opponents this turn.\nTrample\nWhenever a source you control deals noncombat damage to an opponent, "
@@ -1008,17 +963,15 @@ public sealed partial class EffectClassifierTests
     [InlineData("Fiend Hunter", "Creature — Human Cleric",
         "When this creature enters, you may exile another target creature.\nWhen this creature leaves the "
         + "battlefield, return the exiled card to the battlefield under its owner's control.")]
-    public void Classify_TheNovember24Definition_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_ADamagedPlayersCreatureACombatEdictOrAnORing_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // The Removal definition of 2026-11-24, the other way. Read: Disorder in the
-    // Court's X creatures come back at the next end step ('Return the exiled cards
-    // to the battlefield'), a blink, Removal never by hand. 'Tieni
-    // l'eccezione': a token's one-point ping stays out (0 of 10 reviewed tagged),
-    // the token is the card's body and one point is not its answer.
+    // Disorder in the Court's X creatures come back at the next end step ('Return the exiled cards to the
+    // battlefield'): a blink. A token's one-point ping stays out: the token is the card's body and one point
+    // is not its answer.
     [InlineData("Disorder in the Court", "Instant",
         "Exile X target creatures, then investigate X times. Return the exiled cards to the battlefield "
         + "tapped under their owners' control at the beginning of the next end step. (To investigate, create a "
@@ -1026,17 +979,14 @@ public sealed partial class EffectClassifierTests
     [InlineData("Tibalt, Rakish Instigator", "Legendary Planeswalker — Tibalt",
         "Your opponents can't gain life.\n−2: Create a 1/1 red Devil creature token with \"When this token "
         + "dies, it deals 1 damage to any target.\"")]
-    public void Classify_TheNovember24Definition_IsNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_ABlinkOrATokensPing_IsNotRemoval(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Ruled 2026-11-24 ('Come il 10-16: Pacify'): a
-    // Saga that exiles a creature at chapter I and returns 'the exiled card' at a
-    // later chapter gives it back within a few turns, the O-Ring on a Saga of
-    // 2026-10-16. The Princess Takes Flight was Removal by hand since 10-08 and is
-    // handed back; The Measure of a Man is the only other card written so.
+    // A Saga that exiles a creature at chapter I and returns 'the exiled card' at a later chapter gives it
+    // back within a few turns: the O-Ring on a Saga, which is Pacify.
     [InlineData("The Princess Takes Flight", "Enchantment — Saga",
         "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Exile "
         + "up to one target creature.\nII — Target creature you control gets +2/+2 and gains flying until end of "
@@ -1046,7 +996,7 @@ public sealed partial class EffectClassifierTests
         + "up to one target nontoken artifact or creature.\nII — Investigate. (Create a Clue token. It's an "
         + "artifact with \"{2}, Sacrifice this token: Draw a card.\")\nIII — Return the exiled card to the "
         + "battlefield under its owner's control. You gain 2 life.")]
-    public void Classify_TheNovember24Ruling_ASagaThatReturnsTheCreature_IsPacifyNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_ASagaThatReturnsTheCreature_IsPacifyNotRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1055,11 +1005,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-29: the exile filler stopped on the card's own 'until THIS
-    // CREATURE leaves the battlefield', so an O-Ring on any nonland permanent read
-    // as a creature kill. Deputy of Detention is RemovePermanent alone by hand
-    // (the 2026-11-06 ruling, 99 of 101); Angel of Sanctions, unreviewed, is the
-    // plain form.
+    // The exile must not stop on the card's own 'until THIS CREATURE leaves the battlefield', or an O-Ring on
+    // any nonland permanent reads as a creature kill. Deputy of Detention is RemovePermanent alone; Angel of
+    // Sanctions is the plain form.
     [InlineData("Deputy of Detention", "Creature — Vedalken Wizard",
         "When this creature enters, exile target nonland permanent an opponent controls and all other nonland "
         + "permanents that player controls with the same name as that permanent until this creature leaves the "
@@ -1069,7 +1017,7 @@ public sealed partial class EffectClassifierTests
         + "this creature leaves the battlefield.\nEmbalm {5}{W} ({5}{W}, Exile this card from your graveyard: "
         + "Create a token that's a copy of it, except it's a white Zombie Angel with no mana cost. Embalm only "
         + "as a sorcery.)")]
-    public void Classify_TheNovember29Reading_AnORingUntilThisCreatureLeaves_IsRemovePermanentNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_AnORingUntilThisCreatureLeaves_IsRemovePermanentNotRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1078,41 +1026,37 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-29: 'faces a villainous choice — THEY sacrifice a nontoken
-    // creature' is the villainous edict of 2026-10-14 in the other subject
-    // (Damocles Base, Removal by hand; 3 of 3 reviewed villainous sacrifices
-    // tagged).
+    // 'faces a villainous choice — THEY sacrifice a nontoken creature' is the villainous edict in the other
+    // subject (Damocles Base).
     [InlineData("Damocles Base, Sword of Kang", "Legendary Artifact — Vehicle",
         "Flying, deathtouch\nWhenever Damocles Base deals combat damage to a player, that player faces a "
         + "villainous choice — They sacrifice a nontoken creature of their choice, or they lose 2 life and you "
         + "draw two cards.\nCrew 3")]
-    public void Classify_TheNovember29Reading_AVillainousChoiceTheySacrifice_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_AVillainousChoiceTheySacrifice_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Read 2026-11-29: an Aura that hands its creature 'At the beginning of your
-    // upkeep, sacrifice a creature.' is one player's edict every turn, beside Mana
-    // Chains' cumulative upkeep (Inevitable End, Removal by hand). Not the every-
-    // player edict Wipe keeps (Wipe, 2026-11-08).
+    // An Aura that hands its creature 'At the beginning of your upkeep, sacrifice a creature.' is one
+    // player's edict every turn, beside Mana Chains' cumulative upkeep (Inevitable End). Not the every-player
+    // edict Wipe keeps.
     [InlineData("Inevitable End", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature has \"At the beginning of your upkeep, sacrifice a creature.\"")]
-    public void Classify_TheNovember29Reading_AnAuraHandingAnUpkeepEdict_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_AnAuraHandingAnUpkeepEdict_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Read 2026-11-29 (2 of 2 with Mega Flare): one target per opponent hit
-    // 'to each of THOSE creatures' is Mega Flare's 'each of the chosen creatures'
-    // again (Shellshock's X damage, Removal by hand).
+    // One target per opponent hit 'to each of THOSE creatures' is Mega Flare's 'each of the chosen creatures'
+    // again (Shellshock's X damage).
     [InlineData("Shellshock", "Instant",
         "For each opponent, choose up to one target creature that player controls. Shellshock deals X damage "
         + "to each of those creatures. You create a Mutagen token for each creature dealt damage this way. "
         + "(They're artifacts with \"{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. "
         + "Activate only as a sorcery.\")")]
-    public void Classify_TheNovember29Reading_OneTargetPerOpponentHitAsThoseCreatures_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_OneTargetPerOpponentHitAsThoseCreatures_IsRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1121,15 +1065,12 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-12-08, each card Removal by hand on
-    // 12-06 and none proposed before: the opponent who chooses the victim and then
-    // sees it destroyed (Imperial Edict), 'each other player' as each opponent on
-    // Sothera's trigger (Grave Pact; Rampage of the Valkyries handed back with the
-    // tag the same day), an Aura that makes the creature pay its mana cost every
-    // upkeep, like Mana Chains (Pendrell Flux), the damage edict on the smallest
-    // (Purging Scythe), the creature of theirs you chose, killed on a coin flip
-    // (Mogg Assassin), damage redirected onto another target creature (Kor Chant),
-    // and the pair of one player's creatures of which you exile one (Cannibalize).
+    // The opponent who chooses the victim and then sees it destroyed (Imperial Edict), 'each other player' as
+    // each opponent on Sothera's trigger (Grave Pact, Rampage of the Valkyries), an Aura that makes the
+    // creature pay its mana cost every upkeep, like Mana Chains (Pendrell Flux), the damage edict on the
+    // smallest (Purging Scythe), the creature of theirs you chose, killed on a coin flip (Mogg Assassin),
+    // damage redirected onto another target creature (Kor Chant), and the pair of one player's creatures of
+    // which you exile one (Cannibalize).
     [InlineData("Imperial Edict", "Sorcery",
         "Target opponent chooses a creature they control. Destroy that creature.")]
     [InlineData("Grave Pact", "Enchantment",
@@ -1156,83 +1097,70 @@ public sealed partial class EffectClassifierTests
     [InlineData("Barrin's Spite", "Sorcery",
         "Choose two target creatures controlled by the same player. Their controller chooses and sacrifices "
         + "one of them. Return the other to its owner's hand.")]
-    // 'Deal damage equal to its power to YOU AND any target', the damage to you
-    // its price, read 2026-12-08 in the Burn session ('+Burn e +Removal'; Ian the
-    // Reckless, reviewed 09-12 without tags, handed back with both).
+    // 'Deal damage equal to its power to YOU AND any target', the damage to you its price: Burn and Removal
+    // (Ian the Reckless).
     [InlineData("Ian the Reckless", "Legendary Creature — Human Warrior",
         "Whenever Ian the Reckless attacks, if it's modified, you may have it deal damage equal to its power "
         + "to you and any target. (Equipment, Auras you control, and counters are modifications.)")]
-    public void Classify_TheDecember8Readings_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_AChosenVictimAnAuraTaxOrRedirectedDamage_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Removal by hand, 1 of 1: Batroc the Leaper's
-    // multikicker bite 'deals damage equal to his power to each of up to X
-    // targets' is a bite at any target, like 'to any target' (Removal.md,
-    // 2026-12-12).
+    // Batroc the Leaper's multikicker bite 'deals damage equal to his power to each of up to X targets' is a
+    // bite at any target, like 'to any target' (Removal.md).
     [InlineData("Batroc the Leaper", "Legendary Creature — Human Villain",
         "Multikicker {2} (You may pay an additional {2} any number of times as you cast this spell.)\nBatroc "
         + "enters with a +1/+1 counter on him for each time he was kicked.\nWhen Batroc enters, he deals damage "
         + "equal to his power to each of up to X targets, where X is the number of times he was kicked.")]
-    public void Classify_TheDecember12Reading_DamageEqualToEachOfUpToXTargets_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_DamageEqualToEachOfUpToXTargets_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Removal by hand, 1 of 1: Goblin Assassin's
-    // 'each player whose coin comes up tails sacrifices a creature of their
-    // choice' is ONE creature per player taken by a rule, the edict of Mogg
-    // Assassin's flip (Removal.md, 2026-12-12).
+    // Goblin Assassin's 'each player whose coin comes up tails sacrifices a creature of their choice' is ONE
+    // creature per player taken by a rule, the edict of Mogg Assassin's flip (Removal.md).
     [InlineData("Goblin Assassin", "Creature — Goblin Assassin",
         "Whenever this creature or another Goblin enters, each player flips a coin. Each player whose coin "
         + "comes up tails sacrifices a creature of their choice.")]
-    public void Classify_TheDecember12Reading_TheCoinThatPicksWhoSacrifices_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_TheCoinThatPicksWhoSacrifices_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Removal by hand, 1 of 1: High Perfect Morcant's
-    // 'each opponent blights 1' puts a -1/-1 counter on a creature the opponent
-    // controls, the shrink of 2026-09-15 aimed by a rule (Removal.md, 2026-12-12).
+    // High Perfect Morcant's 'each opponent blights 1' puts a -1/-1 counter on a creature the opponent
+    // controls, a shrink aimed by a rule (Removal.md).
     [InlineData("High Perfect Morcant", "Legendary Creature — Elf Noble",
         "Whenever High Perfect Morcant or another Elf you control enters, each opponent blights 1. (They each "
         + "put a -1/-1 counter on a creature they control.)\nTap three untapped Elves you control: Proliferate. "
         + "Activate only as a sorcery. (Choose any number of permanents and/or players, then give each another "
         + "counter of each kind already there.)")]
-    public void Classify_TheDecember12Reading_EachOpponentBlights_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_EachOpponentBlights_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Removal by hand, 1 of 1: Lingering Death's 'At
-    // the beginning of the end step of enchanted creature's controller, that
-    // player sacrifices that creature.' is Mana Chains' and Inevitable End's Aura
-    // of 2026-10-16 and 11-29 with no price (Removal.md, 2026-12-12).
+    // Lingering Death's 'At the beginning of the end step of enchanted creature's controller, that player
+    // sacrifices that creature.' is Mana Chains' and Inevitable End's Aura with no price (Removal.md).
     [InlineData("Lingering Death", "Enchantment — Aura",
         "Enchant creature\nAt the beginning of the end step of enchanted creature's controller, that player "
         + "sacrifices that creature.")]
-    public void Classify_TheDecember12Reading_AnAuraThatSacrificesItsCreatureAtTheEndStep_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_AnAuraThatSacrificesItsCreatureAtTheEndStep_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Ruled 2026-12-13 (Removal.md) and read 2026-12-14, each untagged by hand and
-    // the only card written so: Choking Vines's 'X target attacking creatures
-    // become blocked' and its damage to each of those creatures (Winter Blast's
-    // shape, aimed at attackers like Desert), Slow Motion's Aura that sacrifices
-    // its creature unless they pay {2} (Pendrell Flux's tax in another coin; the
-    // return to the hand is a rider), Champion of the Weird's 'Target opponent
-    // blights 2' (High Perfect Morcant's blight at one opponent, the life and the
-    // blight of your own being the price), and Crackle with Power's 'five times X
-    // damage to each of up to X targets' (Firestorm's damage to each of X
-    // targets). Champion of the Weird and Slow Motion were pinned as not Removal
-    // here until 2026-12-13.
+    // Choking Vines's 'X target attacking creatures become blocked' and its damage to each of those creatures
+    // (Winter Blast's shape, aimed at attackers like Desert), Slow Motion's Aura that sacrifices its creature
+    // unless they pay {2} (Pendrell Flux's tax in another coin; the return to the hand is a rider), Champion
+    // of the Weird's 'Target opponent blights 2' (High Perfect Morcant's blight at one opponent, the life and
+    // the blight of your own being the price), and Crackle with Power's 'five times X damage to each of up to
+    // X targets' (Firestorm's damage to each of X targets) (Removal.md).
     [InlineData("Choking Vines", "Instant",
         "Cast this spell only during the declare blockers step.\nX target attacking creatures become blocked. "
         + "Choking Vines deals 1 damage to each of those creatures. (This spell works on creatures that can't "
@@ -1247,17 +1175,15 @@ public sealed partial class EffectClassifierTests
         + "a sorcery.\nWhen this creature leaves the battlefield, return the exiled card to its owner's hand.")]
     [InlineData("Crackle with Power", "Sorcery",
         "Crackle with Power deals five times X damage to each of up to X targets.")]
-    public void Classify_TheDecember13Rulings_NowRead_AreRemoval(string name, string typeLine, string oracle)
+    public void Classify_BlockedAttackersUnpaidAurasBlightAndSplitDamage_AreRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Ruled 2026-12-13 ('Palazzo Archers e Sarkhan perdono Removal'): damage dealt
-    // to the creature that attacks you answers only what came at you. Storm, Queen
-    // of Wakanda (untagged 12-09), Palazzo Archers (Removal 09-23) and Sarkhan the
-    // Masterless (Removal 11-28) lose it; a target ATTACKING creature (Femeref
-    // Archers, Divine Retribution) is aimed and stays.
+    // Damage dealt to the creature that attacks you answers only what came at you (Storm, Queen of Wakanda,
+    // Palazzo Archers, Sarkhan the Masterless); a target ATTACKING creature (Femeref Archers, Divine
+    // Retribution) is aimed and stays.
     [InlineData("Palazzo Archers", "Creature — Human Archer",
         "Reach\nWhenever a creature with flying attacks you or a planeswalker you control, this creature deals "
         + "damage equal to its power to that creature.")]
@@ -1269,16 +1195,15 @@ public sealed partial class EffectClassifierTests
         "Whenever a creature attacks you or a planeswalker you control, each Dragon you control deals 1 "
         + "damage to that creature.\n+1: Until end of turn, each planeswalker you control becomes a 4/4 red "
         + "Dragon creature and gains flying.\n−3: Create a 4/4 red Dragon creature token with flying.")]
-    public void Classify_TheDecember13Answer_DamageToTheCreatureThatAttacksYou_IsNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_DamageToTheCreatureThatAttacksYou_IsNotRemoval(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Wipe.md, 'An edict that only ever lands on the OPPONENTS is Removal however
-    // often it comes back': Sheoldred's upkeep edict and the emblem of Sorin,
-    // Solemn Visitor's -6 (2026-12-19). The every-player upkeep edict stays
-    // Wipe's.
+    // An edict that only ever lands on the OPPONENTS is Removal however often it comes back (Wipe.md):
+    // Sheoldred's upkeep edict and the emblem of Sorin, Solemn Visitor's -6. The every-player upkeep edict
+    // stays Wipe's.
     [InlineData("Sheoldred, Whispering One", "Legendary Creature — Phyrexian Praetor",
         "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nAt the "
         + "beginning of your upkeep, return target creature card from your graveyard to the battlefield.\nAt the "
@@ -1287,56 +1212,53 @@ public sealed partial class EffectClassifierTests
         "+1: Until your next turn, creatures you control get +1/+0 and gain lifelink.\n−2: Create a 2/2 black "
         + "Vampire creature token with flying.\n−6: You get an emblem with \"At the beginning of each opponent's "
         + "upkeep, that player sacrifices a creature of their choice.\"")]
-    public void Classify_TheDecember19Reading_AnEdictOnEachOpponentsUpkeep_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_AnEdictOnEachOpponentsUpkeep_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Removal.md, Auras and upkeeps: Pendrell Flux's tax in another coin; Coral
-    // Net's 'sacrifice this creature unless you discard a card' (Removal by hand
-    // 12-15, 2026-12-19).
+    // Pendrell Flux's tax in another coin: Coral Net's 'sacrifice this creature unless you discard a card'
+    // (Removal.md, Auras and upkeeps).
     [InlineData("Coral Net", "Enchantment — Aura",
         "Enchant green or white creature\nEnchanted creature has \"At the beginning of your upkeep, sacrifice "
         + "this creature unless you discard a card.\"")]
-    public void Classify_TheDecember19Reading_AnAuraThatTaxesItsCreatureWithADiscard_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_AnAuraThatTaxesItsCreatureWithADiscard_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Removal.md, Damage: damage REDIRECTED onto another target creature;
-    // Captain's Maneuver names creature, planeswalker or player (Removal by hand
-    // 12-15, 2026-12-19).
+    // Damage REDIRECTED onto another target creature; Captain's Maneuver names creature, planeswalker or
+    // player (Removal.md, Damage).
     [InlineData("Captain's Maneuver", "Instant",
         "The next X damage that would be dealt to target creature, planeswalker, or player this turn is dealt "
         + "to another target creature, planeswalker, or player instead.")]
-    public void Classify_TheDecember19Reading_DamageRedirectedToAnyOfThreeTargets_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_DamageRedirectedToAnyOfThreeTargets_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Removal.md, Fights: the creature an opponent controls; Time to Feed chooses
-    // it first and the fight comes after (Removal by hand 12-17, 2026-12-19).
+    // The creature an opponent controls: Time to Feed chooses it first and the fight comes after (Removal.md,
+    // Fights).
     [InlineData("Time to Feed", "Sorcery",
         "Choose target creature an opponent controls. When that creature dies this turn, you gain 3 life. "
         + "Target creature you control fights that creature. (Each deals damage equal to its power to the "
         + "other.)")]
-    public void Classify_TheDecember19Reading_AFightAgainstACreatureChosenFirst_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_AFightAgainstACreatureChosenFirst_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // The steal that ends sacrificed, worded with the timing first: Spinal Embrace
-    // (Removal and Steal by hand 12-17, 2026-12-19); In Thrall to the Pit is the
-    // other order.
+    // The steal that ends sacrificed, worded with the timing first (Spinal Embrace); In Thrall to the Pit is
+    // the other order.
     [InlineData("Spinal Embrace", "Instant",
         "Cast this spell only during combat.\nUntap target creature you don't control and gain control of it. "
         + "It gains haste until end of turn. At the beginning of the next end step, sacrifice it. If you do, "
         + "you gain life equal to its toughness.")]
-    public void Classify_TheDecember19Reading_AStealSacrificedWithTheTimingFirst_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_AStealSacrificedWithTheTimingFirst_IsRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1345,22 +1267,19 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Guilty Conscience hands back to its creature the damage that creature deals
-    // (Removal by hand 12-15, 2026-12-19); Backfire and Binding Agony hit the
-    // controller and stay out.
+    // Guilty Conscience hands back to its creature the damage that creature deals; Backfire and Binding Agony
+    // hit the controller and stay out.
     [InlineData("Guilty Conscience", "Enchantment — Aura",
         "Enchant creature\nWhenever enchanted creature deals damage, this Aura deals that much damage to that "
         + "creature.")]
-    public void Classify_TheDecember19Reading_AnAuraThatDealsBackTheDamage_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_AnAuraThatDealsBackTheDamage_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // False positives of 2026-12-19, untagged by hand 12-15/12-17: Benediction of
-    // Moons (haunt names a creature without removing it), Defiant Greatmaw (-1/-1
-    // counters on a creature you control), Dwarven Driller (destroy target land;
-    // 'this creature' is its own body).
+    // Benediction of Moons (haunt names a creature without removing it), Defiant Greatmaw (-1/-1 counters on
+    // a creature you control), Dwarven Driller (destroy target land; 'this creature' is its own body).
     [InlineData("Benediction of Moons", "Sorcery",
         "You gain 1 life for each player.\nHaunt (When this spell card is put into a graveyard after "
         + "resolving, exile it haunting target creature.)\nWhen the creature this card haunts dies, you gain 1 "
@@ -1371,15 +1290,14 @@ public sealed partial class EffectClassifierTests
         + "control.")]
     [InlineData("Dwarven Driller", "Creature — Dwarf",
         "{T}: Destroy target land unless its controller has this creature deal 2 damage to them.")]
-    public void Classify_TheDecember19Reading_HauntOwnCountersAndThisCreature_IsNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_HauntOwnCountersAndThisCreature_IsNotRemoval(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Ruled 2026-12-19. Every creature dealt damage destroyed, for a turn or for
-    // good (Shriveling Rot, Death Pits of Rath); a token destroyed, a creature
-    // token being a creature (Kraul Whipcracker).
+    // Every creature dealt damage destroyed, for a turn or for good (Shriveling Rot, Death Pits of Rath); a
+    // token destroyed, a creature token being a creature (Kraul Whipcracker).
     [InlineData("Shriveling Rot", "Instant",
         "Choose one —\n• Until end of turn, whenever a creature is dealt damage, destroy it.\n• Until end of "
         + "turn, whenever a creature dies, that creature's controller loses life equal to its "
@@ -1388,16 +1306,15 @@ public sealed partial class EffectClassifierTests
         "Whenever a creature is dealt damage, destroy it. It can't be regenerated.")]
     [InlineData("Kraul Whipcracker", "Creature — Insect Assassin",
         "Reach\nWhen this creature enters, destroy target token an opponent controls.")]
-    public void Classify_TheDecember19Rulings_AreRemoval(string name, string typeLine, string oracle)
+    public void Classify_DamagedCreaturesAndTokensDestroyed_AreRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Read 2026-12-20, each under a rule already in Removal.md: any target chosen
-    // first and hit after, the base toughness set to zero, the chosen creature at
-    // the end of a list the card may exile until it leaves, and a creature or
-    // planeswalker of theirs shuffled into its owner's library.
+    // Any target chosen first and hit after, the base toughness set to zero, the chosen creature at the end
+    // of a list the card may exile until it leaves, and a creature or planeswalker of theirs shuffled into
+    // its owner's library.
     [InlineData("Erratic Explosion", "Sorcery",
         "Choose any target. Reveal cards from the top of your library until you reveal a nonland card. "
         + "Erratic Explosion deals damage equal to that card's mana value to that permanent or player. Put the "
@@ -1411,15 +1328,14 @@ public sealed partial class EffectClassifierTests
     [InlineData("Living Library", "Artifact Creature — Book Illusion",
         "{6}, Sacrifice this creature: Choose target creature or planeswalker an opponent controls. Its owner "
         + "shuffles it into their library.")]
-    public void Classify_TheDecember20Readings_AreRemoval(string name, string typeLine, string oracle)
+    public void Classify_TargetsChosenFirstZeroToughnessAndShuffles_AreRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
 
     [Theory]
-    // Ruled 2026-12-20: damage that fires when another member of a tribe enters,
-    // or when a spell of the tribe is cast, needs a tribal deck, for this tag as
-    // for Burn.
+    // Damage that fires when another member of a tribe enters, or when a spell of the tribe is cast, needs a
+    // tribal deck, for this tag as for Burn.
     [InlineData("Dragon Tempest", "Enchantment",
         "Whenever a creature you control with flying enters, it gains haste until end of turn.\nWhenever a "
         + "Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you "
@@ -1429,7 +1345,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Lys Alana Bowmaster", "Creature — Elf Archer",
         "Reach\nWhenever you cast an Elf spell, you may have this creature deal 2 damage to target creature "
         + "with flying.")]
-    public void Classify_TheDecember20Ruling_DamageWaitingOnAnotherCardOfATribe_IsNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_DamageWaitingOnAnotherCardOfATribe_IsNotRemoval(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
@@ -1439,7 +1355,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Fatal Attraction", "Enchantment — Aura",
         "Enchant creature\nWhen this Aura enters, it deals 2 damage to enchanted creature.\nAt the beginning of "
         + "your upkeep, this Aura deals 4 damage to enchanted creature.")]
-    public void Classify_TheDecember23Reading_AnAuraThatBurnsItsCreatureEveryUpkeep_IsRemoval(string name, string typeLine, string oracle)
+    public void Classify_AnAuraThatBurnsItsCreatureEveryUpkeep_IsRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
@@ -1449,7 +1365,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Tilonalli's Crown", "Enchantment — Aura",
         "Enchant creature\nWhen this Aura enters, it deals 1 damage to enchanted creature.\nEnchanted creature "
         + "gets +3/+0 and has trample.")]
-    public void Classify_TheDecember23Border_DamageAsThePriceOfAnAurasPump_IsNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_DamageAsThePriceOfAnAurasPump_IsNotRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1476,7 +1392,7 @@ public sealed partial class EffectClassifierTests
         "Whenever this creature attacks, you may exile another target nontoken creature. If you do, this "
         + "creature becomes a copy of that creature until end of turn. Return the exiled card to the "
         + "battlefield under its owner's control at the beginning of the next end step.")]
-    public void Classify_TheDecember24Veto_ABlinkWhoseReturnIsWrittenAfter_IsNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_ABlinkWhoseReturnIsWrittenAfter_IsNotRemoval(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
@@ -1504,7 +1420,7 @@ public sealed partial class EffectClassifierTests
         + "Treasure tokens.\nIII — Until end of turn, you may cast instant and sorcery spells from any "
         + "graveyard. If a spell cast this way would be put into a graveyard, exile it instead. Exile this "
         + "Saga, then return it to the battlefield (front face up).")]
-    public void Classify_TheDecember24Veto_APlayerAndTheirCreatures_IsNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_APlayerAndTheirCreatures_IsNotRemoval(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }
@@ -1520,7 +1436,7 @@ public sealed partial class EffectClassifierTests
         + "owner of up to one target creature draws two cards, then shuffles that creature into their "
         + "library.\nII — You may put a Spacecraft card from your hand or graveyard onto the battlefield.\nIII — "
         + "You and target opponent each draw two cards.")]
-    public void Classify_TheDecember24Readings_AreRemoval(string name, string typeLine, string oracle)
+    public void Classify_ACursesEdictAndAnOwnersShuffle_AreRemoval(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Removal));
     }

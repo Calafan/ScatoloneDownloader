@@ -6,9 +6,7 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Theory]
-    // The [\w ] runs in the recursion rules could not cross a COMMA or a SLASH,
-    // and that is exactly where modern cards put their card-type lists. Widened
-    // 2026-09-19; worth 4 Regrowth and 2 Reanimate at no cost.
+    // Modern cards put a COMMA or a SLASH in their card-type lists, and the recursion rules cross both.
     [InlineData("Archenemy's Charm", "Instant",
         "Choose one —\n• Exile target creature or planeswalker.\n"
         + "• Return one or two target creature and/or planeswalker cards from your graveyard to your hand.\n"
@@ -23,13 +21,11 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Regrowth read 2026-10-13: a long list before "from", "graveyard or
-    // exiled card", a card exiled from a graveyard and later returned to hand,
-    // one of the top two, a pile, the top of the library untargeted, a card
-    // exiled out of a graveyard and cast or copied ("Sì"), cast from among
-    // what an evidence cost exiled, a cast card described before "from"
-    // ("Regrowth sempre"), a keyword a graveyard card gains (escape described
-    // or in quotes, read through its cost; flashback GAINED by each).
+    // Rarer wordings of Regrowth: a long list before "from", "graveyard or exiled card", a card exiled from a
+    // graveyard and later returned to hand, one of the top two, a pile, the top of the library untargeted, a
+    // card exiled out of a graveyard and cast or copied, cast from among what an evidence cost exiled, a cast
+    // card described before "from", a keyword a graveyard card gains (escape described or in quotes, read
+    // through its cost; flashback GAINED by each).
     [InlineData("Rise from the Wreck", "Sorcery",
         "Return up to one target creature card, up to one target Mount card, up to one target Vehicle card, "
         + "and up to one target creature card with no abilities from your graveyard to your hand.")]
@@ -90,9 +86,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Not Regrowth: a card returning ITSELF to hand ("Mai Regrowth (come
-    // Reanimate)", 2026-10-13), a return that is the price of keeping the
-    // card, and a keyword's reminder text.
+    // Not Regrowth: a card returning ITSELF to hand (never Regrowth, as it is never Reanimate), a return that
+    // is the price of keeping the card, and a keyword's reminder text.
     [InlineData("Hammer of Bogardan", "Sorcery",
         "Hammer of Bogardan deals 3 damage to any target.\n{2}{R}{R}{R}: Return this card from your "
         + "graveyard to your hand. Activate only during your upkeep.")]
@@ -108,16 +103,14 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The TOP OF A LIBRARY is a hand you wait one turn for, so a card lifted
-    // out of a graveyard and put there is recursion. Ruled 2026-09-19, and all
-    // five reviewed cards written this way were already tagged by hand.
+    // The TOP OF A LIBRARY is a hand you wait one turn for, so a card lifted out of a graveyard and put there
+    // is recursion.
     [InlineData("Reinforcements", "Instant",
         "Put up to three target creature cards from your graveyard on top of your library.")]
     [InlineData("Bone Harvest", "Instant",
         "Put any number of target creature cards from your graveyard on top of your library.\n"
         + "Draw a card at the beginning of the next turn's upkeep.")]
-    // Every creature of yours that dies goes back on top, read 2026-12-08
-    // (Regrowth by hand 12-06, 1 of 1).
+    // Every creature of yours that dies goes back on top.
     [InlineData("Mortuary", "Enchantment",
         "Whenever a creature is put into your graveyard from the battlefield, put that card on top of your "
         + "library.")]
@@ -141,10 +134,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // CASTING ANOTHER CARD out of a graveyard is reanimation for spells: the
-    // card never reaches your hand, but it is bought back from the same place
-    // and for the same reason. Ruled 2026-09-19. 12 reviewed cards do it and 5
-    // were already tagged.
+    // CASTING ANOTHER CARD out of a graveyard is reanimation for spells: the card never reaches your hand,
+    // but it is bought back from the same place and for the same reason.
     [InlineData("Edgar, Master Machinist", "Legendary Creature — Human Artificer Noble",
         "Once during each of your turns, you may cast an artifact spell from your graveyard. If you cast a "
         + "spell this way, that artifact enters tapped.\n"
@@ -191,8 +182,7 @@ public sealed partial class EffectClassifierTests
         "Whenever Neerdiv becomes tapped, target player mills cards equal to its power.\n"
         + "Whenever you cast a spell from your graveyard or activate an ability of a card in your graveyard, "
         + "draw a card and put a +1/+1 counter on Neerdiv.")]
-    // Only ITSELF back on top when it dies, read 2026-12-08 beside Mortuary
-    // (untagged 09-08).
+    // Only ITSELF back on top when it dies.
     [InlineData("Undying Beast", "Creature — Beast",
         "When this creature dies, put it on top of its owner's library.")]
     public void Classify_ASecondCastForItself_IsNotRegrowth(string name, string typeLine, string oracle)
@@ -203,7 +193,7 @@ public sealed partial class EffectClassifierTests
     [Fact]
     public void Classify_GraveyardCardsExiledThenReturnedToHand_IsRegrowthAndBounce()
     {
-        // Ruled 2026-09-29, "Regrowth E Bounce (lo fa anche dal battlefield)".
+        // Regrowth AND Bounce: it does it from the battlefield too.
         CardEffect result = EffectClassifier.Classify(MakeCard("The Spot, Living Portal",
             "Legendary Creature — Human Scientist Villain",
             "When The Spot enters, exile up to one target nonland permanent and up to one target nonland permanent "
@@ -217,8 +207,7 @@ public sealed partial class EffectClassifierTests
     [Fact]
     public void Classify_ACreatureCardFromYourGraveyardWithALongCondition_IsRegrowth()
     {
-        // Krile Baldesion's condition runs the clause past 70 characters; its
-        // Bounce tag was a misclick (2026-09-29).
+        // Krile Baldesion's condition runs the clause past 70 characters.
         CardEffect result = EffectClassifier.Classify(MakeCard(
             "Krile Baldesion", "Legendary Creature — Dwarf Wizard",
             "Lifelink\nTrace Aether — Whenever you cast a noncreature spell, you may return target creature card "
@@ -229,10 +218,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A noncreature card comes back from the graveyard, read 2026-10-30:
-    // Mazzy's Aura exiled from the graveyard and then cast. (Anikthea's token
-    // copy of an enchantment card stood here until 2026-11-06, "Reanimate al
-    // posto di Regrowth": moved to EffectClassifierTests.Reanimate.cs.)
+    // A noncreature card comes back from the graveyard: Mazzy's Aura exiled from the graveyard and then cast.
     [InlineData("Mazzy, Truesword Paladin", "Legendary Creature — Halfling Knight",
         "Whenever an enchanted creature attacks one of your opponents, it gets +2/+0 and gains trample until "
         + "end of turn.\nWhenever an Aura you control is put into your graveyard from the battlefield, exile it. "
@@ -243,9 +229,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // C4, 2026-10-16: a card cast from ANY graveyard counts for Regrowth, since
-    // yours is among them. C4 also counted THEIR graveyard; G1 overturned that
-    // half later the same day (Deluxe Dragster: "solo Steal").
+    // A card cast from ANY graveyard counts for Regrowth, since yours is among them.
     [InlineData("Urabrask // The Great Work", "Legendary Creature — Phyrexian Praetor // Enchantment — Saga",
         "First strike\nWhenever you cast an instant or sorcery spell, Urabrask deals 1 damage to target "
         + "opponent. Add {R}.\n{R}: Exile Urabrask, then return it to the battlefield transformed under its "
@@ -255,15 +239,14 @@ public sealed partial class EffectClassifierTests
         + "Treasure tokens.\nIII — Until end of turn, you may cast instant and sorcery spells from any "
         + "graveyard. If a spell cast this way would be put into a graveyard, exile it instead. Exile this "
         + "Saga, then return it to the battlefield (front face up).")]
-    public void Classify_TheOctober16Pass_AnyGraveyardCast_IsRegrowth(string name, string typeLine, string oracle)
+    public void Classify_AnyGraveyardCast_IsRegrowth(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
 
     [Theory]
-    // Ruled 2026-10-16 (G1): casting a card from an OPPONENT's graveyard is never
-    // Regrowth ("Solo Steal", named on Deluxe Dragster). The Steal went on
-    // 2026-11-08: a card in a graveyard is no permanent (Steal.md).
+    // Casting a card from an OPPONENT's graveyard is never Regrowth (Deluxe Dragster), and no Steal either: a
+    // card in a graveyard is no permanent.
     [InlineData("Deluxe Dragster", "Artifact — Vehicle",
         "This Vehicle can't be blocked except by Vehicles.\nWhenever this Vehicle deals combat damage to a "
         + "player, you may cast target instant or sorcery card from that player's graveyard without paying its "
@@ -273,16 +256,15 @@ public sealed partial class EffectClassifierTests
         + "it.\nDuring your turn, you may play cards you don't own with stash counters on them from exile, and "
         + "mana of any type can be spent to cast those spells.\n{3}{B}, {T}: Each opponent discards a card. "
         + "Activate only as a sorcery.")]
-    public void Classify_TheOctober16RegrowthPass_TheirGraveyardCast_IsNotRegrowth(string name, string typeLine, string oracle)
+    public void Classify_TheirGraveyardCast_IsNotRegrowth(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
 
     [Theory]
-    // Readings of 2026-10-16: a target card in your graveyard you may then cast, a
-    // card in your graveyard put into your hand two sentences later, the top card
-    // of your graveyard put on top of your library, and flashback granted to the
-    // instants and sorceries in graveyards.
+    // A target card in your graveyard you may then cast, a card in your graveyard put into your hand two
+    // sentences later, the top card of your graveyard put on top of your library, and flashback granted to
+    // the instants and sorceries in graveyards.
     [InlineData("Conduit of Worlds", "Artifact",
         "You may play lands from your graveyard.\n{T}: Choose target nonland permanent card in your graveyard. "
         + "If you haven't cast a spell this turn, you may cast that card. If you do, you can't cast additional "
@@ -297,18 +279,16 @@ public sealed partial class EffectClassifierTests
         "Instant and sorcery cards in graveyards have flashback. The flashback cost is equal to the card's "
         + "mana cost. (Its owner may cast the card from their graveyard for its mana cost. Then they exile "
         + "it.)\nWhenever chaos ensues, take an extra turn after this one.")]
-    public void Classify_TheOctober16RegrowthPass_IsRegrowth(string name, string typeLine, string oracle)
+    public void Classify_ACardCastTakenBackLaterOrGivenFlashback_IsRegrowth(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
 
     [Theory]
-    // Read 2026-11-06, each Regrowth by hand: a card chosen in the graveyard and
-    // returned by a d20 table row (Aberrant Mind Sorcerer), an any-graveyard exile
-    // whose copy comes in a sentence of its own, outside the line that exiles it
-    // (Mnemonic Deluge, Wizard's Spellbook), and a graveyard card granted the
-    // permission to be played in quotes (Kethis, the Hidden Hand; the flashback
-    // Otaria grants).
+    // A card chosen in the graveyard and returned by a d20 table row (Aberrant Mind Sorcerer), an
+    // any-graveyard exile whose copy comes in a sentence of its own, outside the line that exiles it
+    // (Mnemonic Deluge, Wizard's Spellbook), and a graveyard card granted the permission to be played in
+    // quotes (Kethis, the Hidden Hand; the flashback Otaria grants).
     [InlineData("Aberrant Mind Sorcerer", "Creature — Human Elf Shaman Sorcerer",
         "Psionic Spells — When this creature enters, choose target instant or sorcery card in your graveyard, "
         + "then roll a d20.\n1—9 | You may put that card on top of your library.\n10—20 | Return that card to "
@@ -325,18 +305,16 @@ public sealed partial class EffectClassifierTests
         "Legendary spells you cast cost {1} less to cast.\nExile two legendary cards from your graveyard: "
         + "Until end of turn, each legendary card in your graveyard gains \"You may play this card from your "
         + "graveyard.\"")]
-    public void Classify_TheNovember6Readings_IsRegrowth(string name, string typeLine, string oracle)
+    public void Classify_ATableRowALaterCopyOrAQuotedPermission_IsRegrowth(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
 
     [Theory]
-    // Read 2026-11-06, both untagged for Regrowth by hand: an exile paid as a COST
-    // in front of a colon, with the Adventure's reminder 'You may cast the
-    // artifact later from exile' standing for the cast (Altar of Bhaal // Bone
-    // Offering returns a creature to the battlefield, which is Reanimate), and a
-    // draw that only WATCHES a cast from a graveyard happen with 'if you have
-    // cast' (Laboratory Drudge, the shape that keeps 'whenever you cast' out).
+    // An exile paid as a COST in front of a colon, with the Adventure's reminder 'You may cast the artifact
+    // later from exile' standing for the cast (Altar of Bhaal // Bone Offering returns a creature to the
+    // battlefield, which is Reanimate), and a draw that only WATCHES a cast from a graveyard happen with 'if
+    // you have cast' (Laboratory Drudge, the shape that keeps 'whenever you cast' out).
     [InlineData("Altar of Bhaal // Bone Offering", "Artifact // Sorcery — Adventure",
         "{2}{B}, {T}, Exile a creature you control: Return target creature card from your graveyard to the "
         + "battlefield. Activate only as a sorcery.\nCreate a tapped 4/1 black Skeleton creature token with "
@@ -344,16 +322,14 @@ public sealed partial class EffectClassifierTests
     [InlineData("Laboratory Drudge", "Creature — Zombie Horror",
         "At the beginning of each end step, draw a card if you've cast a spell from a graveyard or activated "
         + "an ability of a card in a graveyard this turn.")]
-    public void Classify_TheNovember6Readings_IsNotRegrowth(string name, string typeLine, string oracle)
+    public void Classify_AnExilePaidAsACostOrAWatchedCast_IsNotRegrowth(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
 
     [Theory]
-    // RULED 2026-11-06 (Tribale non è Regrowth): a return to HAND limited to a
-    // creature type is not Regrowth; a tribe, a list of tribes, and Soulshift's
-    // reminder all read the same. A tribal return to the battlefield stays
-    // Reanimate.
+    // A return to HAND limited to a creature type is not Regrowth; a tribe, a list of tribes, and Soulshift's
+    // reminder all read the same.
     [InlineData("Ashcoat of the Shadow Swarm", "Legendary Creature — Rat Warlock",
         "Whenever Ashcoat attacks or blocks, other Rats you control get +X/+X until end of turn, where X is "
         + "the number of Rats you control.\nAt the beginning of your end step, you may mill four cards. If you "
@@ -372,16 +348,14 @@ public sealed partial class EffectClassifierTests
         "Flying\n{2}: This creature gets +1/+1 until end of turn. Sacrifice it at the beginning of the next "
         + "end step.\nSoulshift 1 (When this creature dies, you may return target Spirit card with mana value 1 "
         + "or less from your graveyard to your hand.)")]
-    public void Classify_TheNovember6Ruling_ATribalReturnToHand_IsNotRegrowth(string name, string typeLine, string oracle)
+    public void Classify_ATribalReturnToHand_IsNotRegrowth(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
 
     [Theory]
-    // RULED 2026-11-08 (tribale mai Regrowth): a tribal card CAST out of the
-    // graveyard, or exiled from there and copied, is not Regrowth either, as the
-    // return to hand of 11-06. Named: Zul Ashur, Rivaz of the Claw, Zask, Jacob
-    // Frye.
+    // A tribal card CAST out of the graveyard, or exiled from there and copied, is not Regrowth either, as
+    // the return to hand is not (Zul Ashur, Rivaz of the Claw, Zask, Jacob Frye).
     [InlineData("Zul Ashur, Lich Lord", "Legendary Creature — Zombie Warlock",
         "Ward—Pay 2 life. (Whenever this creature becomes the target of a spell or ability an opponent "
         + "controls, counter it unless that player pays 2 life.)\n{T}: You may cast target Zombie creature card "
@@ -401,17 +375,15 @@ public sealed partial class EffectClassifierTests
         + "their library, then shuffle.)\nWhenever one or more Assassins you control deal combat damage to a "
         + "player, exile up to one target Assassin card or card with freerunning from your graveyard. If you "
         + "do, copy it. You may cast the copy.")]
-    public void Classify_TheNovember8Ruling_ATribalCastFromTheGraveyard_IsNotRegrowth(string name, string typeLine, string oracle)
+    public void Classify_ATribalCastFromTheGraveyard_IsNotRegrowth(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
 
     [Theory]
-    // ...but a tribe JOINED to an artifact or a legend is open to more than the
-    // tribe and keeps the tag (Arcade Gannon's artifact or Human spell, Nashi's
-    // legendary or Rat card), and Shiko's copy of a nonland card cast from the
-    // graveyard is Regrowth as well as Reanimate since 2026-11-08 (+Regrowth, come
-    // Counterpoint): the named exception of 10-13 is overturned.
+    // ...but a tribe JOINED to an artifact or a legend is open to more than the tribe and keeps the tag
+    // (Arcade Gannon's artifact or Human spell, Nashi's legendary or Rat card), and Shiko's copy of a nonland
+    // card cast from the graveyard is Regrowth as well as Reanimate.
     [InlineData("Arcade Gannon", "Legendary Creature — Human Doctor",
         "{T}: Draw a card, then discard a card. Put a quest counter on Arcade Gannon.\nFor Auld Lang Syne — "
         + "Once during each of your turns, you may cast an artifact or Human spell from your graveyard with "
@@ -424,7 +396,7 @@ public sealed partial class EffectClassifierTests
         "Flying, vigilance\nWhen Shiko enters, exile target nonland card with mana value 3 or less from your "
         + "graveyard. Copy it, then you may cast the copy without paying its mana cost. (A copy of a permanent "
         + "spell becomes a token.)")]
-    public void Classify_TheNovember8Ruling_ACastOpenToMoreThanTheTribe_IsRegrowth(string name, string typeLine, string oracle)
+    public void Classify_ACastOpenToMoreThanTheTribe_IsRegrowth(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
@@ -459,15 +431,14 @@ public sealed partial class EffectClassifierTests
     [InlineData("Rise from the Wreck", "Sorcery",
         "Return up to one target creature card, up to one target Mount card, up to one target Vehicle card, "
         + "and up to one target creature card with no abilities from your graveyard to your hand.")]
-    public void Classify_TheNovember6Ruling_ANonTribalReturnToHand_IsStillRegrowth(string name, string typeLine, string oracle)
+    public void Classify_ANonTribalReturnToHand_IsStillRegrowth(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
 
     [Theory]
-    // Read 2026-11-12: five targets before the graveyard, two cards chosen and the
-    // d20 its own sentence, one exiled card at random put back, and a permanent
-    // card played from your graveyard.
+    // Five targets before the graveyard, two cards chosen and the d20 its own sentence, one exiled card at
+    // random put back, and a permanent card played from your graveyard.
     [InlineData("Reconstruct History", "Sorcery",
         "Return up to one target artifact card, up to one target enchantment card, up to one target instant "
         + "card, up to one target sorcery card, and up to one target planeswalker card from your graveyard to "
@@ -484,32 +455,28 @@ public sealed partial class EffectClassifierTests
     [InlineData("Jorn, God of Winter // Kaldring, the Rimestaff", "Legendary Snow Creature — God // Legendary Snow Artifact",
         "Whenever Jorn attacks, untap each snow permanent you control.\n{T}: You may play target snow "
         + "permanent card from your graveyard this turn. If you do, it enters tapped.")]
-    public void Classify_TheNovember12Readings_IsRegrowth(string name, string typeLine, string oracle)
+    public void Classify_FiveTargetsARandomOneOrAPlayedPermanent_IsRegrowth(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
 
     [Theory]
-    // Read 2026-11-24 (the definition of 2026-11-08): the card a delve
-    // exiled out of your graveyard returned to the hand later (Ethereal Forager),
-    // and the hand and graveyard exchanged (Harness Infinity), each Regrowth by
-    // hand.
+    // The card a delve exiled out of your graveyard returned to the hand later (Ethereal Forager), and the
+    // hand and graveyard exchanged (Harness Infinity).
     [InlineData("Ethereal Forager", "Creature — Elemental Whale",
         "Delve (Each card you exile from your graveyard while casting this spell pays for "
         + "{1}.)\nFlying\nWhenever this creature attacks, you may return an instant or sorcery card exiled with "
         + "this creature to its owner's hand.")]
     [InlineData("Harness Infinity", "Instant",
         "Exchange your hand and graveyard.\nExile Harness Infinity.")]
-    public void Classify_TheNovember24Ruling_AGraveyardCardBackToTheHand_IsRegrowth(string name, string typeLine, string oracle)
+    public void Classify_AGraveyardCardBackToTheHand_IsRegrowth(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
 
     [Theory]
-    // Read 2026-11-29 on Deliver Unto Evil (Regrowth by hand) and ruled the same
-    // day on Wake to Slaughter ('+Regrowth', the definition of 2026-11-08): target
-    // cards chosen in your graveyard, returned to the hand a sentence or two later
-    // with no d20 in between.
+    // Target cards chosen in your graveyard, returned to the hand a sentence or two later with no d20 in
+    // between (Deliver Unto Evil, Wake to Slaughter).
     [InlineData("Deliver Unto Evil", "Sorcery",
         "Choose up to four target cards in your graveyard. If you control a Bolas planeswalker, return those "
         + "cards to your hand. Otherwise, an opponent chooses two of them. Leave the chosen cards in your "
@@ -519,46 +486,41 @@ public sealed partial class EffectClassifierTests
         + "that card to your hand. Return the other to the battlefield under your control. It gains haste. "
         + "Exile it at the beginning of the next end step.\nFlashback {4}{B}{R} (You may cast this card from "
         + "your graveyard for its flashback cost. Then exile it.)")]
-    public void Classify_TheNovember29Pass_TargetCardsInYourGraveyardThenReturnedToHand_IsRegrowth(string name, string typeLine, string oracle)
+    public void Classify_TargetCardsInYourGraveyardThenReturnedToHand_IsRegrowth(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
 
     [Theory]
-    // Ruled 2026-12-12 (confirmed): Saprazzan Bailiff's 'return all artifact and
-    // enchantment cards from all graveyards to their owners' hands' is Regrowth by
-    // hand: any graveyard counts, yours being among them (Regrowth.md, definition
-    // of 2026-11-08). The plural 'graveyards' was the whole miss.
+    // Saprazzan Bailiff's 'return all artifact and enchantment cards from all graveyards to their owners'
+    // hands' is Regrowth: any graveyard counts, yours being among them. The plural 'graveyards' has to be
+    // read.
     [InlineData("Saprazzan Bailiff", "Creature — Merfolk",
         "When this creature enters, exile all artifact and enchantment cards from all graveyards.\nWhen this "
         + "creature leaves the battlefield, return all artifact and enchantment cards from all graveyards to "
         + "their owners' hands.")]
-    public void Classify_TheDecember12Ruling_AllCardsOfAKindFromAllGraveyardsToTheirOwnersHands_IsRegrowth(string name, string typeLine, string oracle)
+    public void Classify_AllCardsOfAKindFromAllGraveyardsToTheirOwnersHands_IsRegrowth(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
 
     [Theory]
-    // Ruled 2026-12-12: Infernal Caretaker returns 'all Zombie cards' from all
-    // graveyards to their owners' hands, a creature TYPE only, and stays without
-    // the tag (tribal is never Regrowth, ruled 2026-11-06 and 11-08). The plural
-    // reading of Saprazzan Bailiff must not let it in.
+    // Infernal Caretaker returns 'all Zombie cards' from all graveyards to their owners' hands, a creature
+    // TYPE only, and stays without the tag: tribal is never Regrowth. The plural reading of Saprazzan Bailiff
+    // must not let it in.
     [InlineData("Infernal Caretaker", "Creature — Human Cleric",
         "Morph {3}{B} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time "
         + "for its morph cost.)\nWhen this creature is turned face up, return all Zombie cards from all "
         + "graveyards to their owners' hands.")]
-    public void Classify_TheDecember12Ruling_ATribeOnlyFromAllGraveyards_IsNotRegrowth(string name, string typeLine, string oracle)
+    public void Classify_ATribeOnlyFromAllGraveyards_IsNotRegrowth(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
 
     [Theory]
-    // Ruled 2026-12-12 and 12-10: 'return target card from an
-    // opponent's graveyard to their hand' hands the opponent their cards back, an
-    // opponent's graveyard alone is out of the definition (Regrowth.md). Forcemage
-    // Advocate (Buff), Pulsemage Advocate (Reanimate) and Shieldmage Advocate
-    // (Protection, 'Togliere Regrowth') were proposed Regrowth, 0 of 3 reviewed
-    // tagged.
+    // 'Return target card from an opponent's graveyard to their hand' hands the opponent their cards back: an
+    // opponent's graveyard alone is out of the definition (Forcemage Advocate, Pulsemage Advocate, Shieldmage
+    // Advocate).
     [InlineData("Forcemage Advocate", "Creature — Centaur Shaman",
         "{T}: Return target card from an opponent's graveyard to their hand. Put a +1/+1 counter on target "
         + "creature.")]
@@ -568,40 +530,35 @@ public sealed partial class EffectClassifierTests
     [InlineData("Shieldmage Advocate", "Creature — Human Cleric",
         "{T}: Return target card from an opponent's graveyard to their hand. Prevent all damage that would be "
         + "dealt to any target this turn by a source of your choice.")]
-    public void Classify_TheDecember12Ruling_AnOpponentsGraveyardToTheirHand_IsNotRegrowth(string name, string typeLine, string oracle)
+    public void Classify_AnOpponentsGraveyardToTheirHand_IsNotRegrowth(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
 
     [Theory]
-    // Ruled 2026-12-12: the veto blanks only the sentence that hands the
-    // opponent's cards back; Pulsemage Advocate's own 'return target creature card
-    // from your graveyard to the battlefield' stays Reanimate.
+    // The veto blanks only the sentence that hands the opponent's cards back; Pulsemage Advocate's own
+    // 'return target creature card from your graveyard to the battlefield' stays Reanimate.
     [InlineData("Pulsemage Advocate", "Creature — Human Cleric",
         "{T}: Return three target cards from an opponent's graveyard to their hand. Return target creature "
         + "card from your graveyard to the battlefield.")]
-    public void Classify_TheDecember12Ruling_PulsemageAdvocateKeepsItsReanimate(string name, string typeLine, string oracle)
+    public void Classify_PulsemageAdvocateKeepsItsReanimate(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));
     }
 
     [Theory]
-    // Ruled 2026-12-12: Shieldmage Advocate loses Regrowth and keeps Protection
-    // ('resta Protection').
     [InlineData("Shieldmage Advocate", "Creature — Human Cleric",
         "{T}: Return target card from an opponent's graveyard to their hand. Prevent all damage that would be "
         + "dealt to any target this turn by a source of your choice.")]
-    public void Classify_TheDecember12Ruling_ShieldmageAdvocateKeepsItsProtection(string name, string typeLine, string oracle)
+    public void Classify_ShieldmageAdvocateKeepsItsProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Read 2026-12-20: the hand named before the card (Desecrator Hag; Storrev,
-    // Devkarin Lich, ruled the same day), a card an opponent chooses in your
-    // graveyard and returned later (Shrouded Lore, O-Kagachi Made Manifest), and a
-    // cast from among the cards you own exiled out of a graveyard (Dawnhand
-    // Dissident).
+    // The hand named before the card (Desecrator Hag; Storrev, Devkarin Lich), a card an opponent chooses in
+    // your graveyard and returned later (Shrouded Lore, O-Kagachi Made Manifest), and a cast from among the
+    // cards you own exiled out of a graveyard (Dawnhand Dissident).
     [InlineData("Desecrator Hag", "Creature — Hag",
         "When this creature enters, return to your hand the creature card in your graveyard with the greatest "
         + "power. If two or more cards are tied for greatest power, you choose one of them.")]
@@ -623,17 +580,15 @@ public sealed partial class EffectClassifierTests
         "{T}, Blight 1: Surveil 1.\n{T}, Blight 2: Exile target card from a graveyard.\nDuring your turn, you "
         + "may cast creature spells from among cards you own exiled with this creature by removing three "
         + "counters from among creatures you control in addition to paying their other costs.")]
-    public void Classify_TheDecember20Readings_IsRegrowth(string name, string typeLine, string oracle)
+    public void Classify_AHandNamedFirstAChosenCardOrACastFromExile_IsRegrowth(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
 
     [Theory]
-    // Read 2026-12-20, the borders of those readings: a card put into your
-    // graveyard this turn and returned to the hand is a save (No Rest for the
-    // Wicked), and the cast from among the cards you own exiled with it stays out
-    // when only a tribe may be cast (Intrepid Paleontologist's Dinosaurs, Boiling
-    // Rock Rioter's Allies).
+    // A card put into your graveyard this turn and returned to the hand is a save (No Rest for the Wicked),
+    // and the cast from among the cards you own exiled with it stays out when only a tribe may be cast
+    // (Intrepid Paleontologist's Dinosaurs, Boiling Rock Rioter's Allies).
     [InlineData("No Rest for the Wicked", "Enchantment",
         "Sacrifice this enchantment: Return to your hand all creature cards in your graveyard that were put "
         + "there from the battlefield this turn.")]
@@ -646,7 +601,7 @@ public sealed partial class EffectClassifierTests
         "Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.)\nTap an "
         + "untapped Ally you control: Exile target card from a graveyard.\nWhenever this creature attacks, you "
         + "may cast an Ally spell from among cards you own exiled with this creature.")]
-    public void Classify_TheDecember20Readings_IsNotRegrowth(string name, string typeLine, string oracle)
+    public void Classify_ASaveOrATribalCastFromExile_IsNotRegrowth(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
@@ -657,7 +612,7 @@ public sealed partial class EffectClassifierTests
         "Enchant instant card in a graveyard\nWhenever you cast a sorcery spell, copy the enchanted instant "
         + "card. You may cast the copy without paying its mana cost. If you do, exile the enchanted card and "
         + "attach this Aura to another instant card in a graveyard.")]
-    public void Classify_TheDecember23Reading_AnInstantEnchantedInAGraveyardAndCopied_IsRegrowth(string name, string typeLine, string oracle)
+    public void Classify_AnInstantEnchantedInAGraveyardAndCopied_IsRegrowth(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }

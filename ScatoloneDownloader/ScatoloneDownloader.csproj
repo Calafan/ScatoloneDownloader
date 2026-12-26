@@ -48,7 +48,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.11" />
-		<PackageReference Include="SkiaSharp" Version="2.88.9" />
+		<PackageReference Include="SkiaSharp" Version="4.159.0" />
 		<PackageReference Include="Spectre.Console.Cli" Version="0.55.0" />
 	</ItemGroup>
 
@@ -60,5 +60,12 @@
 	<ItemGroup>
 		<InternalsVisibleTo Include="ScatoloneDownloader.Tests" />
 	</ItemGroup>
+
+	<!-- SkiaSharp ships the 100 MB debug symbols of its native library: keep them out of publish. -->
+	<Target Name="LeaveNativeSymbolsOut" AfterTargets="ComputeResolvedFilesToPublishList">
+		<ItemGroup>
+			<ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+		</ItemGroup>
+	</Target>
 
 </Project>

@@ -38,10 +38,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A LAND is exempt from that, ruled 2026-10-13: the restricted lands are
-    // ManaFixing by hand 8 of 8, the restricted non-lands 0 of 8. Great Hall of
-    // the Citadel also needed "two mana in any combination of colors" read,
-    // which Wizard's Rockets, paying {X} for it, shows on a non-land.
+    // A LAND is exempt from that: a land with restricted mana is ManaFixing, a non-land is not. Great Hall of
+    // the Citadel also needs "two mana in any combination of colors" read, which Wizard's Rockets, paying {X}
+    // for it, shows on a non-land.
     [InlineData("Great Hall of the Citadel", "Land",
         "{T}: Add {C}.\n{1}, {T}: Add two mana in any combination of colors. Spend this mana only to cast "
         + "legendary spells.")]
@@ -56,8 +55,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A LAND kept out of the few is ManaFixing, ruled 2026-09-27: "in caso di
-    // terre è ManaFix".
+    // A LAND kept out of the few is ManaFixing.
     [InlineData("Ainok Wayfarer", "Creature — Dog Scout",
         "When this creature enters, mill three cards. You may put a land card from among them into your hand. "
         + "If you don't, put a +1/+1 counter on this creature. (To mill three cards, put the top three cards of "
@@ -70,9 +68,8 @@ public sealed partial class EffectClassifierTests
         + "from among them and put it into your hand. Put the rest on the bottom of your library in a random "
         + "order. If you didn't put a card into your hand this way, proliferate. (Choose any number of "
         + "permanents and/or players, then give each another counter of each kind already there.)")]
-    // …and the keep said THIS WAY, ruled 2026-12-08 ("MF a tutte"): all the lands revealed (Mulch, Wrenn and Seven's +1
-    // word for word), one land milled again and again (Sparring Dummy,
-    // CardAdvantage too), or a basic type (Merfolk Wayfinder).
+    // …and the keep said THIS WAY: all the lands revealed (Mulch, Wrenn and Seven's +1 word for word), one
+    // land milled again and again (Sparring Dummy, CardAdvantage too), or a basic type (Merfolk Wayfinder).
     [InlineData("Mulch", "Sorcery",
         "Reveal the top four cards of your library. Put all land cards revealed this way into your hand and "
         + "the rest into your graveyard.")]
@@ -91,11 +88,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // …but pay MANA on top of the tap and the card converts colour instead of
-    // making it, which is the whole job. Any price converted until 2026-09-29;
-    // since "solo il mana converte" only mana does (Gene Pollinator moved to
-    // Classify_ANonManaPriceLeavesASource_IsRampNotManaFixing). A LAND is exempt
-    // and never asked — 17 of 17.
+    // …but pay MANA on top of the tap and the card converts colour instead of making it, which is the whole
+    // job. Only a price in mana converts. A LAND is exempt and never asked.
     [InlineData("Mana Prism", "Artifact", "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.")]
     [InlineData("Celestial Prism", "Artifact", "{2}, {T}: Add one mana of any color.")]
     [InlineData("Birds of Paradise, but a land", "Land", "{T}: Add one mana of any color.")]
@@ -120,9 +114,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A LAND that fetches a land onto the battlefield, sacrificing itself or for a
-    // price, is a fetch land: 18 of 18 reviewed cards written this way are
-    // ManaFixing (Shire Terrace the latest, 2026-09-29), and none is Ramp.
+    // A LAND that fetches a land onto the battlefield, sacrificing itself or for a price, is a fetch land:
+    // ManaFixing and not Ramp (Shire Terrace).
     [InlineData("Shire Terrace", "Land",
         "{T}: Add {C}.\n{1}, {T}, Sacrifice this land: Search your library for a basic land card, put it onto "
         + "the battlefield tapped, then shuffle.")]
@@ -141,8 +134,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Multiversal Passage", "Land",
         "As this land enters, choose a basic land type. Then you may pay 2 life. If you don't, it enters "
         + "tapped.\nThis land is the chosen type.")]
-    // …and so does a land tapping for two colours at once: the Ravnica Karoos,
-    // ruled 2026-10-13 once the Karoos lost Ramp.
+    // …and so does a land tapping for two colours at once: the Ravnica Karoos.
     [InlineData("Azorius Chancery", "Land",
         "This land enters tapped.\nWhen this land enters, return a land you control to its owner's hand.\n{T}: "
         + "Add {W}{U}.")]
@@ -155,10 +147,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // "Spend mana as though it were mana of any type" riding on what the card does
-    // fixes no mana base: 3 of the 4 reviewed riders are untagged (Abstruse
-    // Appropriation, Outrageous Robbery, Case File Auditor), read 2026-09-29.
-    // North Star, whose whole activation is the permission, is the exception.
+    // "Spend mana as though it were mana of any type" riding on what the card does fixes no mana base
+    // (Abstruse Appropriation, Outrageous Robbery, Case File Auditor). North Star, whose whole activation is
+    // the permission, is the exception.
     [InlineData("Abstruse Appropriation", "Instant",
         "Devoid (This card has no color.)\nExile target nonland permanent. You may cast that card for as long "
         + "as it remains exiled, and you may spend colorless mana as though it were mana of any color to cast "
@@ -174,9 +165,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A land fetched to HAND fixes the colour you are short of and ramps
-    // nothing — the land still has to be played, off your one land drop. Ruled
-    // 2026-09-18; tagged on 28 of the 30 reviewed cards of this shape.
+    // A land fetched to HAND fixes the colour you are short of and ramps nothing — the land still has to be
+    // played, off your one land drop.
     [InlineData("Abzan Monument", "Artifact",
         "When this artifact enters, search your library for a basic Plains, Swamp, or Forest card, reveal it, put it into your hand, then shuffle.")]
     [InlineData("Spineseeker Centipede", "Creature — Insect",
@@ -201,14 +191,11 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A Treasure is a Lotus Petal in token form: it always fixes, and it ramps
-    // when you get several at once — ruled 2026-09-18 — or when an ACTIVATED
-    // ability makes it. One, once, is a rider, the line drawn for the Clue; and
-    // ONE PER TRIGGER is never Ramp, ruled 2026-09-29 ("un Treasure per trigger
-    // mai"), which moved Gilded Ghoda from true to false and reads "a Treasure
-    // for each" on a trigger as one per trigger (Edward Kenway). Treasures
-    // counted by a removal spell's EXCESS DAMAGE are its rider (Bottle-Cap
-    // Blast, Hell to Pay).
+    // A Treasure is a Lotus Petal in token form: it always fixes, and it ramps when you get several at once
+    // or when an ACTIVATED ability makes it. One, once, is a rider, the line drawn for the Clue; and ONE PER
+    // TRIGGER is never Ramp, "a Treasure for each" on a trigger reading as one per trigger (Edward Kenway,
+    // Gilded Ghoda). Treasures counted by a removal spell's EXCESS DAMAGE are its rider (Bottle-Cap Blast,
+    // Hell to Pay).
     [InlineData("Professional Wrestler", "Creature — Human Warrior",
         "When this creature enters, create a Treasure token.", false)]
     [InlineData("Gilded Ghoda", "Creature — Frog Mount",
@@ -254,10 +241,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A Treasure a token the card creates will make is the token's, ruled
-    // 2026-09-29 on There and Back Again ("non crea Treasure ma li crea il token
-    // che viene creato solo quando muore"): Smaug's fourteen Treasures are
-    // Smaug's, and the Goblin Shaman's are the Goblin's.
+    // A Treasure a token the card creates will make is the token's (There and Back Again): Smaug's fourteen
+    // Treasures are Smaug's, and the Goblin Shaman's are the Goblin's.
     [InlineData("There and Back Again", "Enchantment — Saga",
         "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Up to "
         + "one target creature can't block for as long as you control this Saga. The Ring tempts you.\nII — "
@@ -288,9 +273,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A colour filter: you feed it mana and it hands back a colour you did not
-    // have. Ruled 2026-09-18, the mirror of the Ramp ruling — the ability that
-    // adds no mana converts colour, and that IS the job.
+    // A colour filter: you feed it mana and it hands back a colour you did not have. The ability that adds no
+    // mana converts colour, and that IS the job.
     [InlineData("Farrelite Priest", "Creature — Human Cleric", "{1}: Add {W}.")]
     [InlineData("Fire Sprites", "Creature — Faerie", "Flying\n{G}, {T}: Add {R}.")]
     [InlineData("Agent of Stromgald", "Creature — Human Spellshaper", "{R}: Add {B}.")]
@@ -336,8 +320,6 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // "Add two mana of different colors", ManaFixing by hand on both reviewed
-    // cards (2026-10-29).
     [InlineData("Interplanar Beacon", "Land",
         "Whenever you cast a planeswalker spell, you gain 1 life.\n{T}: Add {C}.\n{1}, {T}: Add two mana of "
         + "different colors. Spend this mana only to cast planeswalker spells.")]
@@ -350,12 +332,12 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // 'All lands have "{T}: Add one mana of any color"' is the one mana granted to
-    // lands, which fixes (Toxicrene, ManaFixing alone by hand, read 2026-10-24).
+    // 'All lands have "{T}: Add one mana of any color"' is the one mana granted to lands, which fixes
+    // (Toxicrene).
     [InlineData("Toxicrene", "Creature — Tyranid",
         "Reach, deathtouch\nHypertoxic Miasma — All lands have \"{T}: Add one mana of any color\" and lose all "
         + "other abilities.")]
-    public void Classify_TheOctober24RampPass_OneManaForAllLands_IsManaFixingNotRamp(string name, string typeLine, string oracle)
+    public void Classify_OneManaForAllLands_IsManaFixingNotRamp(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -364,9 +346,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-10-16 (M1): a land made the basic type of your choice is
-    // ManaFixing ("MF a entrambe", Mystic Compass and Jinx). Readings: lands found
-    // and revealed into your hand, and a reveal until a land card goes to hand.
+    // A land made the basic type of your choice is ManaFixing (Mystic Compass, Jinx). So are lands found and
+    // revealed into your hand, and a reveal until a land card goes to hand.
     [InlineData("Mystic Compass", "Artifact",
         "{1}, {T}: Target land becomes the basic land type of your choice until end of turn.")]
     [InlineData("Jinx", "Instant",
@@ -387,15 +368,14 @@ public sealed partial class EffectClassifierTests
         "Survival — At the beginning of your second main phase, if this creature is tapped, reveal cards from "
         + "the top of your library until you reveal a land card. Put that card into your hand and the rest on "
         + "the bottom of your library in a random order.")]
-    public void Classify_TheOctober16ManaFixingPass_IsManaFixing(string name, string typeLine, string oracle)
+    public void Classify_AChosenBasicTypeOrALandRevealedToHand_IsManaFixing(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
 
     [Theory]
-    // Vetoes of 2026-10-16: a Treasure maker lent for a turn, and mana of the
-    // colour the cost already paid, or of any colour only when the card returned
-    // is green.
+    // Not ManaFixing: a Treasure maker lent for a turn, and mana of the colour the cost already paid, or of
+    // any colour only when the card returned is green.
     [InlineData("Furnace Reins", "Sorcery",
         "Gain control of target creature until end of turn. Untap that creature. Until end of turn, it gains "
         + "haste and \"Whenever this creature deals combat damage to a player or battle, create a Treasure "
@@ -412,15 +392,14 @@ public sealed partial class EffectClassifierTests
         + "Return target instant or sorcery card from your graveyard to your hand. If it's a green card, add "
         + "one mana of any color.\n−7: Draw cards equal to half the number of cards in your library, rounded up. "
         + "You get an emblem with \"You have no maximum hand size.\"")]
-    public void Classify_TheOctober16ManaFixingPass_IsNotManaFixing(string name, string typeLine, string oracle)
+    public void Classify_ALentTreasureMakerOrAColourAlreadyPaid_IsNotManaFixing(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
 
     [Theory]
-    // Ruled 2026-11-05 (Stoic Farmer, named): a land searched to hand is
-    // ManaFixing, a basic or a Plains card alike, and the same card puts it onto
-    // the battlefield on the other branch of the condition, which is Ramp.
+    // A land searched to hand is ManaFixing, a basic or a Plains card alike, and the same card puts it onto
+    // the battlefield on the other branch of the condition, which is Ramp (Stoic Farmer).
     [InlineData("Stoic Farmer", "Creature — Dwarf Peasant",
         "When this creature enters, search your library for a basic Plains card and reveal it. If an opponent "
         + "controls more lands than you, put it onto the battlefield tapped. Otherwise, put it into your hand. "
@@ -435,7 +414,7 @@ public sealed partial class EffectClassifierTests
         "Devoid (This card has no color.)\nSearch your library for a basic land card and reveal it. You may "
         + "put that card onto the battlefield tapped if you control a land named Wastes. Otherwise, put that "
         + "card into your hand. Then shuffle.")]
-    public void Classify_TheNovember5Ruling_ALandToHandOnTheOtherBranch_IsManaFixing(string name, string typeLine, string oracle)
+    public void Classify_ALandToHandOnTheOtherBranch_IsManaFixing(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -444,15 +423,14 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-12-13 (Analyze the Pollen, Tutor by hand): the basic land card
-    // the first branch sends to the hand is ManaFixing, as on Stoic Farmer's other
-    // branch, and the wider search of the evidence branch keeps Tutor.
+    // The basic land card the first branch sends to the hand is ManaFixing, as on Stoic Farmer's other
+    // branch, and the wider search of the evidence branch keeps Tutor (Analyze the Pollen).
     [InlineData("Analyze the Pollen", "Sorcery",
         "As an additional cost to cast this spell, you may collect evidence 8. (Exile cards with total mana "
         + "value 8 or greater from your graveyard.)\nSearch your library for a basic land card. If evidence was "
         + "collected, instead search your library for a creature or land card. Reveal that card, put it into "
         + "your hand, then shuffle.")]
-    public void Classify_TheDecember13Ruling_ABasicLandToHandOnTheFirstBranch_IsManaFixingAndTutor(string name, string typeLine, string oracle)
+    public void Classify_ABasicLandToHandOnTheFirstBranch_IsManaFixingAndTutor(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -467,21 +445,19 @@ public sealed partial class EffectClassifierTests
         + "battlefield tapped if it's a land card. Otherwise, put it into your hand. Then shuffle.\n• Put a "
         + "+1/+1 counter on target creature you control. It deals damage equal to its power to target creature "
         + "you don't control.\n• Exile target artifact or enchantment.")]
-    // …and so is "all creature and land cards" revealed (Lair Delve), 2026-12-08.
+    // …and so is "all creature and land cards" revealed (Lair Delve).
     [InlineData("Lair Delve", "Sorcery",
         "Reveal the top two cards of your library. Put all creature and land cards revealed this way into "
         + "your hand and the rest on the bottom of your library in any order.")]
-    public void Classify_TheNovember5Ruling_ACreatureOrLandSearch_IsNotManaFixing(string name, string typeLine, string oracle)
+    public void Classify_ACreatureOrLandSearch_IsNotManaFixing(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
 
     [Theory]
-    // The Cultivate split, ruled 2026-11-10 ("Ramp+MF a tutte"): the land put
-    // onto the battlefield is Ramp, the land put into your hand is ManaFixing, as
-    // a land to hand has been since 2026-09-18. "The rest" too (Boreas Charger),
-    // across a sentence (Verdant Mastery), and in a d20 table (Druid of the
-    // Emerald Grove, tagged by hand before the ruling).
+    // The Cultivate split: the land put onto the battlefield is Ramp, the land put into your hand is
+    // ManaFixing, as any land to hand is. "The rest" too (Boreas Charger), across a sentence (Verdant
+    // Mastery), and in a d20 table (Druid of the Emerald Grove).
     [InlineData("Flare of Cultivation", "Sorcery",
         "You may sacrifice a nontoken green creature rather than pay this spell's mana cost.\nSearch your "
         + "library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and "
@@ -504,7 +480,7 @@ public sealed partial class EffectClassifierTests
         + "roll a d20.\n9 or less | Put those cards into your hand, then shuffle.\n10—19 | Put one of those cards "
         + "onto the battlefield tapped and the other into your hand, then shuffle.\n20+ | Put those cards onto "
         + "the battlefield tapped, then shuffle.")]
-    public void Classify_TheNovember10Ruling_TheCultivateSplit_IsRampAndManaFixing(string name, string typeLine, string oracle)
+    public void Classify_TheCultivateSplit_IsRampAndManaFixing(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -513,9 +489,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // One basic land type ADDED to every land, ruled 2026-11-10 ("MF a
-    // tutte"): the colour lands on all your lands, symmetric (Yavimaya, Blanket of
-    // Night) or yours alone (Swampbenders).
+    // One basic land type ADDED to every land: the colour lands on all your lands, symmetric (Yavimaya,
+    // Blanket of Night) or yours alone (Swampbenders).
     [InlineData("Yavimaya, Cradle of Growth", "Legendary Land",
         "Each land is a Forest in addition to its other land types.")]
     [InlineData("Blanket of Night", "Enchantment",
@@ -528,18 +503,16 @@ public sealed partial class EffectClassifierTests
         "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nAll "
         + "lands are Islands in addition to their other types.\nCreatures without flying or islandwalk can't "
         + "attack.")]
-    public void Classify_TheNovember10Ruling_ABasicTypeAddedToEveryLand_IsManaFixing(string name, string typeLine, string oracle)
+    public void Classify_ABasicTypeAddedToEveryLand_IsManaFixing(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
 
     [Theory]
-    // Read 2026-11-10 beside the two rulings: one TARGET land of a fixed type
-    // (Xolatoyac, 0 of 2 reviewed), a type that replaces instead of adding (Blood
-    // Moon), the non-lands that remain after a land search (Nissa, Nature's
-    // Artisan), a permission to spend one colour as any riding on what the card
-    // does (Grell Philosopher), and counters stored by a bare tap and cashed on a
-    // trigger, a source (Coalition Relic, Ramp alone).
+    // Not ManaFixing: one TARGET land of a fixed type (Xolatoyac), a type that replaces instead of adding
+    // (Blood Moon), the non-lands that remain after a land search (Nissa, Nature's Artisan), a permission to
+    // spend one colour as any riding on what the card does (Grell Philosopher), and counters stored by a bare
+    // tap and cashed on a trigger, a source (Coalition Relic, Ramp alone).
     [InlineData("Xolatoyac, the Smiling Flood", "Legendary Creature — Salamander Serpent",
         "Whenever Xolatoyac enters or attacks, put a flood counter on target land. That land is an Island in "
         + "addition to its other types for as long as it has a flood counter on it.\nAt the beginning of your "
@@ -558,15 +531,14 @@ public sealed partial class EffectClassifierTests
         "{T}: Add one mana of any color.\n{T}: Put a charge counter on this artifact.\nAt the beginning of your "
         + "first main phase, remove all charge counters from this artifact. Add one mana of any color for each "
         + "charge counter removed this way.")]
-    public void Classify_TheNovember10ManaFixingPass_IsNotManaFixing(string name, string typeLine, string oracle)
+    public void Classify_OneTargetLandAReplacedTypeOrAStoredCounter_IsNotManaFixing(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
 
     [Theory]
-    // Read 2026-11-12: mana from snow sources spent as though any colour on the
-    // cards it exiled (Draugr Necromancer, Reanimate alone by hand), and Treasures
-    // an opponent creates (Ingenious Mastery).
+    // Mana from snow sources spent as though any colour on the cards it exiled (Draugr Necromancer), and
+    // Treasures an opponent creates (Ingenious Mastery).
     [InlineData("Draugr Necromancer", "Snow Creature — Zombie Cleric",
         "If a nontoken creature an opponent controls would die, exile that card with an ice counter on it "
         + "instead.\nYou may cast spells from among cards in exile your opponents own with ice counters on them, "
@@ -575,113 +547,102 @@ public sealed partial class EffectClassifierTests
         "You may pay {2}{U} rather than pay this spell's mana cost.\nIf the {2}{U} cost was paid, you draw "
         + "three cards, then an opponent creates two Treasure tokens and they scry 2. If that cost wasn't paid, "
         + "you draw X cards.")]
-    public void Classify_TheNovember12Readings_IsNotManaFixing(string name, string typeLine, string oracle)
+    public void Classify_ColoursForExiledCardsOrAnOpponentsTreasure_IsNotManaFixing(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
 
     [Theory]
-    // Read 2026-12-12: the Time Spiral storage lands pay for X mana in any
-    // combination of TWO named colours, which is the colour a land fixes:
-    // ManaFixing and Ramp by hand on 12-09, 5 of 5 reviewed. The same wording off
-    // a storage land was measured and rejected (Burnt Offering, Vivi Ornitier:
-    // Ramp by hand).
+    // The Time Spiral storage lands pay for X mana in any combination of TWO named colours, which is the
+    // colour a land fixes: ManaFixing and Ramp. The same wording off a storage land is not ManaFixing (Burnt
+    // Offering, Vivi Ornitier).
     [InlineData("Calciform Pools", "Land",
         "{T}: Add {C}.\n{1}, {T}: Put a storage counter on this land.\n{1}, Remove X storage counters from this "
         + "land: Add X mana in any combination of {W} and/or {U}.")]
     [InlineData("Molten Slagheap", "Land",
         "{T}: Add {C}.\n{1}, {T}: Put a storage counter on this land.\n{1}, Remove X storage counters from this "
         + "land: Add X mana in any combination of {B} and/or {R}.")]
-    public void Classify_TheDecember12Readings_AStorageLandOfTwoColours_IsManaFixing(string name, string typeLine, string oracle)
+    public void Classify_AStorageLandOfTwoColours_IsManaFixing(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
 
     [Theory]
-    // Ruled 2026-12-12 (the Cabal Coffers veto): a paid ability that adds a colour
-    // FOR EACH thing you control is more mana, not the same mana in another
-    // colour. Cabal Coffers is Ramp alone by hand (12-10); Magus of the Coffers
-    // says the same.
+    // A paid ability that adds a colour FOR EACH thing you control is more mana, not the same mana in another
+    // colour (Cabal Coffers, Magus of the Coffers).
     [InlineData("Cabal Coffers", "Land",
         "{2}, {T}: Add {B} for each Swamp you control.")]
     [InlineData("Magus of the Coffers", "Creature — Human Wizard",
         "{2}, {T}: Add {B} for each Swamp you control.")]
-    public void Classify_TheDecember12Readings_ManaHandedBackForEach_IsNotManaFixing(string name, string typeLine, string oracle)
+    public void Classify_ManaHandedBackForEach_IsNotManaFixing(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
 
     [Theory]
-    // Ruled 2026-12-12 (the Vraska veto): a sentence of its own, 'They create a
-    // Treasure token', after an effect aimed at an opponent hands the Treasure to
-    // that opponent. Vraska, the Cutting Glare is RemovePermanent alone by hand
-    // (12-09).
+    // A sentence of its own, 'They create a Treasure token', after an effect aimed at an opponent hands the
+    // Treasure to that opponent (Vraska, the Cutting Glare).
     [InlineData("Vraska, the Cutting Glare", "Legendary Creature — Gorgon Assassin",
         "Deathtouch\nWhen Vraska enters, if you control six or more lands, destroy target permanent an "
         + "opponent controls. They create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: "
         + "Add one mana of any color.\")")]
-    public void Classify_TheDecember12Readings_ATreasureTheyCreateAfterADestroy_IsNotManaFixing(string name, string typeLine, string oracle)
+    public void Classify_ATreasureTheyCreateAfterADestroy_IsNotManaFixing(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
 
     [Theory]
-    // The Vraska veto stays on the sentence 'They create': Pain Distributor's ',
-    // they create' is the player who cast the spell, each player's, and is
-    // ManaFixing by hand (10-09).
+    // That holds for the sentence 'They create' alone: Pain Distributor's ', they create' is the player who
+    // cast the spell, each player's, and is ManaFixing.
     [InlineData("Pain Distributor", "Creature — Devil Citizen",
         "Menace\nWhenever a player casts their first spell each turn, they create a Treasure token.\nWhenever "
         + "an artifact an opponent controls is put into a graveyard from the battlefield, this creature deals 1 "
         + "damage to that player.")]
-    public void Classify_TheDecember12Readings_ATreasureForEachPlayer_IsManaFixing(string name, string typeLine, string oracle)
+    public void Classify_ATreasureForEachPlayer_IsManaFixing(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
 
     [Theory]
-    // Readings of rulings already made. Several basic lands put on top fix as one
-    // does (2026-12-15).
+    // Several basic lands put on top fix as one does.
     [InlineData("Scouting Trek", "Sorcery",
         "Search your library for any number of basic land cards, reveal those cards, then shuffle and put "
         + "them on top.")]
-    // A land of yours made the basic type of your choice (2026-12-18).
+    // A land of yours made the basic type of your choice.
     [InlineData("Unstable Frontier", "Land",
         "{T}: Add {C}.\n{T}: Target land you control becomes the basic land type of your choice until end of "
         + "turn.")]
-    // A land that fetches two lands of different types fixes, and ramps as well
-    // (2026-12-17).
+    // A land that fetches two lands of different types fixes, and ramps as well.
     [InlineData("Krosan Verge", "Land",
         "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for a "
         + "Forest card and a Plains card, put them onto the battlefield tapped, then shuffle.")]
-    // Five lands paid for one of each basic type (2026-12-13).
+    // Five lands paid for one of each basic type.
     [InlineData("Gaea's Balance", "Sorcery",
         "As an additional cost to cast this spell, sacrifice five lands.\nSearch your library for a land card "
         + "of each basic land type, put those cards onto the battlefield, then shuffle.")]
-    // A land tapped for mana makes the colour of your choice instead (2026-12-17).
+    // A land tapped for mana makes the colour of your choice instead.
     [InlineData("Harvest Mage", "Creature — Human Spellshaper",
         "{G}, {T}, Discard a card: Until end of turn, if you tap a land for mana, it produces one mana of a "
         + "color of your choice instead of any other type and amount.")]
     [InlineData("Pulse of Llanowar", "Enchantment",
         "If a basic land you control is tapped for mana, it produces mana of a color of your choice instead "
         + "of any other type.")]
-    // An Aura making its land several basic types at once (2026-12-17).
+    // An Aura making its land several basic types at once.
     [InlineData("Lush Growth", "Enchantment — Aura",
         "Enchant land\nEnchanted land is a Mountain, Forest, and Plains.")]
-    // A land card chosen out of an opponent's exiled cards and played
-    // (2026-12-13).
+    // A land card chosen out of an opponent's exiled cards and played.
     [InlineData("Ensign Pavel Chekov", "Legendary Creature — Human Pilot",
         "Strange new worlds — When Ensign Chekov enters, each opponent exiles the top X cards of their "
         + "library, where X is the number of differently named lands you control. For each opponent, choose a "
         + "land card that player owns exiled this way. You may play the chosen cards for as long as they remain "
         + "exiled.")]
-    public void Classify_TheDecember20Readings_IsManaFixing(string name, string typeLine, string oracle)
+    public void Classify_OtherWaysALandGivesAColour_IsManaFixing(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
 
     [Theory]
-    // Ruled 2026-12-20: one land swapped for any land card fixes, by a spell as by
-    // an activation, and the card keeps Tutor.
+    // One land swapped for any land card fixes, by a spell as by an activation, and the card keeps Tutor.
     [InlineData("Crop Rotation", "Instant",
         "As an additional cost to cast this spell, sacrifice a land.\nSearch your library for a land card, put "
         + "that card onto the battlefield, then shuffle.")]
@@ -700,7 +661,7 @@ public sealed partial class EffectClassifierTests
         + "the battlefield tapped, then shuffle.\n{3}{G}{G}, {T}, Sacrifice Genesis Device: Sacrifice any number "
         + "of lands you control, then search your library for up to that many land cards, put them onto the "
         + "battlefield tapped, then shuffle. Activate only as a sorcery.")]
-    public void Classify_TheDecember20Ruling_IsManaFixing(string name, string typeLine, string oracle)
+    public void Classify_ALandSwappedOrMadeTheChosenType_IsManaFixing(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
@@ -711,7 +672,7 @@ public sealed partial class EffectClassifierTests
         "Whenever a source you control deals damage to another player, put that many theft counters on this "
         + "enchantment.\n{2}{B}{B}, Remove X theft counters from this enchantment: Search your library for a "
         + "nonland card with mana value X, reveal it, put it into your hand, then shuffle.")]
-    public void Classify_TheDecember20Readings_IsNotManaFixing(string name, string typeLine, string oracle)
+    public void Classify_ANonlandCardSearchedToHand_IsNotManaFixing(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }
@@ -733,7 +694,7 @@ public sealed partial class EffectClassifierTests
         "Enchant player\nWhenever enchanted player is attacked, create a Gold token. Each opponent attacking "
         + "that player does the same. (A Gold token is an artifact with \"Sacrifice this token: Add one mana of "
         + "any color.\")")]
-    public void Classify_TheDecember24Ruling_AGoldToken_IsManaFixing(string name, string typeLine, string oracle)
+    public void Classify_AGoldToken_IsManaFixing(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.ManaFixing));
     }

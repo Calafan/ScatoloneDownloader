@@ -43,39 +43,34 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-06 under the 2026-10-15 ruling that the top of their library
-    // EXILED is Mill: 'exiles cards from the top of their library until they exile
-    // a land card' is the same attack with the words in the other order (Umbris,
-    // Fear Manifest, Mill by hand).
+    // 'Exiles cards from the top of their library until they exile a land card' is the same attack with the
+    // words in the other order (Umbris, Fear Manifest).
     [InlineData("Umbris, Fear Manifest", "Legendary Creature — Nightmare Horror",
         "Umbris gets +1/+1 for each card your opponents own in exile.\nWhenever Umbris or another Nightmare or "
         + "Horror you control enters, target opponent exiles cards from the top of their library until they "
         + "exile a land card.")]
-    public void Classify_TheNovember6Readings_ExilingTheTopUntilALandCard_IsMill(string name, string typeLine, string oracle)
+    public void Classify_ExilingTheTopUntilALandCard_IsMill(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
 
     [Theory]
-    // Read 2026-11-06 under 'a bare mill fills your own graveyard': 'for each
-    // opponent, you mill a card' names an opponent and mills YOU (Sivriss,
-    // Nightmare Speaker, untagged for Mill by hand).
+    // A bare mill fills your own graveyard: 'for each opponent, you mill a card' names an opponent and mills
+    // YOU (Sivriss, Nightmare Speaker).
     [InlineData("Sivriss, Nightmare Speaker", "Legendary Creature — Snake Cleric Warlock",
         "{T}, Sacrifice another creature or an artifact: For each opponent, you mill a card, then return that "
         + "card from your graveyard to your hand unless that player pays 3 life. (To mill a card, put the top "
         + "card of your library into your graveyard.)\nChoose a Background (You can have a Background as a "
         + "second commander.)")]
-    public void Classify_TheNovember6Readings_ForEachOpponentYouMill_IsNotMill(string name, string typeLine, string oracle)
+    public void Classify_ForEachOpponentYouMill_IsNotMill(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
 
     [Theory]
-    // RULED 2026-11-06 (Sì, entrambe Mill): an opponent who reveals from the top
-    // of their library until a card, that card taken, and the rest put into their
-    // graveyard is Mill, in both wordings: 'That player puts the rest of the
-    // revealed cards into their graveyard' (Curse of Unbinding) and 'and the rest
-    // into their graveyard' (Smeagol, Helpful Guide).
+    // An opponent who reveals from the top of their library until a card, that card taken, and the rest put
+    // into their graveyard is Mill, in both wordings: 'That player puts the rest of the revealed cards into
+    // their graveyard' (Curse of Unbinding) and 'and the rest into their graveyard' (Smeagol, Helpful Guide).
     [InlineData("Curse of Unbinding", "Enchantment — Aura Curse",
         "Enchant player\nAt the beginning of enchanted player's upkeep, that player reveals cards from the top "
         + "of their library until they reveal a creature card. Put that card onto the battlefield under your "
@@ -90,7 +85,7 @@ public sealed partial class EffectClassifierTests
         + "cards are revealed, whichever comes first. If an artifact card is revealed this way, put it onto the "
         + "battlefield under your control and sacrifice this artifact. Put the rest of the revealed cards into "
         + "that player's graveyard.")]
-    public void Classify_TheNovember6Ruling_ARevealUntilWithTheRestInTheirGraveyard_IsMill(string name, string typeLine, string oracle)
+    public void Classify_ARevealUntilWithTheRestInTheirGraveyard_IsMill(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
@@ -103,27 +98,17 @@ public sealed partial class EffectClassifierTests
         + "creatures than they do and is their opponent. The first player may reveal cards from the top of "
         + "their library until they reveal a creature card. If the first player does, that player puts that "
         + "card onto the battlefield and all other cards revealed this way into their graveyard.")]
-    public void Classify_TheNovember6Ruling_ARevealUntilOfTheirOwnLibrary_IsNotMill(string name, string typeLine, string oracle)
+    public void Classify_ARevealUntilOfTheirOwnLibrary_IsNotMill(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
 
     [Theory]
-    // The definition of 2026-11-10 (Glimpse the Unthinkable): ANOTHER player loses
-    // cards off the top of their library to your card, into their graveyard, or
-    // exiled when the card plays none of them. Read on the reveal wordings (Mind
-    // Funeral's 'all cards revealed this way', Telemin Performance's 'all
-    // noncreature cards', Destroy the Evidence's 'its controller', Dakra Mystic's
-    // 'their owners' graveyards'); 'Mill', a top looked at and the card for the
-    // graveyard chosen by you (Wand of Denial, Thief of Sanity); 'each player'
-    // exiling (Timesifter, OVERTURNED 2026-12-12 by 'lasciare senza Mill': it
-    // moved to Classify_TheDecember12Ruling_AnExileOfTheTopThatOnlyFeedsAComparison_IsNotMill);
-    // Ashiok, Nightmare Muse ('Conta, come Burn', a token's quoted ability)
-    // was here until 2026-12-13, when Mill.md's Tokens ruling overturned it: it is
-    // in Classify_TheDecember13Ruling_WhatATokenMills_IsTheTokensAndNotMill now.
-    // Cruel Fate and Eye Spy, one card once, were here until the 2026-11-12
-    // threshold moved them to
-    // Classify_TheNovember12Ruling_OneOrTwoCardsMilledOnce_IsNotMill.
+    // Mill, defined from Glimpse the Unthinkable: ANOTHER player loses cards off the top of their library to
+    // your card, into their graveyard, or exiled when the card plays none of them. The reveal wordings count
+    // too (Mind Funeral's 'all cards revealed this way', Telemin Performance's 'all noncreature cards',
+    // Destroy the Evidence's 'its controller', Dakra Mystic's 'their owners' graveyards'), as does a top
+    // looked at with the card for the graveyard chosen by you (Wand of Denial, Thief of Sanity).
     [InlineData("Mind Funeral", "Sorcery",
         "Target opponent reveals cards from the top of their library until four land cards are revealed. That "
         + "player puts all cards revealed this way into their graveyard.")]
@@ -144,17 +129,15 @@ public sealed partial class EffectClassifierTests
         "Flying\nWhenever this creature deals combat damage to a player, look at the top three cards of that "
         + "player's library, exile one of them face down, then put the rest into their graveyard. You may cast "
         + "that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.")]
-    public void Classify_TheNovember10Definition_AnotherPlayersTopIntoTheirGraveyard_IsMill(string name, string typeLine, string oracle)
+    public void Classify_AnotherPlayersTopIntoTheirGraveyard_IsMill(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
 
     [Theory]
-    // Ruled 2026-11-10 'Fuori': the player who reveals their top KEEPS part of
-    // it, the named card into their hand (Petra Sphinx, Vexing Arcanix) or the
-    // permanents onto their own battlefield (Over the Top, Guild Feud, Pyxis of
-    // Pandemonium), so the card hands them something and is no attack on their
-    // library.
+    // The player who reveals their top KEEPS part of it, the named card into their hand (Petra Sphinx, Vexing
+    // Arcanix) or the permanents onto their own battlefield (Over the Top, Guild Feud, Pyxis of Pandemonium),
+    // so the card hands them something and is no attack on their library.
     [InlineData("Over the Top", "Sorcery",
         "Each player reveals a number of cards from the top of their library equal to the number of nonland "
         + "permanents they control, puts all permanent cards they revealed this way onto the battlefield, and "
@@ -176,30 +159,26 @@ public sealed partial class EffectClassifierTests
         "{T}: Each player exiles the top card of their library face down.\n{7}, {T}, Sacrifice this artifact: "
         + "Each player turns face up all cards they own exiled with this artifact, then puts all permanent "
         + "cards among them onto the battlefield.")]
-    public void Classify_TheNovember10Ruling_ARevealThePlayerKeepsPartOf_IsNotMill(string name, string typeLine, string oracle)
+    public void Classify_ARevealThePlayerKeepsPartOf_IsNotMill(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
 
     [Theory]
-    // Ruled 2026-11-10, 'Cellar Door è in effetti macina': the bottom card of
-    // their library put into their graveyard is the same attack as the top.
+    // The bottom card of their library put into their graveyard is the same attack as the top.
     [InlineData("Cellar Door", "Artifact",
         "{3}, {T}: Target player puts the bottom card of their library into their graveyard. If it's a "
         + "creature card, you create a 2/2 black Zombie creature token.")]
-    public void Classify_TheNovember10Ruling_TheBottomOfTheirLibrary_IsMill(string name, string typeLine, string oracle)
+    public void Classify_TheBottomOfTheirLibrary_IsMill(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
 
     [Theory]
-    // RULED 2026-11-12 ('Almeno 3 o ripetuto'): a mill made once has to take three
-    // cards or more. One or two, once, is a rider: 'mills a card' (Ray of
-    // Erasure), 'mills two cards' on entering (Watcher of the Wayside) or for each
-    // player (Halo-Charged Skaab), a top looked at with one card or that card put
-    // into their graveyard (Cruel Fate, Eye Spy, Wu Spy), and three looked at with
-    // one put back and the rest binned (Dimir Charm). Cruel Fate and Eye Spy
-    // pinned the 11-10 definition as Mill.
+    // A mill made once has to take three cards or more. One or two, once, is a rider: 'mills a card' (Ray of
+    // Erasure), 'mills two cards' on entering (Watcher of the Wayside) or for each player (Halo-Charged
+    // Skaab), a top looked at with one card or that card put into their graveyard (Cruel Fate, Eye Spy, Wu
+    // Spy), and three looked at with one put back and the rest binned (Dimir Charm).
     [InlineData("Ray of Erasure", "Instant",
         "Target player mills a card.\nDraw a card at the beginning of the next turn's upkeep.")]
     [InlineData("Watcher of the Wayside", "Artifact Creature — Golem",
@@ -221,7 +200,7 @@ public sealed partial class EffectClassifierTests
         "Choose one —\n• Counter target sorcery spell.\n• Destroy target creature with power 2 or less.\n• Look "
         + "at the top three cards of target player's library. Put one back and the rest into that player's "
         + "graveyard.")]
-    public void Classify_TheNovember12Ruling_OneOrTwoCardsMilledOnce_IsNotMill(string name, string typeLine, string oracle)
+    public void Classify_OneOrTwoCardsMilledOnce_IsNotMill(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
@@ -251,19 +230,16 @@ public sealed partial class EffectClassifierTests
         "Chroma — Reveal the top ten cards of your library. For each blue mana symbol in the mana costs of "
         + "the revealed cards, target opponent mills a card. Then put the cards you revealed this way on the "
         + "bottom of your library in any order.")]
-    public void Classify_TheNovember12Ruling_AMillRepeatedOrOfThreeOrCounted_IsMill(string name, string typeLine, string oracle)
+    public void Classify_AMillRepeatedOrOfThreeOrCounted_IsMill(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
 
     [Theory]
-    // RULED 2026-11-28 'Mill quando sono più carte' and 'Da 3': another
-    // player's top exiled for three cards or more (X, that many) that YOU may play
-    // is Mill, the cards you do not play lost (Dragon's Smile named; Outrageous
-    // Robbery, Bloodsoaked Insight). Read with it: lands only (Cosima), one chosen
-    // out of several (You Find Some Prisoners), put under your control (Oblivion
-    // Sower), the play on the next line (Jeleva), and the verb in front (Kotis,
-    // Gix).
+    // Another player's top exiled for three cards or more (X, that many) that YOU may play is Mill, the cards
+    // you do not play lost (Dragon's Smile, Outrageous Robbery, Bloodsoaked Insight). So are lands only
+    // (Cosima), one chosen out of several (You Find Some Prisoners), put under your control (Oblivion Sower),
+    // the play on the next line (Jeleva), and the verb in front (Kotis, Gix).
     [InlineData("Dragon's Smile", "Legendary Artifact — Vehicle",
         "Flying\nOnce during each of your turns, you may pay {0} rather than pay the mana cost for a spell you "
         + "cast from exile.\nWhenever Dragon's Smile deals combat damage to a player, that player exiles that "
@@ -309,7 +285,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Lord of the Void", "Creature — Demon",
         "Flying\nWhenever this creature deals combat damage to a player, exile the top seven cards of that "
         + "player's library, then put a creature card from among them onto the battlefield under your control.")]
-    public void Classify_TheNovember28Ruling_ThreeOrMoreOfTheirTopExiledForYouToPlay_IsMill(string name, string typeLine, string oracle)
+    public void Classify_ThreeOrMoreOfTheirTopExiledForYouToPlay_IsMill(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
@@ -352,39 +328,35 @@ public sealed partial class EffectClassifierTests
         "Imprint — When this artifact enters, each player exiles the top three cards of their "
         + "library.\nWhenever a player casts a spell from their hand, that player exiles it. If the player does, "
         + "they may cast a spell from among other cards exiled with this artifact without paying its mana cost.")]
-    public void Classify_TheNovember28Ruling_FewerThanThreeOrNotLostOrTheirOwn_IsNotMill(string name, string typeLine, string oracle)
+    public void Classify_FewerThanThreeOrNotLostOrTheirOwn_IsNotMill(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
 
     [Theory]
-    // 2026-12-12: 'Whenever a permanent becomes untapped, that permanent's
-    // controller mills a card' (Mesmeric Orb, Mill by hand 12-10).
+    // 'Whenever a permanent becomes untapped, that permanent's controller mills a card' (Mesmeric Orb).
     [InlineData("Mesmeric Orb", "Artifact",
         "Whenever a permanent becomes untapped, that permanent's controller mills a card.")]
-    public void Classify_TheDecember12Reading_AnUntapMillsItsController_IsMill(string name, string typeLine, string oracle)
+    public void Classify_AnUntapMillsItsController_IsMill(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
 
     [Theory]
-    // 2026-12-12 (lasciare senza Mill): 'each player exiles the top card of
-    // their library' that only feeds the extra-turn comparison is not Mill
-    // (Timesifter, untagged by hand 12-10).
+    // 'Each player exiles the top card of their library' that only feeds the extra-turn comparison is not
+    // Mill (Timesifter).
     [InlineData("Timesifter", "Artifact",
         "At the beginning of each upkeep, each player exiles the top card of their library. The player who "
         + "exiled the card with the greatest mana value takes an extra turn after this one. If two or more "
         + "players' cards are tied for greatest, the tied players repeat this process until the tie is broken.")]
-    public void Classify_TheDecember12Ruling_AnExileOfTheTopThatOnlyFeedsAComparison_IsNotMill(string name, string typeLine, string oracle)
+    public void Classify_AnExileOfTheTopThatOnlyFeedsAComparison_IsNotMill(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
 
     [Theory]
-    // 2026-12-14, reading of Mill.md (Exiled tops: exiled when the card plays none
-    // of them): 'exile the top three cards of target opponent's library' with
-    // nothing played, the verb in front (Grimoire Thief, Mindreaver, Jester's
-    // Scepter, unreviewed).
+    // Exiled tops are Mill when the card plays none of them: 'exile the top three cards of target opponent's
+    // library' with nothing played, the verb in front (Grimoire Thief, Mindreaver, Jester's Scepter).
     [InlineData("Grimoire Thief", "Creature — Merfolk Rogue",
         "Whenever this creature becomes tapped, exile the top three cards of target opponent's library face "
         + "down.\nYou may look at cards exiled with this creature.\n{U}, Sacrifice this creature: Turn all cards "
@@ -397,16 +369,14 @@ public sealed partial class EffectClassifierTests
         "When this artifact enters, exile the top five cards of target player's library face down. You may "
         + "look at those cards for as long as they remain exiled.\n{2}, {T}, Put a card exiled with this "
         + "artifact into its owner's graveyard: Counter target spell if it has the same name as that card.")]
-    public void Classify_TheDecember14Reading_ThreeOrMoreExiledWithNothingPlayed_IsMill(string name, string typeLine, string oracle)
+    public void Classify_ThreeOrMoreExiledWithNothingPlayed_IsMill(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
 
     [Theory]
-    // 2026-12-13 (Mill da 3 carte cercate): a library SEARCHED for three cards
-    // or more and the cards exiled is Mill, up to seven (Denying Wind, Mill by
-    // hand), three (Jester's Cap, Earwig Squad), up to three (Sadistic Sacrament)
-    // and X, the definition's amount not fixed
+    // A library SEARCHED for three cards or more and the cards exiled is Mill, up to seven (Denying Wind),
+    // three (Jester's Cap, Earwig Squad), up to three (Sadistic Sacrament) and X, the amount not fixed
     // (Neverending Torment, Nightmare Incursion).
     [InlineData("Denying Wind", "Sorcery",
         "Search target player's library for up to seven cards and exile them. Then that player shuffles.")]
@@ -429,7 +399,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Nightmare Incursion", "Sorcery",
         "Search target player's library for up to X cards, where X is the number of Swamps you control, and "
         + "exile them. Then that player shuffles.")]
-    public void Classify_TheDecember13Ruling_ThreeOrMoreSearchedAndExiled_IsMill(string name, string typeLine, string oracle)
+    public void Classify_ThreeOrMoreSearchedAndExiled_IsMill(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
@@ -450,23 +420,21 @@ public sealed partial class EffectClassifierTests
         "{2}, {T}, Sacrifice this artifact: Search target opponent's library for a card and exile it. Then "
         + "that player shuffles. Until the beginning of your next upkeep, you may play that card. At the "
         + "beginning of your next upkeep, if you haven't played it, put it into its owner's graveyard.")]
-    public void Classify_TheDecember13Ruling_OneSearchedCardExiled_IsNotMill(string name, string typeLine, string oracle)
+    public void Classify_OneSearchedCardExiled_IsNotMill(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
 
     [Theory]
-    // 2026-12-13 (Mill.md, Tokens): what a token the card makes does afterwards is
-    // the token's, as for Burn and Steal; Ashiok, Nightmare Muse's Nightmare token
-    // exiles the top two cards, and the card earns no Mill (Mill by hand until
-    // then).
+    // What a token the card makes does afterwards is the token's, as for Burn and Steal: Ashiok, Nightmare
+    // Muse's Nightmare token exiles the top two cards, and the card earns no Mill.
     [InlineData("Ashiok, Nightmare Muse", "Legendary Planeswalker — Ashiok",
         "+1: Create a 2/3 blue and black Nightmare creature token with \"Whenever this token attacks or "
         + "blocks, each opponent exiles the top two cards of their library.\"\n−3: Return target nonland "
         + "permanent to its owner's hand, then that player exiles a card from their hand.\n−7: You may cast up "
         + "to three spells from among face-up cards your opponents own from exile without paying their mana "
         + "costs.")]
-    public void Classify_TheDecember13Ruling_WhatATokenMills_IsTheTokensAndNotMill(string name, string typeLine, string oracle)
+    public void Classify_WhatATokenMills_IsTheTokensAndNotMill(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
@@ -483,7 +451,7 @@ public sealed partial class EffectClassifierTests
         + "counters).\nPay {E}{E}: Choose target creature card in a graveyard. Exile it with a brain counter on "
         + "it. Activate only as a sorcery.\nRex has all activated abilities of all cards in exile with brain "
         + "counters on them.")]
-    public void Classify_TheDecember23Ruling_ThePlayerJustHitMills_IsMill(string name, string typeLine, string oracle)
+    public void Classify_ThePlayerJustHitMills_IsMill(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }

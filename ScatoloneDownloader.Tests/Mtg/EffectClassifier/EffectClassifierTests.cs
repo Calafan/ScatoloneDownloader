@@ -20,10 +20,9 @@ public sealed partial class EffectClassifierTests
 {
     [Theory]
     // name, typeLine, oracleText, expected flags
-    // Both, and deliberately: damage is how a red deck answers a creature, so
-    // Bolt is as much removal as Doom Blade. Decided 2026-09-11 against 3664
-    // reviewed cards, where "deals N damage to any target" is hand-tagged
-    // Removal 68 times in 75.
+    //
+    // Both, and deliberately: damage is how a red deck answers a creature, so Bolt is as much removal as Doom
+    // Blade.
     [InlineData("Lightning Bolt", "Instant", "Lightning Bolt deals 3 damage to any target.", CardEffect.Removal | CardEffect.Burn)]
     [InlineData("Wrath of God", "Sorcery", "Destroy all creatures. They can't be regenerated.", CardEffect.Wipe)]
     [InlineData("Counterspell", "Instant", "Counter target spell.", CardEffect.Counter)]
@@ -41,9 +40,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Control Magic", "Enchantment — Aura", "Enchant creature. You control enchanted creature.", CardEffect.Steal)]
     [InlineData("Stone Rain", "Sorcery", "Destroy target land.", CardEffect.LandDestruction)]
     [InlineData("Wasteland", "Land", "{T}, Sacrifice Wasteland: Destroy target nonbasic land.", CardEffect.LandDestruction)]
-    // "Destroy all lands" is land destruction alone: it answers no creature. It
-    // was a wipe too from 2026-10-16, when the lands swept were a board, until
-    // that ruling was overturned on 2026-10-17.
+    // "Destroy all lands" is land destruction alone: it answers no creature.
     [InlineData("Armageddon", "Sorcery", "Destroy all lands.", CardEffect.LandDestruction)]
     [InlineData("Rain of Salt", "Sorcery", "Destroy two target lands.", CardEffect.LandDestruction)]
     [InlineData("Sinkhole", "Sorcery", "Destroy target land.", CardEffect.LandDestruction)]
@@ -56,12 +53,10 @@ public sealed partial class EffectClassifierTests
     // "Mill" is only keyword wording from 2021 on; the pre-2021 library spells
     // the action out, so the old phrasing has to match too.
     [InlineData("Millstone", "Artifact", "{2}, {T}: Target player puts the top two cards of their library into their graveyard.", CardEffect.Mill)]
-    // Self-mill is NOT Mill as of 2026-09-15: dredge fills your own graveyard,
-    // which is what a graveyard deck runs on rather than an attack on a library.
-    // The card ends up with nothing proposed at all, and that is the point — the
-    // rest of its text ("destroy that creature") is combat damage, not removal
-    // aimed by you, and dredge's "if you would draw a card" is a replacement for
-    // a draw rather than an extra one.
+    // Self-mill is NOT Mill: dredge fills your own graveyard, which is what a graveyard deck runs on rather
+    // than an attack on a library. The card ends up with nothing proposed at all, and that is the point — the
+    // rest of its text ("destroy that creature") is combat damage, not removal aimed by you, and dredge's "if
+    // you would draw a card" is a replacement for a draw rather than an extra one.
     [InlineData("Stinkweed Imp", "Creature — Imp", "Flying\nWhenever this creature deals combat damage to a creature, destroy that creature.\nDredge 5 (If you would draw a card, you may mill five cards instead.)", CardEffect.None)]
     public void Classify_ExactMatch_ForHighConfidenceCards(string name, string typeLine, string oracle, CardEffect expected)
     {
@@ -71,8 +66,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A creature that pumps or shields only ITSELF has a stat line, not an
-    // effect — it answers nothing for the rest of the board. Decided 2026-09-05.
+    // A creature that pumps or shields only ITSELF has a stat line, not an effect — it answers nothing for
+    // the rest of the board.
     [InlineData("Adanto Vanguard", "Creature — Vampire Soldier",
         "As long as this creature is attacking, it gets +2/+0.\nPay 4 life: This creature gains indestructible until end of turn.")]
     [InlineData("Advanced Hoverguard", "Creature — Drone",
@@ -105,14 +100,8 @@ public sealed partial class EffectClassifierTests
         "{1}{W}{W}: Target creature you control gains protection from the color of your choice until end of turn.\n{1}{U}{U}: This creature gains shroud until end of turn.", CardEffect.Protection)]
     [InlineData("Glorious Anthem", "Enchantment", "Creatures you control get +1/+1.", CardEffect.Buff)]
     [InlineData("Bonesplitter", "Artifact — Equipment", "Equipped creature gets +2/+0.\nEquip {1}", CardEffect.Buff)]
-    // The beneficiary is whatever type line the card names, not just "creatures",
-    // and it can be a battlefield state rather than a controller.
-    //
-    // Adeliz used to be here as a Buff. It pumps WIZARDS, and the 2026-09-15
-    // ruling took tribal lords out of the tag; it only kept passing because the
-    // tribal rule wanted the phrase at the start of a line, and Adeliz puts it
-    // after a trigger comma. Widening the clause openers on 2026-09-17 made the
-    // classifier agree with the ruling, so the case moved to the tribal tests.
+    // The beneficiary is whatever type line the card names, not just "creatures", and it can be a battlefield
+    // state rather than a controller.
     [InlineData("Agrus Kos, Wojek Veteran", "Legendary Creature — Human Soldier",
         "Whenever Agrus Kos attacks, attacking red creatures get +2/+0 and attacking white creatures get +0/+2 until end of turn.", CardEffect.Buff)]
     public void Classify_EffectsAimedAtSomethingElse_Survive(string name, string typeLine, string oracle, CardEffect expected)
@@ -162,10 +151,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Lost to Legend", "Instant", CardEffect.Bounce,
         "Put target nonland historic permanent into its owner's library fourth from the top. (Artifacts, "
         + "legendaries, and Sagas are historic.)")]
-    // The permanent an opponent chooses, then the rest shuffled away. Its Bounce
-    // case was here until the ruling of 2026-12-13 (a permanent the victim picks,
-    // a land allowed, is not Bounce) was read, 2026-12-14: see
-    // Classify_APermanentTheVictimPicks_IsNotBounce.
+    // The permanent an opponent chooses, then the rest shuffled away.
     [InlineData("Teferi, Temporal Pilgrim", "Legendary Planeswalker — Teferi", CardEffect.Wipe,
         "Whenever you draw a card, put a loyalty counter on Teferi.\n0: Draw a card.\n−12: Target opponent "
         + "chooses a permanent they control and returns it to its owner's hand. Then they shuffle each nonland "
@@ -176,16 +162,12 @@ public sealed partial class EffectClassifierTests
         + "{5}{B}{R}, {T}, Sacrifice Mount Doom and a legendary artifact: Choose up to two creatures, then "
         + "destroy the rest. Activate only as a sorcery.")]
     [InlineData("Duneblast", "Sorcery", CardEffect.Wipe, "Choose up to one creature. Destroy the rest.")]
-    // Illithid Harvester's "any number of target tapped creatures turned face
-    // down" was here until the Wipe ruling of 2026-11-08 took it out, see
-    // Classify_TheNovember8Ruling_AnyNumberOfTargets_IsNotWipe.
-    public void Classify_TheOctoberBounceAndWipeGaps_CarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
+    public void Classify_OtherWordingsOfABounceOrAWipe_CarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(effect));
     }
 
     [Theory]
-    // The small reading gaps of the 2026-10-13 plan, read on 2026-10-15.
     // The enchantment second in a type list.
     [InlineData("Get Lost", "Instant", CardEffect.Disenchant,
         "Destroy target creature, enchantment, or planeswalker. Its controller creates two Map tokens. (They're "
@@ -247,7 +229,7 @@ public sealed partial class EffectClassifierTests
         "As an additional cost to cast this spell, sacrifice a nonland permanent.\nEach opponent chooses a "
         + "permanent they control that shares a card type with the sacrificed permanent and sacrifices it.\nDraw "
         + "a card.")]
-    public void Classify_TheOctoberSmallGaps_CarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
+    public void Classify_RarerWordingsOfSeveralEffects_CarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(effect));
     }
@@ -266,10 +248,9 @@ public sealed partial class EffectClassifierTests
         + "and has trample.)\n{1}, Sacrifice an Aura attached to this creature: This creature fights target "
         + "creature you don't control. If that creature would die this turn, exile it instead. Activate only as "
         + "a sorcery.")]
-    // The top of their library exiled and then played, one card or two, is
-    // CardAdvantage at most and no Mill (it was Steal until 2026-11-08): cast on
-    // the same line, before the exile on a villainous choice, played as "those
-    // cards", put under your control, cast on the next line.
+    // The top of their library exiled and then played, one card or two, is CardAdvantage at most and no Mill:
+    // cast on the same line, before the exile on a villainous choice, played as "those cards", put under your
+    // control, cast on the next line.
     [InlineData("Crabomination", "Creature — Crab Demon", CardEffect.Mill,
         "Emerge from artifact {5}{B}{B} (You may cast this spell by sacrificing an artifact and paying the emerge "
         + "cost reduced by that artifact's mana value.)\nWhen this creature enters, target opponent exiles the "
@@ -280,26 +261,16 @@ public sealed partial class EffectClassifierTests
         + "exile a nonland card, then you may cast that card without paying its mana cost, or that player exiles "
         + "the top four cards of their library and Ensnared by the Mara deals damage equal to the total mana "
         + "value of those exiled cards to that player.")]
-    // Outrageous Robbery and Oblivion Sower were here until 2026-11-28, when
-    // "Mill quando sono più carte" ("Da 3") made three cards or more
-    // that you may play Mill; they are in EffectClassifierTests.Mill.cs now,
-    // expected Mill.
     [InlineData("Nightveil Specter", "Creature — Specter", CardEffect.Mill,
         "Flying\nWhenever this creature deals combat damage to a player, that player exiles the top card of "
         + "their library.\nYou may play lands and cast spells from among cards exiled with this creature.")]
-    // Ashiok, Nightmare Muse was here ("a token's quoted ability is the token's")
-    // until 2026-11-10, when "Conta, come Burn" overturned it; ruled back
-    // 2026-12-13 (Mill.md, Tokens: the token's, as for Burn and Steal), it is in
-    // EffectClassifierTests.Mill.cs as
-    // Classify_TheDecember13Ruling_WhatATokenMills_IsTheTokensAndNotMill.
-    public void Classify_TheOctoberSmallGaps_DoNotCarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
+    public void Classify_CloseWordingsOfSeveralEffects_DoNotCarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(effect));
     }
 
     [Theory]
-    // RemovePermanent and Mill, read 2026-10-15. A permanent narrowed by more
-    // than "nonland".
+    // A permanent narrowed by more than "nonland".
     [InlineData("Commander Sofia Daguerre", "Legendary Creature — Human Pilot", CardEffect.RemovePermanent,
         "Flash\nCrash Landing — When Commander Sofia Daguerre enters, destroy up to one target legendary "
         + "permanent. That permanent's controller creates a Junk token. (It's an artifact with \"{T}, Sacrifice "
@@ -339,7 +310,7 @@ public sealed partial class EffectClassifierTests
         "Flying\nThis creature enters with five +1/+1 counters on it.\nIf damage would be dealt to this "
         + "creature while it has a +1/+1 counter on it, prevent that damage, remove that many +1/+1 counters "
         + "from it, then give each player a rad counter for each +1/+1 counter removed this way.")]
-    public void Classify_TheOctoberRemovePermanentAndMillGaps_CarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
+    public void Classify_OtherWordingsOfRemovePermanentOrMill_CarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(effect));
     }
@@ -371,14 +342,13 @@ public sealed partial class EffectClassifierTests
     [InlineData("Tato Farmer", "Creature — Zombie Mutant Peasant", CardEffect.Mill,
         "Landfall — Whenever a land you control enters, you may get two rad counters.\n{T}: Put target land card "
         + "in a graveyard that was milled this turn onto the battlefield tapped under your control.")]
-    public void Classify_TheOctoberRemovePermanentAndMillGaps_DoNotCarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
+    public void Classify_CloseWordingsOfRemovePermanentOrMill_DoNotCarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(effect));
     }
 
     [Theory]
-    // The Ramp and ManaFixing gaps of the 2026-10-13 plan, read 2026-10-15.
-    // A discount for other spells in colour, with a fallback, or of {X} (ruled 2026-10-15).
+    // A discount for other spells in colour, with a fallback, or of {X}.
     [InlineData("Defiler of Flesh", "Creature — Phyrexian Horror", CardEffect.Ramp,
         "Menace\nAs an additional cost to cast black permanent spells, you may pay 2 life. Those spells cost "
         + "{B} less to cast if you paid life this way. This effect reduces only the amount of black mana you "
@@ -485,7 +455,7 @@ public sealed partial class EffectClassifierTests
         "Nyx Lotus enters tapped.\n{T}: Choose a color. Add an amount of mana of that color equal to your "
         + "devotion to that color. (Your devotion to a color is the number of mana symbols of that color in the "
         + "mana costs of permanents you control.)")]
-    public void Classify_TheOctoberRampAndManaFixingGaps_CarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
+    public void Classify_OtherWordingsOfRampOrManaFixing_CarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(effect));
     }
@@ -590,15 +560,14 @@ public sealed partial class EffectClassifierTests
     // A discount on itself in COLOUR.
     [InlineData("Khalni Hydra", "Creature — Hydra", CardEffect.Ramp,
         "This spell costs {G} less to cast for each green creature you control.\nTrample")]
-    public void Classify_TheOctoberRampAndManaFixingGaps_DoNotCarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
+    public void Classify_CloseWordingsOfRampOrManaFixing_DoNotCarryTheTag(string name, string typeLine, CardEffect effect, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(effect));
     }
 
     [Theory]
-    // A reanimation or a cheat only a creature TYPE can use is neither tag,
-    // ruled 2026-10-15 ("Reanimate e Cheat non dovrebbero contare").
-    // A creature TYPE out of the hand or the library, or cast free.
+    // A reanimation or a cheat only a creature TYPE can use is neither tag. A creature TYPE out of the hand
+    // or the library, or cast free.
     [InlineData("Goblin Wizard", "Creature — Goblin Wizard", CardEffect.Cheat,
         "{T}: You may put a Goblin permanent card from your hand onto the battlefield.\n{R}: Target Goblin "
         + "gains protection from white until end of turn.")]
@@ -607,8 +576,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Kaalia of the Vast", "Legendary Creature — Human Cleric", CardEffect.Cheat,
         "Flying\nWhenever Kaalia attacks an opponent, you may put an Angel, Demon, or Dragon creature card "
         + "from your hand onto the battlefield tapped and attacking that opponent.")]
-    // A type shared with the enchanted creature. (Belbe's Portal's CHOSEN type
-    // stood here until 2026-10-30, moved to the theory below.)
+    // A type shared with the enchanted creature.
     [InlineData("Call to the Kindred", "Enchantment — Aura", CardEffect.Cheat,
         "Enchant creature\nAt the beginning of your upkeep, you may look at the top five cards of your "
         + "library. If you do, you may put a creature card that shares a creature type with enchanted creature "
@@ -630,9 +598,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Meanders Guide", "Creature — Merfolk Scout", CardEffect.Reanimate,
         "Whenever this creature attacks, you may tap another untapped Merfolk you control. When you do, "
         + "return target creature card with mana value 3 or less from your graveyard to the battlefield.")]
-    // A creature TYPE back from the graveyard: alone, in a list, and/or. (From
-    // the Rubble's "of the chosen type" and Haunting Voyage's "of that type"
-    // stood here until 2026-10-30, moved to the theory below.)
+    // A creature TYPE back from the graveyard: alone, in a list, and/or.
     [InlineData("Admiral Brass, Unsinkable", "Legendary Creature — Human Pirate", CardEffect.Reanimate,
         "When Admiral Brass enters, mill four cards.\nAt the beginning of combat on your turn, you may return "
         + "target Pirate creature card from your graveyard to the battlefield with a finality counter on it. It "
@@ -662,11 +628,7 @@ public sealed partial class EffectClassifierTests
         + "graveyard with a memory counter on it. Then for each creature card you own in exile with a memory "
         + "counter on it, create a tapped and attacking token that's a copy of it. Exile those tokens at end of "
         + "combat.")]
-    // (Rydia's Saga card stood here as a type until 2026-11-06, "Saga non è
-    // tribale": moved to EffectClassifierTests.Reanimate.cs.)
-    // A LIST of types is a tribe too, read 2026-11-03 (Dr. Eggman's Cheat): Push
-    // the Limit's Mounts and Vehicles, Reanimate by hand on 09-10 before the
-    // tribal ruling and reached.
+    // A LIST of types is a tribe too (Dr. Eggman, Push the Limit's Mounts and Vehicles).
     [InlineData("Push the Limit", "Sorcery", CardEffect.Reanimate,
         "Return all Mount and Vehicle cards from your graveyard to the battlefield. Sacrifice them at the "
         + "beginning of the next end step.\nVehicles you control become artifact creatures until end of turn. "
@@ -718,9 +680,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Glimpse the Core", "Sorcery", CardEffect.Reanimate,
         "Choose one —\n• Search your library for a basic Forest card, put that card onto the battlefield "
         + "tapped, then shuffle.\n• Return target Cave card from your graveyard to the battlefield tapped.")]
-    // A type CHOSEN as the card enters or resolves is no tribe in any tag,
-    // ruled 2026-10-30 ("Se scegli tu il tipo quando gioco la carta è diverso
-    // da un tribale fisso"); these three pinned the opposite from 2026-10-15.
+    // A type CHOSEN as the card enters or resolves is no tribe in any tag.
     [InlineData("Belbe's Portal", "Artifact", CardEffect.Cheat,
         "As this artifact enters, choose a creature type.\n{3}, {T}: You may put a creature card of the "
         + "chosen type from your hand onto the battlefield.")]
@@ -739,10 +699,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // An ANTE card carries no tags at all, ruled by measurement 2026-09-21: the
-    // first line takes it out of the deck, so none of what it says ever
-    // happens. Nine reviewed cards say it and all nine are untagged, which is
-    // why this is a veto on the whole classifier rather than on one effect.
+    // An ANTE card carries no tags at all: the first line takes it out of the deck, so none of what it says
+    // ever happens. That is why this is a veto on the whole classifier rather than on one effect.
     [InlineData("Contract from Below", "Sorcery",
         "Remove this card from your deck before playing if you're not playing for ante.\n"
         + "Discard your hand, ante the top card of your library, then draw seven cards.")]
@@ -756,10 +714,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-08, for every tag: a CLEAVE card is read with the words in
-    // square brackets and without them, and keeps what either reading earns.
-    // Fierce Retribution's '[attacking]' and Parasitic Grasp's '[Human]' go with
-    // the cleave cost.
+    // A CLEAVE card is read with the words in square brackets and without them, and keeps what either reading
+    // earns. Fierce Retribution's '[attacking]' and Parasitic Grasp's '[Human]' go with the cleave cost.
     [InlineData("Fierce Retribution", "Instant",
         "Cleave {5}{W} (You may cast this spell for its cleave cost. If you do, remove the words in square "
         + "brackets.)\nDestroy target [attacking] creature.")]
@@ -772,9 +728,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // …and the printed reading stays: Alchemist's Retrieval returns a nonland
-    // permanent YOU control as printed, Protection, and anybody's cleaved, Bounce
-    // (2026-11-08).
+    // …and the printed reading stays: Alchemist's Retrieval returns a nonland permanent YOU control as
+    // printed, Protection, and anybody's cleaved, Bounce.
     [InlineData("Alchemist's Retrieval", "Instant",
         "Cleave {1}{U} (You may cast this spell for its cleave cost. If you do, remove the words in square "
         + "brackets.)\nReturn target nonland permanent [you control] to its owner's hand.")]
@@ -784,9 +739,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A card nobody casts carries no tags (2026-10-23): a token, a dungeon, an
-    // emblem, a designation. 29 reviewed, all untagged; Treasure's Ramp is the
-    // Ramp of the card that makes it.
+    // A card nobody casts carries no tags: a token, a dungeon, an emblem, a designation. Treasure's Ramp is
+    // the Ramp of the card that makes it.
     [InlineData("Treasure", "Token Artifact — Treasure",
         "{T}, Sacrifice this token: Add one mana of any color.")]
     [InlineData("The Ring // The Ring Tempts You", "Emblem // Card",
@@ -831,7 +785,7 @@ public sealed partial class EffectClassifierTests
         + "creature or planeswalker.\n−7: Chandra deals 10 damage to target player and each creature and "
         + "planeswalker they control.",
         CardEffect.Removal | CardEffect.Wipe | CardEffect.Ramp | CardEffect.Burn)]
-    public void Classify_ReadsTheDecember26Sitting(string name, string typeLine, string oracle, CardEffect expected)
+    public void Classify_SeveralEffectsOnOneCard_CarryEachTag(string name, string typeLine, string oracle, CardEffect expected)
     {
         Assert.Equal(expected, EffectClassifier.Classify(MakeCard(name, typeLine, oracle)));
     }

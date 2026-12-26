@@ -47,7 +47,6 @@ namespace ScatoloneDownloader.Cli.Cube
         // In-memory state shared between request handlers. Guarded by saveLock.
         private readonly object saveLock = new();
         private List<(Card Card, string Path)> matched = [];
-        private CubeMetadata metadata = new();
         private string metadataDir = "metadata";
         private string masterDir = string.Empty;
         private string[] effectNames = [];
@@ -114,8 +113,7 @@ namespace ScatoloneDownloader.Cli.Cube
 
             // Rating/status/effects are authored here and loaded straight from the
             // metadata directory's tier files, never from the image files.
-            metadata = CubeMetadataStore.Load(metadataDir);
-            MetadataJsonSynchronizer.SyncFromJson(matched.Select(m => m.Card), metadata);
+            MetadataJsonSynchronizer.SyncFromJson(matched.Select(m => m.Card), CubeMetadataStore.Load(metadataDir));
 
             effectNames = EffectResolver.ToNames((CardEffect)~0).ToArray();
             return true;
@@ -270,10 +268,10 @@ namespace ScatoloneDownloader.Cli.Cube
                     SendCards(ctx);
                     break;
                 case "/api/save" when isPost:
-                    WriteJson(ctx, new { ok = ApplySave(ReadBody<SaveRequest>(ctx)) });
+                    WriteJson(ctx, ApplySave(ReadBody<SaveRequest>(ctx)));
                     break;
                 case "/api/rate" when isPost:
-                    WriteJson(ctx, new { ok = ApplyRate(ReadBody<RateRequest>(ctx)) });
+                    WriteJson(ctx, ApplyRate(ReadBody<RateRequest>(ctx)));
                     break;
                 case string when path.StartsWith(ImagePath, StringComparison.Ordinal):
                     SendImage(ctx, path[ImagePath.Length..]);
@@ -506,53 +504,78 @@ namespace ScatoloneDownloader.Cli.Cube
         }
 
         /// <summary>
-        /// Handles one <c>POST /api/save</c>: applies rating/status/effects to the
-        /// in-memory <see cref="Card"/> and immediately persists this card's entry
-        /// through <see cref="CubeMetadataStore.SaveEntry"/> (every keystroke
-        /// autosaves — there is no separate "commit" action in the UI, so a browser
-        /// crash never loses more than the single field just changed). Returns <c>false</c> without
-        /// writing when the request is malformed or the card has no
-        /// <see cref="Card.OracleId"/> to key the entry by.
+        /// Handles one <c>POST /api/save</c>: persists rating, status and effects of one
+        /// card at once (every keystroke autosaves — there is no separate "commit" action
+        /// in the UI, so a browser crash never loses more than the single field just
+        /// changed). Answers <c>ok: false</c> without writing when the request is
+        /// malformed or the card has no <see cref="Card.OracleId"/> to key the entry by.
         /// </summary>
-        private bool ApplySave(SaveRequest? req)
+        private object ApplySave(SaveRequest? req)
         {
             if (req == null || req.Index < 0 || req.Index >= matched.Count)
+            {
+                return NotSaved;
+            }
+
+            Card card = matched[req.Index].Card;
+            int rating = Math.Clamp(req.Rating, 0, 5);
+
+            lock (saveLock)
+            {
+                bool saved = ApplyReview(card, metadataDir, rating, StatusResolver.Parse(req.Status), EffectResolver.Parse(req.Effects ?? []));
+                return saved ? SavedState(card) : NotSaved;
+            }
+        }
+
+        /// <summary>
+        /// Saves a review of <paramref name="card"/>. A field the reviewer left as the
+        /// tagger knew it takes the value on disk, which a script may have changed since;
+        /// a field the reviewer changed wins. The card in memory follows only once the
+        /// file is written, so a failed save can be tried again. The caller holds the
+        /// save lock.
+        /// </summary>
+        internal static bool ApplyReview(Card card, string metadataDir, int rating, CardStatus status, CardEffect effects)
+        {
+            if (string.IsNullOrEmpty(card.OracleId))
             {
                 return false;
             }
 
-            Card card = matched[req.Index].Card;
-            if (string.IsNullOrEmpty(card.OracleId))
-            {
-                return false; // cannot key an entry without an oracle_id
-            }
+            CardMetadataEntry? onDisk = CubeMetadataStore.FindEntry(metadataDir, card.OracleId);
+            CardMetadataEntry updated = EntryOf(card);
+            updated.Rating = onDisk != null && rating == card.Rating ? onDisk.Rating : rating;
+            updated.Status = onDisk != null && status == card.Status ? onDisk.Status : StatusResolver.ToName(status);
+            updated.Effects = onDisk != null && effects == card.Effects ? onDisk.Effects : EffectResolver.ToNames(effects);
+            // Saved means a human looked at it, unless the tags on disk are not the ones
+            // the page was showing: those still have to be looked at.
+            updated.ReviewedAt = updated.EffectFlags == effects ? DateTimeOffset.UtcNow : onDisk?.ReviewedAt;
 
-            card.Rating = Math.Clamp(req.Rating, 0, 5);
-            card.Status = StatusResolver.Parse(req.Status);
-            card.Effects = EffectResolver.Parse(req.Effects ?? []);
-            // Saved means a human looked at it; the live /stats page counts Reviewed,
-            // so it must not wait for the next reload to notice.
-            card.Reviewed = true;
-
-            lock (saveLock)
-            {
-                metadata.Cards.TryGetValue(card.OracleId, out CardMetadataEntry? existing);
-
-                CardMetadataEntry updated = EntryOf(card);
-                updated.ReviewedAt = DateTimeOffset.UtcNow;
-                metadata.Cards[card.OracleId] = updated;
-
-                // Persist just this card: rewrites only the tier file(s) it belongs
-                // in, and reloads them from disk first, so a huge unrated backlog is
-                // not re-serialized per keystroke and a concurrent external edit to
-                // other entries is not clobbered by this in-memory snapshot.
-                CubeMetadataStore.SaveEntry(metadataDir, card.OracleId, updated, existing?.Rating);
-
-                LogReview(metadataDir, card.OracleId, existing, updated);
-            }
-
+            CubeMetadataStore.SaveEntry(metadataDir, card.OracleId, updated);
+            Adopt(card, updated);
+            LogReview(metadataDir, card.OracleId, onDisk, updated);
             return true;
         }
+
+        private static void Adopt(Card card, CardMetadataEntry entry)
+        {
+            card.Rating = entry.Rating;
+            card.Status = entry.StatusValue;
+            card.Effects = entry.EffectFlags;
+            card.Reviewed = entry.ReviewedAt != null;
+        }
+
+        private static readonly object NotSaved = new { ok = false };
+
+        // The state that was saved, for the page to follow: it differs from what the page
+        // sent when the file had changed under the tagger.
+        private static object SavedState(Card card) => new
+        {
+            ok = true,
+            rating = card.Rating,
+            status = card.Status.ToString(),
+            effects = EffectResolver.ToNames(card.Effects),
+            reviewed = card.Reviewed,
+        };
 
         // Records what the reviewer was shown against what they left. On a first
         // pass "before" is the classifier's proposal, and the entry just replaced
@@ -589,46 +612,44 @@ namespace ScatoloneDownloader.Cli.Cube
 
         /// <summary>
         /// Handles one <c>POST /api/rate</c> from the compare view: the rating and
-        /// nothing else. Returns <c>false</c> without writing when the request is
+        /// nothing else. Answers <c>ok: false</c> without writing when the request is
         /// malformed, the rating is missing or outside 0-5, or the card is unknown.
         /// </summary>
-        private bool ApplyRate(RateRequest? req)
+        private object ApplyRate(RateRequest? req)
         {
             if (req == null || req.Rating is not int rating || req.Index < 0 || req.Index >= matched.Count)
             {
-                return false;
+                return NotSaved;
             }
+
+            Card card = matched[req.Index].Card;
 
             lock (saveLock)
             {
-                return ApplyRating(matched[req.Index].Card, metadata, metadataDir, rating);
+                return ApplyRating(card, metadataDir, rating) ? SavedState(card) : NotSaved;
             }
         }
 
         /// <summary>
         /// Changes only the rating of <paramref name="card"/> and persists it through
         /// <see cref="CubeMetadataStore.SaveEntry"/>, which moves the entry to the tier
-        /// file the new rating belongs in. Effects, status, <c>Reviewed</c> and
-        /// <c>reviewedAt</c> are left as they are: rating a card from the compare
-        /// view is not a review. The caller holds the save lock.
+        /// file the new rating belongs in. Effects, status and <c>reviewedAt</c> stay as
+        /// they are on disk: rating a card from the compare view is not a review. The
+        /// caller holds the save lock.
         /// </summary>
-        internal static bool ApplyRating(Card card, CubeMetadata metadata, string metadataDir, int rating)
+        internal static bool ApplyRating(Card card, string metadataDir, int rating)
         {
             if (rating < 0 || rating > 5 || string.IsNullOrEmpty(card.OracleId))
             {
                 return false;
             }
 
-            metadata.Cards.TryGetValue(card.OracleId, out CardMetadataEntry? existing);
-            CardMetadataEntry entry = existing ?? EntryOf(card);
+            CardMetadataEntry entry = CubeMetadataStore.FindEntry(metadataDir, card.OracleId) ?? EntryOf(card);
             int ratingBefore = entry.Rating;
-            int? previousRating = existing?.Rating;
-
-            card.Rating = rating;
             entry.Rating = rating;
-            metadata.Cards[card.OracleId] = entry;
-            CubeMetadataStore.SaveEntry(metadataDir, card.OracleId, entry, previousRating);
 
+            CubeMetadataStore.SaveEntry(metadataDir, card.OracleId, entry);
+            Adopt(card, entry);
             LogRating(metadataDir, card.OracleId, entry, ratingBefore);
             return true;
         }

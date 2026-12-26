@@ -270,61 +270,84 @@ namespace ScatoloneDownloader.Metadata
         }
 
         /// <summary>
+        /// The entry as it is on disk now, or <c>null</c> when no tier file holds it. The
+        /// tagger reads it before every save: a script may have changed the card since
+        /// the tagger loaded the store. Tiers are looked up in <see cref="Load"/>'s order.
+        /// </summary>
+        internal static CardMetadataEntry? FindEntry(string metadataDirectory, string oracleId)
+        {
+            foreach (string tierFileName in TierFileNames)
+            {
+                string tierPath = Path.Combine(metadataDirectory, tierFileName);
+
+                if (Mentions(tierPath, oracleId) && LoadTierFile(tierPath).Cards.TryGetValue(oracleId, out CardMetadataEntry? entry))
+                {
+                    return entry;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
         /// Persists a SINGLE entry incrementally — the hot path used by the web
-        /// tagger on every edit. Touches only the tier file(s) the entry belongs
-        /// in: always the new-rating tier, plus the previous-rating tier when the
-        /// rating change moved the card across a pool/bench/fringe/unrated boundary. This
-        /// replaces the whole-library rewrite the tagger used to do per keystroke
-        /// (which re-serialized all ~30k entries — including the huge, unchanged
-        /// unrated backlog — every time).
+        /// tagger on every edit. Rewrites only the tier file of the entry's rating,
+        /// plus any other tier file that still holds the card, instead of the whole
+        /// library.
         /// <para>
-        /// Each touched tier is RE-READ from disk immediately before rewriting, so
+        /// Each rewritten tier is RE-READ from disk immediately before, so
         /// a concurrent external change (a git pull/merge, a hand-edit, a second
-        /// process) to any OTHER entry — in this tier or, by never being touched,
-        /// in the other tiers — survives instead of being clobbered by a stale
-        /// in-memory snapshot.
+        /// process) to any OTHER entry survives instead of being clobbered by a stale
+        /// in-memory snapshot. For the same reason the old copy of the card is looked
+        /// for in the files themselves: a tier the caller remembers may be out of date,
+        /// and a copy left behind would win over the new one in <see cref="Load"/>.
         /// </para>
         /// <para>
         /// The new-rating tier is written BEFORE the old one is pruned, so a crash
         /// between the two writes leaves the card momentarily in both tiers
-        /// (resolved pool-first by <see cref="Load"/>) rather than missing from
-        /// every tier. Throws (via <see cref="LoadTierFile"/>) if a touched tier
-        /// file is present but unparseable, refusing to overwrite a corrupt tier.
+        /// (resolved pool-first by <see cref="Load"/>, and pruned by the next save)
+        /// rather than missing from every tier. Throws (via <see cref="LoadTierFile"/>)
+        /// if a tier file to rewrite is present but unparseable, refusing to overwrite
+        /// a corrupt tier.
         /// </para>
         /// </summary>
         /// <param name="metadataDirectory">The metadata directory holding the tier files.</param>
         /// <param name="oracleId">Key of the entry, as in <see cref="CubeMetadata.Cards"/>.</param>
         /// <param name="entry">The entry to write.</param>
-        /// <param name="previousRating">The rating the entry had at its last save,
-        /// or <c>null</c> if it was not previously persisted (nothing to prune).</param>
-        internal static void SaveEntry(string metadataDirectory, string oracleId, CardMetadataEntry entry, int? previousRating)
+        internal static void SaveEntry(string metadataDirectory, string oracleId, CardMetadataEntry entry)
         {
             string fullDirectory = Path.GetFullPath(metadataDirectory);
             Directory.CreateDirectory(fullDirectory);
 
             string newTier = TierFileName(entry.Rating);
-
-            // 1. Add/replace the entry in its destination tier — written first so
-            //    the card is never absent from every tier (see remarks above).
             CubeMetadata newDoc = LoadTierFile(Path.Combine(fullDirectory, newTier));
             newDoc.Cards[oracleId] = entry;
             WriteTierFileAtomic(fullDirectory, newTier, newDoc);
 
-            // 2. If the rating moved the card across a tier boundary, prune it from
-            //    its previous tier (only rewriting that file if it actually held it).
-            if (previousRating is int prev)
+            foreach (string otherTier in TierFileNames.Where(name => name != newTier))
             {
-                string oldTier = TierFileName(prev);
-                if (!string.Equals(oldTier, newTier, StringComparison.Ordinal))
-                {
-                    CubeMetadata oldDoc = LoadTierFile(Path.Combine(fullDirectory, oldTier));
-                    if (oldDoc.Cards.Remove(oracleId))
-                    {
-                        WriteTierFileAtomic(fullDirectory, oldTier, oldDoc);
-                    }
-                }
+                PruneEntry(fullDirectory, otherTier, oracleId);
             }
         }
+
+        private static void PruneEntry(string fullDirectory, string tierFileName, string oracleId)
+        {
+            string tierPath = Path.Combine(fullDirectory, tierFileName);
+            if (!Mentions(tierPath, oracleId))
+            {
+                return;
+            }
+
+            CubeMetadata document = LoadTierFile(tierPath);
+            if (document.Cards.Remove(oracleId))
+            {
+                WriteTierFileAtomic(fullDirectory, tierFileName, document);
+            }
+        }
+
+        // A text search, because parsing all four files on every keystroke is slow.
+        private static bool Mentions(string tierPath, string oracleId) =>
+            File.Exists(tierPath) && File.ReadAllText(tierPath).Contains($"\"{oracleId}\"", StringComparison.Ordinal);
 
         /// <summary>Serializes one tier document to a temp file then atomically
         /// moves it over the destination, ordering + canonicalizing entries so an

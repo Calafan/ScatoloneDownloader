@@ -33,7 +33,7 @@ public sealed class TagCommandRatingTests : IDisposable
     }
 
     /// <summary>The store holding the card at <paramref name="rating"/>, already written to disk.</summary>
-    private CubeMetadata StoredBolt(int rating, DateTimeOffset? reviewedAt)
+    private void StoredBolt(int rating, DateTimeOffset? reviewedAt)
     {
         CubeMetadata metadata = new();
         metadata.Cards[OracleId] = new CardMetadataEntry
@@ -45,7 +45,6 @@ public sealed class TagCommandRatingTests : IDisposable
             ReviewedAt = reviewedAt,
         };
         CubeMetadataStore.Save(dir, metadata);
-        return metadata;
     }
 
     private CardMetadataEntry OnDisk() => CubeMetadataStore.Load(dir).Cards[OracleId];
@@ -63,10 +62,10 @@ public sealed class TagCommandRatingTests : IDisposable
     [InlineData(4, 0, "unrated.json", "pool.json")]
     public void ApplyRating_MovesTheEntryToTheTierOfTheNewRating(int before, int after, string newTier, string oldTier)
     {
-        CubeMetadata metadata = StoredBolt(before, ReviewedAt);
+        StoredBolt(before, ReviewedAt);
         Card card = BoltCard(before, reviewed: true);
 
-        bool ok = TagCommand.ApplyRating(card, metadata, dir, after);
+        bool ok = TagCommand.ApplyRating(card, dir, after);
 
         Assert.True(ok);
         Assert.Equal(after, card.Rating);
@@ -78,10 +77,10 @@ public sealed class TagCommandRatingTests : IDisposable
     [Fact]
     public void ApplyRating_LeavesEffectsStatusAndReviewStateAlone()
     {
-        CubeMetadata metadata = StoredBolt(3, ReviewedAt);
+        StoredBolt(3, ReviewedAt);
         Card card = BoltCard(3, reviewed: true);
 
-        TagCommand.ApplyRating(card, metadata, dir, 5);
+        TagCommand.ApplyRating(card, dir, 5);
 
         CardMetadataEntry stored = OnDisk();
         Assert.Equal(["Removal", "Burn"], stored.Effects);
@@ -97,10 +96,10 @@ public sealed class TagCommandRatingTests : IDisposable
     {
         // The compare view rates cards nobody has reviewed: that must not take
         // them out of the "to review" queue.
-        CubeMetadata metadata = StoredBolt(0, reviewedAt: null);
+        StoredBolt(0, reviewedAt: null);
         Card card = BoltCard(0, reviewed: false);
 
-        TagCommand.ApplyRating(card, metadata, dir, 4);
+        TagCommand.ApplyRating(card, dir, 4);
 
         Assert.False(card.Reviewed);
         Assert.Null(OnDisk().ReviewedAt);
@@ -112,10 +111,10 @@ public sealed class TagCommandRatingTests : IDisposable
     [InlineData(6)]
     public void ApplyRating_RejectsARatingOutsideZeroToFive(int rating)
     {
-        CubeMetadata metadata = StoredBolt(2, ReviewedAt);
+        StoredBolt(2, ReviewedAt);
         Card card = BoltCard(2, reviewed: true);
 
-        bool ok = TagCommand.ApplyRating(card, metadata, dir, rating);
+        bool ok = TagCommand.ApplyRating(card, dir, rating);
 
         Assert.False(ok);
         Assert.Equal(2, card.Rating);
@@ -128,17 +127,17 @@ public sealed class TagCommandRatingTests : IDisposable
     {
         Card card = TestCards.Make(name: "Nameless", oracleId: "", rating: 1);
 
-        Assert.False(TagCommand.ApplyRating(card, new CubeMetadata(), dir, 3));
+        Assert.False(TagCommand.ApplyRating(card, dir, 3));
         Assert.Equal(1, card.Rating);
     }
 
     [Fact]
     public void ApplyRating_AppendsARatingLineWithBothRatingsAndTheUnchangedEffects()
     {
-        CubeMetadata metadata = StoredBolt(1, ReviewedAt);
+        StoredBolt(1, ReviewedAt);
         Card card = BoltCard(1, reviewed: true);
 
-        TagCommand.ApplyRating(card, metadata, dir, 3);
+        TagCommand.ApplyRating(card, dir, 3);
 
         string line = Assert.Single(File.ReadAllLines(Path.Combine(dir, ReviewLog.FileName)));
         ReviewLog.Entry entry = JsonSerializer.Deserialize<ReviewLog.Entry>(line)!;

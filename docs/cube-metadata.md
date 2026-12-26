@@ -79,15 +79,17 @@ they load as usual and the next `Save` moves them to `bench.json`.)
 **Saving** comes in two forms:
 
 - **`CubeMetadataStore.SaveEntry`** — the hot path the tagger uses on every
-  edit. It persists a *single* card, touching only the tier file(s) it belongs
-  in: the new-rating tier always, plus the previous-rating tier when the
-  rating crossed a `pool`/`bench`/`fringe`/`unrated` boundary. Each touched tier is
+  edit. It persists a *single* card, rewriting only the tier file of its rating,
+  plus any other tier file that still holds the card. Each rewritten tier is
   **re-read from disk first**, so a concurrent external change (a `git pull`, a
   second editor, a hand-edit) to *other* entries survives instead of being
   clobbered by the tagger's in-memory snapshot. The new tier is written
   *before* the old one is pruned, so a crash between the two writes leaves the
   card momentarily in both tiers (resolved pool-first by `Load`) rather than
-  missing from all of them.
+  missing from all of them. The tagger also reads the card itself from disk
+  before saving it: a field you did not touch keeps the value on disk, so a
+  script's change survives, and a card whose tags had changed on disk stays to
+  review until you confirm the new ones.
 - **`CubeMetadataStore.Save`** — the batch path (e.g. `sync`) that rewrites
   all four files from the full in-memory set, routing each entry by
   `TierFileName(rating)`. It stages all four temp files first, then moves them
@@ -153,9 +155,9 @@ the first line instead of as a mysteriously empty store.
    effects or anything else), and several files of one card add one entry.
    Cards with no `oracle_id` are skipped. Extra files and entries with no image
    are only listed. `--dry-run` reports without downloading or writing. Don't
-   run it while the tagger is open, since the tagger holds its own snapshot of
-   the store in memory and would write it back on the next keystroke; restart
-   `tag` afterwards.
+   run it while the tagger is open, since the tagger does not see the new
+   cards until it restarts, and a save would write back the printing it loaded;
+   restart `tag` afterwards.
 2. **`tag [--root dir] [-m metadata] [-p port] [--host name]`** — the authoring tool going
    forward. Launches a local web UI (keyboard-driven, one card at a time) to
    set rating (0-5), status (None/Banned/Reference/Jolly), and effect tags. Every

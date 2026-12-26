@@ -6,9 +6,8 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Theory]
-    // UNTAP target creature contains the letters of TAP target creature, so every
-    // untapper in the library was proposed as a tap-down. Found 2026-09-15; it was
-    // a quarter of Pacify's false positives.
+    // UNTAP target creature contains the letters of TAP target creature, so an untapper must not read as a
+    // tap-down.
     [InlineData("Fyndhorn Brownie", "Creature — Elf", "{2}{G}, {T}: Untap target creature.")]
     [InlineData("Jandor's Saddlebags", "Artifact", "{3}, {T}: Untap target creature.")]
     [InlineData("Infuse", "Instant", "Untap target artifact, creature, or land.\nDraw a card at the beginning of the next turn's upkeep.")]
@@ -28,10 +27,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Preventing what a creature DEALS neutralises it, which is what this tag is
-    // for. Ruled 2026-09-05 and written into Protection as an exclusion, but not
-    // added here until 2026-09-15 — so these were only ever tagged by accident,
-    // through the untap bug above.
+    // Preventing what a creature DEALS neutralises it, which is what this tag is for; Protection excludes it.
     [InlineData("Maze of Ith", "Land",
         "{T}: Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn.")]
     [InlineData("Gaseous Form", "Enchantment — Aura",
@@ -65,8 +61,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A lock the OPPONENT can buy out of is a tax, not a lock — whether anything
-    // is neutralised is their decision. Ruled 2026-09-16.
+    // A prevention the OPPONENT can buy out of is a tax, not a lock: whether anything is neutralised is their
+    // decision.
     [InlineData("Heroism", "Enchantment",
         "Sacrifice a white creature: For each attacking red creature, prevent all combat damage that would be dealt by that creature this turn unless its controller pays {2}{R}.")]
     [InlineData("Winter's Chill", "Instant",
@@ -137,10 +133,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Behold the Unspeakable's -2/-0 to their creatures until your next turn
-    // (tagged 2026-10-27; Mouth of the Storm, untagged 09-11 before the ruling,
-    // handed back) and Swift Reconfiguration's creature made a noncreature
-    // artifact (like Sugar Coat), read 2026-10-30.
+    // Behold the Unspeakable's -2/-0 to their creatures until your next turn (and Mouth of the Storm) and
+    // Swift Reconfiguration's creature made a noncreature artifact (like Sugar Coat).
     [InlineData("Behold the Unspeakable // Vision of the Unspeakable", "Enchantment — Saga // Enchantment Creature — Spirit",
         "(As this Saga enters and after your draw step, add a lore counter.)\nI — Creatures you don't control "
         + "get -2/-0 until your next turn.\nII — If you have one or fewer cards in hand, draw four cards. "
@@ -159,17 +153,16 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Tawnos's Coffin exiles a creature until the Coffin LEAVES OR BECOMES
-    // UNTAPPED: a tapper's lock, Pacify's, not Removal (read 2026-10-16, with the
-    // 10-14 reading that remains tapped is Pacify's). An O-Ring that gives the
-    // card back only when it leaves stays Removal.
+    // Tawnos's Coffin exiles a creature until the Coffin LEAVES OR BECOMES UNTAPPED: a tapper's lock, which
+    // is Pacify's, as "remains tapped" is, and not Removal. An O-Ring that gives the card back only when it
+    // leaves stays Removal.
     [InlineData("Tawnos's Coffin", "Artifact",
         "You may choose not to untap this artifact during your untap step.\n{3}, {T}: Exile target creature "
         + "and all Auras attached to it. Note the number and kind of counters that were on that creature. When "
         + "this artifact leaves the battlefield or becomes untapped, return that exiled card to the battlefield "
         + "under its owner's control tapped with the noted number and kind of counters on it. If you do, return "
         + "the other exiled cards to the battlefield under their owner's control attached to that permanent.")]
-    public void Classify_TheOctober16Pass_AnExileThatEndsOnUntap_IsPacify(string name, string typeLine, string oracle)
+    public void Classify_AnExileThatEndsOnUntap_IsPacify(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -178,9 +171,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // An O-Ring on a SAGA gives the creature back when the Saga is sacrificed:
-    // Pacify alone, not Removal, ruled 2026-10-16 'Si, solo Pacify' on Summon:
-    // Ixion against Trial of a Time Lord.
+    // An O-Ring on a SAGA gives the creature back when the Saga is sacrificed: Pacify alone, not Removal
+    // (Summon: Ixion, Trial of a Time Lord).
     [InlineData("Summon: Ixion", "Enchantment Creature — Saga Unicorn",
         "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — "
         + "Aerospark — Exile target creature an opponent controls until this Saga leaves the battlefield.\nII, "
@@ -191,7 +183,7 @@ public sealed partial class EffectClassifierTests
         + "Exile target nontoken creature an opponent controls until this Saga leaves the battlefield.\nIV — "
         + "Starting with you, each player votes for innocent or guilty. If guilty gets more votes, the owner of "
         + "each card exiled with this Saga puts that card on the bottom of their library.")]
-    public void Classify_TheOctober16Pass_ASagaORing_IsPacifyAlone(string name, string typeLine, string oracle)
+    public void Classify_ASagaORing_IsPacifyAlone(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -200,13 +192,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A TAP, in every shape the game prints it. Ruled 2026-09-22 after the hand
-    // tags were found contradicting themselves on identical wording; the human
-    // resolved six pairs the same way and rejected both proposed lines — the
-    // lock need not LAST ("altrimenti saltano il punto e tutti i tappini") and
-    // tapping need not be the card's main job. (Word of Binding and Tidal
-    // Surge moved out on 2026-10-27: a bare tap at sorcery speed is not this
-    // tag. See Classify_TheOctober27PacifyPass_IsNotPacify.)
+    // A TAP: the lock need not LAST, and tapping need not be the card's main job. A bare tap at sorcery speed
+    // is not this tag.
     [InlineData("Twiddle", "Instant", "You may tap or untap target artifact, creature, or land.")]
     [InlineData("Riptide", "Instant", "Tap all blue creatures.")]
     [InlineData("Starport Security", "Artifact Creature — Robot Soldier",
@@ -229,8 +216,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Propaganda", "Enchantment",
         "Creatures can't attack you unless their controller pays {2} for each creature they control "
         + "that's attacking you.")]
-    // NEUTRALISING WITHOUT KILLING, ruled 2026-09-22 — the creature stays on
-    // the board and stops mattering.
+    // NEUTRALISING WITHOUT KILLING: the creature stays on the board and stops mattering.
     [InlineData("Island of Wak-Wak", "Land", "{T}: Target creature with flying has base power 0 until end of turn.")]
     [InlineData("Spider-Man No More", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature is a Citizen with base power and toughness 1/1. It has "
@@ -248,14 +234,13 @@ public sealed partial class EffectClassifierTests
     [InlineData("Flood the Engine", "Enchantment — Aura",
         "Enchant creature or Vehicle\nWhen this Aura enters, tap enchanted permanent.\n"
         + "Enchanted permanent loses all abilities and doesn't untap during its controller's untap step.")]
-    // A Cursed Role ("Enchanted creature is 1/1") put on an opponent's creature:
-    // Diminisher Witch, tagged by the human on 2026-09-29.
+    // A Cursed Role ("Enchanted creature is 1/1") put on an opponent's creature (Diminisher Witch).
     [InlineData("Diminisher Witch", "Creature — Human Warlock",
         "Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)\nWhen this "
         + "creature enters, if it was bargained, create a Cursed Role token attached to target creature an "
         + "opponent controls. (If you control another Role on it, put that one into the graveyard. Enchanted "
         + "creature is 1/1.)")]
-    // …without naming the controller, and on each of theirs (2026-10-13).
+    // …without naming the controller, and on each of theirs.
     [InlineData("Asinine Antics", "Sorcery",
         "You may cast this spell as though it had flash if you pay {2} more to cast it.\nFor each creature "
         + "your opponents control, create a Cursed Role token attached to that creature. (If you control "
@@ -266,8 +251,7 @@ public sealed partial class EffectClassifierTests
         + "that one into the graveyard. Enchanted creature is 1/1.)\nII — Scry 2.\nIII — When you next cast an "
         + "instant or sorcery spell with mana value 3 or less this turn, copy that spell. You may choose new "
         + "targets for the copy.")]
-    // A power shrink that LASTS, ruled 2026-10-13 ("Pacify solo se dura"): an
-    // Aura, or an activated one you can aim every turn.
+    // A power shrink that LASTS: an Aura, or an activated one you can aim every turn.
     [InlineData("Morgul-Knife Wound", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature gets -3/-0 and has \"At the beginning of your upkeep, exile this "
         + "creature unless you pay 2 life.\"")]
@@ -302,12 +286,9 @@ public sealed partial class EffectClassifierTests
         "Whenever you cast your second spell each turn, choose target creature an opponent controls. If it's "
         + "tapped, put a stun counter on it. Otherwise, tap it. (If a permanent with a stun counter would "
         + "become untapped, remove one from it instead.)")]
-    // Read 2026-10-16, one reviewed card each, tagged and never proposed: an
-    // Aura's OTHERWISE base 1/1 (Burden of Proof), a target of theirs that loses
-    // all abilities until your next turn (Azure Beastbinder), an attacker made
-    // blocked (Dazzling Beauty), an Aura that removes its creature from combat
-    // (Imprison), and damage dealt to you sent back to that creature (Mangara's
-    // Equity).
+    // An Aura's OTHERWISE base 1/1 (Burden of Proof), a target of theirs that loses all abilities until your
+    // next turn (Azure Beastbinder), an attacker made blocked (Dazzling Beauty), an Aura that removes its
+    // creature from combat (Imprison), and damage dealt to you sent back to that creature (Mangara's Equity).
     [InlineData("Burden of Proof", "Enchantment — Aura",
         "Flash\nEnchant creature\nEnchanted creature gets +2/+2 as long as it's a Detective you control. "
         + "Otherwise, it has base power and toughness 1/1 and can't block Detectives.")]
@@ -330,11 +311,9 @@ public sealed partial class EffectClassifierTests
         "As this enchantment enters, choose black or red.\nAt the beginning of your upkeep, sacrifice this "
         + "enchantment unless you pay {1}{W}.\nWhenever a creature of the chosen color deals damage to you or a "
         + "white creature you control, this enchantment deals that much damage to that creature.")]
-    // An untap lock GIVEN to the creature a Wall blocked, ruled 2026-10-16
-    // 'entrambe Pacify': the quoted 'this creature' is the victim, not the card. A
-    // creature turned into an artifact by an AURA, ruled the same day 'Aura =
-    // +Pacify' (Sugar Coat). And an Equipment whose lock lands on the creature
-    // equipped one BLOCKS is still a lock.
+    // An untap lock GIVEN to the creature a Wall blocked: the quoted 'this creature' is the victim, not the
+    // card. A creature turned into an artifact by an AURA (Sugar Coat). And an Equipment whose lock lands on
+    // the creature equipped one BLOCKS is still a lock.
     [InlineData("Mindbender Spores", "Creature — Fungus Wall",
         "Defender (This creature can't attack.)\nFlying\nWhenever this creature blocks a creature, put four "
         + "fungus counters on that creature. The creature gains \"This creature doesn't untap during your untap "
@@ -392,12 +371,9 @@ public sealed partial class EffectClassifierTests
         "As this creature enters, it becomes your choice of a 3/3 artifact creature, a 2/2 artifact "
         + "creature with flying, or a 1/6 Wall artifact creature with defender in addition to its other "
         + "types. (A creature with defender can't attack.)")]
-    // A shrink that does NOT last, ruled 2026-10-13: one-shot until end of
-    // turn (Desperate Parry named), an activation that sacrifices the card
-    // (Cabal Trainee), and an Aura on a creature that becomes yours
-    // (Duskmourn's Domination). (Fear of Falling moved out on 2026-10-27: a
-    // shrink until your next turn lasts on any trigger. See
-    // Classify_TheOctober27PacifyPass_IsPacify.)
+    // A shrink that does NOT last: one-shot until end of turn (Desperate Parry), an activation that
+    // sacrifices the card (Cabal Trainee), and an Aura on a creature that becomes yours (Duskmourn's
+    // Domination).
     [InlineData("Obyra's Attendants // Desperate Parry", "Creature — Faerie Wizard // Instant — Adventure",
         "Flying\nTarget creature gets -4/-0 until end of turn. (Then exile this card. You may cast the "
         + "creature later from exile.)")]
@@ -406,9 +382,8 @@ public sealed partial class EffectClassifierTests
     [InlineData("Duskmourn's Domination", "Enchantment — Aura",
         "Enchant creature\nYou control enchanted creature.\nEnchanted creature gets -3/-0 and loses all "
         + "abilities.")]
-    // A tap fired at sorcery speed (ruled 2026-10-13, "gli incantesimi si
-    // giocano come sorcery"), a creature you just reanimated, and an attack
-    // trigger written "up to one target".
+    // A tap fired at sorcery speed, a creature you just reanimated, and an attack trigger written "up to one
+    // target".
     [InlineData("Rimefur Reindeer", "Creature — Elk",
         "Whenever an enchantment you control enters, tap target creature an opponent controls.")]
     [InlineData("Extraction Specialist", "Creature — Human Rogue",
@@ -419,15 +394,12 @@ public sealed partial class EffectClassifierTests
         "When this Equipment enters, attach it to target creature you control.\nEquipped creature gets "
         + "+1/+1.\nWhenever equipped creature attacks, tap up to one target creature.\nEquip {3} ({3}: Attach to "
         + "target creature you control. Equip only as a sorcery.)")]
-    // Read 2026-10-16: an Equipment's lock and an Aura's on a creature put under
-    // your control hold down your own (T-45 Power Armor, Dance of the Dead); can't
-    // attack or block ALONE is a statline's price (Toby's token); a base 0 on a
-    // creature you cast (Cycle of Life); a tap that makes the creature deal damage
-    // (Deadshot); other creatures can't attack (Oracle en-Vec); a permanent
-    // Treasure is Removal alone (Vraska); damage sent to the controller is Burn
-    // (Backfire); and a flicker on the card's own attack clears a blocker for the
-    // swing (Phelia: ruled "never Pacify" for every flicker that day, narrowed on
-    // 2026-11-24 to the card's own attack).
+    // An Equipment's lock and an Aura's on a creature put under your control hold down your own (T-45 Power
+    // Armor, Dance of the Dead); can't attack or block ALONE is a statline's price (Toby's token); a base 0
+    // on a creature you cast (Cycle of Life); a tap that makes the creature deal damage (Deadshot); other
+    // creatures can't attack (Oracle en-Vec); a permanent Treasure is Removal alone (Vraska); damage sent to
+    // the controller is Burn (Backfire); and a flicker on the card's own attack clears a blocker for the
+    // swing (Phelia).
     [InlineData("T-45 Power Armor", "Artifact — Equipment",
         "When this Equipment enters, you get {E}{E} (two energy counters).\nEquipped creature gets +3/+3 and "
         + "doesn't untap during its controller's untap step.\nAt the beginning of your upkeep, you may pay {E}. "
@@ -469,9 +441,8 @@ public sealed partial class EffectClassifierTests
         "Flash\nWhenever Phelia attacks, exile up to one other target nonland permanent. At the beginning of "
         + "the next end step, return that card to the battlefield under its owner's control. If it entered "
         + "under your control, put a +1/+1 counter on Phelia.")]
-    // Under 5 an instant's -N/-0 until end of turn stays a trick (P1, 2026-11-12:
-    // 12 reviewed instants untagged); and a blink that returns the card under YOUR
-    // control is a theft for the turn, not a tap (P2, Vindictive Triumph).
+    // Under 5 an instant's -N/-0 until end of turn stays a trick; and a blink that returns the card under
+    // YOUR control is a theft for the turn, not a tap (Vindictive Triumph).
     [InlineData("Deceive the Messenger", "Instant",
         "Target creature gets -3/-0 until end of turn.\nAmass Orcs 1. (Put a +1/+1 counter on an Army you "
         + "control. It's also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token "
@@ -479,9 +450,8 @@ public sealed partial class EffectClassifierTests
     [InlineData("Vindictive Triumph", "Instant",
         "Exile target creature or planeswalker. If that permanent's mana value was 3 or less, return it to "
         + "the battlefield tapped under your control. Exile it at the beginning of the next end step.")]
-    // A blink back tapped is a tap, with the tap's speed (P2, 2026-11-12): not on
-    // an attack trigger (The Mighty Thor, Jane Foster) nor on a sorcery
-    // (Morningtide's Light).
+    // A blink back tapped is a tap, with the tap's speed: not on an attack trigger (The Mighty Thor, Jane
+    // Foster) nor on a sorcery (Morningtide's Light).
     [InlineData("The Mighty Thor, Jane Foster", "Legendary Creature — Human God Hero",
         "Flying\nWhenever The Mighty Thor attacks, exile up to one target nontoken artifact or creature, then "
         + "return that card to the battlefield tapped under its owner's control.\nWhenever an Equipment you "
@@ -496,12 +466,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-12. P1 ("Instant e -5 o più"): an instant's -N/-0 until end of
-    // turn on one target, N of 5 or more — Twisted Reflection (-6), tagged by
-    // hand, and Shrink (-5), handed back. P2 ("Torna tappato = Pacify"): a blink
-    // that puts the target back tapped under its owner's control, at instant speed
-    // — Disorder in the Court, Eldrazi Confluence; Mystifying Maze's activation,
-    // unreviewed.
+    // An instant's -N/-0 until end of turn on one target, N of 5 or more (Twisted Reflection, Shrink); and a
+    // blink that puts the target back tapped under its owner's control, at instant speed (Disorder in the
+    // Court, Eldrazi Confluence, Mystifying Maze's activation).
     [InlineData("Twisted Reflection", "Instant",
         "Choose one —\n• Target creature gets -6/-0 until end of turn.\n• Switch target creature's power and "
         + "toughness until end of turn.\nEntwine {B} (Choose both if you pay the entwine cost.)")]
@@ -518,14 +485,14 @@ public sealed partial class EffectClassifierTests
     [InlineData("Mystifying Maze", "Land",
         "{T}: Add {C}.\n{4}, {T}: Exile target attacking creature an opponent controls. At the beginning of "
         + "the next end step, return it to the battlefield tapped under its owner's control.")]
-    public void Classify_TheNovember12Rulings_ABigShrinkOrABlinkBackTapped_IsPacify(string name, string typeLine, string oracle)
+    public void Classify_ABigShrinkOrABlinkBackTapped_IsPacify(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Fact]
-    // Phasing out is BOTH tags, ruled 2026-09-22: the same words buy time
-    // against a threat and save something of yours from an answer.
+    // Phasing out is BOTH tags: the same words buy time against a threat and save something of yours from an
+    // answer.
     public void Classify_PhasingSomethingOut_IsPacifyAndProtection()
     {
         CardEffect effects = EffectClassifier.Classify(MakeCard(
@@ -537,8 +504,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A prevention to you cast ONCE is a Fog, ruled 2026-10-13 ("Ultimate
-    // Magic: Holy errore"); Holy keeps the Protection of its indestructible.
+    // A prevention to you cast ONCE is a Fog (Ultimate Magic: Holy, which keeps the Protection of its
+    // indestructible).
     [InlineData("Eerie Interference", "Instant",
         "Prevent all damage that would be dealt to you and creatures you control this turn by creatures.")]
     [InlineData("Ultimate Magic: Holy", "Instant",
@@ -546,17 +513,13 @@ public sealed partial class EffectClassifierTests
         + "prevent all damage that would be dealt to you this turn.\nForetell {2}{W} (During your turn, you may "
         + "pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell "
         + "cost.)")]
-    // Vengeful Villagers, a stun bought with a sacrifice on its own attack, was
-    // pinned here as the trick's price until 2026-11-24 ("Pacify, il costo è
-    // tuo"): it moved to Classify_TheNovember24Definition_IsPacify.
     public void Classify_AFogCastOnce_IsNotPacify(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Fact]
-    // …while a tap on the attack that STUNS every time outlasts the swing:
-    // "Mjölnir lo fa sempre" (2026-10-13).
+    // …while a tap on the attack that STUNS every time outlasts the swing (Mjölnir).
     public void Classify_ATapAndStunOnEveryAttack_IsPacify()
     {
         CardEffect effects = EffectClassifier.Classify(MakeCard("Mjölnir, Storm Hammer", "Legendary Artifact — Equipment",
@@ -569,15 +532,14 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-10-25: target creatures phased out in the plural, with no
-    // controller named, are Pacify beside Protection, the 2026-09-22 phasing
-    // ruling (March of Swirling Mist).
+    // Target creatures phased out in the plural, with no controller named, are Pacify beside Protection
+    // (March of Swirling Mist).
     [InlineData("March of Swirling Mist", "Instant",
         "As an additional cost to cast this spell, you may exile any number of blue cards from your hand. "
         + "This spell costs {2} less to cast for each card exiled this way.\nUp to X target creatures phase out. "
         + "(While they're phased out, they're treated as though they don't exist. Each one phases in before its "
         + "controller untaps during their next untap step.)")]
-    public void Classify_TheOctober25PhasingRuling_IsPacifyAndProtection(string name, string typeLine, string oracle)
+    public void Classify_PhasingOutWithNoControllerNamed_IsPacifyAndProtection(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -586,16 +548,12 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Pacify pass of 2026-10-27. A shrink until your next turn lasts into theirs
-    // whatever fires it, with no threshold on N (All-Seeing Arbiter, Fear of
-    // Falling, Wasp: 'durano fino al prossimo turno quindi funzionano sull'attacco
-    // avversario'). A bare tap at instant speed stays: an activation (Ring of the
-    // Lucii), a flash ETB (Chrome Prowler), an instant (Riptide), a sorcery
-    // castable as though it had flash (Breaking Wave); and a tap at sorcery speed
-    // with a lock stays (Summon: Shiva's stun, Croaking Curse's Cursed Role).
-    // Readings: an Aura's base 1/1 'as long as enchanted permanent is a creature'
-    // (Awakened Awareness), 'it doesn't untap' after the enchanted or copied
-    // creature (Stunning Strike, Wall of Stolen Identity).
+    // A shrink until your next turn lasts into theirs whatever fires it, with no threshold on N (All-Seeing
+    // Arbiter, Fear of Falling, Wasp). A bare tap at instant speed stays: an activation (Ring of the Lucii),
+    // a flash ETB (Chrome Prowler), an instant (Riptide), a sorcery castable as though it had flash (Breaking
+    // Wave); and a tap at sorcery speed with a lock stays (Summon: Shiva's stun, Croaking Curse's Cursed
+    // Role). Also an Aura's base 1/1 'as long as enchanted permanent is a creature' (Awakened Awareness), and
+    // 'it doesn't untap' after the enchanted or copied creature (Stunning Strike, Wall of Stolen Identity).
     [InlineData("All-Seeing Arbiter", "Creature — Avatar",
         "Flying\nWhenever this creature enters or attacks, draw two cards, then discard a card.\nWhenever you "
         + "discard a card, target creature an opponent controls gets -X/-0 until your next turn, where X is the "
@@ -656,23 +614,19 @@ public sealed partial class EffectClassifierTests
         + "control. Those creatures don't untap during their controllers' next untap steps.\n20 | Tap all "
         + "creatures your opponents control. Those creatures don't untap during their controllers' next untap "
         + "steps. Until your next turn, creatures your opponents control enter tapped.")]
-    public void Classify_TheOctober27PacifyPass_IsPacify(string name, string typeLine, string oracle)
+    public void Classify_LastingShrinksInstantTapsAndTapsWithALock_IsPacify(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // Pacify pass of 2026-10-27, ruled on Harrier Strix: 'Se tappa e basta è un
-    // Pacify ma deve essere instant. Se è sorcery o sull'attacco (senza mettere
-    // uno stun counter) non è Pacify'. The card's own ETB without flash (Harrier
-    // Strix, Network Disruptor, Oceanus Dragon, Ultimecia, Thundermare, Assassin
-    // Gauntlet), a land of yours entering (Tiller Engine), a Saga chapter (Summon:
-    // Alexander), a sorcery (Word of Binding, Tidal Surge, Winter Blast, Blinding
-    // Light, Falling Star; the nine reviewed ones named, 'NON sono pacify').
-    // Readings: an attack trigger 'attacks alone' (Imperial Subduer), your own
-    // creature phased out (Haystack), your own tribe held back (Doomed Artisan),
-    // and a shield 'until your next turn, whenever a creature attacks you, it gets
-    // -1/-0' (Tamiyo).
+    // A tap and nothing else is Pacify at instant speed only: at sorcery speed, or on an attack trigger with
+    // no stun counter, it is not. The card's own ETB without flash (Harrier Strix, Network Disruptor, Oceanus
+    // Dragon, Ultimecia, Thundermare, Assassin Gauntlet), a land of yours entering (Tiller Engine), a Saga
+    // chapter (Summon: Alexander), a sorcery (Word of Binding, Tidal Surge, Winter Blast, Blinding Light,
+    // Falling Star). Also an attack trigger 'attacks alone' (Imperial Subduer), your own creature phased out
+    // (Haystack), your own tribe held back (Doomed Artisan), and a shield 'until your next turn, whenever a
+    // creature attacks you, it gets -1/-0' (Tamiyo).
     [InlineData("Harrier Strix", "Creature — Bird",
         "Flying\nWhen this creature enters, tap target permanent.\n{2}{U}: Draw a card, then discard a card.")]
     [InlineData("Network Disruptor", "Artifact Creature — Moonfolk Rogue",
@@ -736,18 +690,16 @@ public sealed partial class EffectClassifierTests
     // Landfall written with its ability word is the same land of yours entering.
     [InlineData("Makindi Ox", "Creature — Ox",
         "Landfall — Whenever a land you control enters, tap target creature an opponent controls.")]
-    public void Classify_TheOctober27PacifyPass_IsNotPacify(string name, string typeLine, string oracle)
+    public void Classify_SorcerySpeedOrAttackTapsAndYourOwnHeld_IsNotPacify(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // Read 2026-11-05: a creature turned into a vanilla 0-2/1-1 body keeps nothing
-    // worth blocking or attacking with (Witness Protection, the same family as the
-    // base 0/1 and 1/1 auras), a tap that also keeps it tapped through the next
-    // untap (Scion of Stygia, whose pronoun is the creature chosen, not an
-    // enchanted one), and a phase-out of other creatures (Spectral Adversary, also
-    // Protection).
+    // A creature turned into a vanilla 0-2/1-1 body keeps nothing worth blocking or attacking with (Witness
+    // Protection, the same family as the base 0/1 and 1/1 auras), a tap that also keeps it tapped through the
+    // next untap (Scion of Stygia, whose pronoun is the creature chosen, not an enchanted one), and a
+    // phase-out of other creatures (Spectral Adversary, also Protection).
     [InlineData("Witness Protection", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature loses all abilities and is a green and white Citizen creature "
         + "with base power and toughness 1/1 named Legitimate Businessperson. (It loses all other colors, card "
@@ -760,16 +712,14 @@ public sealed partial class EffectClassifierTests
         "Flash\nFlying\nWhen this creature enters, you may pay {1}{U} any number of times. When you pay this "
         + "cost one or more times, put that many +1/+1 counters on this creature, then up to that many other "
         + "target artifacts, creatures, and/or enchantments phase out.")]
-    public void Classify_TheNovember5PacifyPass_IsPacify(string name, string typeLine, string oracle)
+    public void Classify_AVanillaBodyAKeptTapOrAPhaseOut_IsPacify(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // Read 2026-11-05 under Pacify.md's ruling that tapping on your own attack
-    // trigger is a combat trick and not a lock: a boast (Goldmaw Champion, untagged
-    // by hand) and "activate only if <name> is attacking" (Gerrard Capashen,
-    // unreviewed; its stored Pacify is an old proposal) are the same window.
+    // Tapping on your own attack trigger is a combat trick and not a lock (Pacify.md): a boast (Goldmaw
+    // Champion) and "activate only if <name> is attacking" (Gerrard Capashen) are the same window.
     [InlineData("Goldmaw Champion", "Creature — Dwarf Warrior",
         "Boast — {1}{W}: Tap target creature. (Activate only if this creature attacked this turn and only "
         + "once each turn.)")]
@@ -777,15 +727,14 @@ public sealed partial class EffectClassifierTests
     [InlineData("Gerrard Capashen", "Legendary Creature — Human Soldier",
         "At the beginning of your upkeep, you gain 1 life for each card in target opponent's hand.\n{3}{W}: "
         + "Tap target creature. Activate only if Gerrard Capashen is attacking.")]
-    public void Classify_TheNovember5BoastTap_IsNotPacify(string name, string typeLine, string oracle)
+    public void Classify_ABoastTap_IsNotPacify(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // Read 2026-11-12: an Aura that strips the abilities and HAS a base 1/1, a
-    // target named before 'tap that creature and it doesn't untap', and a creature
-    // or planeswalker only an opponent controls phased out (Pacify alone).
+    // An Aura that strips the abilities and HAS a base 1/1, a target named before 'tap that creature and it
+    // doesn't untap', and a creature or planeswalker only an opponent controls phased out (Pacify alone).
     [InlineData("Kasmina's Transmutation", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature loses all abilities and has base power and toughness 1/1.")]
     [InlineData("Code of Constraint", "Instant",
@@ -795,17 +744,13 @@ public sealed partial class EffectClassifierTests
         "Target creature or planeswalker an opponent controls phases out. If that permanent is black, exile "
         + "it instead. (If it phases out, treat it and anything attached to it as though they don't exist until "
         + "its controller's next turn.)")]
-    public void Classify_TheNovember12Readings_IsPacify(string name, string typeLine, string oracle)
+    public void Classify_AStrippingAuraANamedTapOrAnOpponentsPhaseOut_IsPacify(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // Read 2026-11-12: 'whenever you attack a player' is the attack trigger's tap
-    // (Karazikar, untagged 2026-11-06). Utter Insignificance, the same base 1/1
-    // on an Aura that can exile the creature later, was pinned here as Removal
-    // alone until 2026-11-24 ("Removal + Pacify"): it moved to
-    // Classify_TheNovember24Definition_IsPacify.
+    // 'Whenever you attack a player' is the attack trigger's tap (Karazikar).
     [InlineData("Karazikar, the Eye Tyrant", "Legendary Creature — Beholder",
         "Whenever you attack a player, tap target creature that player controls and goad it. (Until your next "
         + "turn, that creature attacks each combat if able and attacks a player other than you if "
@@ -817,17 +762,15 @@ public sealed partial class EffectClassifierTests
         "{2}{G}: Target creature blocks this creature this turn if able.\nWhenever this creature deals combat "
         + "damage to a creature, tap that creature and it doesn't untap during its controller's next untap "
         + "step.")]
-    public void Classify_TheNovember12Readings_IsNotPacify(string name, string typeLine, string oracle)
+    public void Classify_AnAttackTriggerTapAndACombatDamageLock_IsNotPacify(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // Ruled 2026-11-24, Pacify by hand: Labyrinth of Skophos (remove an attacking
-    // or blocking creature from combat), One with the Stars (the Aura leaves an
-    // enchantment), Threnody Singer (flash and a variable -X/-0, which overturns
-    // P1 of 2026-11-12 for a card with flash). Yuriko, Hope from the Shadows,
-    // unreviewed, is reached.
+    // Removing an attacking or blocking creature from combat (Labyrinth of Skophos), an Aura that leaves an
+    // enchantment (One with the Stars), and flash with a variable -X/-0 (Threnody Singer; Yuriko, Hope from
+    // the Shadows).
     [InlineData("Labyrinth of Skophos", "Land",
         "{T}: Add {C}.\n{4}, {T}: Remove target attacking or blocking creature from combat.")]
     [InlineData("One with the Stars", "Enchantment — Aura",
@@ -841,21 +784,19 @@ public sealed partial class EffectClassifierTests
         "Flash\nWhen Yuriko enters, choose one —\n• Target creature gets -X/-0 until end of turn, where X is "
         + "the number of cards in your graveyard.\n• Surveil 2. (Look at the top two cards of your library, then "
         + "put any number of them into your graveyard and the rest on top of your library in any order.)")]
-    // Ruled 2026-11-25 (Solo Spectral Grasp): an Aura with no pump in front,
-    // 'Enchanted creature can't attack you or planeswalkers you control.', the
-    // twin of Fealty to the Realm.
+    // An Aura with no pump in front, 'Enchanted creature can't attack you or planeswalkers you control.', the
+    // twin of Fealty to the Realm (Spectral Grasp).
     [InlineData("Spectral Grasp", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature can't attack you or planeswalkers you control.\nEnchanted "
         + "creature can't block creatures you control.")]
-    public void Classify_TheNovember24Rulings_IsPacify(string name, string typeLine, string oracle)
+    public void Classify_CombatRemovalStrippingAurasAndAttackLocks_IsPacify(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // Ruled 2026-11-24, not Pacify: Gadrak's can't attack unless is its own price,
-    // Blessed Sanctuary's prevention covers you and your creatures, and Escaped
-    // Experiment's -X/-0 is an attack trigger with no flash.
+    // Gadrak's can't attack unless is its own price, Blessed Sanctuary's prevention covers you and your
+    // creatures, and Escaped Experiment's -X/-0 is an attack trigger with no flash.
     [InlineData("Gadrak, the Crown-Scourge", "Legendary Creature — Dragon",
         "Flying\nGadrak can't attack unless you control four or more artifacts.\nAt the beginning of your end "
         + "step, create a Treasure token for each nontoken creature that died this turn. (It's an artifact with "
@@ -866,26 +807,22 @@ public sealed partial class EffectClassifierTests
     [InlineData("Escaped Experiment", "Artifact Creature — Phyrexian Beast",
         "Whenever this creature attacks, target creature an opponent controls gets -X/-0 until end of turn, "
         + "where X is the number of artifacts you control.")]
-    // The same answer leaves the group form out: Sandwurm Convergence's flyers
-    // that can't attack you stay Tokens alone (2026-11-25).
+    // The group form is out too: Sandwurm Convergence's flyers that can't attack you stay Tokens alone.
     [InlineData("Sandwurm Convergence", "Enchantment",
         "Creatures with flying can't attack you or planeswalkers you control.\nAt the beginning of your end "
         + "step, create a 5/5 green Wurm creature token.")]
-    public void Classify_TheNovember24Rulings_IsNotPacify(string name, string typeLine, string oracle)
+    public void Classify_OwnPricesShieldsAttackShrinksAndTheGroupForm_IsNotPacify(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // The Pacify definition of 2026-11-24 ('Neutralizzata, non tolta'): a creature
-    // of somebody else's stops mattering without leaving for good. A bare tap
-    // on a cast trigger is instant speed (Devoted Grafkeeper); an Aura making
-    // it a noncreature Clue or Treasure (In Too Deep); an Aura that can also
-    // exile it is Removal and Pacify (Utter Insignificance); a tax that lasts,
-    // with planeswalkers (Sivitri, Nils); a stun bought with your own sacrifice
-    // (Vengeful Villagers); target permanent phased out (Unite the Coalition);
-    // a flicker of any creature at instant speed (Swift Spiral, Parting Gust,
-    // Astral Drift's cycling trigger); a base 0-2 for the turn at instant speed
+    // Pacify is a creature of somebody else's that stops mattering without leaving for good. A bare tap on a
+    // cast trigger is instant speed (Devoted Grafkeeper); an Aura making it a noncreature Clue or Treasure
+    // (In Too Deep); an Aura that can also exile it is Removal and Pacify (Utter Insignificance); a tax that
+    // lasts, with planeswalkers (Sivitri, Nils); a stun bought with your own sacrifice (Vengeful Villagers);
+    // target permanent phased out (Unite the Coalition); a flicker of any creature at instant speed (Swift
+    // Spiral, Parting Gust, Astral Drift's cycling trigger); a base 0-2 for the turn at instant speed
     // (Obscura Confluence, Turn to Frog).
     [InlineData("Devoted Grafkeeper // Departed Soulkeeper", "Creature — Human Peasant // Creature — Spirit",
         "When this creature enters, mill two cards.\nWhenever you cast a spell from your graveyard, tap target "
@@ -942,20 +879,17 @@ public sealed partial class EffectClassifierTests
     // turn' on an instant (Diminish, unreviewed).
     [InlineData("Diminish", "Instant",
         "Target creature has base power and toughness 1/1 until end of turn.")]
-    public void Classify_TheNovember24Definition_IsPacify(string name, string typeLine, string oracle)
+    public void Classify_CreaturesNeutralisedWithoutLeavingForGood_IsPacify(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // What the 2026-11-24 definition leaves out. The flicker at sorcery speed:
-    // a creature's own enter trigger without flash (Flickerwisp), a sorcery
-    // (Voidwalk), an enchantment of yours entering (Skybind, as Rimefur Reindeer's
-    // tap); on the card's own attack (Phelia) or as it becomes tapped (Mistmeadow
-    // Vanisher, 'Fuori, come Phelia'). A base 0-2 on its own attack trigger
-    // (Warkite Marauder) or on a trigger without flash (Storvald), and the card's
-    // own shape (Skinshifter). The planeswalker clause without a tax, measured and
-    // rejected at 0 of 5 reviewed (Vow of Torment).
+    // What stays out. The flicker at sorcery speed: a creature's own enter trigger without flash
+    // (Flickerwisp), a sorcery (Voidwalk), an enchantment of yours entering (Skybind, as Rimefur Reindeer's
+    // tap); on the card's own attack (Phelia) or as it becomes tapped (Mistmeadow Vanisher). A base 0-2 on
+    // its own attack trigger (Warkite Marauder) or on a trigger without flash (Storvald), and the card's own
+    // shape (Skinshifter). The planeswalker clause without a tax (Vow of Torment).
     [InlineData("Flickerwisp", "Creature — Elemental",
         "Flying\nWhen this creature enters, exile another target permanent. Return that card to the "
         + "battlefield under its owner's control at the beginning of the next end step.")]
@@ -990,19 +924,16 @@ public sealed partial class EffectClassifierTests
     [InlineData("Vow of Torment", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature gets +2/+2, has menace, and can't attack you or planeswalkers "
         + "you control. (It can't be blocked except by two or more creatures.)")]
-    public void Classify_TheNovember24Definition_IsNotPacify(string name, string typeLine, string oracle)
+    public void Classify_SorceryFlickersOwnAttackEffectsAndOwnShapes_IsNotPacify(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // Ruled 2026-11-28 on Zhalfirin Decoy ("Le creature entrano per la maggior
-    // parte dei casi a velocità sorcery quindi non funzionano come Pacify"): a
-    // bare tap that in practice comes only on your turn clears a blocker, like
-    // the attack trigger. Its activation condition (a creature of yours entered
-    // this turn), a creature of yours entering as the trigger (Court Street
-    // Denizen, Binding Mummy's Zombie), your own upkeep (Harrier Griffin), and an
-    // artifact of yours entering ("Fuori, come gli altri": Lumengrid Sentinel).
+    // A bare tap that in practice comes only on your turn clears a blocker, like the attack trigger: an
+    // activation that needs a creature of yours to have entered this turn (Zhalfirin Decoy), a creature of
+    // yours entering as the trigger (Court Street Denizen, Binding Mummy's Zombie), your own upkeep (Harrier
+    // Griffin), and an artifact of yours entering (Lumengrid Sentinel).
     [InlineData("Zhalfirin Decoy", "Creature — Human Soldier",
         "{T}: Tap target creature. Activate only if you had a creature enter the battlefield under your "
         + "control this turn.")]
@@ -1014,29 +945,26 @@ public sealed partial class EffectClassifierTests
         "Flying\nAt the beginning of your upkeep, tap target creature.")]
     [InlineData("Lumengrid Sentinel", "Creature — Human Wizard",
         "Flying\nWhenever an artifact you control enters, you may tap target permanent.")]
-    public void Classify_TheNovember28Ruling_ATapOnlyOnYourTurn_IsNotPacify(string name, string typeLine, string oracle)
+    public void Classify_ATapOnlyOnYourTurn_IsNotPacify(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // Read 2026-11-28: "can't become untapped" is the "doesn't untap" lock
-    // (Frozen in Ice, Pacify by hand; the Auras that keep a creature tapped are
-    // 26 of 28 tagged). Blossombind, unreviewed, is the one card it adds.
+    // "can't become untapped" is the "doesn't untap" lock (Frozen in Ice, Blossombind).
     [InlineData("Frozen in Ice", "Enchantment — Aura",
         "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature loses all "
         + "abilities and can't become untapped.")]
     [InlineData("Blossombind", "Enchantment — Aura",
         "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature can't become "
         + "untapped and can't have counters put on it.")]
-    public void Classify_TheNovember28Reading_CantBecomeUntapped_IsPacify(string name, string typeLine, string oracle)
+    public void Classify_CantBecomeUntapped_IsPacify(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // Read 2026-11-12: a creature only an opponent controls phased out saves
-    // nothing of yours (Divine Smite; Sapphire Charm handed back).
+    // A creature only an opponent controls phased out saves nothing of yours (Divine Smite, Sapphire Charm).
     [InlineData("Divine Smite", "Instant",
         "Target creature or planeswalker an opponent controls phases out. If that permanent is black, exile "
         + "it instead. (If it phases out, treat it and anything attached to it as though they don't exist until "
@@ -1046,19 +974,17 @@ public sealed partial class EffectClassifierTests
         + "creature gains flying until end of turn.\n• Target creature an opponent controls phases out. (While "
         + "it's phased out, it's treated as though it doesn't exist. It phases in before its controller untaps "
         + "during their next untap step.)")]
-    public void Classify_TheNovember12Readings_AnOpponentsCreaturePhasedOut_IsNotProtection(string name, string typeLine, string oracle)
+    public void Classify_AnOpponentsCreaturePhasedOut_IsNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Read 2026-12-06, Pacify by hand and never proposed: a target creature that
-    // can't attack this turn (Change of Heart, an instant), an Aura that sends its
-    // creature home after every attack (Contempt), a target creature that becomes
-    // an enchantment and loses all abilities (Soul Sculptor, One with the Stars
-    // from an activation), and a mass tap of permanents at instant speed
-    // (Turnabout). Breath of the Sleepless casts its creature during an opponent's
-    // turn and keeps the tag the Onslaught ruling takes away.
+    // A target creature that can't attack this turn (Change of Heart, an instant), an Aura that sends its
+    // creature home after every attack (Contempt), a target creature that becomes an enchantment and loses
+    // all abilities (Soul Sculptor, as One with the Stars does from an activation), and a mass tap of
+    // permanents at instant speed (Turnabout). Breath of the Sleepless casts its creature during an
+    // opponent's turn and keeps the tag that a tap on a creature spell you cast does not get.
     [InlineData("Change of Heart", "Instant",
         "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into "
         + "your hand as it resolves.)\nTarget creature can't attack this turn.")]
@@ -1074,19 +1000,16 @@ public sealed partial class EffectClassifierTests
     [InlineData("Breath of the Sleepless", "Enchantment",
         "You may cast Spirit spells as though they had flash.\nWhenever you cast a creature spell during an "
         + "opponent's turn, tap up to one target creature.")]
-    public void Classify_TheDecember6Readings_IsPacify(string name, string typeLine, string oracle)
+    public void Classify_CantAttackHomeReturnStrippedAbilitiesAndMassTaps_IsPacify(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // Read 2026-12-06, untagged by hand and proposed until then: a tap of up to
-    // two on the card's own attack (Cho-Arrim Bruiser), a 'can't attack or block
-    // IF' about the card itself (Wirecat), damage prevented from a target instant
-    // or sorcery SPELL (Hidden Retreat, Protection alone), and a tap on a creature
-    // spell you cast, ruled 'Nessun Pacify' (Onslaught: a creature is cast at
-    // sorcery speed). Mercenaries prevents its own damage to you and stays out of
-    // the source-first prevention.
+    // A tap of up to two on the card's own attack (Cho-Arrim Bruiser), a 'can't attack or block IF' about the
+    // card itself (Wirecat), damage prevented from a target instant or sorcery SPELL (Hidden Retreat,
+    // Protection alone), and a tap on a creature spell you cast (Onslaught: a creature is cast at sorcery
+    // speed). Mercenaries prevents its own damage to you and stays out of the source-first prevention.
     [InlineData("Cho-Arrim Bruiser", "Creature — Ogre Rebel",
         "Whenever this creature attacks, you may tap up to two target creatures.")]
     [InlineData("Wirecat", "Artifact Creature — Cat",
@@ -1099,23 +1022,22 @@ public sealed partial class EffectClassifierTests
     [InlineData("Mercenaries", "Creature — Human Mercenary",
         "{3}: The next time this creature would deal damage to you this turn, prevent that damage. Any player "
         + "may activate this ability.")]
-    public void Classify_TheDecember6Readings_IsNotPacify(string name, string typeLine, string oracle)
+    public void Classify_AttackTapsSelfRestraintAndSpellPreventions_IsNotPacify(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // Read 2026-12-12: Web of Inertia's per-turn "creatures
-    // they control can't attack you this turn", and Whipgrass Entangler's "target
-    // creature gains 'This creature can't attack or block unless its controller
-    // pays'", where the quoted this creature is the victim.
+    // Web of Inertia's per-turn "creatures they control can't attack you this turn", and Whipgrass
+    // Entangler's "target creature gains 'This creature can't attack or block unless its controller pays'",
+    // where the quoted this creature is the victim.
     [InlineData("Web of Inertia", "Enchantment",
         "At the beginning of combat on each opponent's turn, that player may exile a card from their "
         + "graveyard. If the player doesn't, creatures they control can't attack you this turn.")]
     [InlineData("Whipgrass Entangler", "Creature — Human Cleric",
         "{1}{W}: Until end of turn, target creature gains \"This creature can't attack or block unless its "
         + "controller pays {1} for each Cleric on the battlefield.\"")]
-    public void Classify_TheDecember12Readings_ARepeatingLock_IsPacify(string name, string typeLine, string oracle)
+    public void Classify_ARepeatingLock_IsPacify(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1124,11 +1046,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Vetoes of 2026-12-12, each untagged by hand: Elite Interceptor's twiddle is
-    // the text of its prepared Sorcery half (a stop at sorcery speed; the tap-or-
-    // untap family is 5 tagged of 6 reviewed), and Angel's Trumpet taps at the end
-    // step the creatures that did not attack, a penalty and no lock (Burn alone;
-    // Pacify removed on 12-09).
+    // Elite Interceptor's twiddle is the text of its prepared Sorcery half (a stop at sorcery speed), and
+    // Angel's Trumpet taps at the end step the creatures that did not attack, a penalty and no lock (Burn
+    // alone).
     [InlineData("Elite Interceptor // Rejoinder", "Creature — Human Wizard // Sorcery",
         "This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so "
         + "unprepares it.)\nYou may tap or untap target creature.\nDraw a card.")]
@@ -1136,31 +1056,29 @@ public sealed partial class EffectClassifierTests
         "All creatures have vigilance.\nAt the beginning of each player's end step, tap all untapped creatures "
         + "that player controls that didn't attack this turn. This artifact deals damage to the player equal to "
         + "the number of creatures tapped this way.")]
-    public void Classify_TheDecember12Vetoes_ASorceryTwiddleAndAnEndStepTap_AreNotPacify(string name, string typeLine, string oracle)
+    public void Classify_ASorceryTwiddleAndAnEndStepTap_AreNotPacify(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // Ruled 2026-12-12: Orim's Chant's kicker (creatures can't attack this turn)
-    // is no Pacify, like Festival's one-shot mass form (Pacify.md, 2026-12-06).
-    // The code never proposed it.
+    // Orim's Chant's kicker (creatures can't attack this turn) is no Pacify, like Festival's one-shot mass
+    // form (Pacify.md).
     [InlineData("Orim's Chant", "Instant",
         "Kicker {W} (You may pay an additional {W} as you cast this spell.)\nTarget player can't cast spells "
         + "this turn. If this spell was kicked, creatures can't attack this turn.")]
     [InlineData("Festival", "Instant",
         "Cast this spell only during an opponent's upkeep.\nCreatures can't attack this turn.")]
-    public void Classify_TheDecember12Answer_AKickedMassCantAttack_IsNotPacify(string name, string typeLine, string oracle)
+    public void Classify_AKickedMassCantAttack_IsNotPacify(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // Ruled and read 2026-12-20: every creature of theirs at -4/-0 on an instant
-    // (Hysterical Blindness); a permanent phased out for as long as you control a
-    // Saga, beside its RemovePermanent (The Phasing of Zhalfir); an activation's
-    // -X/+X (Belbe's Armor); a tap of one or two target creatures at instant speed
-    // (Gaze in Wonder, Amazing Acrobatics).
+    // Every creature of theirs at -4/-0 on an instant (Hysterical Blindness); a permanent phased out for as
+    // long as you control a Saga, beside its RemovePermanent (The Phasing of Zhalfir); an activation's -X/+X
+    // (Belbe's Armor); a tap of one or two target creatures at instant speed (Gaze in Wonder, Amazing
+    // Acrobatics).
     [InlineData("Hysterical Blindness", "Instant",
         "Creatures your opponents control get -4/-0 until end of turn.")]
     [InlineData("The Phasing of Zhalfir", "Enchantment — Saga",
@@ -1175,17 +1093,16 @@ public sealed partial class EffectClassifierTests
         + "exile.)")]
     [InlineData("Amazing Acrobatics", "Instant",
         "Choose one or both —\n• Counter target spell.\n• Tap one or two target creatures.")]
-    public void Classify_TheDecember20Rulings_IsPacify(string name, string typeLine, string oracle)
+    public void Classify_InstantMassShrinksPhasingAndTaps_IsPacify(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
 
     [Theory]
-    // Ruled and read 2026-12-20: a mass -3/-0 on an instant is still a trick
-    // (Bewildering Blizzard), and Sea Hag's -4/-0 comes from an enters trigger; a
-    // twiddle on a plain sorcery is a stop at sorcery speed (Hidden Strings), and
-    // so is a tap of one or two on a sorcery (Broken Dam); creatures you control
-    // with base power 0 filter your own (Primo, the Unbounded).
+    // A mass -3/-0 on an instant is still a trick (Bewildering Blizzard), and Sea Hag's -4/-0 comes from an
+    // enters trigger; a twiddle on a plain sorcery is a stop at sorcery speed (Hidden Strings), and so is a
+    // tap of one or two on a sorcery (Broken Dam); creatures you control with base power 0 filter your own
+    // (Primo, the Unbounded).
     [InlineData("Bewildering Blizzard", "Instant",
         "Draw three cards. Creatures your opponents control get -3/-0 until end of turn.")]
     [InlineData("Sea Hag // Aquatic Ingress", "Creature — Hag // Instant — Adventure",
@@ -1203,7 +1120,7 @@ public sealed partial class EffectClassifierTests
         "Trample\nPrimo enters with twice X +1/+1 counters on it.\nWhenever one or more creatures you control "
         + "with base power 0 deal combat damage to a player, create a 0/0 green and blue Fractal creature "
         + "token. Put a number of +1/+1 counters on it equal to the damage dealt.")]
-    public void Classify_TheDecember20Rulings_IsNotPacify(string name, string typeLine, string oracle)
+    public void Classify_MassTricksSorceryTapsAndYourOwnCreatures_IsNotPacify(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }
@@ -1220,7 +1137,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Chandra's Revolution", "Sorcery",
         "Chandra's Revolution deals 4 damage to target creature. Tap target land. That land doesn't untap "
         + "during its controller's next untap step.")]
-    public void Classify_TheDecember24Ruling_ALandTappedAndKeptTapped_IsNotPacify(string name, string typeLine, string oracle)
+    public void Classify_ALandTappedAndKeptTapped_IsNotPacify(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
     }

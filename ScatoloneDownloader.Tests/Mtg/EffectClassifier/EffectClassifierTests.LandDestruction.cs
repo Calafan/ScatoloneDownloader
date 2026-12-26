@@ -25,12 +25,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A sweep that takes ONLY lands answers no creature and is LandDestruction
-    // alone, ruled 2026-10-17 ("ribaltiamo il lavoro sui soli LandDestruction
-    // Wipe"): all lands or all of a basic type destroyed, exiled or returned,
-    // every land sharing the name, a pile of lands kept, and two or more each,
-    // all, or one per card, sacrificed. These were pinned as Wipe from
-    // 2026-10-16, ruled on Omen of Fire against Boil, until that day.
+    // A sweep that takes ONLY lands answers no creature and is LandDestruction alone: all lands or all of a
+    // basic type destroyed, exiled or returned, every land sharing the name, a pile of lands kept, and two or
+    // more each, all, or one per card, sacrificed.
     [InlineData("Boil", "Instant",
         "Destroy all Islands.")]
     [InlineData("Flashfires", "Sorcery",
@@ -79,8 +76,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Chaotic Transformation's "and/or up to one target land" after four other
-    // targets, LandDestruction by hand (2026-10-27; 2 of 2 with Boom Box).
+    // Chaotic Transformation's "and/or up to one target land" after four other targets.
     [InlineData("Chaotic Transformation", "Sorcery",
         "Exile up to one target artifact, up to one target creature, up to one target enchantment, up to one "
         + "target planeswalker, and/or up to one target land. For each permanent exiled this way, its "
@@ -92,9 +88,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // LandDestruction, widened 2026-09-19. The land is almost never alone in the
-    // sentence: it sits in a type list, behind a count, or beside a second target,
-    // and the old {0,2} filler words could not cross a comma to reach it.
+    // The land is almost never alone in the sentence: it sits in a type list, behind a count, or beside a
+    // second target.
     [InlineData("Aftershock", "Sorcery",
         "Destroy target artifact, creature, or land. Aftershock deals 3 damage to you.")]
     [InlineData("Creeping Mold", "Sorcery", "Destroy target artifact, enchantment, or land.")]
@@ -131,11 +126,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Every sweep that takes the opponents' lands is LandDestruction, whether or
-    // not it says land, ruled 2026-10-16 on Balance against Planetary Annihilation
-    // and Apocalypse against Jokulhaups: all the permanents taken, and a pile kept
-    // that may hold lands or is lands, the rest sacrificed. Natural Balance was
-    // excused as a rebalance until that day.
+    // Every sweep that takes the opponents' lands is LandDestruction, whether or not it says land (Balance,
+    // Apocalypse, Natural Balance): all the permanents taken, and a pile kept that may hold lands or is
+    // lands, the rest sacrificed.
     [InlineData("Apocalypse", "Sorcery",
         "Exile all permanents. You discard your hand.")]
     [InlineData("Upheaval", "Sorcery",
@@ -161,8 +154,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-10-16: a land closing a type list (Structural Collapse), and a
-    // land edict after a creature edict (Din of the Fireherd, Smallpox).
+    // A land closing a type list (Structural Collapse), and a land edict after a creature edict (Din of the
+    // Fireherd, Smallpox).
     [InlineData("Structural Collapse", "Sorcery",
         "Target player sacrifices an artifact and a land of their choice. Structural Collapse deals 2 damage "
         + "to that player.")]
@@ -192,15 +185,10 @@ public sealed partial class EffectClassifierTests
         + "Creatures you control have all activated abilities of all land cards exiled with this creature.")]
     // Your own denies nobody anything.
     [InlineData("Rats of Rath", "Creature — Rat", "{B}: Destroy target artifact, creature, or land you control.")]
-    // Natural Balance, a rebalance that destroys nothing and hands basics back,
-    // was pinned here until 2026-10-16; it is LandDestruction now, with every
-    // sweep that takes the opponents' lands.
-    // Read 2026-10-16: a pile of NONLAND permanents (Cataclysmic Gearhulk), every
-    // permanent of a colour, a mana value or a name (Wash Out, Celestial Kirin,
-    // Wirefly Hive), all permanents except for lands (Cyclone Summoner, Elspeth
-    // Tirel), your own Swamps (Return of the Nightstalkers), the Auras attached to
-    // a land (Street Sweeper), and a land that closes a choice and never has to be
-    // one (Braids, Cabal Minion).
+    // A pile of NONLAND permanents (Cataclysmic Gearhulk), every permanent of a colour, a mana value or a
+    // name (Wash Out, Celestial Kirin, Wirefly Hive), all permanents except for lands (Cyclone Summoner,
+    // Elspeth Tirel), your own Swamps (Return of the Nightstalkers), the Auras attached to a land (Street
+    // Sweeper), and a land that closes a choice and never has to be one (Braids, Cabal Minion).
     [InlineData("Cataclysmic Gearhulk", "Artifact Creature — Construct",
         "Vigilance\nWhen this creature enters, each player chooses an artifact, a creature, an enchantment, "
         + "and a planeswalker from among the nonland permanents they control, then sacrifices the rest.")]
@@ -238,7 +226,7 @@ public sealed partial class EffectClassifierTests
         "Flying, trample\nWhen this creature enters, for each player, destroy up to one nonbasic land that "
         + "player controls. For each land destroyed this way, its controller may search their library for a "
         + "basic land card, put it onto the battlefield tapped, then shuffle.")]
-    public void Classify_TheOctober16LandDestructionPass_IsLandDestruction(string name, string typeLine, string oracle)
+    public void Classify_ALandPerPlayerDestroyedByCount_IsLandDestruction(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
     }
@@ -249,30 +237,25 @@ public sealed partial class EffectClassifierTests
         "When this creature enters, target creature an opponent controls can't attack or block until your "
         + "next turn.\n{2}, Exile this card from your hand: Target land gains \"{T}: Add {G}, {W}, or {U}\" until "
         + "this card is cast from exile. You may cast this card for as long as it remains exiled.")]
-    public void Classify_TheOctober16LandDestructionPass_IsNotLandDestruction(string name, string typeLine, string oracle)
+    public void Classify_ALandNamedAfterExilingTheCardAsACost_IsNotLandDestruction(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
     }
 
     [Theory]
-    // Ruled 2026-11-03 on the principle of 2026-09-15 (a tag is what the card aims
-    // at somebody, never what it pays): Akuta sacrifices its own Swamp if you have
-    // more cards in hand THAN each opponent; the opponent is a comparison, not the
-    // victim.
+    // A tag is what the card aims at somebody, never what it pays: Akuta sacrifices its own Swamp if you have
+    // more cards in hand THAN each opponent; the opponent is a comparison, not the victim.
     [InlineData("Akuta, Born of Ash", "Legendary Creature — Spirit",
         "Haste\nAt the beginning of your upkeep, if you have more cards in hand than each opponent, you may "
         + "sacrifice a Swamp. If you do, return Akuta from your graveyard to the battlefield.")]
-    public void Classify_TheNovember3LandDestructionPass_AComparisonIsNoVictim_IsNotLandDestruction(string name, string typeLine, string oracle)
+    public void Classify_AComparisonIsNoVictim_IsNotLandDestruction(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
     }
 
     [Theory]
-    // An Aura that destroys the land it enchants is a Stone Rain on a delay, ruled
-    // 2026-11-24 ('LandDestruction a tutte', Orcish Mine tagged by hand against
-    // Blight, Kudzu and Erosion untagged on 09-04): when the counters run out,
-    // when the land is tapped, unless its controller pays every upkeep (as
-    // Cleansing), or at your command.
+    // An Aura that destroys the land it enchants is a Stone Rain on a delay: when the counters run out, when
+    // the land is tapped, unless its controller pays every upkeep (as Cleansing), or at your command.
     [InlineData("Orcish Mine", "Enchantment — Aura",
         "Enchant land\nThis Aura enters with three ore counters on it.\nAt the beginning of your upkeep and "
         + "whenever enchanted land becomes tapped, remove an ore counter from this Aura.\nWhen the last ore "
@@ -286,18 +269,17 @@ public sealed partial class EffectClassifierTests
     [InlineData("Pooling Venom", "Enchantment — Aura",
         "Enchant land\nWhenever enchanted land becomes tapped, its controller loses 2 life.\n{3}{B}: Destroy "
         + "enchanted land.")]
-    public void Classify_TheNovember24Ruling_AnAuraThatDestroysItsLand_IsLandDestruction(string name, string typeLine, string oracle)
+    public void Classify_AnAuraThatDestroysItsLand_IsLandDestruction(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
     }
 
     [Theory]
-    // 2026-12-12: 'Whenever a player taps a land for mana, if it's not that
-    // player's turn, destroy that land' (Price of Glory, LandDestruction by hand
-    // 12-10).
+    // 'Whenever a player taps a land for mana, if it's not that player's turn, destroy that land' (Price of
+    // Glory).
     [InlineData("Price of Glory", "Enchantment",
         "Whenever a player taps a land for mana, if it's not that player's turn, destroy that land.")]
-    public void Classify_TheDecember12Reading_ALandTappedOutOfTurnIsDestroyed_IsLandDestruction(string name, string typeLine, string oracle)
+    public void Classify_ALandTappedOutOfTurnIsDestroyed_IsLandDestruction(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
     }
@@ -312,7 +294,7 @@ public sealed partial class EffectClassifierTests
         + "dies, that creature's controller sacrifices a land of their choice.")]
     [InlineData("Thresher Beast", "Creature — Beast",
         "Whenever this creature becomes blocked, defending player sacrifices a land of their choice.")]
-    public void Classify_TheDecember23Ruling_ALandEdictOnACreaturesControllerOrTheDefender_IsLandDestruction(string name, string typeLine, string oracle)
+    public void Classify_ALandEdictOnACreaturesControllerOrTheDefender_IsLandDestruction(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
     }
@@ -320,7 +302,7 @@ public sealed partial class EffectClassifierTests
     [Theory]
     // Two lands put back on top answer the mana base as one does.
     [InlineData("Plow Under", "Sorcery", "Put two target lands on top of their owners' libraries.")]
-    public void Classify_TheDecember23Ruling_SeveralLandsPutOnTopOfTheLibrary_IsLandDestruction(string name, string typeLine, string oracle)
+    public void Classify_SeveralLandsPutOnTopOfTheLibrary_IsLandDestruction(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
     }
@@ -331,7 +313,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Roiling Terrain", "Sorcery",
         "Destroy target land, then Roiling Terrain deals damage to that land's controller equal to the number "
         + "of land cards in that player's graveyard.")]
-    public void Classify_TheDecember23Reading_LandCardsOnlyCountedInAGraveyard_IsLandDestruction(string name, string typeLine, string oracle)
+    public void Classify_LandCardsOnlyCountedInAGraveyard_IsLandDestruction(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
     }
@@ -342,7 +324,7 @@ public sealed partial class EffectClassifierTests
         "Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice "
         + "a land of their choice. If the player does, they may copy this spell and may choose a new target for "
         + "that copy.")]
-    public void Classify_TheDecember23Border_ALandTheyMaySacrificeForACopy_IsNotLandDestruction(string name, string typeLine, string oracle)
+    public void Classify_ALandTheyMaySacrificeForACopy_IsNotLandDestruction(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
     }
@@ -352,7 +334,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Consuming Sinkhole", "Instant",
         "Devoid (This card has no color.)\nChoose one —\n• Exile target land creature.\n• Consuming Sinkhole "
         + "deals 4 damage to target player or planeswalker.")]
-    public void Classify_TheDecember24Veto_ALandCreature_IsNotLandDestruction(string name, string typeLine, string oracle)
+    public void Classify_ALandCreature_IsNotLandDestruction(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.LandDestruction));
     }

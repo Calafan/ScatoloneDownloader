@@ -31,17 +31,14 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The sweepers the rules could not read, widened 2026-09-27: a comma before
-    // the noun (Jokulhaups), EACH for all (Wave of Terror, Selective
-    // Obliteration), "destroy THOSE creatures" (Day of Black Sun), airbend
-    // (Avatar's Wrath), the bare plural and the singular shrink (Dread of Night,
-    // Seeker's Folly, Harvester of Misery, Exude Toxin), the -1/-1 counter
-    // (Harbinger of Night), the amount that is not a number (Showstopping
-    // Surprise, Territorial Aetherkite, Volcanic Eruption, Dwarven Catapult), a
-    // player AND each creature they control (Mob Verdict), a comma in a mass
-    // bounce (Season of Weaving) and every symmetric sacrifice of the lot
-    // (Living Death, Zodiark, Pox, Balance, Promise of Loyalty). Lava Storm pins
-    // that a whole side of the combat is still a board.
+    // Sweepers in their rarer wordings: a comma before the noun (Jokulhaups), EACH for all (Wave of Terror,
+    // Selective Obliteration), "destroy THOSE creatures" (Day of Black Sun), airbend (Avatar's Wrath), the
+    // bare plural and the singular shrink (Dread of Night, Seeker's Folly, Harvester of Misery, Exude Toxin),
+    // the -1/-1 counter (Harbinger of Night), the amount that is not a number (Showstopping Surprise,
+    // Territorial Aetherkite, Volcanic Eruption, Dwarven Catapult), a player AND each creature they control
+    // (Mob Verdict), a comma in a mass bounce (Season of Weaving) and every symmetric sacrifice of the lot
+    // (Living Death, Zodiark, Pox, Balance, Promise of Loyalty). Lava Storm shows that a whole side of the
+    // combat is still a board.
     [InlineData("Jokulhaups", "Sorcery",
         "Destroy all artifacts, creatures, and lands. They can't be regenerated.")]
     [InlineData("Wave of Terror", "Enchantment",
@@ -113,9 +110,8 @@ public sealed partial class EffectClassifierTests
     [InlineData("Lava Storm", "Instant",
         "Lava Storm deals 2 damage to each attacking creature or Lava Storm deals 2 damage to each blocking "
         + "creature.")]
-    // A side swept after a kill with a count of its own, "and 1 damage to each
-    // other creature with the same controller": Fear, Fire, Foes!, tagged Wipe by
-    // the human on 2026-09-29.
+    // A side swept after a kill with a count of its own, "and 1 damage to each other creature with the same
+    // controller" (Fear, Fire, Foes!).
     [InlineData("Fear, Fire, Foes!", "Sorcery",
         "Damage can't be prevented this turn. Fear, Fire, Foes! deals X damage to target creature and 1 "
         + "damage to each other creature with the same controller.")]
@@ -214,10 +210,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Damage to EACH creature AND EACH player is Wipe and Burn, however small
-    // and however often, ruled 2026-09-27: the hand tags had split twelve to
-    // seven on the same sentence (Pestilence against Withering Wisps, Winter Sky
-    // against Dry Spell). Magmasaur also pins the +1/+1 counter as a count.
+    // Damage to EACH creature AND EACH player is Wipe and Burn, however small and however often (Pestilence,
+    // Withering Wisps, Winter Sky, Dry Spell). Magmasaur also pins the +1/+1 counter as a count.
     [InlineData("Pestilence", "Enchantment",
         "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this "
         + "enchantment.\n{B}: This enchantment deals 1 damage to each creature and each player.")]
@@ -248,12 +242,10 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The other side of that ruling and the three that came with it, all
-    // 2026-09-27: TWO or more each (Barter in Blood, Foreboding Steamboat); the
-    // same edict EVERY TURN for every player (Dystopia, The Abyss; Nature's
-    // Wrath until 2026-10-17, below); everything printed in one EXPANSION
-    // (Golgothian Sylex, City in a Bottle); and a NON-type sweeper beside a
-    // tribal one (Genesis of the Daleks, Crux of Fate), which keeps its Wrath.
+    // Also Wipe: TWO or more each (Barter in Blood, Foreboding Steamboat); the same edict EVERY TURN for
+    // every player (Dystopia, The Abyss); everything printed in one EXPANSION (Golgothian Sylex, City in a
+    // Bottle); and a NON-type sweeper beside a tribal one (Genesis of the Daleks, Crux of Fate), which keeps
+    // its Wrath.
     [InlineData("Barter in Blood", "Sorcery",
         "Each player sacrifices two creatures of their choice.")]
     [InlineData("Dystopia", "Enchantment",
@@ -264,8 +256,6 @@ public sealed partial class EffectClassifierTests
     [InlineData("The Abyss", "World Enchantment",
         "At the beginning of each player's upkeep, destroy target nonartifact creature that player controls "
         + "of their choice. It can't be regenerated.")]
-    // Nature's Wrath was pinned here until 2026-10-17; it is LandDestruction
-    // alone now, with Mana Vortex, and is pinned in Classify_ASweeperRuledOut_IsNotWipe.
     [InlineData("Golgothian Sylex", "Artifact",
         "{1}, {T}: Each nontoken permanent with a name originally printed in the Antiquities expansion is "
         + "sacrificed by its controller.")]
@@ -285,9 +275,8 @@ public sealed partial class EffectClassifierTests
         + "non-Dalek creatures.")]
     [InlineData("Crux of Fate", "Sorcery",
         "Choose one —\n• Destroy all Dragon creatures.\n• Destroy all non-Dragon creatures.")]
-    // Read 2026-10-17, both Wipe until then only because they take the lands
-    // too: Balance's line the other way round, and X creatures each closing a
-    // list of what each player loses.
+    // Wipe for the creatures they take, not for the lands: Balance's line the other way round, and X
+    // creatures each closing a list of what each player loses.
     [InlineData("Restore Balance", "Sorcery",
         "Suspend 6—{W}\nEach player chooses a number of lands they control equal to the number of lands "
         + "controlled by the player who controls the fewest, then sacrifices the rest. Players sacrifice "
@@ -301,9 +290,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // One LAND a turn is not a board (Mana Vortex), and a sweeper of
-    // ONE creature type is a tribal card's business, ruled 2026-09-27 off Goblin
-    // Shrine ("è tribale quindi niente").
+    // One LAND a turn is not a board (Mana Vortex), and a sweeper of ONE creature type is a tribal card's
+    // business (Goblin Shrine).
     [InlineData("Mana Vortex", "Enchantment",
         "When you cast this spell, counter it unless you sacrifice a land.\nAt the beginning of each player's "
         + "upkeep, that player sacrifices a land of their choice.\nWhen there are no lands on the battlefield, "
@@ -313,10 +301,9 @@ public sealed partial class EffectClassifierTests
         + "Aura leaves the battlefield, it deals 1 damage to each Goblin creature.")]
     [InlineData("Scorch the Fields", "Sorcery",
         "Destroy target land. Scorch the Fields deals 1 damage to each Human creature.")]
-    // Not a land sweep, 2026-10-16: X target lands, pointed at one by one (Rain of
-    // Salt, Orcish Settlers), one land each (Hurloon Shaman, Desolation), your own
-    // Swamps (Return of the Nightstalkers), and the Auras attached to a land
-    // (Street Sweeper).
+    // Not a Wipe: X target lands, pointed at one by one (Rain of Salt, Orcish Settlers), one land each
+    // (Hurloon Shaman, Desolation), your own Swamps (Return of the Nightstalkers), and the Auras attached to
+    // a land (Street Sweeper).
     [InlineData("Rain of Salt", "Sorcery",
         "Destroy two target lands.")]
     [InlineData("Orcish Settlers", "Creature — Orc",
@@ -332,17 +319,15 @@ public sealed partial class EffectClassifierTests
         + "Swamps you control.")]
     [InlineData("Street Sweeper", "Artifact Creature — Construct",
         "Whenever this creature attacks, destroy all Auras attached to target land.")]
-    // One land or one coloured permanent sacrificed whenever one enters is
-    // LandDestruction alone, like Mana Vortex, ruled 2026-10-17 (Nature's Wrath
-    // was Wipe from 2026-09-27).
+    // One land or one coloured permanent sacrificed whenever one enters is LandDestruction alone, like Mana
+    // Vortex (Nature's Wrath).
     [InlineData("Nature's Wrath", "Enchantment",
         "At the beginning of your upkeep, sacrifice this enchantment unless you pay {G}.\nWhenever a player "
         + "puts an Island or blue permanent onto the battlefield, that player sacrifices an Island or blue "
         + "permanent of their choice.\nWhenever a player puts a Swamp or black permanent onto the battlefield, "
         + "that player sacrifices a Swamp or black permanent of their choice.")]
-    // Ruled out 2026-11-29 with The City on the Edge of Forever: Teferi, Timeless
-    // Voyager's -8 holds the board out until the end of your next turn, which is a
-    // turn, not a board.
+    // Teferi, Timeless Voyager's -8 holds the board out until the end of your next turn, which is a turn, not
+    // a board.
     [InlineData("Teferi, Timeless Voyager", "Legendary Planeswalker — Teferi",
         "+1: Draw a card.\n−3: Put target creature on top of its owner's library.\n−8: Each creature target "
         + "opponent controls phases out. Until the end of your next turn, they can't phase in. (Treat them and "
@@ -355,9 +340,8 @@ public sealed partial class EffectClassifierTests
     [Fact]
     public void Classify_EveryPermanentOfAKindSacrificed_IsWipe_AndLandsReturnedAreNotBounce()
     {
-        // Ruled 2026-09-28: Omen of Fire is Wipe and LandDestruction. One
-        // permanent FOR EACH white permanent is all of them, and returning every
-        // Island sets a mana base back rather than bouncing a threat.
+        // Omen of Fire is Wipe and LandDestruction. One permanent FOR EACH white permanent is all of them,
+        // and returning every Island sets a mana base back rather than bouncing a threat.
         CardEffect result = EffectClassifier.Classify(MakeCard("Omen of Fire", "Instant",
             "Return all Islands to their owners' hands. Each player sacrifices a Plains or a white permanent of "
             + "their choice for each white permanent they control."));
@@ -368,8 +352,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A sweeper that catches the players on its way past is Wipe AND Burn; one
-    // that only hits creatures is Wipe alone. Ruled 2026-09-15 off Inferno.
+    // A sweeper that catches the players on its way past is Wipe AND Burn; one that only hits creatures is
+    // Wipe alone (Inferno).
     [InlineData("Inferno", "Instant", "Inferno deals 6 damage to each creature and each player.")]
     [InlineData("Earthquake", "Sorcery", "Earthquake deals X damage to each creature without flying and each player.")]
     public void Classify_SweeperThatHitsPlayers_IsWipeAndBurn(string name, string typeLine, string oracle)
@@ -418,8 +402,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The card exiled together with each creature is Wipe, 2 of 2 by hand (read
-    // 2026-10-30).
+    // The card exiled together with each creature is Wipe.
     [InlineData("Fraying Line", "Artifact",
         "When this artifact enters, put a rope counter on target creature you control.\nAt the beginning of "
         + "each player's upkeep, that player may pay {2}. If they do, they put a rope counter on a creature "
@@ -436,22 +419,19 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // 'Destroy those creatures' after ONE creature chosen per opponent is an
-    // edict, not a board (Highcliff Felidar, Removal alone by hand), read
-    // 2026-10-27.
+    // 'Destroy those creatures' after ONE creature chosen per opponent is an edict, not a board (Highcliff
+    // Felidar).
     [InlineData("Highcliff Felidar", "Creature — Cat Beast",
         "Vigilance\nWhen this creature enters, for each opponent, choose a creature with the greatest power "
         + "among creatures that player controls. Destroy those creatures.")]
-    public void Classify_TheOctober27RemovalPass_OneCreaturePerOpponent_IsNotWipe(string name, string typeLine, string oracle)
+    public void Classify_OneCreaturePerOpponent_IsNotWipe(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
     }
 
     [Theory]
-    // A second amount 'and n damage to each ... creature', whoever controls the
-    // creatures, and 'X plus 2 damage to each creature' are Wipe, read 2026-11-03:
-    // Seismic Wave, The Fall of Kroog and Let the Galaxy Burn, Wipe by hand, were
-    // missed.
+    // A second amount 'and n damage to each ... creature', whoever controls the creatures, and 'X plus 2
+    // damage to each creature' are Wipe (Seismic Wave, The Fall of Kroog, Let the Galaxy Burn).
     [InlineData("Seismic Wave", "Instant",
         "Seismic Wave deals 2 damage to any target and 1 damage to each nonartifact creature target opponent "
         + "controls.")]
@@ -463,30 +443,27 @@ public sealed partial class EffectClassifierTests
         + "nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on "
         + "the bottom in a random order.)\nLet the Galaxy Burn deals X plus 2 damage to each creature that "
         + "didn't enter this turn.")]
-    public void Classify_TheNovember3Readings_ASecondDamageToEachCreature_IsWipe(string name, string typeLine, string oracle)
+    public void Classify_ASecondDamageToEachCreature_IsWipe(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
     }
 
     [Theory]
-    // Read 2026-11-05: a mode that shrinks every creature TOKEN kills them all
-    // (Bloodline Culling, Removal and Wipe by hand), the same reach as a sweep for
-    // the tokens' own side.
+    // A mode that shrinks every creature TOKEN kills them all (Bloodline Culling), the same reach as a sweep
+    // for the tokens' own side.
     [InlineData("Bloodline Culling", "Instant",
         "Choose one —\n• Target creature gets -5/-5 until end of turn.\n• Creature tokens get -2/-2 until end "
         + "of turn.")]
-    public void Classify_TheNovember5Readings_CreatureTokensGetMinus_IsWipe(string name, string typeLine, string oracle)
+    public void Classify_CreatureTokensGetMinus_IsWipe(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
     }
 
     [Theory]
-    // Read 2026-11-08 under the definition (Wrath of God: more than one creature
-    // of somebody else's leaves the battlefield at once, taken by a rule and not
-    // target by target), each Wipe by hand: a type list before the creature in
-    // 'exile Ajani and each artifact and creature' (Ajani, Strength of the Pride),
-    // two creatures each player chooses, one theirs and one not (Call to the
-    // Void), and the creatures shuffled into 'their library' (Collision of
+    // Wipe, defined from Wrath of God: more than one creature of somebody else's leaves the battlefield at
+    // once, taken by a rule and not target by target. A type list before the creature in 'exile Ajani and
+    // each artifact and creature' (Ajani, Strength of the Pride), two creatures each player chooses, one
+    // theirs and one not (Call to the Void), and the creatures shuffled into 'their library' (Collision of
     // Realms).
     [InlineData("Ajani, Strength of the Pride", "Legendary Planeswalker — Ajani",
         "+1: You gain life equal to the number of creatures you control plus the number of planeswalkers you "
@@ -501,18 +478,15 @@ public sealed partial class EffectClassifierTests
         + "creature into their library this way reveals cards from the top of their library until they reveal a "
         + "creature card, then puts that card onto the battlefield and the rest on the bottom of their library "
         + "in a random order.")]
-    public void Classify_TheNovember8Readings_IsWipe(string name, string typeLine, string oracle)
+    public void Classify_ATypeListTwoChosenOrAShuffle_IsWipe(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
     }
 
     [Theory]
-    // RULED 2026-11-08 ('Wipe da solo'): two or more creatures, or half of
-    // them, sacrificed from ONE side is the Wrath that two or more from every side
-    // has been since 2026-09-27, and Removal keeps the single creature. Portal to
-    // Phyrexia was Wipe by hand; Jecht, Rush of Dread and Make an Example were
-    // Removal (pinned in the Removal and Filter files until that day) and were
-    // handed back.
+    // Two or more creatures, or half of them, sacrificed from ONE side is the Wrath that two or more from
+    // every side is, and Removal keeps the single creature (Portal to Phyrexia, Jecht, Rush of Dread, Make an
+    // Example).
     [InlineData("Portal to Phyrexia", "Artifact",
         "When this artifact enters, each opponent sacrifices three creatures of their choice.\nAt the "
         + "beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your "
@@ -524,14 +498,13 @@ public sealed partial class EffectClassifierTests
     [InlineData("Make an Example", "Sorcery",
         "Each opponent separates the creatures they control into two piles. For each opponent, you choose one "
         + "of their piles. Each opponent sacrifices the creatures in their chosen pile. (Piles can be empty.)")]
-    // Jecht's two creatures from each opponent, Removal by hand on 2026-09-11.
     [InlineData("Jecht, Reluctant Guardian // Braska's Final Aeon", "Legendary Creature — Human Warrior // Legendary Enchantment Creature — Saga Nightmare",
         "Menace\nWhenever Jecht deals combat damage to a player, you may exile it, then return it to the "
         + "battlefield transformed under its owner's control.\n(As this Saga enters and after your draw step, "
         + "add a lore counter. Sacrifice after III.)\nI, II — Jecht Beam — Each opponent discards a card and you "
         + "draw a card.\nIII — Ultimate Jecht Shot — Each opponent sacrifices two creatures of their "
         + "choice.\nMenace")]
-    public void Classify_TheNovember8Ruling_SeveralCreaturesFromOneSide_IsWipeNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_SeveralCreaturesFromOneSide_IsWipeNotRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -540,10 +513,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-24, Wipe by hand: The Akroan War's each tapped creature deals
-    // damage to itself (a qualified creature, the board hits itself), and Ravenous
-    // Rotbelly's each opponent sacrifices that many creatures, as many as the
-    // Zombies you sacrificed (two or more from one side).
+    // The Akroan War's each tapped creature deals damage to itself (a qualified creature, the board hits
+    // itself), and Ravenous Rotbelly's each opponent sacrifices that many creatures, as many as the Zombies
+    // you sacrificed (two or more from one side).
     [InlineData("The Akroan War", "Enchantment — Saga",
         "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Gain "
         + "control of target creature for as long as this Saga remains on the battlefield.\nII — Until your next "
@@ -552,7 +524,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Ravenous Rotbelly", "Creature — Zombie Horror",
         "When this creature enters, you may sacrifice up to three Zombies. When you sacrifice one or more "
         + "Zombies this way, each opponent sacrifices that many creatures of their choice.")]
-    public void Classify_TheNovember24Rulings_IsWipeNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_ABoardHittingItselfOrACountedEdict_IsWipeNotRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -561,16 +533,13 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // RULED 2026-11-08 ('-Wipe, resta Pacify'): 'any number of TARGET tapped
-    // creatures turned face down' is targets picked one by one, like Phyrexian
-    // Purge (Removal by hand), and the 2/2 left face down is Pacify's. Illithid
-    // Harvester was Wipe from 2026-10-14 (pinned in EffectClassifierTests.cs until
-    // that day).
+    // 'Any number of TARGET tapped creatures turned face down' is targets picked one by one, like Phyrexian
+    // Purge, and the 2/2 left face down is Pacify's (Illithid Harvester).
     [InlineData("Illithid Harvester // Plant Tadpoles", "Creature — Horror // Sorcery — Adventure",
         "Ceremorphosis — When this creature enters, turn any number of target tapped nontoken creatures face "
         + "down. They're 2/2 Horror creatures.\nTap X target creatures. They don't untap during their "
         + "controllers' next untap steps. (Then exile this card. You may cast the creature later from exile.)")]
-    public void Classify_TheNovember8Ruling_AnyNumberOfTargets_IsNotWipe(string name, string typeLine, string oracle)
+    public void Classify_AnyNumberOfTargets_IsNotWipe(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -579,9 +548,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-12: the card listed first with a comma before all creatures,
-    // every creature phased out while the card stays, and every creature dealing
-    // its power to itself.
+    // The card listed first with a comma before all creatures, every creature phased out while the card
+    // stays, and every creature dealing its power to itself.
     [InlineData("Sphere of Annihilation", "Artifact",
         "This artifact enters with X void counters on it.\nAt the beginning of your upkeep, exile this "
         + "artifact, all creatures and planeswalkers with mana value less than or equal to the number of void "
@@ -594,16 +562,14 @@ public sealed partial class EffectClassifierTests
         + "enchantment. When the last is removed, sacrifice it.)")]
     [InlineData("Solar Blaze", "Sorcery",
         "Each creature deals damage to itself equal to its power.")]
-    public void Classify_TheNovember12Readings_IsWipe(string name, string typeLine, string oracle)
+    public void Classify_APhaseOutOrPowerDealtToItself_IsWipe(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
     }
 
     [Theory]
-    // RULED 2026-11-29 ('Sì, Wipe'): an overload spell cast for its overload cost
-    // reads 'each' for 'target', so a creature kill overloaded is a sweeper. Damn
-    // was Removal and Wipe by hand, Winds of Abandon Removal alone, the same day
-    // (handed back with Wipe); Removal stays from the printed text.
+    // An overload spell cast for its overload cost reads 'each' for 'target', so a creature kill overloaded
+    // is a sweeper; Removal stays from the printed text (Damn, Winds of Abandon).
     [InlineData("Damn", "Sorcery",
         "Destroy target creature. A creature destroyed this way can't be regenerated.\nOverload {2}{W}{W} (You "
         + "may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")")]
@@ -612,7 +578,7 @@ public sealed partial class EffectClassifierTests
         + "their library for a basic land card. Those players put those cards onto the battlefield tapped, then "
         + "shuffle.\nOverload {4}{W}{W} (You may cast this spell for its overload cost. If you do, change "
         + "\"target\" in its text to \"each.\")")]
-    public void Classify_TheNovember29Ruling_TheOverloadCast_IsWipeAndKeepsRemoval(string name, string typeLine, string oracle)
+    public void Classify_TheOverloadCast_IsWipeAndKeepsRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -621,30 +587,25 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-29: 'twice X damage to each creature with flying' is an amount
-    // too (Nylea's Intervention, Wipe by hand; 15 of 15 reviewed 'damage to each
-    // creature with' are Wipe).
+    // 'Twice X damage to each creature with flying' is an amount too (Nylea's Intervention).
     [InlineData("Nylea's Intervention", "Sorcery",
         "Choose one —\n• Search your library for up to X land cards, reveal them, put them into your hand, "
         + "then shuffle.\n• Nylea's Intervention deals twice X damage to each creature with flying.")]
-    // Read 2026-11-29: a board put under the libraries is a board exiled
-    // (Terminus, Hallowed Burial; no reviewed card, never proposed).
+    // A board put under the libraries is a board exiled (Terminus, Hallowed Burial).
     [InlineData("Terminus", "Sorcery",
         "Put all creatures on the bottom of their owners' libraries.\nMiracle {W} (You may cast this card for "
         + "its miracle cost when you draw it if it's the first card you drew this turn.)")]
     [InlineData("Hallowed Burial", "Sorcery",
         "Put all creatures on the bottom of their owners' libraries.")]
-    public void Classify_TheNovember29Readings_IsWipe(string name, string typeLine, string oracle)
+    public void Classify_ADoubledAmountOrABoardPutUnder_IsWipe(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
     }
 
     [Theory]
-    // Ruled 2026-11-29 (2 of 2, both named): every creature phased out while
-    // 'permanents can't phase in' holds them there is a board swept, like Out of
-    // Time. The City on the Edge of Forever's token holds them (Wipe instead of
-    // Bounce); Disciple of Caelus Nin keeps five permanents a player, as a
-    // Cataclysm keeps four.
+    // Every creature phased out while 'permanents can't phase in' holds them there is a board swept, like Out
+    // of Time. The City on the Edge of Forever's token holds them (Wipe instead of Bounce); Disciple of
+    // Caelus Nin keeps five permanents a player, as a Cataclysm keeps four.
     [InlineData("The City on the Edge of Forever", "Enchantment — Saga",
         "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — All "
         + "artifacts and creatures phase out. Create a 0/1 white Human creature token with \"Permanents can't "
@@ -655,7 +616,7 @@ public sealed partial class EffectClassifierTests
         "When this creature enters, starting with you, each player chooses up to five permanents they "
         + "control. All permanents other than this creature that weren't chosen this way phase out.\nPermanents "
         + "can't phase in.")]
-    public void Classify_TheNovember29Ruling_ABoardThatCantPhaseIn_IsWipeNotBounce(string name, string typeLine, string oracle)
+    public void Classify_ABoardThatCantPhaseIn_IsWipeNotBounce(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -664,8 +625,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-12-06, "= Evacuation": the hand may come before the board it
-    // sweeps.
+    // The hand may come before the board it sweeps, as in Evacuation.
     [InlineData("Noetic Scales", "Artifact",
         "At the beginning of each player's upkeep, return to its owner's hand each creature that player "
         + "controls with power greater than the number of cards in their hand.")]
@@ -676,7 +636,7 @@ public sealed partial class EffectClassifierTests
         "Exploit (When this creature enters, you may sacrifice a creature.)\nWhen this creature exploits a "
         + "creature, return to their owners' hands all creatures your opponents control with toughness less "
         + "than the exploited creature's toughness.")]
-    public void Classify_TheDecember6Ruling_TheHandNamedFirst_IsWipeAndBounce(string name, string typeLine, string oracle)
+    public void Classify_TheHandNamedFirst_IsWipeAndBounce(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -685,11 +645,10 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-12-08: your own creatures returned to hand sweep no board
-    // (untagged by hand).
+    // Your own creatures returned to hand sweep no board.
     [InlineData("Denizen of the Deep", "Creature — Serpent",
         "When this creature enters, return each other creature you control to its owner's hand.")]
-    public void Classify_TheDecember8Reading_YourOwnCreaturesReturned_AreNotWipe(string name, string typeLine, string oracle)
+    public void Classify_YourOwnCreaturesReturned_AreNotWipe(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -698,30 +657,27 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-12-19 under Wipe.md (Out to the hand, the library or a phasing:
-    // not for a turn): a board exiled and brought back at the next end step is
-    // gone for a turn, not swept. Planar Guide is Protection and not Wipe by hand;
-    // Sudden Disappearance, unreviewed, is the other card that says it.
+    // A board exiled and brought back at the next end step is gone for a turn, not swept (Planar Guide is
+    // Protection; Sudden Disappearance).
     [InlineData("Planar Guide", "Creature — Human Cleric",
         "{3}{W}, Exile this creature: Exile all creatures. At the beginning of the next end step, return "
         + "those cards to the battlefield under their owners' control.")]
     [InlineData("Sudden Disappearance", "Sorcery",
         "Exile all nonland permanents target player controls. Return the exiled cards to the battlefield "
         + "under their owner's control at the beginning of the next end step.")]
-    public void Classify_TheDecember19Reading_ABoardExiledForATurn_IsNotWipe(string name, string typeLine, string oracle)
+    public void Classify_ABoardExiledForATurn_IsNotWipe(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
     }
 
     [Theory]
-    // Ruled 2026-12-19: each player's end-step edict when no creature attacked is
-    // the same edict every turn, Wipe alone like Ruthless Winnower's; it asks
-    // whether the player attacked, not which creatures stayed home (Season of the
-    // Witch stays out).
+    // Each player's end-step edict when no creature attacked is the same edict every turn, Wipe alone like
+    // Ruthless Winnower's. It asks whether the player attacked, not which creatures stayed home, so Season of
+    // the Witch stays out.
     [InlineData("Keldon Twilight", "Enchantment",
         "At the beginning of each player's end step, if no creatures attacked this turn, that player "
         + "sacrifices a creature of their choice that they controlled since the beginning of the turn.")]
-    public void Classify_TheDecember19Ruling_AnEndStepEdictOnATurnWithNoAttack_IsWipeAlone(string name, string typeLine, string oracle)
+    public void Classify_AnEndStepEdictOnATurnWithNoAttack_IsWipeAlone(string name, string typeLine, string oracle)
     {
         var effects = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
         Assert.True(effects.HasFlag(CardEffect.Wipe));
@@ -739,7 +695,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Wojek Embermage", "Creature — Human Wizard",
         "Radiance — {T}: This creature deals 1 damage to target creature and each other creature that shares "
         + "a color with it.")]
-    public void Classify_TheDecember23Ruling_RadianceThatDealsDamage_IsWipe(string name, string typeLine, string oracle)
+    public void Classify_RadianceThatDealsDamage_IsWipe(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -756,7 +712,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Sulfur Elemental", "Creature — Elemental",
         "Flash\nSplit second (As long as this spell is on the stack, players can't cast spells or activate "
         + "abilities that aren't mana abilities.)\nWhite creatures get +1/-1.")]
-    public void Classify_TheDecember23Reading_AShrinkWhosePowerGoesUp_IsWipe(string name, string typeLine, string oracle)
+    public void Classify_AShrinkWhosePowerGoesUp_IsWipe(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
     }
@@ -767,7 +723,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Crown of Suspicion", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature gets +2/-1.\nSacrifice this Aura: Enchanted creature and other "
         + "creatures that share a creature type with it get +2/-1 until end of turn.")]
-    public void Classify_TheDecember23Border_CreaturesThatShareATypeWithOne_IsNotWipe(string name, string typeLine, string oracle)
+    public void Classify_CreaturesThatShareATypeWithOne_IsNotWipe(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
     }
@@ -781,7 +737,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Cathedral Membrane", "Artifact Creature — Phyrexian Wall",
         "({W/P} can be paid with either {W} or 2 life.)\nDefender\nWhen this creature dies during combat, it "
         + "deals 6 damage to each creature it blocked this combat.")]
-    public void Classify_TheDecember24Veto_ItsOwnTokensByNameOrWhatItBlocked_IsNotWipe(string name, string typeLine, string oracle)
+    public void Classify_ItsOwnTokensByNameOrWhatItBlocked_IsNotWipe(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Wipe));
     }

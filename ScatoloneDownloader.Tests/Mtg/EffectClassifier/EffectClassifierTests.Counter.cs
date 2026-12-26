@@ -6,10 +6,9 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Theory]
-    // Every way a spell or an ability leaves the stack, read 2026-10-13: an
-    // ability countered ("Sì, tutti Counter"), every spell at once, a spell
-    // returned to hand, chosen and countered later, exiled, put into the
-    // library, airbent; and the counter across commas or of "up to one".
+    // Every way a spell or an ability leaves the stack: an ability countered, every spell at once, a spell
+    // returned to hand, chosen and countered later, exiled, put into the library, airbent; and the counter
+    // across commas or of "up to one".
     [InlineData("Tishana's Tidebinder", "Creature — Merfolk Wizard",
         "Flash\nWhen this creature enters, counter up to one target activated or triggered ability. If an "
         + "ability of an artifact, creature, or planeswalker is countered this way, that permanent loses all "
@@ -60,12 +59,10 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The definition of 2026-11-08 (Counterspell): somebody else's spell or
-    // ability taken off the stack by an answer you time. Read the same day: up to
-    // four or two targets, any number of targets exiled, all abilities of your
-    // opponents countered as the card turns face up, every spell and ability of
-    // theirs countered by an instant, and an INSTANT that ends the turn ('Solo
-    // istantanei').
+    // Counter, defined from Counterspell, is somebody else's spell or ability taken off the stack by an
+    // answer you time: up to four or two targets, any number of targets exiled, all abilities of your
+    // opponents countered as the card turns face up, every spell and ability of theirs countered by an
+    // instant, and an INSTANT that ends the turn.
     [InlineData("Katara's Reversal", "Instant",
         "Counter up to four target spells and/or abilities.\nUntap up to four target artifacts and/or "
         + "creatures.")]
@@ -91,17 +88,15 @@ public sealed partial class EffectClassifierTests
         "End the turn. (Exile all spells and abilities, including this spell. The player whose turn it is "
         + "discards down to their maximum hand size. Damage heals and \"this turn\" and \"until end of turn\" "
         + "effects end.)")]
-    public void Classify_TheNovember8Counter_AnAnswerYouTime_IsCounter(string name, string typeLine, string oracle)
+    public void Classify_AnAnswerYouTime_IsCounter(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Counter));
     }
 
     [Theory]
-    // Not Counter under the definition of 2026-11-08: a trigger that counters by
-    // itself whatever is cast is a rule of the table, like ward (Jin-Gitaxias lost
-    // its hand tag; Invoke Prejudice, Void Mirror untagged), and the turn ended by
-    // a sorcery or by an ability usable only on your turn (Ultima, Obeka, 'Solo
-    // istantanei').
+    // Not Counter: a trigger that counters by itself whatever is cast is a rule of the table, like ward
+    // (Jin-Gitaxias, Invoke Prejudice, Void Mirror). Nor is the turn ended by a sorcery or by an ability
+    // usable only on your turn (Ultima, Obeka): only an instant answer counts.
     [InlineData("Jin-Gitaxias, Progress Tyrant", "Legendary Creature — Phyrexian Praetor",
         "Whenever you cast an artifact, instant, or sorcery spell, copy that spell. You may choose new "
         + "targets for the copy. This ability triggers only once each turn. (A copy of a permanent spell "
@@ -120,37 +115,34 @@ public sealed partial class EffectClassifierTests
         "{T}: The player whose turn it is may end the turn. (Exile all spells and abilities from the stack. "
         + "The player whose turn it is discards down to their maximum hand size. Damage wears off, and \"this "
         + "turn\" and \"until end of turn\" effects end.)")]
-    // Confirmed 2026-12-20: a tax counted from the graveyards is the same rule of
-    // the table as Nether Void's (Cephalid Shrine).
+    // A tax counted from the graveyards is the same rule of the table as Nether Void's (Cephalid Shrine).
     [InlineData("Cephalid Shrine", "Enchantment",
         "Whenever a player casts a spell, counter that spell unless that player pays {X}, where X is the "
         + "number of cards in all graveyards with the same name as the spell.")]
-    public void Classify_TheNovember8Counter_ARuleOfTheTable_IsNotCounter(string name, string typeLine, string oracle)
+    public void Classify_ARuleOfTheTable_IsNotCounter(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Counter));
     }
 
     [Theory]
-    // Read 2026-11-12: a loyalty ability is an activated one.
+    // A loyalty ability is an activated one.
     [InlineData("Verdant Command", "Instant",
         "Choose two —\n• Target player creates two tapped 1/1 green Squirrel creature tokens.\n• Counter target "
         + "loyalty ability of a planeswalker.\n• Exile target card from a graveyard.\n• Target player gains 3 "
         + "life.")]
-    public void Classify_TheNovember12Readings_ALoyaltyAbility_IsCounter(string name, string typeLine, string oracle)
+    public void Classify_ALoyaltyAbility_IsCounter(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Counter));
     }
 
     [Theory]
-    // Ruled 2026-11-24: Subtlety aims only at spells (up to one target creature
-    // spell or planeswalker spell) and its owner puts it back in the library, a
-    // counter (Counter by hand). Aether Gust can aim at a permanent and stays
-    // Bounce as well.
+    // Subtlety aims only at spells, and its owner puts the spell back in the library: a counter. Aether Gust
+    // can also aim at a permanent, so it is Bounce as well.
     [InlineData("Subtlety", "Creature — Elemental Incarnation",
         "Flash\nFlying\nWhen this creature enters, choose up to one target creature spell or planeswalker "
         + "spell. Its owner puts it on their choice of the top or bottom of their library.\nEvoke—Exile a blue "
         + "card from your hand.")]
-    public void Classify_TheNovember24Ruling_ASpellPutBackInTheLibrary_IsCounterNotBounce(string name, string typeLine, string oracle)
+    public void Classify_ASpellPutBackInTheLibrary_IsCounterNotBounce(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -159,10 +151,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-12-20: a spell chosen by naming its controller and countered
-    // further on (Mages' Contest). Ruled 2026-12-13: a trigger that lets another
-    // player pay to counter a spell is that player's answer, not a rule of the
-    // table (Ice Cave).
+    // A spell chosen by naming its controller and countered further on (Mages' Contest). A trigger that lets
+    // another player pay to counter a spell is that player's answer, not a rule of the table (Ice Cave).
     [InlineData("Mages' Contest", "Instant",
         "You and target spell's controller bid life. You start the bidding with a bid of 1. In turn order, "
         + "each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses "
@@ -170,7 +160,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Ice Cave", "Enchantment",
         "Whenever a player casts a spell, any other player may pay that spell's mana cost. If a player does, "
         + "counter the spell. (Mana cost includes color.)")]
-    public void Classify_TheDecember20Readings_AreCounter(string name, string typeLine, string oracle)
+    public void Classify_CountersThatGoThroughAnotherPlayer_AreCounter(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Counter));
     }

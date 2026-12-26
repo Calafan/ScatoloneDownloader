@@ -6,8 +6,7 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Theory]
-    // Steal, ruled 2026-09-19. Handing a permanent to somebody ELSE is the mirror
-    // image of this tag, and was 12 of its 14 false positives.
+    // Handing a permanent to somebody ELSE is the mirror image of this tag.
     [InlineData("Jinxed Idol", "Artifact",
         "At the beginning of your upkeep, this artifact deals 2 damage to you.\n"
         + "Sacrifice a creature: Target opponent gains control of this artifact.")]
@@ -21,16 +20,14 @@ public sealed partial class EffectClassifierTests
     [InlineData("Emberwilde Djinn", "Creature — Djinn",
         "Flying\nAt the beginning of each player's upkeep, that player may pay {R}{R} or 2 life. "
         + "If the player does, they gain control of this creature.")]
-    // 'An opponent OF YOUR CHOICE gains control', read 2026-11-08: Khârn hands
-    // itself over (CardAdvantage alone).
+    // 'An opponent OF YOUR CHOICE gains control': Khârn hands itself over (CardAdvantage alone).
     [InlineData("Khârn the Betrayer", "Legendary Creature — Astartes Berserker",
         "Berzerker — Khârn the Betrayer attacks or blocks each combat if able.\nSigil of Corruption — When you "
         + "lose control of Khârn the Betrayer, draw two cards.\nThe Betrayer — If damage would be dealt to Khârn "
         + "the Betrayer, prevent that damage and an opponent of your choice gains control of it.")]
-    // Two more subjects in front of the verb, read 2026-12-20: 'another player of
-    // your choice' takes a permanent you control (Stardew Valley, CardAdvantage
-    // alone), and 'that source's controller' takes the card itself from whoever
-    // damages it (Crag Saurian, untagged).
+    // Two more subjects in front of the verb: 'another player of your choice' takes a permanent you control
+    // (Stardew Valley), and 'that source's controller' takes the card itself from whoever damages it (Crag
+    // Saurian).
     [InlineData("Stardew Valley", "Land",
         "{T}: Add {C}.\n{2}, {T}, Tap an untapped creature you control: Create a Food token.\n{3}, {T}: Choose "
         + "target permanent you control. Draw a card, then another player of your choice may gain control of "
@@ -75,9 +72,8 @@ public sealed partial class EffectClassifierTests
     [InlineData("Legerdemain", "Sorcery",
         "Exchange control of target artifact or creature and another target permanent that shares one "
         + "of those types with it. (This effect lasts indefinitely.)")]
-    // An Aura's granted ability speaks for the enchanted creature's controller,
-    // read 2026-12-20: Custody Battle goes on their creature and its 'target
-    // opponent gains control of this creature' hands it to you.
+    // An Aura's granted ability speaks for the enchanted creature's controller: Custody Battle goes on their
+    // creature and its 'target opponent gains control of this creature' hands it to you.
     [InlineData("Custody Battle", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature has \"At the beginning of your upkeep, target opponent gains "
         + "control of this creature unless you sacrifice a land.\"")]
@@ -87,10 +83,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // MOVED 2026-11-08 from the theory above, with the definition: Steal is a
-    // PERMANENT taken, and these take something else. A CARD taken out of
-    // somebody else's library, hand or graveyard and played is CardAdvantage at
-    // most (the theft of a card, 2026-09-19 to 2026-11-08).
+    // Steal is a PERMANENT taken, and these take something else. A CARD taken out of somebody else's library,
+    // hand or graveyard and played is CardAdvantage at most.
     [InlineData("Outrageous Robbery", "Sorcery",
         "Target opponent exiles the top X cards of their library face down. You may look at and play "
         + "those cards for as long as they remain exiled. If you cast a spell this way, you may spend "
@@ -104,8 +98,8 @@ public sealed partial class EffectClassifierTests
         "Whenever one or more Scouts, Pirates, and/or Rogues you control deal combat damage to a "
         + "player, exile the top card of that player's library. You may cast it. If you don't, create "
         + "a Treasure token.")]
-    // Word of Command controls the player only to play a card of theirs: no
-    // turn of theirs is taken, unlike Mindslaver (ruled 2026-11-08).
+    // Word of Command controls the player only to play a card of theirs: no turn of theirs is taken, unlike
+    // Mindslaver.
     [InlineData("Word of Command", "Sorcery",
         "Look at target opponent's hand and choose a card from it. You control that player until Word "
         + "of Command finishes resolving. The player plays that card if able.")]
@@ -123,13 +117,12 @@ public sealed partial class EffectClassifierTests
         "Locke can't be blocked by creatures with greater power.\n"
         + "Mug — Whenever Locke attacks, each player mills a card. If a land card was milled this "
         + "way, create a Treasure token. Until end of turn, you may cast a spell from among those cards.")]
-    // Somebody else's Aura moved changes nobody's control (ruled 2026-11-08,
-    // "Nessun tag"; theft of its job from 2026-09-19).
+    // Somebody else's Aura moved changes nobody's control.
     [InlineData("Enchantment Alteration", "Instant",
         "Attach target Aura attached to a creature or land to another permanent of that type.")]
     [InlineData("Crown of the Ages", "Artifact",
         "{4}, {T}: Attach target Aura attached to a creature to another creature.")]
-    public void Classify_TheNovember8Definition_NoPermanentTaken_IsNotSteal(string name, string typeLine, string oracle)
+    public void Classify_NoPermanentTaken_IsNotSteal(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
     }
@@ -184,7 +177,6 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Steal's false positives of October 2026, every one tagged without it.
     // The play lives in reminder text: an Adventure, a legendary sorcery.
     [InlineData("Cruel Somnophage // Can't Wake Up", "Creature — Nightmare // Sorcery — Adventure",
         "Cruel Somnophage's power and toughness are each equal to the number of creature cards in all "
@@ -249,7 +241,7 @@ public sealed partial class EffectClassifierTests
         "Commanders you control have ward {2}.\n{T}: Add {W}{W}. Spend this mana only to cast Aura and/or "
         + "Equipment spells.\n{T}: Attach target Aura or Equipment you control to target creature you "
         + "control. Activate only as a sorcery.")]
-    public void Classify_TheOctoberStealGaps_AreNotSteal(string name, string typeLine, string oracle)
+    public void Classify_WhatOnlyReadsLikeATheft_AreNotSteal(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
     }
@@ -257,7 +249,7 @@ public sealed partial class EffectClassifierTests
     [Fact]
     public void Classify_TakingControlOfASpell_IsNotSteal()
     {
-        // A spell is not a permanent; taking one over is Redirect's (2026-09-28).
+        // A spell is not a permanent; taking one over is Redirect's.
         CardEffect result = EffectClassifier.Classify(MakeCard("Invert Polarity", "Instant",
             "Choose target spell, then flip a coin. If you win the flip, gain control of that spell and you may "
             + "choose new targets for it. If you lose the flip, counter that spell."));
@@ -266,9 +258,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // MOVED 2026-11-08 ("-Steal, Desertion resta"): their spell exiled and cast
-    // by you is a card of theirs played, no permanent taken. It was a theft from
-    // V3, 2026-10-16, to 2026-11-08.
+    // Their spell exiled and cast by you is a card of theirs played, no permanent taken.
     [InlineData("Smirking Spelljacker", "Creature — Djinn Wizard Rogue",
         "Flash\nFlying\nWhen this creature enters, exile target spell an opponent controls.\nWhenever this "
         + "creature attacks, if a card is exiled with it, you may cast the exiled card without paying its mana "
@@ -279,15 +269,13 @@ public sealed partial class EffectClassifierTests
         + "card for as long as it remains exiled, and you may spend mana as though it were mana of any color to "
         + "cast that spell.\n15+ | You may cast the exiled card without paying its mana cost for as long as it "
         + "remains exiled.")]
-    public void Classify_TheNovember8Ruling_TheirSpellCast_IsNotSteal(string name, string typeLine, string oracle)
+    public void Classify_TheirSpellCast_IsNotSteal(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
     }
 
     [Theory]
-    // Read 2026-11-08 under the definition: control of what you OWN taken back
-    // takes nothing from anybody (Coveted Falcon, CardAdvantage alone by hand; The
-    // Fall of Lord Konda, Removal alone).
+    // Control of what you OWN taken back takes nothing from anybody (Coveted Falcon, The Fall of Lord Konda).
     [InlineData("Coveted Falcon", "Artifact Creature — Bird",
         "Flying\nWhenever this creature attacks, gain control of target permanent you own but don't "
         + "control.\nDisguise {1}{U}\nWhen this creature is turned face up, target opponent gains control of any "
@@ -297,16 +285,15 @@ public sealed partial class EffectClassifierTests
         + "opponent controls with mana value 4 or greater.\nII — Each player gains control of all permanents "
         + "they own.\nIII — Exile this Saga, then return it to the battlefield transformed under your "
         + "control.\nDefender\nWhen this creature dies, draw a card.")]
-    public void Classify_TheNovember8Readings_WhatYouOwn_IsNotSteal(string name, string typeLine, string oracle)
+    public void Classify_WhatYouOwn_IsNotSteal(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
     }
 
     [Theory]
-    // Kept 2026-11-08, each with its why: a PLAYER controlled for a turn or a
-    // combat runs every permanent of theirs ('Steal, eccezione col perché':
-    // Mindslaver, Secret of Bloodbending), and Desertion's countered spell ends as
-    // a permanent of theirs under your control ('Desertion resta').
+    // Steal all the same, each with its why: a PLAYER controlled for a turn or a combat runs every permanent
+    // of theirs (Mindslaver, Secret of Bloodbending), and Desertion's countered spell ends as a permanent of
+    // theirs under your control.
     [InlineData("Mindslaver", "Legendary Artifact",
         "{4}, {T}, Sacrifice Mindslaver: You control target player during that player's next turn. (You see "
         + "all cards that player could see and make all decisions for them.)")]
@@ -318,7 +305,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Desertion", "Instant",
         "Counter target spell. If an artifact or creature spell is countered this way, put that card onto the "
         + "battlefield under your control instead of into its owner's graveyard.")]
-    public void Classify_TheNovember8Ruling_KeptBesideThePermanent_IsSteal(string name, string typeLine, string oracle)
+    public void Classify_AControlledPlayerOrACounteredSpellKept_IsSteal(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
     }
@@ -329,7 +316,7 @@ public sealed partial class EffectClassifierTests
         "Devoid (This card has no color.)\nExile target nonland permanent. You may cast that card for as long "
         + "as it remains exiled, and you may spend colorless mana as though it were mana of any color to cast "
         + "that spell.")]
-    public void Classify_TheOctober16StealPass_IsSteal(string name, string typeLine, string oracle)
+    public void Classify_APermanentOfTheirsExiledThenCastByYou_IsSteal(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
     }
@@ -345,32 +332,30 @@ public sealed partial class EffectClassifierTests
         "Once during each of your turns, you may cast a spell from among cards in your graveyard that were "
         + "milled this turn.\n{T}: Each player mills a card. (They each put the top card of their library into "
         + "their graveyard.)")]
-    public void Classify_TheOctober16StealPass_IsNotSteal(string name, string typeLine, string oracle)
+    public void Classify_ACardCastFromAGraveyard_IsNotSteal(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
     }
 
     [Theory]
-    // 'As long as you control enchanted creature' is a condition on the Aura's own
-    // creature, not a theft, read 2026-11-03 (Mishra's Domination, Buff alone by
-    // hand).
+    // 'As long as you control enchanted creature' is a condition on the Aura's own creature, not a theft
+    // (Mishra's Domination).
     [InlineData("Mishra's Domination", "Enchantment — Aura",
         "Enchant creature\nAs long as you control enchanted creature, it gets +2/+2. Otherwise, it can't "
         + "block.")]
-    public void Classify_TheNovember3Readings_AsLongAsYouControlEnchantedCreature_IsNotSteal(string name, string typeLine, string oracle)
+    public void Classify_AsLongAsYouControlEnchantedCreature_IsNotSteal(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
     }
 
     [Theory]
-    // 2026-12-12: 'Gain control of this creature ... Only your opponents may
-    // activate this ability' gives the card away (Oft-Nabbed Goat, CardAdvantage
-    // alone by hand 12-09).
+    // 'Gain control of this creature ... Only your opponents may activate this ability' gives the card away
+    // (Oft-Nabbed Goat).
     [InlineData("Oft-Nabbed Goat", "Creature — Goat",
         "{1}: Draw a card. Gain control of this creature and put a -1/-1 counter on it. Only your opponents "
         + "may activate this ability and only as a sorcery.\nWhen this creature dies, if it had one or more "
         + "-1/-1 counters on it, its owner draws that many cards and each other player loses that much life.")]
-    public void Classify_TheDecember12Veto_AnAbilityOnlyTheOpponentsMayActivateHandsTheCardOver_IsNotSteal(string name, string typeLine, string oracle)
+    public void Classify_AnAbilityOnlyTheOpponentsMayActivateHandsTheCardOver_IsNotSteal(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
     }
@@ -390,7 +375,7 @@ public sealed partial class EffectClassifierTests
         "When this artifact enters, draw three cards.\n{T}: Add three mana of any one color.\nWhenever one or "
         + "more creatures an opponent controls attack you and aren't blocked, that player draws three cards and "
         + "gains control of this artifact. Untap it.")]
-    public void Classify_TheDecember24Veto_TheCardGoesToAnotherPlayer_IsNotSteal(string name, string typeLine, string oracle)
+    public void Classify_TheCardGoesToAnotherPlayer_IsNotSteal(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
     }
@@ -402,7 +387,7 @@ public sealed partial class EffectClassifierTests
         + "controls.\nWhenever a creature deals combat damage to a player, if that player controls one or more "
         + "lands with contested counters on them, that creature's controller gains control of one of those "
         + "lands of their choice and untaps it.")]
-    public void Classify_TheDecember24Border_ThePlayersLandsChangeHands_IsSteal(string name, string typeLine, string oracle)
+    public void Classify_ThePlayersLandsChangeHands_IsSteal(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
     }
