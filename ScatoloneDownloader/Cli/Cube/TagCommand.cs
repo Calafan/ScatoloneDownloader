@@ -758,7 +758,7 @@ namespace ScatoloneDownloader.Cli.Cube
         // Keys are chosen initial-first, most common effect first, measured against
         // the real library: Discard, Filter, ManaFixing, Sacrifice, Ramp, Pacify,
         // Wipe and LandDestruction all get theirs. Eight is the CEILING, not a
-        // compromise — the 26 effects share only 11 distinct initials, and three of
+        // compromise — the 29 effects share only 11 distinct initials, and three of
         // those (b, c, t) are reserved for status and confirm, which is what blocks
         // Buff, Burn, Bounce, CardAdvantage, Cheat, Counter, Tokens and Tutor.
         // Freeing b and t by moving status elsewhere would raise it to ten.
@@ -771,7 +771,7 @@ namespace ScatoloneDownloader.Cli.Cube
         // h, e and a are spent, and c and t are the reserved ones — so it takes
         // a leftover, which is exactly what the paragraph above predicted would
         // happen to the next effect added.
-        internal const string EffectHotkeys = "ovy9wgrxdafkuiesz8mplqh-76";
+        internal const string EffectHotkeys = "ovy9wgrxdafkuiesz8mplqh-76.,+";
 
         // The tagger's single-page UI lives in the embedded resource
         // Cli/TaggerPage.html (so editors/linters see the HTML/JS). It is loaded and

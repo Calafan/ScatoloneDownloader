@@ -321,6 +321,31 @@ namespace ScatoloneDownloader.Filtering
             return Sorted(result);
         }
 
+        /// <summary>
+        /// One printing for each basic land artwork (<c>lands</c>). The Unique Artwork file
+        /// stands for an artwork with a single printing, and when that one is digital or
+        /// foreign the filter drops it: the best collectible printing of
+        /// <paramref name="bulk"/> takes its place. The file repeats a few artworks, a foil
+        /// beside the plain printing: the best of those is kept.
+        /// </summary>
+        internal static List<Card> BasicLandArtworks(IEnumerable<Card> uniqueArtwork, IEnumerable<Card> bulk)
+        {
+            List<Card> printings = CardFilter.ValidateBasicLands(bulk);
+            printings.Sort(CompareStrict);
+
+            IEnumerable<Card> chosen = CardFilter.ValidateBasicLands(uniqueArtwork)
+                .GroupBy(ArtworkKey)
+                .Select(copies => Best(copies, CompareStrict)!);
+
+            return chosen.Concat(printings).DistinctBy(ArtworkKey).ToList();
+        }
+
+        /// <summary>A land with no illustration (a text-only one) counts as its own artwork.</summary>
+        private static (string Name, string Artwork) ArtworkKey(Card card)
+        {
+            return (card.Name, card.IllustrationId.Length > 0 ? card.IllustrationId : card.Id);
+        }
+
         private static Card? Best(IEnumerable<Card> candidates, Comparison<Card> compare)
         {
             Card? best = null;

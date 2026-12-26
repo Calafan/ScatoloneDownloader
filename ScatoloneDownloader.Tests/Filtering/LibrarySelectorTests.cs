@@ -621,6 +621,65 @@ public sealed class LibrarySelectorTests
         Assert.Same(plain, Assert.Single(LibrarySelector.Select([variant, failing, plain], false, false, false)));
     }
 
+    [Fact]
+    public void BasicLandArtworks_AnArtworkStoodForByADigitalPrinting_KeepsItsPaperPrinting()
+    {
+        Card digital = Make("Forest", id: "mtgo", typeLine: BasicForest, illustration: "a", games: ["mtgo"]);
+        Card foreign = Make("Forest", id: "ja", typeLine: BasicForest, illustration: "b", language: "ja");
+        Card paper = Make("Forest", id: "paper", typeLine: BasicForest, illustration: "a");
+        Card english = Make("Forest", id: "en", typeLine: BasicForest, illustration: "b");
+
+        List<Card> picked = LibrarySelector.BasicLandArtworks([digital, foreign], [digital, foreign, paper, english]);
+
+        Assert.Equal(["en", "paper"], picked.Select(c => c.Id).Order());
+    }
+
+    [Fact]
+    public void BasicLandArtworks_TheSameArtworkInSeveralPrintings_KeepsTheOneOfTheUniqueArtworkFile()
+    {
+        Card chosen = Make("Forest", id: "chosen", typeLine: BasicForest, illustration: "a", released: "2020-01-01");
+        Card twin = Make("Forest", id: "twin", typeLine: BasicForest, illustration: "a", released: "2021-01-01");
+        Card older = Make("Forest", id: "older", typeLine: BasicForest, illustration: "a", released: "1995-01-01");
+
+        List<Card> picked = LibrarySelector.BasicLandArtworks([chosen, twin], [older, twin, chosen]);
+
+        Assert.Equal("chosen", Assert.Single(picked).Id);
+    }
+
+    [Fact]
+    public void BasicLandArtworks_AnArtworkRepeatedInTheUniqueArtworkFile_KeepsThePlainPrinting()
+    {
+        Card foil = Make("Plains", id: "foil", typeLine: "Basic Land — Plains", illustration: "a", promoTypes: ["surgefoil"]);
+        Card plain = Make("Plains", id: "plain", typeLine: "Basic Land — Plains", illustration: "a");
+
+        List<Card> picked = LibrarySelector.BasicLandArtworks([foil, plain], [foil, plain]);
+
+        Assert.Equal("plain", Assert.Single(picked).Id);
+    }
+
+    [Fact]
+    public void BasicLandArtworks_AMissingArtworkWithSeveralPrintings_TakesTheEarliestPlainOne()
+    {
+        Card foil = Make("Forest", id: "foil", typeLine: BasicForest, illustration: "a", released: "1995-01-01", promoTypes: ["surgefoil"]);
+        Card late = Make("Forest", id: "late", typeLine: BasicForest, illustration: "a", released: "2020-01-01");
+        Card early = Make("Forest", id: "early", typeLine: BasicForest, illustration: "a", released: "1999-01-01");
+
+        List<Card> picked = LibrarySelector.BasicLandArtworks([], [late, foil, early]);
+
+        Assert.Equal("early", Assert.Single(picked).Id);
+    }
+
+    [Fact]
+    public void BasicLandArtworks_ArtworksWithNoIllustrationId_AreAllKept()
+    {
+        Card first = Make("Forest", id: "1", typeLine: BasicForest);
+        Card second = Make("Forest", id: "2", typeLine: BasicForest);
+
+        Assert.Equal(2, LibrarySelector.BasicLandArtworks([first, second], [first, second]).Count);
+    }
+
+    private const string BasicForest = "Basic Land — Forest";
+
     private static Card Make(
         string name,
         string id = "id",
@@ -640,13 +699,17 @@ public sealed class LibrarySelectorTests
         bool variation = false,
         bool textless = false,
         List<string>? games = null,
-        string language = "en")
+        string language = "en",
+        string? illustration = null)
     {
-        return Card.CreateCard(TestCards.Json(
+        JsonCard json = TestCards.Json(
             name, typeLine, cmc: 0, id: id, oracleId: oracle, set: "set", setName: setName, setType: setType,
             releasedAt: released, layout: layout, language: language, borderColor: borderColor,
             collectorNumber: collector, reprint: reprint, variation: variation, textless: textless,
             games: games, frameEffects: frameEffects, promoTypes: promoTypes, legalities: legalities,
-            faces: firstFaceOracle.Length > 0 ? [new JsonCardFace { OracleId = firstFaceOracle }] : null));
+            faces: firstFaceOracle.Length > 0 ? [new JsonCardFace { OracleId = firstFaceOracle }] : null);
+        json.IllustrationId = illustration;
+
+        return Card.CreateCard(json);
     }
 }

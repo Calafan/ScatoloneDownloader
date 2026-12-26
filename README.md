@@ -98,8 +98,9 @@ Command-specific options:
   `-p/--print-only` copies and downloads nothing.
 - `lands` — takes only `-o/--output`, `-c/--clear` and `-p/--print-only`. The
   reprint, token and land filters do not apply: it downloads every basic land
-  artwork, except the playtest cards legal in no format (Barry's Land). A
-  reversible basic land, with a different art on each side, is two images.
+  artwork printed on paper in English, one image each, except the playtest
+  cards legal in no format (Barry's Land). A reversible basic land, with a
+  different art on each side, is two images.
 
 ### Examples
 
@@ -222,7 +223,7 @@ on 2026-09-24. It does not pause; it is meant for a terminal.
 
 ### The effect classifier
 
-`classify` reads the rules text and proposes tags from the 26-effect ontology in
+`classify` reads the rules text and proposes tags from the 29-effect ontology in
 [`Mtg/CardEffect.cs`](ScatoloneDownloader/Mtg/CardEffect.cs). The rulings are in
 [`docs/ontology/`](docs/ontology), one file per member: every boundary as it
 stands today, with the date of its latest decision.

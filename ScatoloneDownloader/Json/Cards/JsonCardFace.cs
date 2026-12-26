@@ -10,6 +10,9 @@ namespace ScatoloneDownloader.Json.Cards
         [JsonPropertyName("oracle_id")]
         public string? OracleId { get; set; }
 
+        [JsonPropertyName("illustration_id")]
+        public string? IllustrationId { get; set; }
+
         [JsonPropertyName("oracle_text")]
         public string? OracleText { get; set; }
 

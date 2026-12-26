@@ -30,11 +30,6 @@
     /// square brackets and without, and keeps what either reading earns, for
     /// every tag (docs/ontology/Bounce.md, "Other borders").
     ///
-    /// Deliberately absent — every tag is a question asked of 30k cards, so one
-    /// that never changes a design decision costs and returns nothing:
-    ///   - LIFEGAIN. A resource, not an interaction. Worth a tag only for a cube
-    ///     with an archetype built on it; this one has none.
-    ///
     /// The rulings for each member — every boundary as it stands today, with the
     /// date of its latest decision — are in docs/ontology/, one file per member
     /// (docs/ontology/Removal.md, …).
@@ -69,5 +64,8 @@
         Redirect        = 1 << 23,   // rulings: docs/ontology/Redirect.md
         Cheat           = 1 << 24,   // rulings: docs/ontology/Cheat.md
         Fog             = 1 << 25,   // rulings: docs/ontology/Fog.md
+        GraveyardHate   = 1 << 26,   // rulings: docs/ontology/GraveyardHate.md
+        Tax             = 1 << 27,   // rulings: docs/ontology/Tax.md
+        LifeGain        = 1 << 28,   // rulings: docs/ontology/LifeGain.md
     }
 }

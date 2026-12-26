@@ -10,6 +10,9 @@ namespace ScatoloneDownloader.Json.Cards
         [JsonPropertyName("oracle_id")]
         public string? OracleId { get; set; }
 
+        [JsonPropertyName("illustration_id")]
+        public string? IllustrationId { get; set; }
+
         [JsonPropertyName("name")]
         public string? Name { get; set; }
 
@@ -96,6 +99,7 @@ namespace ScatoloneDownloader.Json.Cards
 
             copy.Name = face.Name;
             copy.OracleId = face.OracleId ?? OracleId;
+            copy.IllustrationId = face.IllustrationId ?? IllustrationId;
             copy.TypeLine = face.TypeLine;
             copy.OracleText = face.OracleText;
             copy.ImageUris = face.ImageUris;
