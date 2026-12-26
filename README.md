@@ -222,7 +222,7 @@ on 2026-09-24. It does not pause; it is meant for a terminal.
 
 ### The effect classifier
 
-`classify` reads the rules text and proposes tags from the 26-effect ontology in
+`classify` reads the rules text and proposes tags from the 29-effect ontology in
 [`Mtg/CardEffect.cs`](ScatoloneDownloader/Mtg/CardEffect.cs). The rulings are in
 [`docs/ontology/`](docs/ontology), one file per member: every boundary as it
 stands today, with the date of its latest decision.

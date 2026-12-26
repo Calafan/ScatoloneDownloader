@@ -175,6 +175,21 @@
                 "The attack on YOU made harmless (Fog): combat damage prevented for the turn, damage to you prevented, "
                 + "once or again and again (Circle of Protection), combat skipped or forbidden, turn ended, you with protection. "
                 + "Your creatures saved too: Protection as well. Not one creature stopped or an attack tax (Pacify).",
+
+            [CardEffect.GraveyardHate] =
+                "A graveyard that can be another player's made useless (Tormod's Crypt): cards exiled from it or put back in "
+                + "the library, one at a time too; exiled before they get there, always (Leyline of the Void); cards there that "
+                + "can't be used. Not your own graveyard, a card cast or reanimated from theirs, or one creature's death.",
+
+            [CardEffect.Tax] =
+                "A rule that stays and makes what the others do cost more or forbids it (Thalia, Rule of Law): spells, abilities "
+                + "switched off, untapping rationed, permanents entering tapped, searching or extra cards. Not for one turn "
+                + "(Silence), an attack tax or one permanent (Pacify), nor a cost to target yours (Protection).",
+
+            [CardEffect.LifeGain] =
+                "You gain life again and again, even 1 (Soul Warden), or four or more at once, or an amount that grows. Lifelink "
+                + "printed or given for good. Not one to three life once, lifelink for a turn or a small token's, Food, "
+                + "or life an opponent gains (Swords to Plowshares).",
         };
 
         /// <summary>The line for one effect, or an empty string when a member has

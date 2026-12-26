@@ -211,6 +211,21 @@ namespace ScatoloneDownloader.Cube
                 result |= CardEffect.Filter;
             }
 
+            if (IsGraveyardHate(text))
+            {
+                result |= CardEffect.GraveyardHate;
+            }
+
+            if (IsTax(text))
+            {
+                result |= CardEffect.Tax;
+            }
+
+            if (IsLifeGain(card, text))
+            {
+                result |= CardEffect.LifeGain;
+            }
+
             return result;
         }
 

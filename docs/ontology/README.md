@@ -34,3 +34,6 @@ The one-line tooltips are in [`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg
 - [Redirect](Redirect.md)
 - [Fog](Fog.md)
 - [Cheat](Cheat.md)
+- [LifeGain](LifeGain.md)
+- [Tax](Tax.md)
+- [GraveyardHate](GraveyardHate.md)
