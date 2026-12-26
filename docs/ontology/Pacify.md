@@ -10,10 +10,11 @@ A creature of SOMEBODY ELSE'S stops mattering — it cannot attack, cannot block
 without leaving the battlefield for good (2026-11-24). Pacifism is the card. Either a LOCK that
 lasts (an Aura like Pacifism, a stun counter, "doesn't untap", a small body without abilities, a
 noncreature artifact or enchantment while the Aura stays, phasing, an attack tax that lasts, a
-prevention that repeats, a -N/-0 until your next turn) or a STOP at instant speed (a tap, a -5/-0, a
+-N/-0 until your next turn) or a STOP at instant speed (a tap, a -5/-0, a
 -4/-0 to every creature of theirs or a variable -X/-0 with flash, a base 0-2 for the turn, a flicker
 to the next end step, out of combat). Out: your own creatures and the card itself; a stop at sorcery
-speed or on the card's own attack; a tax paid once; a Fog cast once; what leaves for good, which is
+speed or on the card's own attack; a tax paid once; a shield on you alone or an
+attack off for a turn, which is Fog; what leaves for good, which is
 Removal. Beside Removal when the same card can also take the creature for good, beside Protection
 when the stop can save one of yours (phasing, a flicker).
 
@@ -217,19 +218,10 @@ when the stop can save one of yours (phasing, a flicker).
   nor what a creature YOU CONTROL deals, which is vigilance bought at instant speed (Ebony Horse)
   (2026-09-15); not what a target instant or sorcery SPELL deals, which is no creature (Hidden
   Retreat; 2026-12-06).
-- PREVENTING DAMAGE TO THE PLAYER ALONE is this tag and not Protection: nothing of yours is saved,
-  the attack simply stops mattering (2026-09-22). Written source first it reads the same: "The next
-  time a source of your choice would deal damage to you this turn, prevent that damage" (Rune of
-  Protection x7, Cho-Arrim Alchemist, the Circles of Protection x7, Greater Realm of Preservation,
-  Bone Mask, Pentagram of the Ages, Prismatic Circle, Righteous Aura, Seasoned Tactician, Circle of
-  Solace, Haazda Shield Mate, Rhystic Circle, Story Circle), and so does "an unblocked creature of
-  your choice would deal combat damage to you this turn, prevent all but 1" (Forcefield)
-  (2026-12-07). Out: "this creature would deal damage to you", the card's own damage (Mercenaries),
-  and Nine Lives' "If a source would deal damage to you" (2026-12-07).
-- The prevention to you must REPEAT: a permanent that prevents again and again stays (Al-abara's
-  Carpet, Conservator, Scarecrow), while one CAST ONCE from a spell is a Fog and no tag (Ultimate
-  Magic: Holy, Eerie Interference, Take the Bait, Deep Wood; 2026-10-13). A spell with BUYBACK
-  repeats it (Invulnerability; 2026-12-12).
+- PREVENTING DAMAGE TO THE PLAYER ALONE is Fog and not this tag, repeated or not: no creature is
+  stopped (the Circles of Protection, Conservator, Forcefield, Energy Field; 2026-12-25). The same
+  for everybody's attack off for a turn (Inspire Awe, Peace Talks, Chronomantic Escape), unless the
+  attackers also stay tapped (Tangle, Clinging Mists; 2026-12-25).
 - A prevention for "you AND CREATURES you control" is not the player alone, and not this tag
   (Blessed Sanctuary, The Wanderer, Gideon's Intervention; 2026-11-24).
 - DAMAGE DEALT TO YOU SENT BACK to the creature that dealt it is a deterrent that lasts (Mangara's

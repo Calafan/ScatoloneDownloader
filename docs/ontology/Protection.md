@@ -102,8 +102,9 @@ itself destroys; a shield for one tribe or for tokens, read as tribes are read f
 ## Prevention and redirection
 
 - Prevention aimed at your permanents, in any wording: "dealt THIS TURN to" (Remedy), a passive one
-  (Gatta and Luzzu), "you and/or creatures you control" (Shadowbane), "dealt to IT" after a target
-  (Fleeting Flight) (2026-09-28), for one creature (Samite Blessing; 2026-12-06).
+  (Gatta and Luzzu), "you and/or creatures you control" (Shadowbane, Refraction Trap; beside Fog,
+  2026-12-25), "dealt to IT" after a target (Fleeting Flight) (2026-09-28), for one creature
+  (Samite Blessing; 2026-12-06).
 - A prevention that names NO RECIPIENT covers yours (2026-12-13): source first, "The next time a
   black or red source of your choice would deal damage this turn, prevent that damage" (Penance,
   Pilgrim of Justice, Pilgrim of Virtue); damage first, "Prevent all damage that sources of the
@@ -112,13 +113,10 @@ itself destroys; a shield for one tribe or for tokens, read as tribes are read f
   of your choice"); and the damage of a spell (Hidden Retreat's "Prevent all damage that would be
   dealt by target instant or sorcery spell this turn"). A source of your OWN is a drawback and stays
   out (Desperate Gambit; 2026-12-08).
-- Prevention to the PLAYER ALONE is not this tag (2026-12-06): "The next time a source of your
-  choice would deal damage to you this turn, prevent that damage" on a permanent that does it again
-  and again is Pacify (the Circles of Protection, Rune of Protection, Cho-Arrim Alchemist, Seasoned
-  Tactician, Greater Realm of Preservation, Bone Mask, Pentagram of the Ages, Prismatic Circle,
-  Righteous Aura, Circle of Solace, Haazda Shield Mate, Rhystic Circle, Story Circle), and from a
-  spell, once, a Fog with neither tag (Reverse Damage, New Way Forward, Deflecting Palm,
-  Intervention Pact). Forcefield's "unblocked creature of your choice" is the same shape.
+- Prevention THIS TURN for you AND your creatures or permanents saves them with you and is this tag
+  beside Fog (Safe Passage, Endure, Eerie Interference, Channel Harm; 2026-12-25).
+- Prevention to the PLAYER ALONE is not this tag but Fog (the Circles of Protection, Forcefield,
+  Reverse Damage, Deflecting Palm; 2026-12-25).
 - Preventing what a creature DEALS neutralises it and is Pacify (Maze of Ith, Gaseous Form), and a
   FOG names no recipient and saves no permanent from a threat (Angus Mackenzie) (2026-09-15).
 - REDIRECTION away from your creature: to you or another permanent (Blood of the Martyr, Reflect
@@ -267,14 +265,4 @@ Recorded so that they are not measured again.
 - The broad "put there from the battlefield this turn": 9 tagged and 6 untagged among the reviewed
   cards, the six an exile, lands or a Reanimate from death (Cry of the Carnarium, Activated Sleeper,
   Wreck Hunter among them), so only "each player returns" is read (2026-12-12).
-- Narrowing the prevention to "you" alone so that "you and creatures you control" falls outside it:
-  it moved five fog spells onto this tag (Eerie Interference, Safe Passage, Endure, Channel Harm,
-  Divine Deflection; 2026-11-24).
-
 ## Open
-
-- A prevention THIS TURN for you and creatures you control, cast once: Eerie Interference's "Prevent
-  all damage that would be dealt to you and creatures you control this turn by creatures" is
-  untagged by hand and read as a fog, with Safe Passage, Endure, Channel Harm and Divine Deflection
-  unreviewed. It names its recipients, which a fog does not, and it is held up; beside the static
-  area of 2026-12-13 the border needs a ruling.

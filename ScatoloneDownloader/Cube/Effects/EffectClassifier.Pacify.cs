@@ -11,7 +11,7 @@ namespace ScatoloneDownloader.Cube
     internal static partial class EffectClassifier
     {
         // What locks nobody down is blanked and the text asked again: reminder text (Primal Clay), a Wall, a
-        // fog for you cast once, a trick on your own turn. What stops an attacker for one turn is asked
+        // fog, a trick on your own turn. What stops an attacker for one turn is asked
         // apart, because those vetoes would take it for a trick.
         private static bool IsPacify(Card card, string text) =>
             (LocksSomebodyDown(card, text) || StopsAnAttacker(card, text)) && !OnlyLocksItself(text);
@@ -21,12 +21,11 @@ namespace ScatoloneDownloader.Cube
             bool itsOwnWall = SelfCantAttack.IsMatch(text) && !OutwardCantAttack.IsMatch(text)
                 && !GrantsAnUntapLock.IsMatch(text);
             bool preventionIsNoLock = PreventionAimedAtYourOwn.IsMatch(text) || TheyCanPayToIgnoreIt.IsMatch(text);
-            bool castOnce = card.MacroType == MacroType.Spell && !BuybackSpell.IsMatch(text);
 
             return (Locks(text) || ExileEndsOnUntap.IsMatch(text))
                 && !itsOwnWall
                 && LocksWithout(Parenthetical, text)
-                && (!castOnce || LocksWithout(PreventsDamageToYouOnce, text))
+                && LocksWithout(AFogForTheTurn, text)
                 && LocksWithout(TapOnAnEnchantmentEntering, text)
                 && (!preventionIsNoLock || LocksWithout(PreventsWhatACreatureDeals, text))
                 && !OnlyRestrainsYourOwn(text)
@@ -177,10 +176,6 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex TapOnAnEnchantmentEntering = Rx(
             @"^(?:[\w ]+ — )?whenever (?:an|another) enchantment you control enters, tap [^\n]*", RegexOptions.Multiline);
 
-        // "You and creatures you control" is a shield, Protection's (Blessed Sanctuary).
-        private static readonly Regex PreventsDamageToThePlayerAlone = Rx(
-            PreventsDamageToYouText + @"(?! and(?:/or)? (?:other )?(?:creatures|permanents)\b)");
-
         // Stasis.
         private static readonly Regex NobodyUntaps = Rx(
             @"(?:players|each player) skips? their untap step");
@@ -244,7 +239,6 @@ namespace ScatoloneDownloader.Cube
             // It can take a creature (Unite the Coalition). Here because Protection reads PhasesSomethingOut
             // too.
             Rx(@"\btarget (?:nonland )?permanent phases out(?!\. it can'?t phase in)(?![^\n]{0,20}until)"),
-            PreventsDamageToThePlayerAlone,
             NobodyUntaps,
             PreventsWhatACreatureDeals,
             // A stun counter, on somebody else.
@@ -265,9 +259,12 @@ namespace ScatoloneDownloader.Cube
             @"enters tapped with [\w ]{0,12}stun counter"
             + @"|attacks, put [\w ]{0,10}stun counters? on it\b");
 
-        // Cast once it is a fog (Deep Wood). A permanent does it again (Conservator).
-        private static readonly Regex PreventsDamageToYouOnce = Rx(
-            @"[^.\n]*" + PreventsDamageToYouText + @"[^.\n]*");
+        // Everybody stopped for the turn is a Fog (Inspire Awe, Peace Talks, Chronomantic Escape), and what
+        // the card does besides is asked again (Tangle).
+        private static readonly Regex AFogForTheTurn = Rx(
+            @"\bprevent all combat damage that would be dealt this turn\b(?! by (?:target|that))[^.\n]*"
+            + @"|\bthis turn and next turn, creatures can't attack\b"
+            + @"|\buntil your next turn, creatures can't attack you\.");
 
         // It clears a blocker for its own swing (Seasoned Marshal), also at the beginning of combat
         // (Kimahri), said of the whole attack (Karazikar), or with the victim named first (Vengeful

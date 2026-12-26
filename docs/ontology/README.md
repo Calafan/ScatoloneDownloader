@@ -32,4 +32,5 @@ The one-line tooltips are in [`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg
 - [Mill](Mill.md)
 - [Regrowth](Regrowth.md)
 - [Redirect](Redirect.md)
+- [Fog](Fog.md)
 - [Cheat](Cheat.md)

@@ -243,8 +243,6 @@ public sealed partial class EffectClassifierTests
         "{U}{U}, {T}: Target creature phases out.")]
     // Preventing damage to the PLAYER ALONE: nothing of yours is saved, the
     // attack simply stops mattering.
-    [InlineData("Conservator", "Artifact",
-        "{3}, {T}: Prevent the next 2 damage that would be dealt to you this turn.")]
     // An Aura's untap lock names neither a creature nor a land, and the land
     // veto must not swallow it.
     [InlineData("Flood the Engine", "Enchantment — Aura",
@@ -536,20 +534,6 @@ public sealed partial class EffectClassifierTests
 
         Assert.True(effects.HasFlag(CardEffect.Pacify));
         Assert.True(effects.HasFlag(CardEffect.Protection));
-    }
-
-    [Fact]
-    // …and a prevention aimed at the PLAYER ALONE is Pacify and NOT Protection.
-    // Pinned on Deep Wood, an instant, until 2026-10-13, when a Fog cast once
-    // stopped being Pacify; a permanent that does it again and again still is.
-    public void Classify_PreventingDamageToYouAlone_IsPacifyAndNotProtection()
-    {
-        CardEffect effects = EffectClassifier.Classify(MakeCard(
-            "Conservator", "Artifact",
-            "{3}, {T}: Prevent the next 2 damage that would be dealt to you this turn."));
-
-        Assert.True(effects.HasFlag(CardEffect.Pacify));
-        Assert.False(effects.HasFlag(CardEffect.Protection));
     }
 
     [Theory]
@@ -1121,60 +1105,10 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-12-06 ('Regole scritte'): the source-first prevention to you
-    // alone, on a permanent that repeats it, is Pacify and not Protection. Rune of
-    // Protection and Cho-Arrim Alchemist named; Forcefield's unblocked creature of
-    // your choice, handed back, is reached.
-    [InlineData("Rune of Protection: Red", "Enchantment",
-        "{W}: The next time a red source of your choice would deal damage to you this turn, prevent that "
-        + "damage.\nCycling {2} ({2}, Discard this card: Draw a card.)")]
-    [InlineData("Cho-Arrim Alchemist", "Creature — Human Spellshaper",
-        "{1}{W}{W}, {T}, Discard a card: The next time a source of your choice would deal damage to you this "
-        + "turn, prevent that damage. You gain life equal to the damage prevented this way.")]
-    [InlineData("Forcefield", "Artifact",
-        "{1}: The next time an unblocked creature of your choice would deal combat damage to you this turn, "
-        + "prevent all but 1 of that damage.")]
-    // Moved here from Classify_PreventingDamageForSomebodyElse_IsProtection on
-    // 2026-12-06, the ruling it pinned overturned; handed back +Pacify the next
-    // day.
-    [InlineData("Circle of Protection: Red", "Enchantment",
-        "{1}: The next time a red source of your choice would deal damage to you this turn, prevent that "
-        + "damage.")]
-    public void Classify_TheDecember6Ruling_ASourceFirstPreventionToYou_IsPacifyAndNotProtection(string name, string typeLine, string oracle)
-    {
-        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
-
-        Assert.True(result.HasFlag(CardEffect.Pacify));
-        Assert.False(result.HasFlag(CardEffect.Protection));
-    }
-
-    [Theory]
-    // The same ruling: cast once from a spell it is a Fog with no tag, and Reverse
-    // Damage loses its Protection. Invulnerability was pinned here too until
-    // 2026-12-12, when its Buyback made it a prevention that repeats and the human
-    // tagged it Pacify (moved to Classify_TheDecember12Readings_ARepeatingLock_IsPacify).
-    [InlineData("Reverse Damage", "Instant",
-        "The next time a source of your choice would deal damage to you this turn, prevent that damage. You "
-        + "gain life equal to the damage prevented this way.")]
-    public void Classify_TheDecember6Ruling_ASourceFirstPreventionToYouCastOnce_IsNeither(string name, string typeLine, string oracle)
-    {
-        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
-
-        Assert.False(result.HasFlag(CardEffect.Pacify));
-        Assert.False(result.HasFlag(CardEffect.Protection));
-    }
-
-    [Theory]
-    // Read 2026-12-12, each Pacify by hand (12-09/10) and never proposed:
-    // Invulnerability's Buyback makes its prevention to you a lock that repeats
-    // (the Fog of 2026-10-13 is cast once), Web of Inertia's per-turn "creatures
+    // Read 2026-12-12: Web of Inertia's per-turn "creatures
     // they control can't attack you this turn", and Whipgrass Entangler's "target
     // creature gains 'This creature can't attack or block unless its controller
     // pays'", where the quoted this creature is the victim.
-    [InlineData("Invulnerability", "Instant",
-        "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into "
-        + "your hand as it resolves.)\nThe next time a source of your choice would deal damage to you this turn, "
-        + "prevent that damage.")]
     [InlineData("Web of Inertia", "Enchantment",
         "At the beginning of combat on each opponent's turn, that player may exile a card from their "
         + "graveyard. If the player doesn't, creatures they control can't attack you this turn.")]
