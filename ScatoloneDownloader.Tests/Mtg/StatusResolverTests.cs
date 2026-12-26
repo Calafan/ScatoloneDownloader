@@ -11,7 +11,7 @@ public sealed class StatusResolverTests
     [Theory]
     [InlineData("Banned", CardStatus.Banned)]
     [InlineData("banned", CardStatus.Banned)]
-    [InlineData("TOKEN", CardStatus.Token)]
+    [InlineData("REFERENCE", CardStatus.Reference)]
     [InlineData("Jolly", CardStatus.Jolly)]
     [InlineData("None", CardStatus.None)]
     public void Parse_RecognizedNames_CaseInsensitive(string raw, CardStatus expected)
@@ -38,7 +38,7 @@ public sealed class StatusResolverTests
 
     [Theory]
     [InlineData(CardStatus.Banned, "Banned")]
-    [InlineData(CardStatus.Token, "Token")]
+    [InlineData(CardStatus.Reference, "Reference")]
     [InlineData(CardStatus.Jolly, "Jolly")]
     public void ToName_NonNone_ReturnsCanonicalMemberName(CardStatus status, string expected)
     {
@@ -47,7 +47,7 @@ public sealed class StatusResolverTests
 
     [Theory]
     [InlineData(CardStatus.Banned)]
-    [InlineData(CardStatus.Token)]
+    [InlineData(CardStatus.Reference)]
     [InlineData(CardStatus.Jolly)]
     public void ParseToName_RoundTrips(CardStatus status)
     {

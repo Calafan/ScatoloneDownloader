@@ -126,7 +126,7 @@ namespace ScatoloneDownloader.Mtg
         /// file (<see cref="Metadata.CubeMetadataStore"/>) the card is stored in.</summary>
         internal int Rating { get; set; }
 
-        /// <summary>Ban/Token/Jolly pool status. Loaded from the metadata
+        /// <summary>Banned/Reference/Jolly pool status. Loaded from the metadata
         /// directory by <see cref="Cube.MetadataJsonSynchronizer"/>; defaults to
         /// <see cref="CardStatus.None"/> (normal pool card).</summary>
         internal CardStatus Status { get; set; } = CardStatus.None;

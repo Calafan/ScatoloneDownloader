@@ -36,7 +36,7 @@ namespace ScatoloneDownloader.Metadata
         [JsonPropertyName("scryfallId")]
         public string? ScryfallId { get; set; }
 
-        /// <summary>Ban/Token/Jolly status as a single string (mutually exclusive).
+        /// <summary>Banned/Reference/Jolly status as a single string (mutually exclusive).
         /// Omitted when null/empty — the common case of a normal pool card.</summary>
         [JsonPropertyName("status")]
         public string? Status { get; set; }

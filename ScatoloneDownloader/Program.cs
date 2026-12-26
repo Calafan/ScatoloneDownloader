@@ -47,7 +47,7 @@ namespace ScatoloneDownloader
                     .WithDescription("Rebuild the library (<year>\\<set>\\<Name>.png, as sync lays it out) from the metadata directory + Scryfall bulk data.");
 
                 config.AddCommand<MakeListCommand>("make-list")
-                    .WithDescription("Write a download list (for the `files` command) of the pool (rating 3-5) from the metadata directory, with Banned/Token/Jolly in their own sections.");
+                    .WithDescription("Write a download list (for the `files` command) of the pool (rating 3-5) from the metadata directory, with Banned/Reference/Jolly in their own sections.");
 
                 config.AddCommand<ClassifyCommand>("classify")
                     .WithDescription("Auto-propose effect tags from Scryfall rules text into the metadata (unreviewed suggestions; confirm them in the tagger). Never touches reviewed entries.");

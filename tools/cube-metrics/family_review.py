@@ -111,7 +111,7 @@ def main():
 
     def is_family_card(card):
         entry = store.get(oracle_id(card))
-        if entry is None or entry.get("status") == "Token" or card.get("layout") in SKIP_LAYOUTS:
+        if entry is None or entry.get("status") == "Reference" or card.get("layout") in SKIP_LAYOUTS:
             return False
         return "Land" not in faces(card)[0].get("type_line", "")
 

@@ -6,7 +6,7 @@ namespace ScatoloneDownloader.Tests.Mtg;
 
 /// <summary>
 /// Covers <see cref="CardAnalyzer.ForPool"/>: the cube analysis must count only
-/// the active pool (rating 3-5, no Banned/Token/Jolly), matching the views and
+/// the active pool (rating 3-5, no Banned/Reference/Jolly), matching the views and
 /// the CardStatus doc — the unrated backlog and excluded status cards must not
 /// skew the distributions. Rating 2 is the one exception: it is carried along as
 /// the bench and rendered as its own sections, still contributing to no
@@ -22,7 +22,7 @@ public sealed class CardAnalyzerForPoolTests
         [
             MakeCard("Pool Creature", rating: 5, status: CardStatus.None),
             MakeCard("Banned Bomb", rating: 5, status: CardStatus.Banned),
-            MakeCard("Token Maker", rating: 5, status: CardStatus.Token),
+            MakeCard("Reference Card", rating: 5, status: CardStatus.Reference),
             MakeCard("Unrated", rating: 0, status: CardStatus.None),
             MakeCard("Fringe", rating: 2, status: CardStatus.None),
         ];

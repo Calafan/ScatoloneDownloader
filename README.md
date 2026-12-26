@@ -176,7 +176,7 @@ small even with 30k+ cards:
 | `fringe.json` | 1 | evaluated and cut |
 | `unrated.json` | 0 | the rest of the library, not yet evaluated |
 
-The rating scale, the statuses (Banned, Token, Jolly), the entry schema and the
+The rating scale, the statuses (Banned, Reference, Jolly), the entry schema and the
 full effect ontology are described in the
 [ScatoloneQuintet README](https://github.com/Calafan/ScatoloneQuintet#readme).
 The technical reference — tier files, save behaviour, recovery, the stats page
@@ -189,7 +189,7 @@ and the report files — is [`docs/cube-metadata.md`](docs/cube-metadata.md).
 | `audit` | Lists **reviewed** cards that say the same thing but were tagged differently — the slips repetitive tagging produces. Read-only. `--since` limits the report to recent sittings, `--limit` the number of groups | `ScatoloneDownloader audit --since 2026-09-12` |
 | `report` | Writes the cube statistics as two files with the same sections and numbers, both rendered from one payload: `Cubo_Analysis.md` (the Markdown, section for section what `/stats` shows) and `Cubo_Analysis.html` (the `/stats` page frozen with its data, to open in any browser; counts are plain numbers, no tagger needed). They go in the current folder; `-o <FILE>` gives a base path whose extension is replaced by `.md` and `.html`. Same cards as the tagger; read-only toward `Source\` and `metadata/` | `ScatoloneDownloader report -o .\out\cube` |
 | `sync` | Brings the library up to the library rules in one go: downloads the cards the rules select and `Source\` lacks (one Scryfall bulk download, reused by every step), registers them in `metadata/` as unrated entries and proposes their effects (never `reviewedAt`), and restamps the `scryfallId` of an existing entry whose card the rules now pick in another printing (nothing else of an existing entry). Files no rule selects and store entries with no image are only **listed** — it never deletes or moves a file or removes an entry. `--dry-run` shows the plan and downloads and writes nothing. Don't run it while `tag` is open | `ScatoloneDownloader sync --dry-run` |
-| `make-list` | Writes, offline, a download list for `files` with the pool only (rating 3–5). Cards with a status go in `-- Banned` / `-- Token` / `-- Jolly` sections, so `files` sorts them into sub-folders | `ScatoloneDownloader make-list -o pool.txt` |
+| `make-list` | Writes, offline, a download list for `files` with the pool only (rating 3–5). Cards with a status go in `-- Banned` / `-- Reference` / `-- Jolly` sections, so `files` sorts them into sub-folders | `ScatoloneDownloader make-list -o pool.txt` |
 | `restore --images <DIR>` | Recovery: rebuilds the library in the `<year>\<set>\<Name>.png` layout from every file in `metadata/` plus Scryfall's bulk data | `ScatoloneDownloader restore --images .\Source` |
 
 All of them work against one **library root** holding `Source\` (the images,

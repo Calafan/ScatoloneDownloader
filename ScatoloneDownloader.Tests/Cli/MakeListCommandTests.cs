@@ -43,7 +43,7 @@ public sealed class MakeListCommandTests
         CardMetadataEntry[] entries =
         [
             Entry("Sol Ring", 5, CardStatus.Banned),
-            Entry("Krenko, Mob Boss", 5, CardStatus.Token),
+            Entry("Krenko, Mob Boss", 5, CardStatus.Reference),
             Entry("Plain Card", 4),
         ];
 
@@ -51,7 +51,7 @@ public sealed class MakeListCommandTests
 
         Assert.Contains("\nPlain Card\n", text);                       // plain, bare
         Assert.Contains("\n-- Banned\nSol Ring -- Banned\n", text);    // own section, tagged
-        Assert.Contains("\n-- Token\nKrenko, Mob Boss -- Token\n", text);
+        Assert.Contains("\n-- Reference\nKrenko, Mob Boss -- Reference\n", text);
         Assert.DoesNotContain("-- Jolly", text);                      // empty section skipped
 
         // The banned card must NOT also appear as a bare "Sol Ring" line.
@@ -59,22 +59,22 @@ public sealed class MakeListCommandTests
     }
 
     [Fact]
-    public void BuildListText_StatusSections_InFixedOrder_BannedTokenJolly()
+    public void BuildListText_StatusSections_InFixedOrder_BannedReferenceJolly()
     {
         CardMetadataEntry[] entries =
         [
             Entry("J Card", 5, CardStatus.Jolly),
             Entry("B Card", 5, CardStatus.Banned),
-            Entry("T Card", 5, CardStatus.Token),
+            Entry("R Card", 5, CardStatus.Reference),
         ];
 
         string text = MakeListCommand.BuildListText(entries, "m");
 
         int banned = text.IndexOf("-- Banned", StringComparison.Ordinal);
-        int token = text.IndexOf("-- Token", StringComparison.Ordinal);
+        int reference = text.IndexOf("-- Reference", StringComparison.Ordinal);
         int jolly = text.IndexOf("-- Jolly", StringComparison.Ordinal);
 
-        Assert.True(banned >= 0 && banned < token && token < jolly);
+        Assert.True(banned >= 0 && banned < reference && reference < jolly);
     }
 
     [Fact]

@@ -13,7 +13,7 @@ namespace ScatoloneDownloader.Cli.Cube
     /// Generates a download list file (the exact format the <c>files</c> command
     /// reads) from the metadata directory: the active pool (rating 3-5), one card
     /// name per line, alphabetical. Cards carrying a status are pulled out of the
-    /// flat list into their own <c>-- Banned</c> / <c>-- Token</c> / <c>-- Jolly</c>
+    /// flat list into their own <c>-- Banned</c> / <c>-- Reference</c> / <c>-- Jolly</c>
     /// sections and written as <c>Name -- Status</c>, so <c>files</c> downloads
     /// them into a matching sub-folder (the inline tag after <c>--</c> becomes
     /// <see cref="Card.Tag"/>, which <see cref="ScatoloneDownloader.Download.OutputPaths.BuildCardDirectory"/>
@@ -78,7 +78,7 @@ namespace ScatoloneDownloader.Cli.Cube
         /// Builds the list text: a header comment (lines starting with <c>--</c>,
         /// which the reader skips), then the plain pool cards (Status == None) one
         /// name per line alphabetically, then one section per status
-        /// (Banned/Token/Jolly) whose cards are written as <c>Name -- Status</c>.
+        /// (Banned/Reference/Jolly) whose cards are written as <c>Name -- Status</c>.
         /// Pure and DETERMINISTIC (no timestamp) so a committed list produces no
         /// needless git churn between runs.
         /// </summary>
@@ -99,7 +99,7 @@ namespace ScatoloneDownloader.Cli.Cube
 
             // Status cards to their own sections, in a fixed order, tagged inline so
             // the downloader routes each into a matching sub-folder.
-            foreach (CardStatus status in new[] { CardStatus.Banned, CardStatus.Token, CardStatus.Jolly })
+            foreach (CardStatus status in new[] { CardStatus.Banned, CardStatus.Reference, CardStatus.Jolly })
             {
                 List<CardMetadataEntry> group = SortedByName(entries.Where(e => e.StatusValue == status)).ToList();
                 if (group.Count == 0)

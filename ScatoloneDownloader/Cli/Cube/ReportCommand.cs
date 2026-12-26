@@ -80,7 +80,7 @@ namespace ScatoloneDownloader.Cli.Cube
             AnsiConsole.MarkupLine("[yellow]Generating the report...[/]");
 
             // Every matched card goes in: StatsPayload.Build keeps the active pool
-            // (rating 3-5, no Banned/Token/Jolly) for the distributions, so the
+            // (rating 3-5, no Banned/Reference/Jolly) for the distributions, so the
             // unrated backlog and excluded status cards cannot skew them, and the
             // bench (rating 2) apart.
             List<Card> cards = matchedCards.Select(m => m.Card).ToList();

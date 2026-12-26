@@ -86,7 +86,7 @@ def main():
     for o in low:
         print(f"{store[o]['rating']}\t{len(cubes(o))}\t{name(o)}\t{', '.join(sorted(cubes(o)))}")
 
-    five = sorted((o for o in rated if store[o]["rating"] == 5 and not cubes(o) and store[o].get("status") != "Token"),
+    five = sorted((o for o in rated if store[o]["rating"] == 5 and not cubes(o) and store[o].get("status") != "Reference"),
                   key=lambda o: (store[o].get("status") or "", store[o]["name"]))
     print(f"\n== five: {len(five)} rated 5 in no cube")
     for o in five:

@@ -27,7 +27,7 @@ public sealed class CardTypeResolverTests
     [InlineData("Basic Snow Land — Forest", "Land")]
     [InlineData("Legendary Artifact — Equipment", "Artifact")]
     [InlineData("Instant — Arcane", "Instant")]
-    // A token's "Token" is not a type: the Token status already asks for it.
+    // A token's "Token" is not a type: the Reference status already asks for it.
     [InlineData("Token Creature — Goblin", "Creature")]
     public void Resolve_LeavesOutSupertypesSubtypesAndToken(string typeLine, string expected)
     {

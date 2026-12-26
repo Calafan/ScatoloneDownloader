@@ -19,7 +19,7 @@ namespace ScatoloneDownloader.Cli.Cube
     /// </summary>
     /// <param name="Effects">Every single effect flag name, enum order.</param>
     /// <param name="Glossary">Tooltip text, same order as <paramref name="Effects"/>.</param>
-    /// <param name="Pool">The active pool: <see cref="RatingTier.Pool"/> cards without a Banned/Token/Jolly status.</param>
+    /// <param name="Pool">The active pool: <see cref="RatingTier.Pool"/> cards without a Banned/Reference/Jolly status.</param>
     /// <param name="Bench">The <see cref="RatingTier.Bench"/> cards, shown beside the pool as the availability appendix; null for a card list, which has no bench.</param>
     /// <param name="Overview">The pool's distribution by type, cost and exact colour category.</param>
     /// <param name="BenchOverview">The same distribution for the bench; null when <paramref name="Bench"/> is.</param>

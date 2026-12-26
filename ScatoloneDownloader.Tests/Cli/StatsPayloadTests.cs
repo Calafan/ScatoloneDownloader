@@ -51,7 +51,7 @@ public sealed class StatsPayloadTests
             MakeCard("Banned", ["W"], CardEffect.Removal, rating: 4, status: CardStatus.Banned),
             MakeCard("Fringe", ["W"], CardEffect.Removal, rating: 1),
             MakeCard("Bench", ["W"], CardEffect.Removal, rating: 2),
-            MakeCard("Bench Banned", ["W"], CardEffect.Removal, rating: 2, status: CardStatus.Token),
+            MakeCard("Bench Banned", ["W"], CardEffect.Removal, rating: 2, status: CardStatus.Reference),
         ];
 
         StatsPayload payload = StatsPayload.Build(cards);

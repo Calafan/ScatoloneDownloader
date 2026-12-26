@@ -158,7 +158,7 @@ the first line instead of as a mysteriously empty store.
    `tag` afterwards.
 2. **`tag [--root dir] [-m metadata] [-p port] [--host name]`** — the authoring tool going
    forward. Launches a local web UI (keyboard-driven, one card at a time) to
-   set rating (0-5), status (None/Banned/Token/Jolly), and effect tags. Every
+   set rating (0-5), status (None/Banned/Reference/Jolly), and effect tags. Every
    change autosaves immediately (incrementally, via `SaveEntry` — only the
    affected tier file(s) are rewritten, see above) — there is no separate
    "save" step, so a closed tab never loses more than the field just changed.
@@ -195,7 +195,7 @@ the first line instead of as a mysteriously empty store.
      unrated / each exact star. The first three mirror the store's own tier
      files, so "pool" here means what it means in `pool.json` — the ~2600
      cards that actually make the cube, against 30k in the library.
-   - **Status** (picker): any, none, Banned, Token or Jolly.
+   - **Status** (picker): any, none, Banned, Reference or Jolly.
    - **Colour** (picker): the colour categories grouped Mono / Guilds /
      Shards & wedges, plus multicolour and "incl. multi" per colour.
    - **Type** (multi-select panel): tick any number of card types (every
@@ -243,10 +243,10 @@ the first line instead of as a mysteriously empty store.
    format the pre-existing `files` command reads) of the **pool (rating 3-5)**
    from the metadata, offline (no Scryfall call). The plain pool is one card
    name per line, alphabetical; cards with a status are pulled into their own
-   `-- Banned` / `-- Token` / `-- Jolly` sections and written as
+   `-- Banned` / `-- Reference` / `-- Jolly` sections and written as
    `Name -- Status`. Because the `files` reader takes the name before `--` and
    the tag after it (which becomes an output sub-folder), running
-   `files <that file>` re-downloads the pool and drops Banned/Token/Jolly cards
+   `files <that file>` re-downloads the pool and drops Banned/Reference/Jolly cards
    into matching sub-folders automatically. Deterministic (no timestamp), so a
    committed list only diffs when the pool actually changes.
 6. **`classify -m metadata [--overwrite] [--dry-run]`** — auto-proposes effect
@@ -317,7 +317,7 @@ Each of the four tier files has the same shape:
 | `name` | `string` | `sync`, `tag` | Card name. **Informational only, not a key** — safe to leave stale after a rename; the app always looks the entry up by `oracle_id`. |
 | `scryfallId` | `string` (nullable, omitted when absent) | `tag`, `sync` | The Scryfall printing `id` (not `oracle_id`) of the art in the library: the printing the library rules pick, which `sync` restamps when a rule change moves the card to another printing. `restore` prefers this to re-download the *same* printing/art; if it's missing or the printing has vanished from the current bulk data, `restore` falls back to the first printing found for the `oracle_id`. Hand-editing this is fine if you know the correct printing UUID; leaving it blank just means `restore` uses the fallback. |
 | `rating` | `int`, 0-5 | `sync` (always `0`), `tag` (authoritative) | Cube rating; `0` = unrated. **This is also the field that decides which tier file (`pool.json`/`bench.json`/`fringe.json`/`unrated.json`) the entry lives in** — the next `Save` moves it if you hand-edit this to cross a tier boundary. Rating `1` is deliberately left out of the analysis (see D7 below) — it still round-trips. Rating `2` appears only in the stats page's bench tables. |
-| `status` | `string`, one of `Banned \| Token \| Jolly`, or omitted/null for a normal card | `tag` | Mutually-exclusive pool status. A tagged card (`Banned`/`Token`/`Jolly`) is excluded from the stats page's pool at any rating. Hand-editable directly as one of the strings (case-insensitive on read); an unrecognized or blank value is treated as no status. |
+| `status` | `string`, one of `Banned \| Reference \| Jolly`, or omitted/null for a normal card | `tag` | Mutually-exclusive pool status. A tagged card (`Banned`/`Reference`/`Jolly`) is excluded from the stats page's pool at any rating. Hand-editable directly as one of the strings (case-insensitive on read); an unrecognized or blank value is treated as no status. |
 | `effects` | `string[]`, canonical `CardEffect` member names | `tag`; `classify` and `sync` write proposals | Functional effect tags (a card can carry several). Stored as an array of names, not a packed bitmask, so git diffs show exactly which tag changed. Unknown/duplicate names are dropped on the next `Save` (round-tripped through the resolver). Hand-editable with any of the canonical names in `Mtg/CardEffect.cs` (aliases like `"board wipe"` are also accepted on read, but always re-written canonically). Empty/absent = untagged. |
 | `reviewedAt` | ISO-8601 UTC timestamp (`DateTimeOffset?`), omitted when null | `tag` only | Stamped automatically the instant a human changes anything for a card in the tagger (rating, status, or an effect toggle) — it is the "someone actually looked at this" marker used by the tagger's progress counter and its default to-review filter. `null`/absent = never manually reviewed. The store preserves this verbatim on every `Save` — nothing else re-stamps or clears it, so do not hand-edit it unless you intend to reset the review flag for that card. |
 
@@ -338,7 +338,7 @@ the key disappears from a tier the next time that tier is saved.
   `bench.json`).
 - `effects` must use member names from `Mtg/CardEffect.cs` (or a recognized
   alias); anything else is silently dropped on the next save by any command.
-- `status` must be one of `Banned`, `Token`, `Jolly`, or omitted — anything
+- `status` must be one of `Banned`, `Reference`, `Jolly`, or omitted — anything
   else is silently treated as "no status".
 - Don't touch `reviewedAt` unless you specifically want to reset a card's
   reviewed flag back to "never reviewed" (delete the field) — leave it alone
@@ -361,7 +361,7 @@ rated 3-5. It is built by `CardAnalyzer.ForPool` into one payload
 (`StatsPayload`), the only source of every stats file. Two rules decide who is
 counted:
 
-- **Any status (Banned/Token/Jolly) → left out of every distribution**, at any
+- **Any status (Banned/Reference/Jolly) → left out of every distribution**, at any
   rating. A tagged card is not part of the pool being measured.
 - **D7 — normal rating 0 and 1 are never counted.** The unrated backlog and the
   cards rejected outright cannot skew the distributions of the cube. Rating `2`
@@ -391,7 +391,7 @@ the list's name, and has no bench. Each card takes its rating, status, effects
 and Reviewed from the store when it has an entry (as in the tagger); a card
 without one carries the classifier's proposed effects. A `Name -- tag` line is
 not counted (the analysis skips a tagged card, so a `make-list` list leaves its
-Banned/Token/Jolly sections out). The subtitle says how many cards are counted,
+Banned/Reference/Jolly sections out). The subtitle says how many cards are counted,
 how many of them are in the store and, when there are any, how many tagged lines
 were left out.
 

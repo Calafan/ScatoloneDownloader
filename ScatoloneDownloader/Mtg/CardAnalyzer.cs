@@ -62,7 +62,7 @@
         }
 
         /// <summary>Builds an analyzer over the active pool only — <see cref="RatingTier.Pool"/>
-        /// and no Banned/Token/Jolly status — so the cube analysis matches what the
+        /// and no Banned/Reference/Jolly status — so the cube analysis matches what the
         /// tagger's pool surfaces (and the <see cref="CardStatus"/> doc), plus the
         /// <see cref="RatingTier.Bench"/> cards for the availability appendix. The
         /// tier boundaries come from <see cref="RatingTierClassifier"/> rather than
