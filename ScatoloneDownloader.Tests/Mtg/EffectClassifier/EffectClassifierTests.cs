@@ -815,6 +815,27 @@ public sealed partial class EffectClassifierTests
         Assert.Equal(CardEffect.None, EffectClassifier.Classify(MakeCard(name, typeLine, oracle)));
     }
 
+    [Theory]
+    // Your own lands locked are a price; a card back from any graveyard beside a creature; cards shown at
+    // random, then discarded; planeswalkers hit beside the creatures.
+    [InlineData("Bontu's Last Reckoning", "Sorcery",
+        "Destroy all creatures. Lands you control don't untap during your next untap step.",
+        CardEffect.Wipe)]
+    [InlineData("Rise // Fall", "Sorcery // Sorcery",
+        "Return target creature card from a graveyard and target creature on the battlefield to their owners' "
+        + "hands.\nTarget player reveals two cards at random from their hand, then discards each nonland card "
+        + "revealed this way.",
+        CardEffect.Bounce | CardEffect.Discard | CardEffect.Regrowth)]
+    [InlineData("Chandra, Bold Pyromancer", "Legendary Planeswalker — Chandra",
+        "+1: Add {R}{R}. Chandra deals 2 damage to target player.\n−3: Chandra deals 3 damage to target "
+        + "creature or planeswalker.\n−7: Chandra deals 10 damage to target player and each creature and "
+        + "planeswalker they control.",
+        CardEffect.Removal | CardEffect.Wipe | CardEffect.Ramp | CardEffect.Burn)]
+    public void Classify_ReadsTheDecember26Sitting(string name, string typeLine, string oracle, CardEffect expected)
+    {
+        Assert.Equal(expected, EffectClassifier.Classify(MakeCard(name, typeLine, oracle)));
+    }
+
     private static Card MakeCard(string name, string typeLine, string oracleText, List<string>? keywords = null) =>
         TestCards.Make(name, typeLine, oracleText, keywords: keywords);
 }

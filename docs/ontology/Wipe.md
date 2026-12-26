@@ -54,7 +54,8 @@ the two combat shapes.
 ## Damage and shrinks
 
 - Damage to EACH creature in any amount: "equal to its power", "that much", "divided among all
-  creatures", a player "AND EACH CREATURE THAT PLAYER CONTROLS" (2026-09-27); a SECOND amount, "and
+  creatures", a player "AND EACH CREATURE THAT PLAYER CONTROLS" (2026-09-27), with the planeswalkers
+  beside them too (Chandra, Bold Pyromancer; 2026-12-26); a SECOND amount, "and
   n damage to each … creature", whoever controls the creatures (Seismic Wave's "1 damage to each
   nonartifact creature target opponent controls", The Fall of Kroog's "1 damage to each creature
   they control"), and "X PLUS 2" (Let the Galaxy Burn) (2026-11-03); "TWICE X damage to each

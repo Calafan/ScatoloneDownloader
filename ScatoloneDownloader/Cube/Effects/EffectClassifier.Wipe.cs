@@ -71,7 +71,7 @@ namespace ScatoloneDownloader.Cube
             Rx(@"deals? (?:(?:twice )?[\dX]+(?: plus [\dX]+)? |that much )?damage (?:equal to [^.\n]{1,60}? )?to each(?: [\w/-]{1,20}){0,4} creature\b(?!s? you control)"),
             // A player "and each creature that player controls" (Mob Verdict), a sum divided among them all
             // (Dwarven Catapult), and a second amount to each (Seismic Wave).
-            Rx(@"damage to [^.\n]{1,60}\band each creature (?:that player|they)\b[^.\n]{0,40}controls?"
+            Rx(@"damage to [^.\n]{1,60}\band each creature (?:and planeswalker )?(?:that player|they)\b[^.\n]{0,40}controls?"
                 + @"|damage divided [^.\n]{0,30}among all creatures"
                 + @"|\band (?:an additional )?[\dX]+ damage to each(?: [\w/-]{1,20}){0,4} creature\b(?!s? you control)"),
             // Back to the hands (Evacuation), or with the hand named first (Engulf the Shore). Not your own

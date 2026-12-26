@@ -41,7 +41,8 @@ that only watches a discard; a card they lose and may still play; a hand reset b
   card": Archon of Cruelty; 2026-12-20); a card of their hand PUT BACK on their library, which
   leaves their hand by force and costs them the next draw (Chittering Rats, Chimney Imp, Volrath's
   Dungeon, Prying Questions, Sadistic Augermage's "each player puts a card"; 2026-11-10).
-- AT RANDOM: Hymn to Tourach, a card exiled at random (Crabomination), and a card revealed at random
+- AT RANDOM: Hymn to Tourach, cards shown at random and then discarded (Rise // Fall; 2026-12-26), a
+  card exiled at random (Crabomination), and a card revealed at random
   and exiled when it is an instant or sorcery, which you may cast and which goes back to its owner's
   hand if you do not (Planeswalker's Mischief; 2026-12-13).
 - Out: a card they chose, or lost at random, and may still PLAY themselves (Lightstall Inquisitor,

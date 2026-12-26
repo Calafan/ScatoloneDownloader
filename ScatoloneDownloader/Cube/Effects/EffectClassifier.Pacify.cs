@@ -345,6 +345,7 @@ namespace ScatoloneDownloader.Cube
         //   creature named before: enchanted or copied (Stunning Strike), just tapped (Scion of Stygia), or
         //   targeted (Code of Constraint), but not hit in combat (Matsu-Tribe Decoy);
         // - "during your untap step";
+        // - your own lands, the price of a spell (Bontu's Last Reckoning);
         // - the creature your Equipment is on (T-45 Power Armor), or the one an Aura has put under your
         //   control (Dance of the Dead).
         private static readonly Regex SelfUntapClause = Rx(
@@ -352,6 +353,7 @@ namespace ScatoloneDownloader.Cube
             + @"|(?<!(?:enchanted|copied) creature[^.\n]{0,40})(?<!\btap that creature\. )"
             + @"(?<!\btarget creature\b[\s\S]{0,200}(?<!combat damage to a creature, )\btap that creature and )\bit does(?:n'?t| not) untap"
             + @"|does(?:n'?t| not) untap during your (?:next )?untap step"
+            + @"|\blands you control do(?:n'?t| not) untap"
             + @"|(?m:^)equipped creature (?:gets [+-][\dX]+/[+-][\dX]+ and )?does(?:n'?t| not) untap"
             + @"|under your control[\s\S]*\nenchanted creature (?:gets [+-][\dX]+/[+-][\dX]+ and )?does(?:n'?t| not) untap");
 
