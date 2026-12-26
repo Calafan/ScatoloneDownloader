@@ -32,10 +32,6 @@
     ///
     /// Deliberately absent — every tag is a question asked of 30k cards, so one
     /// that never changes a design decision costs and returns nothing:
-    ///   - FOGS. A Fog prevents a combat, it does not answer a threat. It buys a
-    ///     turn rather than saving a permanent, which is why it is not folded into
-    ///     <see cref="Protection"/> either, despite also being instant-speed
-    ///     prevention.
     ///   - LIFEGAIN. A resource, not an interaction. Worth a tag only for a cube
     ///     with an archetype built on it; this one has none.
     ///
@@ -72,5 +68,6 @@
         Regrowth        = 1 << 22,  // rulings: docs/ontology/Regrowth.md
         Redirect        = 1 << 23,   // rulings: docs/ontology/Redirect.md
         Cheat           = 1 << 24,   // rulings: docs/ontology/Cheat.md
+        Fog             = 1 << 25,   // rulings: docs/ontology/Fog.md
     }
 }

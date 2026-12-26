@@ -661,4 +661,16 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Regrowth));
     }
+
+    [Theory]
+    // Every graveyard includes yours, also when the battlefield is named first.
+    [InlineData("Soulquake", "Sorcery",
+        "Return all creatures on the battlefield and all creature cards in graveyards to their owners' hands.")]
+    public void Classify_EveryCreatureCardInGraveyardsReturned_IsRegrowth(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.Regrowth));
+        Assert.True(result.HasFlag(CardEffect.Bounce));
+    }
 }

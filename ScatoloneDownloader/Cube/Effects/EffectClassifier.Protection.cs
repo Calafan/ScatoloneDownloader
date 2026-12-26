@@ -27,8 +27,8 @@ namespace ScatoloneDownloader.Cube
         // anybody on another line keeps the tag.
         private static bool GrantsAShield(Card card, string protectable)
         {
-            string shields = ShieldForThePlayerAlone.Replace(
-                TakesAShieldAway.Replace(ShieldForATribe.Replace(protectable, " "), " "), " ");
+            string shields = ShieldOnWhatItPutsIn.Replace(ShieldForThePlayerAlone.Replace(
+                TakesAShieldAway.Replace(ShieldForATribe.Replace(protectable, " "), " "), " "), " ");
             return ProtectionPatterns.Any(p => HeldUp(card, shields, p))
                 && !AimsOnlyAtItself(protectable, ProtectionPatterns, card, bareIsSelf: true);
         }
@@ -64,12 +64,14 @@ namespace ScatoloneDownloader.Cube
         // The source comes first, in the order of the lines below:
         // - with the recipient, also after a slash or as "a source TO deal damage" (Shadowbane);
         // - in the passive, for a creature that is not the card (Gatta and Luzzu);
+        // - so much damage from it, to you and/or yours (Refraction Trap);
         // - with no recipient at all, so yours are covered (Penance);
         // - a target spell, whatever it was aimed at (Hidden Retreat);
         // - the damage named before the source or its colour (Prismatic Strands).
         private static readonly Regex PreventFromChosenSource = Rx(
             @"\b(?:would|to) deal damage to [\w ,/]{0,50}prevent (?:that|all)"
             + @"|damage would be dealt to (?:that|target) creature[\w ,/]{0,25}prevent (?:that|all)"
+            + @"|\bprevent the next [\dx]+ damage that a source of your choice would deal to you and/or (?:creatures|permanents) you control\b"
             + @"|\bthe next time an? [\w ]{0,20}source of your choice would deal damage this turn, prevent that damage"
             + @"|\bprevent all damage that would be dealt by target instant or sorcery spell\b"
             + @"|\bprevent all damage (?:an? (?:[\w ]{1,20} )?source of your choice|that sources of the color of your choice) would deal this turn");
@@ -255,6 +257,11 @@ namespace ScatoloneDownloader.Cube
         // shields the permanents. The reminder goes with it, since shroud's says "you can't be the targets".
         private static readonly Regex ShieldForThePlayerAlone = Rx(
             @"[^.\n]*\byou (?:have|gain|get) (?:hexproof|shroud|protection)\b[^.\n]*\.?(?:\s*\([^)\n]*\))?");
+
+        // The body the card has just put onto the battlefield was in no danger (Fated Return).
+        private static readonly Regex ShieldOnWhatItPutsIn = Rx(
+            @"(?<=\bput target [\w ]{0,20}cards? from a graveyard onto the battlefield[^.\n]{0,40}\. )"
+            + @"it gains (?:hexproof|indestructible|shroud)\b[^.\n]*\.?");
 
         // All of yours (Teferi's Protection), the ones just named (Ripples of Potential, Change of Plans), or
         // the card with a creature of yours (U.S.S. Defiant). Asked through HeldUp, unlike PhasesOthersOut.

@@ -286,4 +286,27 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Sacrifice));
     }
+
+    [Theory]
+    // Ruled 2026-12-25: the loyalty ability comes again, and you aim it at your
+    // own creature.
+    [InlineData("Sarkhan the Mad", "Legendary Planeswalker — Sarkhan",
+        "0: Reveal the top card of your library and put it into your hand. Sarkhan deals damage to himself "
+        + "equal to that card's mana value.\n−2: Target creature's controller sacrifices it, then that player "
+        + "creates a 5/5 red Dragon creature token with flying.\n−4: Each Dragon creature you control deals "
+        + "damage equal to its power to target player or planeswalker.")]
+    public void Classify_TheDecember25Ruling_ALoyaltyAbilityThatTradesOneOfYours_IsSacrifice(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Sacrifice));
+    }
+
+    [Theory]
+    // The same trade cast once is no outlet.
+    [InlineData("Mercy Killing", "Instant",
+        "Target creature's controller sacrifices it, then creates X 1/1 green and white Elf Warrior creature "
+        + "tokens, where X is that creature's power.")]
+    public void Classify_ACreatureTradedOnce_IsNotSacrifice(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Sacrifice));
+    }
 }

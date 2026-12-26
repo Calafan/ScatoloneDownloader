@@ -161,6 +161,11 @@ namespace ScatoloneDownloader.Cube
                 result |= CardEffect.Cheat;
             }
 
+            if (IsFog(card, text))
+            {
+                result |= CardEffect.Fog;
+            }
+
             if (IsMill(text))
             {
                 result |= CardEffect.Mill;

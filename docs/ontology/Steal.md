@@ -63,15 +63,15 @@ tags; an Aura moved; what you own taken back; a permanent given away; what a tok
 - Somebody else's AURA moved changes nobody's control and earns no tag (Enchantment Alteration,
   Crown of the Ages; 2026-11-08), nor an Aura you control moved (Codsworth, Handy Helper;
   2026-10-14).
-- GIVING a permanent AWAY is the mirror image (2026-09-19): paid as a price (Jinxed Idol, Rainbow
-  Vale, Chaos Lord, Stiltzkin, Moogle Merchant), suffered for missing an upkeep (Rohgahh of Kher
-  Keep, Emberwilde Djinn), negated (Guardian Beast). The subject sits immediately in front of the
-  verb. So are "an opponent OF YOUR CHOICE gains control of it" (Khârn the Betrayer; 2026-11-08),
-  "another player of your choice may gain control of that permanent" and "that source's controller
-  gains control of this creature" (Stardew Valley, Crag Saurian; 2026-12-20), "the attacking
-  player" and "the player to your right" (Contested Game Ball, Hithlain Rope; 2026-10-14), and
-  "Gain control of this creature … Only your opponents may activate this ability" (Oft-Nabbed Goat;
-  2026-12-12).
+- GIVING a permanent AWAY is the mirror image (2026-09-19): paid as a price (Jinxed Idol, Witch
+  Hunt's "target opponent chosen at random", Rainbow Vale, Chaos Lord, Stiltzkin, Moogle Merchant),
+  suffered for missing an upkeep (Rohgahh of Kher Keep, Emberwilde Djinn), negated (Guardian Beast).
+  The subject sits immediately in front of the verb. So are "an opponent OF YOUR CHOICE gains
+  control of it" (Khârn the Betrayer; 2026-11-08), "another player of your choice may gain control
+  of that permanent" and "that source's controller gains control of this creature" (Stardew Valley,
+  Crag Saurian; 2026-12-20), "the attacking player" and "the player to your right" (Contested Game
+  Ball, Hithlain Rope; 2026-10-14), and "Gain control of this creature … Only your opponents may
+  activate this ability" (Oft-Nabbed Goat; 2026-12-12).
 - Given away as well to the controller of what the card answered or hit (Act of Authority, Shuriken)
   and to the attacker who draws first, "that player draws three cards and gains control of this
   artifact" (Coveted Jewel) (2026-12-24). Turf War passes the players' LANDS around, not itself, and

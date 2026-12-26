@@ -76,7 +76,9 @@ target"), beside Wipe when a sweeper catches the players too.
   (Reverse the Sands; 2026-12-19).
 - A life total that BECOMES THE NUMBER of creatures each player controls (Biorhythm, Shaman of
   Forgotten Ways; 2026-12-12), a low number (Sway of the Stars, Worldfire) or the LOWEST total
-  (Repay in Kind) (2026-12-25). Not the highest, which only gains life (Arbiter of Knollridge).
+  (Repay in Kind) (2026-12-25). One player's total counts as well when it becomes ten at most, or
+  half of the starting one (Vraska, Relic Seeker, Magister Sphinx, Master of Cruelties, Torgaar,
+  Famine Incarnate; 2026-12-25). Not the highest, which only gains life (Arbiter of Knollridge).
 
 ## Upkeeps
 
@@ -88,6 +90,10 @@ target"), beside Wipe when a sweeper catches the players too.
 - An EMBLEM handed to an opponent that burns them every upkeep (Chandra, Awakened Inferno;
   2026-10-23), and a TOKEN handed to an opponent whose quoted ability damages its own controller
   every upkeep (Relic Robber's Goblin Construct; 2026-11-24): the drain the card put on them.
+- A PERMANENT that hurts its controller and is HANDED to an opponent burns them, as the token does:
+  "this enchantment deals 4 damage to you" and then "target opponent chosen at random gains control
+  of this enchantment" (Witch Hunt, Jinxed Idol, Jinxed Ring, Jinxed Choker, Sleeper Agent, Measure
+  of Wickedness; 2026-12-25). Not when the damage is an attacker's (Contested War Zone).
 
 ## Life paid to stop the card
 
@@ -95,9 +101,12 @@ target"), beside Wipe when a sweeper catches the players too.
   life" (Sirocco, Breathstealer's Crypt, Cleansing, Giant Albatross, Nazgûl Battle-Mace, Sivriss, 5
   of 5 reviewed; 2026-11-06), from two unless charged for each of something (2026-09-20). Also
   "loses that much life unless they sacrifice" (Archfiend of Spite; 2026-10-23) and the choice "that
-  player may pay 2 life. If they don't, …" (Umbilicus, Meathook Massacre II; 2026-12-08), and a
-  bid of life the opponent can win to stop a counter (Mages' Contest; 2026-12-15). Illicit Auction
-  bids life for a creature, not against a spell, and is no burn.
+  player may pay 2 life. If they don't, …" (Umbilicus, Meathook Massacre II; 2026-12-08), and a bid
+  of life the opponent can win to stop a counter (Mages' Contest; 2026-12-15). Paid to counter the
+  card itself it is the same, a fixed amount or half their life (Dash Hopes, Temporal Extortion),
+  and so is life as the second choice of a punisher, "unless target opponent sacrifices a creature
+  of their choice or pays 3 life" (Indulgent Tormentor) (2026-12-25). Illicit Auction bids life for
+  a creature, not against a spell, and is no burn.
 - Life paid for the opponent's OWN ACTION against your permanents is its toll, Protection: they can
   avoid it by not targeting. Ward paid in life (Zul Ashur) and Parnesse, the Subtle Brush's "counter
   it unless that player pays 4 life" (2026-11-06).
@@ -196,10 +205,11 @@ target"), beside Wipe when a sweeper catches the players too.
 - TAKEN from anywhere (2026-11-06): the library, milled, exiled from the top or searched for (Random
   Encounter, Anzrag's Rampage, Zirilan of the Claw); a graveyard (Balduvian Atrocity, Corpse Dance,
   Shallow Grave, Push // Pull, Coalstoke Gearhulk, Wake to Slaughter, Apprentice Necromancer,
-  Goryo's Vengeance), also when it comes back every turn (Dawn of the Dead; 2026-12-19); a hand
-  (Through the Breach, Sneak Attack, Terminal Velocity, whose sacrifice is in the quotes it grants,
-  and Purphoros, Bronze-Blooded, whose haste is on another line); the command zone (Hellkite
-  Courser); and returned to a hand or the command zone at the end step (Swift Warkite).
+  Goryo's Vengeance), also when it comes back every turn (Dawn of the Dead; 2026-12-19; Kheru Lich
+  Lord; 2026-12-25); a hand (Through the Breach, Sneak Attack, Terminal Velocity, whose sacrifice is
+  in the quotes it grants, and Purphoros, Bronze-Blooded, whose haste is on another line); the
+  command zone (Hellkite Courser); and returned to a hand or the command zone at the end step (Swift
+  Warkite).
 - A token that is NO COPY, with haste and the sacrifice in the quotes it is given: "create a 3/1 red
   Elemental creature token named Spark Elemental. It has trample, haste, and 'At the beginning of
   the end step, sacrifice this token.'" (Sparkspitter; 2026-12-17). Only this wording is read: of

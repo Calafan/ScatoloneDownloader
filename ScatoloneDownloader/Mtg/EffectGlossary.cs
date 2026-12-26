@@ -170,6 +170,11 @@
                 + "a new controller, or a copy — aimed, the next one, or each one you cast (Redirect, Fork). Not a card "
                 + "copying itself, a copied creature spell (Tokens), an ability copied on every use, demonstrate, "
                 + "or a copy only on itself or yours.",
+
+            [CardEffect.Fog] =
+                "The attack on YOU made harmless (Fog): combat damage prevented for the turn, damage to you prevented, "
+                + "once or again and again (Circle of Protection), combat skipped or forbidden, turn ended, you with protection. "
+                + "Your creatures saved too: Protection as well. Not one creature stopped or an attack tax (Pacify).",
         };
 
         /// <summary>The line for one effect, or an empty string when a member has

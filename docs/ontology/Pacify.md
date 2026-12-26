@@ -10,10 +10,11 @@ A creature of SOMEBODY ELSE'S stops mattering — it cannot attack, cannot block
 without leaving the battlefield for good (2026-11-24). Pacifism is the card. Either a LOCK that
 lasts (an Aura like Pacifism, a stun counter, "doesn't untap", a small body without abilities, a
 noncreature artifact or enchantment while the Aura stays, phasing, an attack tax that lasts, a
-prevention that repeats, a -N/-0 until your next turn) or a STOP at instant speed (a tap, a -5/-0, a
+-N/-0 until your next turn) or a STOP at instant speed (a tap, a -5/-0, a
 -4/-0 to every creature of theirs or a variable -X/-0 with flash, a base 0-2 for the turn, a flicker
 to the next end step, out of combat). Out: your own creatures and the card itself; a stop at sorcery
-speed or on the card's own attack; a tax paid once; a Fog cast once; what leaves for good, which is
+speed or on the card's own attack; a tax paid once; a shield on you alone or an
+attack off for a turn, which is Fog; what leaves for good, which is
 Removal. Beside Removal when the same card can also take the creature for good, beside Protection
 when the stop can save one of yours (phasing, a flicker).
 
@@ -27,13 +28,13 @@ when the stop can save one of yours (phasing, a flicker).
 - THE CARD ITSELF is a stat line, not an effect. "This creature can't attack" is defender, and
   "can't attack unless defending player controls an Island" a drawback (2026-09-15); "<this
   creature> can't attack or block unless …" is the price of its statline, also where an older card
-  writes its own name (Hazoret Godseeker, Ketramose, Sab-Sunen, Patchwork Beastie, Tiger-Dillo, The
-  Lion-Turtle; 2026-09-22), and so are "can't attack unless" (Gadrak, the Crown-Scourge, Zhou Yu,
-  Chief Commander; 2026-11-24) and "can't attack or block IF …" (Wirecat, 0 of 5 reviewed;
-  2026-12-06). A stun counter the card puts on itself is a drawback too (Tonberry, Baloth Prime,
-  Ambling Stormshell; 2026-09-22). A creature that GAINS the quoted "This creature can't attack or
-  block unless its controller pays …" is the victim the card named, not the card (Whipgrass
-  Entangler; 2026-12-12).
+  writes its own name (Hazoret Godseeker, Kefnet the Mindful, Rhonas the Indomitable, Ketramose,
+  Sab-Sunen, Patchwork Beastie, Tiger-Dillo, The Lion-Turtle; 2026-09-22), and so are "can't attack
+  unless" (Gadrak, the Crown-Scourge, Zhou Yu, Chief Commander; 2026-11-24) and "can't attack or
+  block IF …" (Wirecat, 0 of 5 reviewed; 2026-12-06). A stun counter the card puts on itself is a
+  drawback too (Tonberry, Baloth Prime, Ambling Stormshell; 2026-09-22). A creature that GAINS the
+  quoted "This creature can't attack or block unless its controller pays …" is the victim the card
+  named, not the card (Whipgrass Entangler; 2026-12-12).
 - THE VICTIM MUST BE ABLE TO BE A CREATURE (2026-09-22). "Tap target artifact" is mana denial (Relic
   Barrier, Touchstone, Phyrexian Gremlins, and Hyperion Blacksmith, which twiddles an artifact where
   Twiddle names a creature), and so is an untap lock that names a LAND and nothing else (Choke and
@@ -152,18 +153,19 @@ when the stop can save one of yours (phasing, a flicker).
   Fragments' chapter III, Kang Dynasty's chapters I and II); something of yours entering — a land
   (Tiller Engine, Makindi Ox), an enchantment (Rimefur Reindeer), an artifact (Lumengrid Sentinel),
   a creature (Court Street Denizen, Binding Mummy) (2026-11-28); a CREATURE SPELL you cast, because
-  a creature is cast at sorcery speed (Onslaught; 2026-12-06); your own upkeep (Piercing Rays'
-  forecast, Harrier Griffin); an ability usable only on your turn (Zhalfirin Decoy's "Activate only
-  if you had a creature enter the battlefield under your control this turn"; 2026-11-28); a LOYALTY
-  ability (Ral Zarek, Mu Yanling's −10; 2026-12-25).
+  a creature is cast at sorcery speed (Onslaught; 2026-12-06), and so is a HISTORIC one, hardly ever
+  an instant (D'Avenant Trapper; 2026-12-25); your own upkeep (Piercing Rays' forecast, Harrier
+  Griffin); an ability usable only on your turn (Zhalfirin Decoy's "Activate only if you had a
+  creature enter the battlefield under your control this turn"; 2026-11-28); a LOYALTY ability (Ral
+  Zarek, Mu Yanling's −10; 2026-12-25).
 - ON THE CARD'S OWN ATTACK a tap is a combat trick that clears one blocker for a swing already
   happening (2026-10-27): the attack trigger (Seasoned Marshal, Sidar Jabari, Conformer Shuriken,
   Thunder Lasso, Web-Shooters, and Kimahri's "at the beginning of combat on your turn"), "attacks
   alone" (Imperial Subduer), a boast or "activate only if <name> is attacking" (Goldmaw Champion,
   Gerrard Capashen; 2026-11-05), "whenever you attack a player, tap target creature that player
   controls" (Karazikar, the Eye Tyrant; 2026-11-12), a tap of up to two (Cho-Arrim Bruiser;
-  2026-12-06), a twiddle of any permanent on the attack (Curse of Inertia, Ghostly Touch;
-  2026-12-25).
+  2026-12-06), a twiddle of any permanent on the attack (Curse of Inertia, Ghostly Touch) or on its
+  combat damage (Derevi, Empyrial Tactician) (2026-12-25).
 - A tap at the END STEP stops nobody (Angel's Trumpet's "tap all untapped creatures that player
   controls that didn't attack this turn"; 2026-12-12), and a tap that makes the creature deal its
   damage belongs to the damage (Deadshot; 2026-10-16).
@@ -216,19 +218,10 @@ when the stop can save one of yours (phasing, a flicker).
   nor what a creature YOU CONTROL deals, which is vigilance bought at instant speed (Ebony Horse)
   (2026-09-15); not what a target instant or sorcery SPELL deals, which is no creature (Hidden
   Retreat; 2026-12-06).
-- PREVENTING DAMAGE TO THE PLAYER ALONE is this tag and not Protection: nothing of yours is saved,
-  the attack simply stops mattering (2026-09-22). Written source first it reads the same: "The next
-  time a source of your choice would deal damage to you this turn, prevent that damage" (Rune of
-  Protection x7, Cho-Arrim Alchemist, the Circles of Protection x7, Greater Realm of Preservation,
-  Bone Mask, Pentagram of the Ages, Prismatic Circle, Righteous Aura, Seasoned Tactician, Circle of
-  Solace, Haazda Shield Mate, Rhystic Circle, Story Circle), and so does "an unblocked creature of
-  your choice would deal combat damage to you this turn, prevent all but 1" (Forcefield)
-  (2026-12-07). Out: "this creature would deal damage to you", the card's own damage (Mercenaries),
-  and Nine Lives' "If a source would deal damage to you" (2026-12-07).
-- The prevention to you must REPEAT: a permanent that prevents again and again stays (Al-abara's
-  Carpet, Conservator, Scarecrow), while one CAST ONCE from a spell is a Fog and no tag (Ultimate
-  Magic: Holy, Eerie Interference, Take the Bait, Deep Wood; 2026-10-13). A spell with BUYBACK
-  repeats it (Invulnerability; 2026-12-12).
+- PREVENTING DAMAGE TO THE PLAYER ALONE is Fog and not this tag, repeated or not: no creature is
+  stopped (the Circles of Protection, Conservator, Forcefield, Energy Field; 2026-12-25). The same
+  for everybody's attack off for a turn (Inspire Awe, Peace Talks, Chronomantic Escape), unless the
+  attackers also stay tapped (Tangle, Clinging Mists; 2026-12-25).
 - A prevention for "you AND CREATURES you control" is not the player alone, and not this tag
   (Blessed Sanctuary, The Wanderer, Gideon's Intervention; 2026-11-24).
 - DAMAGE DEALT TO YOU SENT BACK to the creature that dealt it is a deterrent that lasts (Mangara's

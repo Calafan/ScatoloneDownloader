@@ -17,7 +17,11 @@ namespace ScatoloneDownloader.Cube
         // ward, and no pattern reads it (Nether Void).
         private static bool IsCounter(Card card, string text) =>
             CounterPatterns.Any(p => p.IsMatch(text))
-            || (EndsTheTurn.IsMatch(text) && (card.TypeLine ?? string.Empty).Contains("Instant", StringComparison.OrdinalIgnoreCase));
+            || EndsTheTurnOnAnInstant(card, text);
+
+        // Cast on their turn it ends the attack as well, which is Fog's.
+        private static bool EndsTheTurnOnAnInstant(Card card, string text) =>
+            EndsTheTurn.IsMatch(text) && (card.TypeLine ?? string.Empty).Contains("Instant", StringComparison.OrdinalIgnoreCase);
 
         private static readonly Regex[] CounterPatterns =
         [

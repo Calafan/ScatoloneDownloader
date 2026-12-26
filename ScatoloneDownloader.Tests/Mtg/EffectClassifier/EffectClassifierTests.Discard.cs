@@ -444,4 +444,17 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
     }
+
+    [Theory]
+    // "That player or that planeswalker's controller discards" names the opponent.
+    [InlineData("Rakdos's Return", "Sorcery",
+        "Rakdos's Return deals X damage to target opponent or planeswalker. That player or that "
+        + "planeswalker's controller discards X cards.")]
+    [InlineData("Blightning", "Sorcery",
+        "Blightning deals 3 damage to target player or planeswalker. That player or that planeswalker's "
+        + "controller discards two cards.")]
+    public void Classify_TheDiscardOfAPlayerHitThroughAPlaneswalker_IsDiscard(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
+    }
 }

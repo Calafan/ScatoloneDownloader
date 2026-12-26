@@ -11,7 +11,7 @@ namespace ScatoloneDownloader.Cube
     internal static partial class EffectClassifier
     {
         // What locks nobody down is blanked and the text asked again: reminder text (Primal Clay), a Wall, a
-        // fog for you cast once, a trick on your own turn. What stops an attacker for one turn is asked
+        // fog, a trick on your own turn. What stops an attacker for one turn is asked
         // apart, because those vetoes would take it for a trick.
         private static bool IsPacify(Card card, string text) =>
             (LocksSomebodyDown(card, text) || StopsAnAttacker(card, text)) && !OnlyLocksItself(text);
@@ -21,12 +21,11 @@ namespace ScatoloneDownloader.Cube
             bool itsOwnWall = SelfCantAttack.IsMatch(text) && !OutwardCantAttack.IsMatch(text)
                 && !GrantsAnUntapLock.IsMatch(text);
             bool preventionIsNoLock = PreventionAimedAtYourOwn.IsMatch(text) || TheyCanPayToIgnoreIt.IsMatch(text);
-            bool castOnce = card.MacroType == MacroType.Spell && !BuybackSpell.IsMatch(text);
 
             return (Locks(text) || ExileEndsOnUntap.IsMatch(text))
                 && !itsOwnWall
                 && LocksWithout(Parenthetical, text)
-                && (!castOnce || LocksWithout(PreventsDamageToYouOnce, text))
+                && LocksWithout(AFogForTheTurn, text)
                 && LocksWithout(TapOnAnEnchantmentEntering, text)
                 && (!preventionIsNoLock || LocksWithout(PreventsWhatACreatureDeals, text))
                 && !OnlyRestrainsYourOwn(text)
@@ -177,10 +176,6 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex TapOnAnEnchantmentEntering = Rx(
             @"^(?:[\w ]+ — )?whenever (?:an|another) enchantment you control enters, tap [^\n]*", RegexOptions.Multiline);
 
-        // "You and creatures you control" is a shield, Protection's (Blessed Sanctuary).
-        private static readonly Regex PreventsDamageToThePlayerAlone = Rx(
-            PreventsDamageToYouText + @"(?! and(?:/or)? (?:other )?(?:creatures|permanents)\b)");
-
         // Stasis.
         private static readonly Regex NobodyUntaps = Rx(
             @"(?:players|each player) skips? their untap step");
@@ -244,7 +239,6 @@ namespace ScatoloneDownloader.Cube
             // It can take a creature (Unite the Coalition). Here because Protection reads PhasesSomethingOut
             // too.
             Rx(@"\btarget (?:nonland )?permanent phases out(?!\. it can'?t phase in)(?![^\n]{0,20}until)"),
-            PreventsDamageToThePlayerAlone,
             NobodyUntaps,
             PreventsWhatACreatureDeals,
             // A stun counter, on somebody else.
@@ -265,13 +259,17 @@ namespace ScatoloneDownloader.Cube
             @"enters tapped with [\w ]{0,12}stun counter"
             + @"|attacks, put [\w ]{0,10}stun counters? on it\b");
 
-        // Cast once it is a fog (Deep Wood). A permanent does it again (Conservator).
-        private static readonly Regex PreventsDamageToYouOnce = Rx(
-            @"[^.\n]*" + PreventsDamageToYouText + @"[^.\n]*");
+        // Everybody stopped for the turn is a Fog (Inspire Awe, Peace Talks, Chronomantic Escape), and what
+        // the card does besides is asked again (Tangle).
+        private static readonly Regex AFogForTheTurn = Rx(
+            @"\bprevent all combat damage that would be dealt this turn\b(?! by (?:target|that))[^.\n]*"
+            + @"|\bthis turn and next turn, creatures can't attack\b"
+            + @"|\buntil your next turn, creatures can't attack you\.");
 
         // It clears a blocker for its own swing (Seasoned Marshal), also at the beginning of combat
         // (Kimahri), said of the whole attack (Karazikar), or with the victim named first (Vengeful
-        // Villagers). With a stun counter it outlasts the swing (Mjölnir).
+        // Villagers). With a stun counter it outlasts the swing (Mjölnir). A twiddle on combat damage comes
+        // later still (Derevi, Empyrial Tactician).
         private static readonly Regex TapsOnItsOwnAttack = Rx(
             @"(?:whenever|when)[^\n]{0,60}attacks?(?: alone)?,[^\n]{0,40}tap (?:up to \w+ )?target[\w ,'-]{0,40}creature"
             + @"(?![^.\n]{0,40}\band put a stun counter on it)"
@@ -279,7 +277,8 @@ namespace ScatoloneDownloader.Cube
             + @"|(?:whenever|when) you attack(?: a player| an opponent)?,[^\n]{0,40}tap (?:up to one )?target[\w ,'-]{0,40}creature"
             + @"|(?:whenever|when)[^\n]{0,60}attacks?, choose target[\w ,'-]{0,40}creature"
             + @"[^\n]{0,20}tap it\b"
-            + @"|\battacks?(?: enchanted player[^,\n]{0,40})?,[^\n]{0,40}\btap or untap target permanent");
+            + @"|\battacks?(?: enchanted player[^,\n]{0,40})?,[^\n]{0,40}\btap or untap target permanent"
+            + @"|\bdeals combat damage to a player,[^\n]{0,20}\btap or untap target permanent");
 
         // The same trick (Warkite Marauder).
         private static readonly Regex ShrinksOnItsOwnAttack = Rx(
@@ -305,11 +304,12 @@ namespace ScatoloneDownloader.Cube
             @"^boast — |\bactivate (?:this ability )?only if [^.\n]{0,40}\bis attacking\b");
 
         // What in practice comes on your own turn: a creature or an artifact of yours entering (Zhalfirin
-        // Decoy, Lumengrid Sentinel), a creature spell cast (Onslaught), your upkeep (Harrier Griffin). The
+        // Decoy, Lumengrid Sentinel), a creature spell cast (Onslaught) or a historic one, which is hardly
+        // ever an instant (D'Avenant Trapper), your upkeep (Harrier Griffin). The
         // comma leaves "during an opponent's turn" alone (Breath of the Sleepless).
         private static readonly Regex OnlyOnYourTurn = Rx(
             @"\bactivate (?:this ability )?only if [^.\n]{0,40}\bcreatures? enter(?:ed)?\b[^.\n]{0,40}\bthis turn\b"
-            + @"|^(?:[\w' ]+ — )?whenever you cast a creature spell,"
+            + @"|^(?:[\w' ]+ — )?whenever you cast a (?:creature|historic) spell,"
             + @"|^(?:[\w' ]+ — )?at the beginning of your upkeep\b"
             + @"|^(?:[\w' ]+ — )?whenever (?:an?|another|one or more) (?:[\w-]+ ){0,2}"
             + @"(?:creatures?|artifacts?|(?-i:[A-Z][a-z]+)) you control enters?\b");

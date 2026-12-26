@@ -54,7 +54,7 @@ namespace ScatoloneDownloader.Cube
         // negation (Guardian Beast). The subject stands right before the verb, because "untap target
         // creature an opponent controls and gain control of it" is yours (Ray of Command).
         private static readonly Regex GivesControlAway = Rx(
-            @"(?:target opponent|an opponent(?: of your choice)?|each opponent|that opponent"
+            @"(?:target opponent(?: chosen at random)?|an opponent(?: of your choice)?|each opponent|that opponent"
             + @"|another player(?: of your choice)?|target player"
             + @"|that player|other players|they|the player with the most life"
             + @"|that permanent's controller|that source's controller|the attacking player|the player to your right"

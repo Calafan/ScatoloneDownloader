@@ -8,10 +8,8 @@ public sealed partial class EffectClassifierTests
     [Theory]
     // Damage prevention is the other half of Protection, ruled 2026-09-15. Both
     // wordings count: the effect first, and the source first. The source first
-    // was pinned on Circle of Protection: Red until 2026-12-06, when a
-    // prevention to you alone became Pacify and not Protection (see
-    // Classify_TheDecember6Ruling_ASourceFirstPreventionToYou_IsPacifyAndNotProtection);
-    // Samite Blessing aims it at a creature.
+    // aims at a creature here (Samite Blessing); at you alone it is Fog (see
+    // Classify_AShieldOnYouAlone_IsFogAlone).
     [InlineData("Samite Blessing", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature has \"{T}: The next time a source of your choice would deal "
         + "damage to target creature this turn, prevent that damage.\"")]
@@ -1334,15 +1332,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Borders of the 2026-12-13 readings, pinned so that they do not widen. A
-    // prevention THIS TURN for you and creatures you control, cast once, stays a
-    // fog (Eerie Interference reviewed untagged; Safe Passage unreviewed;
-    // Protection.md, Open); an Aura without flash that returns its creature under
-    // its owner's control is Steal here (Abduction).
-    [InlineData("Eerie Interference", "Instant",
-        "Prevent all damage that would be dealt to you and creatures you control this turn by creatures.")]
-    [InlineData("Safe Passage", "Instant",
-        "Prevent all damage that would be dealt to you and creatures you control this turn.")]
+    // Border of the 2026-12-13 readings, pinned so that it does not widen: an
+    // Aura without flash that returns its creature under its owner's control is
+    // Steal here.
     [InlineData("Abduction", "Enchantment — Aura",
         "Enchant creature\nWhen this Aura enters, untap enchanted creature.\nYou control enchanted "
         + "creature.\nWhen enchanted creature dies, return that card to the battlefield under its owner's "
@@ -1537,5 +1529,18 @@ public sealed partial class EffectClassifierTests
 
         Assert.False(result.HasFlag(CardEffect.Protection));
         Assert.True(result.HasFlag(CardEffect.Bounce));
+    }
+
+    [Theory]
+    // The creature the card has just put onto the battlefield was in no danger.
+    [InlineData("Fated Return", "Instant",
+        "Put target creature card from a graveyard onto the battlefield under your control. It gains "
+        + "indestructible. If it's your turn, scry 2.")]
+    public void Classify_AShieldOnTheCreatureItReanimates_IsNotProtection(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.False(result.HasFlag(CardEffect.Protection));
+        Assert.True(result.HasFlag(CardEffect.Reanimate));
     }
 }

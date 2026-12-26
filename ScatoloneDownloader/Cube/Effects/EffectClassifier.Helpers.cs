@@ -28,8 +28,13 @@ namespace ScatoloneDownloader.Cube
                 name = name.Substring(0, comma);
             }
 
-            return name.Trim();
+            return LegendWithNoComma.Replace(name, "${first}").Trim();
         }
+
+        // "Kefnet the Mindful" calls itself "Kefnet". One word only before "the", or it would cut "Heart of
+        // the ...".
+        private static readonly Regex LegendWithNoComma = new(
+            @"^(?<first>[\w'-]+) the [A-Z].*$", RegexOptions.CultureInvariant);
 
         private static bool FrontFaceIsACreature(Card card) =>
             (card.TypeLine ?? string.Empty).Split("//")[0]
@@ -117,11 +122,11 @@ namespace ScatoloneDownloader.Cube
 
         private static readonly Regex BuybackSpell = Rx(@"^buyback\b", RegexOptions.Multiline);
 
-        // Damage kept off the player alone saves nothing of yours, which is why it is Pacify's and not
+        // Damage kept off the player alone saves nothing of yours, which is why it is Fog's and not
         // Protection's. "This" source is the card's own damage (Mercenaries).
         private const string PreventsDamageToYouText =
-            // "And/or permanents you control" is not you alone (Divine Deflection).
-            @"(?:prevent (?:all|the next)[\w \d]{0,25}damage that would be dealt to you(?! and/or permanents you control)"
+            // "And permanents you control" is not you alone (Safe Passage, Divine Deflection).
+            @"(?:prevent (?:all|the next)[\w \d]{0,25}damage that would be dealt to you(?! and(?:/or)? (?:creatures|permanents) you control)"
             + @"|\bthe next time (?!(?:this|it)\b)[^.\n]{0,60}would deal (?:combat )?damage to you this turn, prevent (?:that|all))";
 
         // The Saga gives the creature back at a later chapter (The Princess Takes Flight). Only the exile is

@@ -27,7 +27,7 @@ WORK_DIR = Path(os.environ.get("ONTOLOGY_DIR") or STATE_DIR / "work")
 # Effects are stored in ENUM DECLARATION ORDER, not alphabetically.
 ORDER = ("Tokens Removal Counter RemovePermanent Wipe Bounce Ramp Disenchant Discard "
          "CardAdvantage Filter Reanimate Buff Protection Burn Sacrifice Steal Tutor "
-         "ManaFixing Pacify LandDestruction Mill Regrowth Redirect Cheat").split()
+         "ManaFixing Pacify LandDestruction Mill Regrowth Redirect Cheat Fog").split()
 
 
 def utf8_stdout():

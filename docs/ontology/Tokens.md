@@ -172,6 +172,9 @@ body on a tribe's trigger the card cannot set off by itself.
   of Fenric, Terastodon, Hour of Need, Descent of the Dragons, Curse of the Swine; 2026-11-28);
   "that player" after a target, the board of one target player (Relic Robber, Mogg Infestation;
   2026-12-12); a body the exiled creature's controller gets (Amphin Mutineer; 2026-10-27).
+- A creature its controller SACRIFICES for a better body is one of yours, and the body is yours too:
+  "Target creature's controller sacrifices it, then that player creates a 5/5 red Dragon" (Sarkhan
+  the Mad), "then creates X 1/1" (Mercy Killing) (2026-12-25).
 - Somebody else creating is blanked sentence by sentence rather than vetoing the card (Oath of the
   Grey Host, Eiganjo Uprising, Blink; 2026-10-24).
 

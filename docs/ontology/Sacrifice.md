@@ -52,8 +52,9 @@ or lost life.
 - A COST in front of a colon, whatever it buys (Ashnod's Altar, Goblin Bombardment, Viscera Seer),
   including one usable only in your upkeep (Marjhan, Ebon Praetor) (2026-09-25).
 - An activated ability whose EFFECT sacrifices, "{B}, {T}: … then sacrifice an artifact or creature"
-  (Joo Dee, One of Many), a LOYALTY ability (Chandra, Spark Hunter) and an EQUIP cost (Dissection
-  Tools) (2026-09-25).
+  (Joo Dee, One of Many), a LOYALTY ability (Chandra, Spark Hunter; Sarkhan the Mad's "Target
+  creature's controller sacrifices it, then that player creates a 5/5", aimed at one of yours;
+  2026-12-25) and an EQUIP cost (Dissection Tools) (2026-09-25).
 - A TRIGGER of yours that sacrifices every time it fires, optional or forced: on an attack (Kylox's
   "whenever Kylox attacks, sacrifice any number"; 33 of 37 reviewed sacrifices on an attack are
   tagged, the four untagged are edicts), in your upkeep (Lord of the Pit, Yawgmoth Demon, Redcap
