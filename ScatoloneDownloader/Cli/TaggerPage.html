@@ -315,7 +315,7 @@
     <div id="help">
       <div><kbd>hotkey</kbd> toggle effect</div>
       <div><kbd>0</kbd>-<kbd>5</kbd> set rating</div>
-      <div><kbd>n</kbd>/<kbd>b</kbd>/<kbd>t</kbd>/<kbd>j</kbd> status None/Banned/Token/Jolly</div>
+      <div>status: click it</div>
       <div><kbd>&larr;</kbd>/<kbd>&rarr;</kbd> or <kbd>Enter</kbd> prev / next</div>
       <div><kbd>c</kbd> confirm as-is and go to the next card</div>
       <div><kbd>Home</kbd> back to the first card</div>
@@ -333,18 +333,19 @@
   <button type="button" id="mnext" aria-label="Next card">&rsaquo;</button>
 </nav>
 <script>
-// Effect hotkeys deliberately avoid the digits 0-5 (rating), n/b/t/j (status),
-// c (confirm) and / (list), so every action has one dedicated key. The key
+// Effect hotkeys deliberately avoid the digits 0-5 (rating), c (confirm) and
+// / (list), so every action has one dedicated key. A capital is that letter with
+// Shift. The status has no keys, only its buttons. The key
 // string is injected by the server (TagCommand.EffectHotkeys) — the single
 // source of truth, also asserted at startup to be >= the effect count.
 const EFFECT_KEYS = "__EFFECT_KEYS__".split("");
+const keyLabel = key => (/[A-Z]/.test(key) ? "\u21E7" : "") + key.toUpperCase();
 const STATUS_ORDER = [
-  { key: "n", name: "None" },
-  { key: "b", name: "Banned" },
-  { key: "t", name: "Token" },
-  { key: "j", name: "Jolly" },
+  { name: "None" },
+  { name: "Banned" },
+  { name: "Token" },
+  { name: "Jolly" },
 ];
-const STATUS_KEYS = Object.fromEntries(STATUS_ORDER.map(s => [s.key, s.name]));
 
 // Rows actually put in the DOM by the list view. The library is 30k cards, so
 // rendering the whole queue would freeze the page for no benefit: the list is
@@ -945,7 +946,7 @@ function render() {
     const active = c.effects.has(name);
     const div = document.createElement("div");
     div.className = "eff" + (active ? " active" : "");
-    div.innerHTML = `<span class="key">${(EFFECT_KEYS[i]||"").toUpperCase()}</span><span>${name}</span>`;
+    div.innerHTML = `<span class="key">${keyLabel(EFFECT_KEYS[i]||"")}</span><span>${name}</span>`;
     // What the tag MEANS, at the moment it is about to be pressed. The hint box
     // above is the only place it is shown: the native title tooltip used to
     // cover the desktop, and once the box stopped moving it was saying the same
@@ -1027,7 +1028,7 @@ function renderStatus(c) {
   STATUS_ORDER.forEach(s => {
     const div = document.createElement("div");
     div.className = "stat" + (c.status === s.name ? " active" : "");
-    div.innerHTML = `<span class="key">${s.key.toUpperCase()}</span><span>${s.name}</span>`;
+    div.innerHTML = `<span>${s.name}</span>`;
     div.onclick = () => setStatus(s.name);
     box.appendChild(div);
   });
@@ -1388,10 +1389,10 @@ document.addEventListener("keydown", e => {
 
   if (key >= "0" && key <= "5") { e.preventDefault(); setRating(Number(key)); return; }
 
-  const statusName = STATUS_KEYS[key];
-  if (statusName) { e.preventDefault(); setStatus(statusName); return; }
-
-  const i = EFFECT_KEYS.indexOf(key);
+  // Shift picks the capital's own effect, and falls back on the plain letter. Read
+  // from Shift and not from e.key, which Caps Lock also turns into a capital.
+  const capital = e.shiftKey ? EFFECT_KEYS.indexOf(key.toUpperCase()) : -1;
+  const i = capital >= 0 ? capital : EFFECT_KEYS.indexOf(key);
   if (i >= 0 && i < effects.length) { e.preventDefault(); toggle(i); }
 });
 

@@ -28,7 +28,7 @@ WORK_DIR = Path(os.environ.get("ONTOLOGY_DIR") or STATE_DIR / "work")
 ORDER = ("Tokens Removal Counter RemovePermanent Wipe Bounce Ramp Disenchant Discard "
          "CardAdvantage Filter Reanimate Buff Protection Burn Sacrifice Steal Tutor "
          "ManaFixing Pacify LandDestruction Mill Regrowth Redirect Cheat Fog "
-         "GraveyardHate Tax LifeGain").split()
+         "GraveyardHate Tax LifeGain LifeGainAffinity DeathAffinity ExtraTurn Clone").split()
 
 
 def utf8_stdout():

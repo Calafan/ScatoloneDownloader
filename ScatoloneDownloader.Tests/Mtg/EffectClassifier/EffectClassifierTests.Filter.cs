@@ -264,6 +264,12 @@ public sealed partial class EffectClassifierTests
         + "face down, then put the rest on the bottom of their library in a random order. You may play the "
         + "exiled cards for as long as they remain exiled. Mana of any type can be spent to cast spells this "
         + "way.")]
+    // A free cast from a look that a tribe's spell sets off.
+    [InlineData("Kiora, Sovereign of the Deep", "Legendary Creature — Merfolk Noble",
+        "Vigilance, ward {3}\nWhenever you cast a Kraken, Leviathan, Octopus, or Serpent spell from your hand, "
+        + "look at the top X cards of your library, where X is that spell's mana value. You may cast a spell "
+        + "with mana value less than X from among them without paying its mana cost. Put the rest on the bottom "
+        + "of your library in a random order.")]
     // A look and a free cast on an ability that repeats is CardAdvantage and not
     // this: see Classify_TheDecember20Ruling_AFreeCastFromALookThatRepeats_IsCardAdvantageNotFilter.
     // A SORCERER ROLE's scry was the Role's from 2026-10-13 (Unassuming Sage,
@@ -1876,11 +1882,6 @@ public sealed partial class EffectClassifierTests
         "{T}: Add one mana of any color.\n{3}, {T}: Look at the top X cards of your library, where X is the "
         + "number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them "
         + "without paying its mana cost. Put the rest on the bottom of your library in a random order.")]
-    [InlineData("Kiora, Sovereign of the Deep", "Legendary Creature — Merfolk Noble",
-        "Vigilance, ward {3}\nWhenever you cast a Kraken, Leviathan, Octopus, or Serpent spell from your hand, "
-        + "look at the top X cards of your library, where X is that spell's mana value. You may cast a spell "
-        + "with mana value less than X from among them without paying its mana cost. Put the rest on the bottom "
-        + "of your library in a random order.")]
     public void Classify_TheDecember20Ruling_AFreeCastFromALookThatRepeats_IsCardAdvantageNotFilter(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));

@@ -43,6 +43,7 @@ when the stop can save one of yours (phasing, a flicker).
   Sanctum). ONE land tapped that then doesn't untap is the same mana denial, on a creature's entry
   or beside a burn (Stensia Innkeeper, Mana Skimmer, Chandra's Revolution; 2026-12-24). An artifact
   phased out alone is not this tag (Vision Charm; 2026-10-14).
+- A lock on YOUR OWN LANDS is the price of the spell (Bontu's Last Reckoning; 2026-12-26).
 - A lock that ends up on YOUR OWN creature is not this tag (2026-10-16): an Equipment's untap lock
   (T-45 Power Armor, Cement Shoes, Vulshok Gauntlets, Heavy Arbalest), while Shield of the Righteous
   locks the creature the equipped one BLOCKS and stays; an Aura on a creature it puts under your

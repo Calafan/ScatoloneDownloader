@@ -200,6 +200,10 @@ does; a small pump said beside a shield (Protection); a team base, which sets ra
   tribe (Thrakkus the Butcher's Dragons) (2026-11-05); an anthem behind an ability word's or a
   chapter's dash (Scuttletide's "Delirium — Crabs you control get +1/+1", History of Benalia's
   Knights, Nut Collector's Squirrels; 2026-11-12).
+- Out too: two lords in one sentence (Death Baron, Verdeloth), the member that sets the trigger off
+  ("Whenever a Beast becomes blocked, it gets", Berserk Murlodont, Asari Captain), the pump
+  conditional on the enchanted creature's type (Clutch of Undeath). Still Buff: the card pumping
+  itself beside the tribe (Alandra), a type the card becomes (Mishra's Factory) (2026-12-26).
 - The bigger count only the tribe gets INSTEAD is the tribe's, and the one counter for everybody is
   what is judged (Wakandan Royal Guard's "If that creature is another Hero, put two +1/+1 counters
   on it instead", Elder Cathar; 2026-11-13). A card that pumps the team and then a tribe a little

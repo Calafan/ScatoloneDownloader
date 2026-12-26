@@ -31,6 +31,8 @@ namespace ScatoloneDownloader.Cube
             Rx(@"\bthose players each discard\b"),
             // Behind a long first clause (Pox).
             Rx(@"\beach player\b[^.\n]{0,120}, then discards?\b"),
+            // Shown at random first (Rise // Fall).
+            Rx(@"\b(?:target player|target opponent|each opponent) reveals [\w ]{0,20}at random from their hand, then discards?\b"),
             // A card you choose and exile, from the hand or from the graveyard or hand (Memory Leak).
             Rx(@"reveals? their hand[^\n]{0,60}choose [^\n]{0,60}"
                 + @"(?:from it|from among|from (?:that player's|their) graveyard or hand)[^\n]{0,40}exile"),

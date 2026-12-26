@@ -137,7 +137,7 @@ namespace ScatoloneDownloader.Cli.Cube
             AnsiConsole.MarkupLine(
                 $"[red]Error: {effectNames.Length} effects but only {EffectHotkeys.Length} hotkeys in TagCommand.EffectHotkeys.[/]");
             AnsiConsole.MarkupLine(
-                "[yellow]Add more keys to EffectHotkeys (avoid the page's own keys: 0-5, n/b/t/j/c, / and the characters already in EffectHotkeys).[/]");
+                "[yellow]Add more keys to EffectHotkeys (avoid the page's own keys: 0-5, c, / and the characters already in EffectHotkeys).[/]");
             return false;
         }
 
@@ -758,20 +758,19 @@ namespace ScatoloneDownloader.Cli.Cube
         // Keys are chosen initial-first, most common effect first, measured against
         // the real library: Discard, Filter, ManaFixing, Sacrifice, Ramp, Pacify,
         // Wipe and LandDestruction all get theirs. Eight is the CEILING, not a
-        // compromise — the 29 effects share only 11 distinct initials, and three of
-        // those (b, c, t) are reserved for status and confirm, which is what blocks
-        // Buff, Burn, Bounce, CardAdvantage, Cheat, Counter, Tokens and Tutor.
-        // Freeing b and t by moving status elsewhere would raise it to ten.
+        // compromise — the 33 effects share only 11 distinct initials, and c is
+        // reserved for confirm. The status has no keys: it is set by a click. A
+        // capital is the same letter with Shift, for the effect that goes with it.
         //
         // Where the initial is taken, the key is another letter from the name when
         // one is free (bUff, tOkens, cArdAdvantage, remoVal, protectIon, burn E,
         // regrowtH); the rest take leftover keys that spell nothing. The page's
         // filters and shuffle have no keys, so no letter is spent on them.
         // Cheat gets "7": every letter in its name is gone —
-        // h, e and a are spent, and c and t are the reserved ones — so it takes
+        // h, e and a are spent, c is reserved and t came free later — so it takes
         // a leftover, which is exactly what the paragraph above predicted would
         // happen to the next effect added.
-        internal const string EffectHotkeys = "ovy9wgrxdafkuiesz8mplqh-76.,+";
+        internal const string EffectHotkeys = "ovy9wgrxdafkuiesz8mplqh-76.,jJStn";
 
         // The tagger's single-page UI lives in the embedded resource
         // Cli/TaggerPage.html (so editors/linters see the HTML/JS). It is loaded and

@@ -261,6 +261,9 @@ target"), beside Wipe when a sweeper catches the players too.
   firing on itself (Leeching Sliver, Sanctum Seeker, Defiant Thundermaw). "Another creature you
   control" is any body and keeps it (Thunder of Unity), and a basic land type is no tribe (Valakut,
   the Molten Pinnacle's Mountains).
+- The same for the damage of Be'lakor, the Dark Master, on another Demon entering and of Champion of
+  the Path on another Elemental, and for a spell of the tribe cast by ANY player (Quill-Slinger
+  Boggart's Kithkin) (2026-12-26).
 - A hasty creature card of ONE TYPE put in and gone is fed only by a tribal deck, the exception
   Reanimate keeps too (Incandescent Soulstoke's Elemental card from the hand; 2026-11-06). The
   keyword a Sliver hands its own tribe stays, because the card is of the tribe and has it too

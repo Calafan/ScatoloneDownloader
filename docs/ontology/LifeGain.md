@@ -28,3 +28,11 @@ of one to three life; life an opponent gains; a card that only rewards the gain.
   at the end step (Hungry for More) (2026-12-26). Food (2026-12-25).
 - Life the VICTIM's controller gains (Swords to Plowshares) and life for each player (Fall to Earth)
   (2026-12-25).
+
+## Tribes
+
+- Life only a tribe brings is out: when another member does something or is cast (Righteous
+  Valkyrie, Bishop of Wings, Circle of Confinement), and lifelink lent only to a tribe (Sokka's
+  Charge, Valko Indorian) (2026-12-26).
+- In: a card that makes the tribe (Ardyn, the Usurper's Demons), or is of it and says "a" (Sanctum
+  Seeker) (2026-12-26).

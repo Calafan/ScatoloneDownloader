@@ -226,7 +226,27 @@ namespace ScatoloneDownloader.Cube
                 result |= CardEffect.LifeGain;
             }
 
-            return result;
+            if (IsLifeGainAffinity(text))
+            {
+                result |= CardEffect.LifeGainAffinity;
+            }
+
+            if (IsDeathAffinity(card, text))
+            {
+                result |= CardEffect.DeathAffinity;
+            }
+
+            if (IsExtraTurn(text))
+            {
+                result |= CardEffect.ExtraTurn;
+            }
+
+            if (IsClone(card, text))
+            {
+                result |= CardEffect.Clone;
+            }
+
+            return WithoutWhatNeedsATribe(card, text, result);
         }
 
         private static readonly Regex DealtItsToughnessOrMore = Rx(

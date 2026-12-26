@@ -27,14 +27,20 @@ public sealed class TagCommandTests
     [Fact]
     public void EffectHotkeys_AvoidReservedKeys()
     {
-        // Reserved: 0-5 (rating), n/b/t/j (status), c (confirm), "/" (card list).
+        // Reserved: 0-5 (rating), c (confirm), "/" (card list).
         // Deliberately SHORT: every filter is mouse-only, which is what freed "f"
         // and the punctuation for the effects. "-", "8" and "9" ARE effect keys.
-        const string reserved = "012345nbtjc/";
+        const string reserved = "012345c/";
         foreach (char key in TagCommand.EffectHotkeys)
         {
             Assert.DoesNotContain(key, reserved);
         }
+    }
+
+    [Fact]
+    public void EffectHotkeys_AreAllDifferent()
+    {
+        Assert.Equal(TagCommand.EffectHotkeys.Length, TagCommand.EffectHotkeys.Distinct().Count());
     }
 
     [Fact]

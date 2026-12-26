@@ -1947,8 +1947,8 @@ public sealed partial class EffectClassifierTests
     // comes back to the hand): ONE card chosen off the top and put onto the
     // battlefield by an ability that repeats is CardAdvantage, chosen as well as
     // random (OneChosenOffTheTop). Web of Life and Destiny, Owlbear Cub and
-    // Armored Skyhunter named, Filter by hand; Ureni of the Unwritten reached;
-    // Mole Module, Muzzio and Winota unreviewed.
+    // Armored Skyhunter named, Filter by hand; Mole Module and Muzzio
+    // unreviewed.
     [InlineData("Arthur, Marigold Knight", "Legendary Creature — Mouse Knight",
         "Haste\nWhenever Arthur and at least one other creature attack, look at the top six cards of your "
         + "library. You may put a creature card from among them onto the battlefield tapped and attacking. Put "
@@ -1969,10 +1969,6 @@ public sealed partial class EffectClassifierTests
         + "Aura or Equipment card from among them onto the battlefield. If an Equipment is put onto the "
         + "battlefield this way, you may attach it to a creature you control. Put the rest of those cards on "
         + "the bottom of your library in a random order.")]
-    [InlineData("Ureni of the Unwritten", "Legendary Creature — Spirit Dragon",
-        "Flying, trample\nWhenever Ureni enters or attacks, look at the top eight cards of your library. You "
-        + "may put a Dragon creature card from among them onto the battlefield. Put the rest on the bottom of "
-        + "your library in a random order.")]
     [InlineData("Mole Module", "Artifact — Vehicle",
         "Menace\nWhenever this Vehicle deals combat damage to a player, mill four cards. You may put a "
         + "permanent card from among them onto the battlefield.\nCrew 2")]
@@ -1980,11 +1976,6 @@ public sealed partial class EffectClassifierTests
         "{3}{U}, {T}: Look at the top X cards of your library, where X is the greatest mana value among "
         + "artifacts you control. You may put an artifact card from among them onto the battlefield. Put the "
         + "rest on the bottom of your library in any order.")]
-    [InlineData("Winota, Joiner of Forces", "Legendary Creature — Human Warrior",
-        "Whenever a non-Human creature you control attacks, look at the top six cards of your library. You "
-        + "may put a Human creature card from among them onto the battlefield tapped and attacking. It gains "
-        + "indestructible until end of turn. Put the rest of the cards on the bottom of your library in a "
-        + "random order.")]
     public void Classify_TheNovember3Redefinition_OneChosenAgainAndAgain_IsCardAdvantage(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));

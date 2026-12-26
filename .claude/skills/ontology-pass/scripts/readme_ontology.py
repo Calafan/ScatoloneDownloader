@@ -24,7 +24,7 @@ def ontology():
     """(name, tooltip) for every CardEffect member, in declaration order."""
     enum_src = (ROOT / "CardEffect.cs").read_text(encoding="utf-8-sig")
     gloss_src = (ROOT / "EffectGlossary.cs").read_text(encoding="utf-8-sig")
-    members = re.findall(r"^\s*(\w+)\s*=\s*1\s*<<\s*\d+", enum_src, re.M)
+    members = re.findall(r"^\s*(\w+)\s*=\s*1L?\s*<<\s*\d+", enum_src, re.M)
     lines = {}
     for m in re.finditer(r"\[CardEffect\.(\w+)\]\s*=\s*((?:\s*\+?\s*\"(?:[^\"\\]|\\.)*\")+)\s*,", gloss_src):
         lines[m.group(1)] = "".join(re.findall(r"\"((?:[^\"\\]|\\.)*)\"", m.group(2))).replace('\\"', '"')
