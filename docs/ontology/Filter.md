@@ -182,8 +182,8 @@ selects nothing for you (2026-12-13).
   Module, Guild Feud's "you do the same" every upkeep, and an enters trigger fired twice by
   offspring (Thundertrap Trainer). EXILE SEVERAL AND PLAY ONE is this tag once (Riverwheel Sweep,
   Heroes' Hangout, Case of the Burning Masks) and CardAdvantage when it repeats (2026-11-28). So is
-  a LOOK WITH ONE CARD CAST FREE that repeats (Velomachus Lorehold, Svella, Ice Shaper, Kiora,
-  Sovereign of the Deep, Perception Bobblehead, Aetherworks Marvel; 2026-12-20).
+  a LOOK WITH ONE CARD CAST FREE that repeats (Velomachus Lorehold, Svella, Ice Shaper, Perception
+  Bobblehead, Aetherworks Marvel; 2026-12-20).
 - A DIG UNTIL A CARD TYPE made once, its card to hand and the rest to the bottom, is this tag
   (Yuna's Whistle, and Artificer Class's level 2, which is what the card is for beside its Ramp)
   (2026-11-24). The same dig made again at no cost is CardAdvantage (Vivien, Nature's Avenger,

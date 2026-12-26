@@ -182,8 +182,8 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
   Masks, Vault 112: Sadistic Simulation, Feral Encounter) unless it repeats, which makes it this tag
   alone (Fireglass Mentor, Florian, Voldaren Scion, Journey to the Lost City, Tectonic Giant: 3 of 3
   repeating ones tagged, 5 of 5 one-shots Filter; 2026-11-28). So is a LOOK WITH ONE CARD CAST
-  FREE on an ability that repeats, a card each time (Velomachus Lorehold, Svella, Ice Shaper, Kiora,
-  Sovereign of the Deep, Perception Bobblehead, Aetherworks Marvel; 2026-12-20).
+  FREE on an ability that repeats, a card each time (Velomachus Lorehold, Svella, Ice Shaper,
+  Perception Bobblehead, Aetherworks Marvel; 2026-12-20).
 - DISCOVER and CASCADE are one card once, this tag only when they come round again (2026-10-23): an
   ability that repeats (Long-Range Sensor, Monstrous Vortex, Caparocti Sunborn), cascade printed
   twice (Apex Devastator), beside a second cast (Into the Time Vortex, Bloodbraid Challenger),
@@ -285,11 +285,18 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
 
 ## Tribes
 
-- A TRIBE is never this tag (2026-11-12): a graveyard ability, a cast, an impulse or a draw limited
-  to a creature type (Solemn Doomguide, Zul Ashur, Deeproot Historian, Rivaz of the Claw, Rundvelt
-  Hordemaster, Hakoda, Selfless Commander, Descendants' Path, Nissa, Resurgent Animist, Charred
-  Graverobber's outlaw card, Tyvar Kell's emblem, Leaf-Crowned Visionary, Rose Noble, Goblin
+- A TRIBE's payoff is never this tag (2026-11-12): a graveyard ability, a cast, an impulse or a draw
+  limited to a creature type (Solemn Doomguide, Zul Ashur, Deeproot Historian, Rivaz of the Claw,
+  Rundvelt Hordemaster, Hakoda, Selfless Commander, Descendants' Path, Nissa, Resurgent Animist,
+  Charred Graverobber's outlaw card, Tyvar Kell's emblem, Leaf-Crowned Visionary, Rose Noble, Goblin
   Ringleader, Kavu Howler, Karumonix's Rats).
+- So are the draw and the impulse on a member's trigger (Mary Jane Watson, Skemfar Avenger, The
+  Great Goblin) or on a tribe's spell cast (Kiora, Sovereign of the Deep), and the tribe card dug
+  for among the first cards, every turn too (Winota, Joiner of Forces, Ureni of the Unwritten,
+  Avengers Tower) (2026-12-26).
+- In, even so: a card that makes the tribe (Jenova, Ancient Calamity), a trigger on the opponent's
+  creatures (Hansk, Slayer Zealot's Zombies), another kind of card beside the type (Boromir,
+  Gondor's Hope's "Human or artifact card", Depala, Pilot Exemplar's Vehicles) (2026-12-26).
 - No tribe (2026-11-28): a card type beside the creature type (Arcade Gannon), a land (Traveling
   Chocobo) or a supertype (Isu the Abominable); the subtype of a SPELL (Storyteller Pixie's
   Adventure, Pearl-Ear's Aura); a creature type chosen first (Brass Herald); an Otter spell that

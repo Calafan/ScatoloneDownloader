@@ -405,8 +405,8 @@ public sealed partial class EffectClassifierTests
     [Theory]
     // 2026-12-13 (Mill da 3 carte cercate): a library SEARCHED for three cards
     // or more and the cards exiled is Mill, up to seven (Denying Wind, Mill by
-    // hand), three (Jester's Cap, Earwig Squad), up to five (Supreme Inquisitor),
-    // up to three (Sadistic Sacrament) and X, the definition's amount not fixed
+    // hand), three (Jester's Cap, Earwig Squad), up to three (Sadistic Sacrament)
+    // and X, the definition's amount not fixed
     // (Neverending Torment, Nightmare Incursion).
     [InlineData("Denying Wind", "Sorcery",
         "Search target player's library for up to seven cards and exile them. Then that player shuffles.")]
@@ -417,9 +417,6 @@ public sealed partial class EffectClassifierTests
         "Prowl {2}{B} (You may cast this for its prowl cost if you dealt combat damage to a player this turn "
         + "with a Goblin or Rogue.)\nWhen this creature enters, if its prowl cost was paid, search target "
         + "opponent's library for three cards and exile them. Then that player shuffles.")]
-    [InlineData("Supreme Inquisitor", "Creature — Human Wizard",
-        "Tap five untapped Wizards you control: Search target player's library for up to five cards and exile "
-        + "them. Then that player shuffles.")]
     [InlineData("Sadistic Sacrament", "Sorcery",
         "Kicker {7} (You may pay an additional {7} as you cast this spell.)\nSearch target player's library "
         + "for up to three cards, exile them, then that player shuffles. If this spell was kicked, instead "

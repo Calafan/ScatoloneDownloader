@@ -8,6 +8,14 @@ cut across every tag (a card earns a tag only for what it does on its own; the e
 absent) are in the `<summary>` of [`CardEffect.cs`](../../ScatoloneDownloader/Mtg/CardEffect.cs).
 The one-line tooltips are in [`EffectGlossary.cs`](../../ScatoloneDownloader/Mtg/EffectGlossary.cs).
 
+One more rule holds for every tag (2026-12-26). What a card does only IF YOU CONTROL a creature
+type, or if the creature is one (Arterial Flow, Avacyn's Collar), and behind a COST that several
+members or another one pay (Catapult Master, Shadow-Rite Priest), earns no tag. It keeps it when it
+makes the tribe itself (Skystrike Officer, Chatterfang) or becomes it, or is of it and asks for no
+other one (Locthwain Lancer). A planeswalker's name ("if you control a Liliana planeswalker",
+Liliana's Triumph) is no tribe. Counting a tribe ("for each Elf you control") is not a condition and
+stays. A pump only a tribe gets is judged by [Buff](Buff.md)'s own rule.
+
 - [Tokens](Tokens.md)
 - [Removal](Removal.md)
 - [Counter](Counter.md)

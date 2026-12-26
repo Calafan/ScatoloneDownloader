@@ -49,14 +49,23 @@ namespace ScatoloneDownloader.Cube
                 && (words.Contains("nontoken", StringComparison.Ordinal) || !types.Any(type => MakesTheTribe(text, type.Groups["type"].Value)));
         }
 
-        // By a token, or by turning a creature into one (Jenova, Ancient Calamity). To incubate is to make a
-        // Phyrexian (Gift of Compleation).
+        // By a token, a copy that is one (Preston, the Vanisher) or one more beside another (Chatterfang,
+        // Squirrel General), or by turning a creature into one (Jenova, Ancient Calamity). To incubate is to
+        // make a Phyrexian (Gift of Compleation).
         private static bool MakesTheTribe(string text, string type)
         {
-            string one = Regex.Escape(type.TrimEnd('s'));
+            string one = OneOrMore(type);
 
-            return Regex.IsMatch(text, @"\b[Cc]reates?\b[^.\n]*\b" + one + @"s?\b[^.\n]*\btokens?\b|\bbecomes an? " + one + @" in addition\b")
+            return Regex.IsMatch(text, @"\b[Cc]reates?\b[^.\n]*\b" + one + @"\b[^.\n]*\btokens?\b|\bbecomes an? " + one + @" in addition\b"
+                + @"|\b[Cc]reates? [^.\n]*\btokens? that's a copy\b[^.\n]*\bexcept\b[^.\n]*\b" + one + @"\b"
+                + @"|\b" + one + @"\b[^.\n]*\btokens are created\b")
                 || (type == "Phyrexian" && Incubates.IsMatch(text));
         }
+
+        // Elf and Elves.
+        private static string OneOrMore(string type) =>
+            type.EndsWith("ves", StringComparison.Ordinal)
+                ? Regex.Escape(type[..^3]) + "(?:f|ves)"
+                : Regex.Escape(type.TrimEnd('s')) + "s?";
     }
 }

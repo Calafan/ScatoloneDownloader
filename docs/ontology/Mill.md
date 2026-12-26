@@ -96,8 +96,10 @@ serves another effect; what a token does.
 
 - THREE cards or more SEARCHED out of another player's library and exiled are Mill, the cards being
   gone from it for good (2026-12-13): "search target player's library for up to seven cards and
-  exile them" (Denying Wind, Jester's Cap, Supreme Inquisitor, Earwig Squad, Sadistic Sacrament),
-  and X, an amount not fixed (Neverending Torment, Nightmare Incursion).
+  exile them" (Denying Wind, Jester's Cap, Earwig Squad, Sadistic Sacrament), and X, an amount not
+  fixed (Neverending Torment, Nightmare Incursion).
+- Not behind a cost only a tribe pays: Supreme Inquisitor's search takes five Wizards (see
+  [README](README.md); 2026-12-26).
 - One searched and exiled card is a tutor of theirs, not a mill (Rootwater Thief, Extract; Praetor's
   Grasp and Grinning Totem play it) (2026-12-13).
 

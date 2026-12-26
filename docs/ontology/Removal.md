@@ -251,6 +251,8 @@ a token's one-point ping.
   Alana Bowmaster's Elf) waits on cards the card is not, and needs a tribal deck. The exceptions are
   Burn's: a card that makes the tribe itself, or is of it and says "a", firing on itself, keeps the
   tag (2026-12-20).
+- Be'lakor, the Dark Master's damage to any target on another Demon entering is out as well. Only
+  DAMAGE is meant: a -1/-1 on the same trigger keeps the tag (Harald Unites the Elves) (2026-12-26).
 
 ## Combat
 

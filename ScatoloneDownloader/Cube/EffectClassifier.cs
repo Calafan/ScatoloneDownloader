@@ -246,7 +246,7 @@ namespace ScatoloneDownloader.Cube
                 result |= CardEffect.Clone;
             }
 
-            return result;
+            return WithoutWhatNeedsATribe(card, text, result);
         }
 
         private static readonly Regex DealtItsToughnessOrMore = Rx(

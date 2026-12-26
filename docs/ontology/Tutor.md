@@ -29,6 +29,9 @@ search exiles, which is Filter; learn's Lesson.
 - What the search asks for is read after "library … for", not anywhere on the line: a condition that
   counts "instant and/or sorcery cards in your graveyard" is no second thing searched for (Nissa's
   Pilgrimage fetches basic Forests alone and stays Ramp and ManaFixing; 2026-11-25).
+- A creature TYPE or a name keeps the tag, though only a tribal deck uses it, the exception to the
+  tribal rule of the other tags; a tutor behind a cost only the tribe pays does not (Shadow-Rite
+  Priest, Lifespinner) (2026-12-26).
 
 ## Who searches
 
