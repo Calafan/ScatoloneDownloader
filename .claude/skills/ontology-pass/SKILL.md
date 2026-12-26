@@ -215,13 +215,15 @@ ontology lying to the next reader:
   `references/store.md`
 - **the code** → `EffectClassifier.*`. The comment says why and how, briefly and as
   the rule stands today, without counts or the story of the change.
-  A ruling is cited by its date, never by the work catalog's numbers (Q3, R4, A1,
-  Row9, F1) or by the sitting: the catalogs are not in the repo and docs/ontology
-  never cites them
+  It never cites a ruling by its date, by the work catalog's numbers (Q3, R4, A1,
+  Row9, F1) or by the sitting: the date lives in `docs/ontology/<Tag>.md`, and the
+  catalogs are not in the repo
 - **the tests** → one `[InlineData]` per ruling, with real oracle text, through
   `scripts/splice_tests.py`; never invented or retyped text. A new theory's name
-  carries the date the same way (`Classify_TheDecember12Ruling_…`). They go in the tag's
-  file, `ScatoloneDownloader.Tests/Mtg/EffectClassifier/EffectClassifierTests.<Tag>.cs`
+  says what the cards do and the tag expected, never the date
+  (`Classify_ExilingTheTopUntilALandCard_IsMill`), and its comment follows the same
+  rules as the code's. They go in the tag's file,
+  `ScatoloneDownloader.Tests/Mtg/EffectClassifier/EffectClassifierTests.<Tag>.cs`
   (a theory whose expected flags span several tags stays in
   `EffectClassifierTests.cs`, beside `MakeCard`). A test pinning the
   ruling that was just overturned is moved to the theory of the new ruling; its
