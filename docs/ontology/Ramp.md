@@ -103,12 +103,12 @@ attack or combat damage only what outlasts the combat counts (2026-12-13).
 - A MODE that adds mana on a REPEATING trigger is a source every turn (Galadriel, Light of Valinor's
   "Add {G}{G}{G}" as each creature enters; 2026-11-09).
 - A burst a permanent adds ONCE is not what the card is for: a one-time mode of a permanent's
-  trigger (Zuko, Conflicted; 2026-11-09), a SAGA CHAPTER's mana (Maximum Carnage, Esper Origins,
-  Clive's Ifrit, Terra, Magical Adept's back face; 2026-10-16), and the eight {C} a creature adds as
-  it dies, however long it keeps them (Su-Chi Cave Guard; 2026-10-24). A chapter that grants a mana
-  ability for good is a source (Roar of the Fifth People, Huatli, Poet of Unity's back face;
-  2026-09-29), and a chapter's Treasure for each is several Treasures (Vault 21: House Gambit;
-  2026-10-16).
+  trigger (Zuko, Conflicted; 2026-11-09), a SAGA CHAPTER's mana (Maximum Carnage, The First
+  Eruption, Esper Origins, Clive's Ifrit, Terra, Magical Adept's back face; 2026-10-16), and the
+  eight {C} a creature adds as it dies, however long it keeps them (Su-Chi Cave Guard; 2026-10-24).
+  A chapter that grants a mana ability for good is a source (Roar of the Fifth People, Huatli, Poet
+  of Unity's back face; 2026-09-29), and a chapter's Treasure for each is several Treasures (Vault
+  21: House Gambit; 2026-10-16).
 - A spell's trigger riding on what the spell does is not Ramp (Mana Drain, Reckless Blaze;
   2026-09-29).
 

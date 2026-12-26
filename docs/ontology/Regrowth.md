@@ -53,8 +53,9 @@ watches; what was put there this turn, as a copy or back to the hand.
 ## Whose graveyard
 
 - YOURS, and any graveyard, since yours is among them (Urabrask // The Great Work; 2026-10-16), the
-  plural "all graveyards" included: Saprazzan Bailiff's "return all artifact and enchantment cards
-  from all graveyards to their owners' hands" (2026-12-12).
+  plural included: Saprazzan Bailiff's "return all artifact and enchantment cards from all
+  graveyards to their owners' hands" (2026-12-12), Soulquake's "all creature cards in graveyards",
+  Bounce too for the battlefield (2026-12-25).
 - Not an OPPONENT'S graveyard alone, which shuffles their answers back rather than rebuying your own
   (Misinformation; 2026-09-19); a card cast from it (Deluxe Dragster; Tinybones, Bauble Burglar;
   2026-10-16); and a card handed back to the opponent, "return target card from an opponent's

@@ -105,7 +105,11 @@ namespace ScatoloneDownloader.Cube
                 // The same choice as "may pay… if they don't" (Umbilicus). "If they do… otherwise" is a price
                 // for something else (Zur's Weirding).
                 + @"|\b(?:that player|they|each opponent|target (?:opponent|player)|any player|its controller|each player) may pay (?:[2-9]|\d\d+|x) life\. "
-                + @"if (?:they|that player) (?:don't|doesn't)\b"),
+                + @"if (?:they|that player) (?:don't|doesn't)\b"
+                // Paid to counter the card itself (Dash Hopes, Temporal Extortion).
+                + @"|\bany player may pay (?:(?:[2-9]|\d\d+|x) life|half their life, rounded up)\. if a player does, counter\b"
+                // The second choice of a punisher (Indulgent Tormentor).
+                + @"|\bunless (?:that player|they|target opponent|an opponent|any player) [^.\n]{0,60}\bor pays? (?:[2-9]|\d\d+|x) life"),
             // Handed in quotes to the creature or permanent an Aura is on, whose controller is the "you"
             // (Morgul-Knife Wound), or to other creatures (Olinda the Oblivious).
             Rx(@"enchanted (?:creature|permanent|artifact|land)\b[^""\n]{0,40}\bhas ""[^""\n]*"
@@ -138,7 +142,7 @@ namespace ScatoloneDownloader.Cube
             Rx(@"\b(?:return|put) [^.\n]{0,60}\b(?<!(?-i:\b[A-Z][a-z]+) )(?:creature cards?|commanders?)\b[^.\n]{0,80}\b(?:graveyards?|hand|command zone)\b"
                 + @"[^.\n]{0,40}\b(?:onto|to) the battlefield\b"
                 + @"[^.\n]{0,60}\.[^\n]{0,200}?\bhaste\b[^\n]{0,200}?"
-                + @"(?:\b(?:sacrifice|exile|return) (?:it|them|that creature|the creature)\b[^\n]{0,60}\bnext end step\b"
+                + @"(?:\b(?:sacrifice|exile|return) (?:it|them|that creature|the creature|that card)\b[^\n]{0,60}\bnext end step\b"
                 + @"|\b(?:next|your) end step, (?:sacrifice|exile) (?:it|them|that creature|this permanent)\b)"),
             // The cards chosen first and "the other" returned later (Wake to Slaughter).
             Rx(@"\btarget creature cards? in your graveyard\.[^\n]{0,120}\breturn the other to the battlefield\b[^\n]{0,40}\bhaste\b[^\n]{0,20}\bexile it at the beginning of the next end step"),
@@ -158,6 +162,11 @@ namespace ScatoloneDownloader.Cube
             // Down to a count, a digit or the lowest total (Biorhythm, Worldfire, Repay in Kind). The highest
             // only gains life (Arbiter of Knollridge).
             Rx(@"\beach player's life total becomes (?:the number of\b|the lowest\b|\d\b)"),
+            // One player's, down to ten at most or to half (Vraska, Relic Seeker, Magister Sphinx, Torgaar).
+            Rx(@"\b(?:target player|target opponent|that player)'s life total becomes (?:(?:\d|10)\b(?! times)|half\b)"),
+            // A card that hurts whoever controls it, and goes to an opponent (Witch Hunt, Jinxed Idol).
+            Rx(@"^(?=[\s\S]*\b(?:target opponent(?: chosen at random)?|an opponent(?: of your choice)?) gains? control of (?:this|it)\b)"
+                + @"[\s\S]*\b(?:this \w+ deals (?:[\dX]+ )?damage to you\b|sacrifice this \w+ and you lose [\dX]+ life)"),
             // Damage meant for you, sent back (Eye for an Eye).
             Rx(@"\bdeals? that much damage to that source's controller\b"),
             // Damage aimed at anybody and moved to another (Captain's Maneuver). Moving what was aimed at you
@@ -184,6 +193,7 @@ namespace ScatoloneDownloader.Cube
             + @"|each other (?:player|opponent)|that player|defending player|the player|them"
             + @"|each of (?:up to )?(?:[\dX]+|\w+) targets|the controller of|its controller"
             + @"|(?:another )?target battle or opponent"
+            + @"|target creature or player"
             + @"|each of your opponents"
             + @"|target creature token, player"
             + @"|each of up to \w+ target [\w ]{1,20}, up to \w+ target player"

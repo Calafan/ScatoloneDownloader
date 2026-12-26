@@ -1346,4 +1346,36 @@ public sealed partial class EffectClassifierTests
         Assert.True(result.HasFlag(CardEffect.Removal));
         Assert.True(result.HasFlag(CardEffect.Pacify));
     }
+
+    [Theory]
+    // A legend whose name has no comma calls itself by its first word, and the
+    // restriction is the price of its own body.
+    [InlineData("Kefnet the Mindful", "Legendary Creature — God",
+        "Flying, indestructible\nKefnet can't attack or block unless you have seven or more cards in "
+        + "hand.\n{3}{U}: Draw a card, then you may return a land you control to its owner's hand.")]
+    [InlineData("Rhonas the Indomitable", "Legendary Creature — God",
+        "Deathtouch, indestructible\nRhonas can't attack or block unless you control another creature with "
+        + "power 4 or greater.\n{2}{G}: Another target creature gets +2/+0 and gains trample until end of turn.")]
+    [InlineData("Hazoret the Fervent", "Legendary Creature — God",
+        "Indestructible, haste\nHazoret can't attack or block unless you have one or fewer cards in "
+        + "hand.\n{2}{R}, Discard a card: Hazoret deals 2 damage to each opponent.")]
+    public void Classify_ALegendWithNoCommaThatRestrainsOnlyItself_IsNotPacify(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
+    }
+
+    [Theory]
+    // A historic spell is hardly ever an instant, and combat damage of yours is
+    // dealt on your own turn: the tap stops no attacker.
+    [InlineData("D'Avenant Trapper", "Creature — Human Archer",
+        "Whenever you cast a historic spell, tap target creature an opponent controls. (Artifacts, "
+        + "legendaries, and Sagas are historic.)")]
+    [InlineData("Derevi, Empyrial Tactician", "Legendary Creature — Bird Wizard",
+        "Flying\nWhen Derevi enters and whenever a creature you control deals combat damage to a player, you "
+        + "may tap or untap target permanent.\n{1}{G}{W}{U}: Put Derevi onto the battlefield from the command "
+        + "zone.")]
+    public void Classify_ATapOnYourOwnTurn_IsNotPacify(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
+    }
 }

@@ -406,4 +406,14 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
     }
+
+    [Theory]
+    // The card is given away, whoever is chosen.
+    [InlineData("Witch Hunt", "Enchantment",
+        "Players can't gain life.\nAt the beginning of your upkeep, this enchantment deals 4 damage to you.\nAt "
+        + "the beginning of your end step, target opponent chosen at random gains control of this enchantment.")]
+    public void Classify_AnOpponentChosenAtRandomTakesTheCard_IsNotSteal(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Steal));
+    }
 }

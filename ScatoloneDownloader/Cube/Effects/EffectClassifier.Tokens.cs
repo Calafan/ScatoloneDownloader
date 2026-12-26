@@ -60,13 +60,14 @@ namespace ScatoloneDownloader.Cube
         // Whoever creates it is not you. The lookbehinds bring back the bodies that reach you as well:
         // "you and that player" (Master of Ceremonies), one for each permanent a MASS removal took
         // (Rampage of the Clans), and the controller of any creature or of the enchanted one (Dual
-        // Nature, Druid's Call). After a targeted removal the body is the victim's (Rapid
-        // Hybridization).
+        // Nature, Druid's Call). A creature its controller sacrifices for a better body is one of yours
+        // (Sarkhan the Mad). After a targeted removal the body is the victim's (Rapid Hybridization).
         private const string SomebodyElseCreatesWording =
             @"(?<!\byou and )(?:(?<!\b(?:destroy|exile) (?:all|each)\b[^\n]{0,80}\.\s+for each [\w ]{1,30} this way,\s)"
             + @"(?<!\b(?:whenever an? (?:nontoken )?creature enters|for each [\w ]{1,40} on the battlefield"
             + @"|whenever enchanted creature [\w ]{1,40}),\s)"
-            + @"its controller|that player|each opponent|target opponent|an opponent"
+            + @"its controller|(?<!\btarget creature's controller sacrifices it, then )that player"
+            + @"|each opponent|target opponent|an opponent"
             + @"|the exiled card's owner|they|opponents?)\s+(?:may have you |each )?creates?\b"
             + @"|(?<=(?:destroy|exile)[^\n]{0,120}\.\s)that (?:creature|permanent)'s controller creates\b"
             + @"|have an opponent create";

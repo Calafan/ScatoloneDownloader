@@ -27,6 +27,8 @@ itself destroys; a shield for one tribe or for tokens, read as tribes are read f
 - A shield CHOSEN and then handed out, the keyword and its beneficiary in two sentences: Linvala,
   Shield of Sea Gate's "Sacrifice Linvala: Choose hexproof or indestructible. Creatures you control
   gain that ability" (2026-11-24).
+- Not the shield a card gives to what it has JUST PUT onto the battlefield, which was in no danger
+  (Fated Return, Reanimate alone; 2026-12-25).
 - A BACKUP creature's hexproof handed on with flash (Saiba Cryptomancer; 2026-10-14).
 - WARD written out over you and your permanents (Parnesse, the Subtle Brush; 2026-10-24), and a TAX
   on the spells that target a group of your permanents, ward by another name: Callaphe, Beloved of

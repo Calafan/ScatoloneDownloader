@@ -23,6 +23,8 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex[] DiscardPatterns =
         [
             Rx(OtherPlayer + @"[\w ,]{0,30}discards?\b"),
+            // The player hit through a planeswalker (Rakdos's Return).
+            Rx(@"\bthat planeswalker's controller discards\b"),
             // Every hand but yours (Syphon Mind).
             Rx(@"\beach other player[\w ,]{0,30}discards?\b"),
             // The opponents the sentence before has hit (Skull Rend).

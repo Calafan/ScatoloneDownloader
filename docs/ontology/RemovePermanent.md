@@ -43,7 +43,8 @@ return to hand or near the top of a library (Bounce); a permanent card in a grav
 - Not an EDICT, where THEY choose: "each opponent sacrifices a nonland permanent of their choice"
   (Shard of the Void Dragon, Throne of the Grim Captain), "sacrifices half the nonland permanents
   they control of their choice" (Lord Xander), an opponent who MAY sacrifice, a punisher (Braids,
-  Arisen Nightmare), and annihilator (2026-11-08).
+  Arisen Nightmare; Torment of Hailfire and Torment of Scarabs, like Perforating Artist, are Discard
+  and Burn; 2026-12-25), and annihilator (2026-11-08).
 
 ## For good
 

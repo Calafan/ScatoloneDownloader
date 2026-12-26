@@ -28,8 +28,13 @@ namespace ScatoloneDownloader.Cube
                 name = name.Substring(0, comma);
             }
 
-            return name.Trim();
+            return LegendWithNoComma.Replace(name, "${first}").Trim();
         }
+
+        // "Kefnet the Mindful" calls itself "Kefnet". One word only before "the", or it would cut "Heart of
+        // the ...".
+        private static readonly Regex LegendWithNoComma = new(
+            @"^(?<first>[\w'-]+) the [A-Z].*$", RegexOptions.CultureInvariant);
 
         private static bool FrontFaceIsACreature(Card card) =>
             (card.TypeLine ?? string.Empty).Split("//")[0]

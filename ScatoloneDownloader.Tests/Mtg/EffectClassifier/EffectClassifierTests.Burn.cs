@@ -1392,4 +1392,114 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
     }
+
+    [Theory]
+    // Life any player pays to counter the card itself, and life as the second
+    // choice of a punisher, are life paid to stop the card.
+    [InlineData("Dash Hopes", "Instant",
+        "When you cast this spell, any player may pay 5 life. If a player does, counter Dash Hopes.\nCounter "
+        + "target spell.")]
+    [InlineData("Temporal Extortion", "Sorcery",
+        "When you cast this spell, any player may pay half their life, rounded up. If a player does, counter "
+        + "Temporal Extortion.\nTake an extra turn after this one.")]
+    [InlineData("Indulgent Tormentor", "Creature — Demon",
+        "Flying\nAt the beginning of your upkeep, draw a card unless target opponent sacrifices a creature of "
+        + "their choice or pays 3 life.")]
+    public void Classify_LifePaidToCounterTheCardOrAsASecondChoice_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // One player's life total that becomes ten at most, or half of the starting
+    // one, is life they lose.
+    [InlineData("Vraska, Relic Seeker", "Legendary Planeswalker — Vraska",
+        "+2: Create a 2/2 black Pirate creature token with menace.\n−3: Destroy target artifact, creature, or "
+        + "enchantment. Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one "
+        + "mana of any color.\")\n−10: Target player's life total becomes 1.")]
+    [InlineData("Magister Sphinx", "Artifact Creature — Sphinx",
+        "Flying\nWhen this creature enters, target player's life total becomes 10.")]
+    [InlineData("Torgaar, Famine Incarnate", "Legendary Creature — Avatar",
+        "As an additional cost to cast this spell, you may sacrifice any number of creatures. This spell "
+        + "costs {2} less to cast for each creature sacrificed this way.\nWhen Torgaar enters, up to one target "
+        + "player's life total becomes half their starting life total, rounded down.")]
+    public void Classify_OnePlayersLifeTotalLowered_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // The same words with a high total, or about your own life, take nothing from
+    // an opponent.
+    [InlineData("Blessed Wind", "Sorcery",
+        "Target player's life total becomes 20.")]
+    [InlineData("Angel of Grace", "Creature — Angel",
+        "Flash\nFlying\nWhen this creature enters, until end of turn, damage that would reduce your life total "
+        + "to less than 1 reduces it to 1 instead.\n{4}{W}{W}, Exile this card from your graveyard: Your life "
+        + "total becomes 10.")]
+    public void Classify_ALifeTotalThatOnlyRises_IsNotBurn(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // "Target creature or player" can be a face.
+    [InlineData("Firesong and Sunspeaker", "Legendary Creature — Minotaur Cleric",
+        "Red instant and sorcery spells you control have lifelink.\nWhenever a white instant or sorcery spell "
+        + "causes you to gain life, Firesong and Sunspeaker deals 3 damage to target creature or player.")]
+    public void Classify_DamageToTargetCreatureOrPlayer_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // The hasty body exiled at the end step is a shot with legs, also when the
+    // text calls it "that card".
+    [InlineData("Kheru Lich Lord", "Creature — Zombie Wizard",
+        "At the beginning of your upkeep, you may pay {2}{B}. If you do, return a creature card at random "
+        + "from your graveyard to the battlefield. It gains flying, trample, and haste. Exile that card at the "
+        + "beginning of your next end step. If it would leave the battlefield, exile it instead of putting it "
+        + "anywhere else.")]
+    public void Classify_AHastyCreatureOutOfTheGraveyardWhoseCardIsExiled_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // Ruled 2026-12-25: a permanent that hurts its controller and is handed to an
+    // opponent burns that opponent.
+    [InlineData("Witch Hunt", "Enchantment",
+        "Players can't gain life.\nAt the beginning of your upkeep, this enchantment deals 4 damage to you.\nAt "
+        + "the beginning of your end step, target opponent chosen at random gains control of this enchantment.")]
+    [InlineData("Jinxed Idol", "Artifact",
+        "At the beginning of your upkeep, this artifact deals 2 damage to you.\nSacrifice a creature: Target "
+        + "opponent gains control of this artifact.")]
+    [InlineData("Jinxed Ring", "Artifact",
+        "Whenever a nontoken permanent is put into your graveyard from the battlefield, this artifact deals 1 "
+        + "damage to you.\nSacrifice a creature: Target opponent gains control of this artifact. (This effect "
+        + "lasts indefinitely.)")]
+    [InlineData("Jinxed Choker", "Artifact",
+        "At the beginning of your end step, target opponent gains control of this artifact and puts a charge "
+        + "counter on it.\nAt the beginning of your upkeep, this artifact deals damage to you equal to the "
+        + "number of charge counters on it.\n{3}: Put a charge counter on this artifact or remove one from it.")]
+    [InlineData("Sleeper Agent", "Creature — Phyrexian Minion",
+        "When this creature enters, target opponent gains control of it.\nAt the beginning of your upkeep, "
+        + "this creature deals 2 damage to you.")]
+    [InlineData("Measure of Wickedness", "Enchantment",
+        "At the beginning of your end step, sacrifice this enchantment and you lose 8 life.\nWhenever another "
+        + "card is put into your graveyard from anywhere, target opponent gains control of this enchantment.")]
+    public void Classify_TheDecember25Ruling_ACardThatHurtsWhoeverControlsItAndGoesToAnOpponent_IsBurn(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
+
+    [Theory]
+    // The damage is dealt by the attacker, not by the card that changes hands.
+    [InlineData("Contested War Zone", "Land",
+        "Whenever a creature deals combat damage to you, that creature's controller gains control of this "
+        + "land.\n{T}: Add {C}.\n{1}, {T}: Attacking creatures get +1/+0 until end of turn.")]
+    public void Classify_ALandWonByWhoeverHitsYou_IsNotBurn(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
+    }
 }

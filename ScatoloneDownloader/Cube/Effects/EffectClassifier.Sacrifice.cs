@@ -27,8 +27,13 @@ namespace ScatoloneDownloader.Cube
             Rx(@"sacrifices? (?:a|an|another|two|three|\d+|x\b|one or more\b|up to \w+\b)(?:(?!\battached to\b)[\w -])*(?:creature|artifact|permanent)"),
             Rx(SacrificeKeywordGranted + @"|\bsacrificing (?:a|an|another)[\w ]*(?:creature|artifact|permanent)"
                 + @"|" + SacrificesOneOfThem),
-            Rx(SacrificesYourOwnByAnotherVerb, RegexOptions.Multiline),
+            Rx(SacrificesYourOwnByAnotherVerb + @"|" + UpgradesOneOfYours, RegexOptions.Multiline),
         ];
+
+        // A loyalty ability aimed at one of yours, for a better body (Sarkhan the Mad). Cast once it is no
+        // outlet (Mercy Killing).
+        private const string UpgradesOneOfYours =
+            @"^\[?[+−-]?[\dx]+\]?: target creature's controller sacrifices it, then that player creates\b";
 
         // An edict empties somebody else's board (Diabolic Edict).
         private static readonly Regex SomebodyElseSacrifices = Rx(OtherPlayer + @"[\w ',]{0,40}sacrifices?\b");
@@ -73,6 +78,7 @@ namespace ScatoloneDownloader.Cube
             // A keyword handed on, and a card cast again by sacrificing (Wickerfolk Indomitable).
             + @"|" + SacrificeKeywordGranted + @"|\bcast [^\n.]{0,60}\bby [^\n.]{0,30}sacrificing (?:a|an|another)[\w ]*(?:creature|artifact|permanent)"
             + @"|" + SacrificesYourOwnByAnotherVerb
+            + @"|" + UpgradesOneOfYours
             + @"|" + SacrificesOneOfThem,
             RegexOptions.Multiline);
 

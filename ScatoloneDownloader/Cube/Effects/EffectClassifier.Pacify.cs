@@ -271,7 +271,8 @@ namespace ScatoloneDownloader.Cube
 
         // It clears a blocker for its own swing (Seasoned Marshal), also at the beginning of combat
         // (Kimahri), said of the whole attack (Karazikar), or with the victim named first (Vengeful
-        // Villagers). With a stun counter it outlasts the swing (Mjölnir).
+        // Villagers). With a stun counter it outlasts the swing (Mjölnir). A twiddle on combat damage comes
+        // later still (Derevi, Empyrial Tactician).
         private static readonly Regex TapsOnItsOwnAttack = Rx(
             @"(?:whenever|when)[^\n]{0,60}attacks?(?: alone)?,[^\n]{0,40}tap (?:up to \w+ )?target[\w ,'-]{0,40}creature"
             + @"(?![^.\n]{0,40}\band put a stun counter on it)"
@@ -279,7 +280,8 @@ namespace ScatoloneDownloader.Cube
             + @"|(?:whenever|when) you attack(?: a player| an opponent)?,[^\n]{0,40}tap (?:up to one )?target[\w ,'-]{0,40}creature"
             + @"|(?:whenever|when)[^\n]{0,60}attacks?, choose target[\w ,'-]{0,40}creature"
             + @"[^\n]{0,20}tap it\b"
-            + @"|\battacks?(?: enchanted player[^,\n]{0,40})?,[^\n]{0,40}\btap or untap target permanent");
+            + @"|\battacks?(?: enchanted player[^,\n]{0,40})?,[^\n]{0,40}\btap or untap target permanent"
+            + @"|\bdeals combat damage to a player,[^\n]{0,20}\btap or untap target permanent");
 
         // The same trick (Warkite Marauder).
         private static readonly Regex ShrinksOnItsOwnAttack = Rx(
@@ -305,11 +307,12 @@ namespace ScatoloneDownloader.Cube
             @"^boast — |\bactivate (?:this ability )?only if [^.\n]{0,40}\bis attacking\b");
 
         // What in practice comes on your own turn: a creature or an artifact of yours entering (Zhalfirin
-        // Decoy, Lumengrid Sentinel), a creature spell cast (Onslaught), your upkeep (Harrier Griffin). The
+        // Decoy, Lumengrid Sentinel), a creature spell cast (Onslaught) or a historic one, which is hardly
+        // ever an instant (D'Avenant Trapper), your upkeep (Harrier Griffin). The
         // comma leaves "during an opponent's turn" alone (Breath of the Sleepless).
         private static readonly Regex OnlyOnYourTurn = Rx(
             @"\bactivate (?:this ability )?only if [^.\n]{0,40}\bcreatures? enter(?:ed)?\b[^.\n]{0,40}\bthis turn\b"
-            + @"|^(?:[\w' ]+ — )?whenever you cast a creature spell,"
+            + @"|^(?:[\w' ]+ — )?whenever you cast a (?:creature|historic) spell,"
             + @"|^(?:[\w' ]+ — )?at the beginning of your upkeep\b"
             + @"|^(?:[\w' ]+ — )?whenever (?:an?|another|one or more) (?:[\w-]+ ){0,2}"
             + @"(?:creatures?|artifacts?|(?-i:[A-Z][a-z]+)) you control enters?\b");

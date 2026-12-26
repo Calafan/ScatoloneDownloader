@@ -511,4 +511,27 @@ public sealed partial class EffectClassifierTests
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
     }
+
+    [Theory]
+    // The whole library of another player exiled.
+    [InlineData("Jace, the Mind Sculptor", "Legendary Planeswalker — Jace",
+        "+2: Look at the top card of target player's library. You may put that card on the bottom of that "
+        + "player's library.\n0: Draw three cards, then put two cards from your hand on top of your library in "
+        + "any order.\n−1: Return target creature to its owner's hand.\n−12: Exile all cards from target player's "
+        + "library, then that player shuffles their hand into their library.")]
+    public void Classify_TheirWholeLibraryExiled_IsMill(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
+    }
+
+    [Theory]
+    // Your own library is no attack.
+    [InlineData("Leveler", "Artifact Creature — Juggernaut",
+        "When this creature enters, exile all cards from your library.")]
+    [InlineData("Paradigm Shift", "Sorcery",
+        "Exile all cards from your library. Then shuffle your graveyard into your library.")]
+    public void Classify_YourWholeLibraryExiled_IsNotMill(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
+    }
 }

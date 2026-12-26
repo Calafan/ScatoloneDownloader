@@ -27,8 +27,8 @@ namespace ScatoloneDownloader.Cube
         // anybody on another line keeps the tag.
         private static bool GrantsAShield(Card card, string protectable)
         {
-            string shields = ShieldForThePlayerAlone.Replace(
-                TakesAShieldAway.Replace(ShieldForATribe.Replace(protectable, " "), " "), " ");
+            string shields = ShieldOnWhatItPutsIn.Replace(ShieldForThePlayerAlone.Replace(
+                TakesAShieldAway.Replace(ShieldForATribe.Replace(protectable, " "), " "), " "), " ");
             return ProtectionPatterns.Any(p => HeldUp(card, shields, p))
                 && !AimsOnlyAtItself(protectable, ProtectionPatterns, card, bareIsSelf: true);
         }
@@ -255,6 +255,11 @@ namespace ScatoloneDownloader.Cube
         // shields the permanents. The reminder goes with it, since shroud's says "you can't be the targets".
         private static readonly Regex ShieldForThePlayerAlone = Rx(
             @"[^.\n]*\byou (?:have|gain|get) (?:hexproof|shroud|protection)\b[^.\n]*\.?(?:\s*\([^)\n]*\))?");
+
+        // The body the card has just put onto the battlefield was in no danger (Fated Return).
+        private static readonly Regex ShieldOnWhatItPutsIn = Rx(
+            @"(?<=\bput target [\w ]{0,20}cards? from a graveyard onto the battlefield[^.\n]{0,40}\. )"
+            + @"it gains (?:hexproof|indestructible|shroud)\b[^.\n]*\.?");
 
         // All of yours (Teferi's Protection), the ones just named (Ripples of Potential, Change of Plans), or
         // the card with a creature of yours (U.S.S. Defiant). Asked through HeldUp, unlike PhasesOthersOut.

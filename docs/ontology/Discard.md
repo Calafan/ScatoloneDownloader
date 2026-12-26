@@ -95,6 +95,9 @@ that only watches a discard; a card they lose and may still play; a hand reset b
   Mentor), "each opponent may sacrifice … or discard a card" (Osseous Sticktwister). Offered to EACH
   PLAYER it follows the symmetric choice and is not (Tomb of Annihilation, Possessed Portal, Doom
   Foretold).
+- Soul Ransom's "Discard two cards: This Aura's controller sacrifices it, then draws two cards. Only
+  your opponents may activate this ability" is the same punisher, Discard and CardAdvantage by hand;
+  it is the only card with its wording and no rule reads it (2026-12-25).
 
 ## Name searches
 

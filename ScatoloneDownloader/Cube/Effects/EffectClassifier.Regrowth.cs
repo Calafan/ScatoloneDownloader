@@ -35,6 +35,8 @@ namespace ScatoloneDownloader.Cube
             // The room before "from" is for the longest list of targets (Reconstruct History). "Unless you
             // return" is the price of keeping the card (Harvest Wurm).
             Rx(@"(?<!unless you )return[\w ,'\-/]{0,180}from[\w ,'\-/]{0,30}graveyards?(?: or [\w ]{0,40})? to[\w ',]{0,20}hand"),
+            // Every graveyard, beside the battlefield (Soulquake).
+            Rx(@"\breturn all [\w ,'\-/]{0,60}\ball [\w ]{0,30}cards in graveyards to their owners' hands"),
             // The instant an Aura holds in a graveyard (Spellweaver Volute).
             Rx(@"\bcopy the enchanted instant card\. you may cast the copy\b"),
             // The hand named before the card (Desecrator Hag). A card put there this turn is a save, which

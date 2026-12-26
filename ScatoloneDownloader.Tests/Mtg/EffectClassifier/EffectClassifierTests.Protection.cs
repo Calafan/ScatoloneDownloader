@@ -1538,4 +1538,17 @@ public sealed partial class EffectClassifierTests
         Assert.False(result.HasFlag(CardEffect.Protection));
         Assert.True(result.HasFlag(CardEffect.Bounce));
     }
+
+    [Theory]
+    // The creature the card has just put onto the battlefield was in no danger.
+    [InlineData("Fated Return", "Instant",
+        "Put target creature card from a graveyard onto the battlefield under your control. It gains "
+        + "indestructible. If it's your turn, scry 2.")]
+    public void Classify_AShieldOnTheCreatureItReanimates_IsNotProtection(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.False(result.HasFlag(CardEffect.Protection));
+        Assert.True(result.HasFlag(CardEffect.Reanimate));
+    }
 }

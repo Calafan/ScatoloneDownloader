@@ -1407,4 +1407,19 @@ public sealed partial class EffectClassifierTests
         Assert.True(result.HasFlag(CardEffect.Tokens));
         Assert.True(result.HasFlag(CardEffect.Reanimate));
     }
+
+    [Theory]
+    // Ruled 2026-12-25: the creature is one of yours, traded for a better body.
+    [InlineData("Sarkhan the Mad", "Legendary Planeswalker — Sarkhan",
+        "0: Reveal the top card of your library and put it into your hand. Sarkhan deals damage to himself "
+        + "equal to that card's mana value.\n−2: Target creature's controller sacrifices it, then that player "
+        + "creates a 5/5 red Dragon creature token with flying.\n−4: Each Dragon creature you control deals "
+        + "damage equal to its power to target player or planeswalker.")]
+    [InlineData("Mercy Killing", "Instant",
+        "Target creature's controller sacrifices it, then creates X 1/1 green and white Elf Warrior creature "
+        + "tokens, where X is that creature's power.")]
+    public void Classify_TheDecember25Ruling_ACreatureSacrificedByItsControllerForABetterBody_IsTokens(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
+    }
 }
