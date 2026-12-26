@@ -6,9 +6,8 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Theory]
-    // A free cast under a FIXED mana-value cap is no Cheat, ruled 2026-10-16 on
-    // Perception Bobblehead ("è 3 o meno il costo che ti regala"): CardAdvantage
-    // after a look that repeats and out of an exiled pile.
+    // A free cast under a FIXED mana-value cap is no Cheat: CardAdvantage after a look that repeats and out
+    // of an exiled pile (Perception Bobblehead).
     [InlineData("Perception Bobblehead", "Artifact — Bobblehead",
         "{T}: Add one mana of any color.\n{3}, {T}: Look at the top X cards of your library, where X is the "
         + "number of Bobbleheads you control. You may cast a spell with mana value 3 or less from among them "
@@ -27,7 +26,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Cheat, ruled 2026-09-18: the permanent arrives without being cast.
+    // Cheat: the permanent arrives without being cast.
     [InlineData("Sneak Attack", "Enchantment",
         "{R}: You may put a creature card from your hand onto the battlefield. That creature gains haste. "
         + "Sacrifice the creature at the beginning of the next end step.")]
@@ -40,23 +39,15 @@ public sealed partial class EffectClassifierTests
         + "Search your library for a green creature card, put it onto the battlefield, then shuffle.")]
     [InlineData("Omniscience", "Enchantment",
         "You may cast spells from your hand without paying their mana costs.")]
-    // Read and ruled 2026-10-13. Out of hand: "any number of", and a cap after
-    // the noun that is not "lesser".
+    // Out of hand: "any number of".
     [InlineData("Ghalta, Stampede Tyrant", "Legendary Creature — Elder Dinosaur",
         "Trample\nWhen Ghalta enters, put any number of creature cards from your hand onto the battlefield.")]
-    // Out of the library by a SEARCH, uncapped, for any number. The look and
-    // the reveal pinned here (Doors of Durin) left on 2026-11-03 with
-    // everything off the top, see
-    // Classify_TheNovember3Redefinition_ACardOffTheTop_IsNotCheat; Arthur,
-    // Marigold Knight left the same day because its creature goes back to the
-    // hand, see Classify_TheNovember3CheatPass_ACreatureThatGoesBackToTheHand_IsNotCheat.
+    // Out of the library by a SEARCH, uncapped, for any number.
     [InlineData("Bilbo, Birthday Celebrant", "Legendary Creature — Halfling Rogue",
         "If you would gain life, you gain that much life plus 1 instead.\n{2}{W}{B}{G}, {T}, Exile Bilbo: "
         + "Search your library for any number of creature cards, put them onto the battlefield, then shuffle. "
         + "Activate only if you have 111 or more life.")]
-    // Uncapped free casts: a spell from hand, another spell's cost paid
-    // otherwise. The pile (Dance with Calamity) and the suspend granted to a
-    // card off the top (Sibylline Soothsayer) left on 2026-11-03.
+    // Uncapped free casts: a spell from hand, another spell's cost paid otherwise.
     [InlineData("Great Intelligence's Plan", "Sorcery",
         "Draw three cards. Then target opponent faces a villainous choice — They discard three cards, or you "
         + "may cast a spell from your hand without paying its mana cost.")]
@@ -83,12 +74,10 @@ public sealed partial class EffectClassifierTests
     [InlineData("Ugin, Eye of the Storms", "Legendary Planeswalker — Ugin",
         "−11: Search your library for any number of colorless nonland cards, exile them, then shuffle. "
         + "Until end of turn, you may cast those cards without paying their mana costs.")]
-    // Ruled 2026-10-13: a LESSER cap (Shadowfax), an opponent putting from
-    // their own hand (Wumpus Aberration), a mana-value cap on the card taken
-    // from the library (Emergent Woodwurm: Filter), a graveyard reveal
-    // (Deadbridge Chant: Reanimate), a pile the card filled itself (Forger's
-    // Foundry), copies (Arcane Bombardment), a card suspending itself (Rory
-    // Williams), and cascade under a mana-value cap (Breaching Dragonstorm).
+    // A LESSER cap (Shadowfax), an opponent putting from their own hand (Wumpus Aberration), a mana-value cap
+    // on the card taken from the library (Emergent Woodwurm: Filter), a graveyard reveal (Deadbridge Chant:
+    // Reanimate), a pile the card filled itself (Forger's Foundry), copies (Arcane Bombardment), a card
+    // suspending itself (Rory Williams), and cascade under a mana-value cap (Breaching Dragonstorm).
     [InlineData("Shadowfax, Lord of Horses", "Legendary Creature — Horse",
         "Horses you control have haste. (They can attack and {T} as soon as they come under your "
         + "control.)\nWhenever Shadowfax attacks, you may put a creature card with lesser power from your hand "
@@ -145,12 +134,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Cheat pass of 2026-10-16: a card chosen from the hand (The Seventh Doctor)
-    // and the card a loot discarded (Malcolm) cast free. The mill (Bramble
-    // Familiar), the looks that exile a card and cast it free (Djeru and
-    // Hazoret, The Dragon-Kami Reborn) and the exile until a nonland card
-    // (Sarevok's Tome) pinned here the same day left on 2026-11-03: they come
-    // off the top.
+    // A card chosen from the hand (The Seventh Doctor) and the card a loot discarded (Malcolm) cast free.
     [InlineData("The Seventh Doctor", "Legendary Creature — Time Lord Doctor",
         "Whenever The Seventh Doctor attacks, choose a card in your hand. Defending player guesses whether "
         + "that card's mana value is greater than the number of artifacts you control. If they guessed wrong, "
@@ -160,17 +144,15 @@ public sealed partial class EffectClassifierTests
         "Flash\nFlying\nWhenever Malcolm deals combat damage to a player, put a chorus counter on it. Draw a "
         + "card, then discard a card. If there are four or more chorus counters on Malcolm, you may cast the "
         + "discarded card without paying its mana cost.")]
-    public void Classify_TheCheatPassOfOctober16_UncappedFreeCasts_AreCheat(string name, string typeLine, string oracle)
+    public void Classify_UncappedFreeCasts_AreCheat(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // Ruled 2026-10-16 ("Hideaway no, altri sì"): hideaway is Filter alone, its
-    // play waiting on a condition (Evercoat Ursine handed back, Collector's Cage).
-    // A cap keeps the free cast out: Keldon Flamesage's 'mana value X or less',
-    // Discover the Impossible's 'if it's an instant spell', Ryan Sinclair's lesser
-    // mana value.
+    // Hideaway is Filter alone, its play waiting on a condition (Evercoat Ursine, Collector's Cage). A cap
+    // keeps the free cast out: Keldon Flamesage's 'mana value X or less', Discover the Impossible's 'if it's
+    // an instant spell', Ryan Sinclair's lesser mana value.
     [InlineData("Evercoat Ursine", "Creature — Elemental Bear",
         "Trample\nHideaway 3, hideaway 3 (When this creature enters, look at the top three cards of your "
         + "library, exile one face down, then put the rest on the bottom in a random order. Then do it "
@@ -195,22 +177,15 @@ public sealed partial class EffectClassifierTests
         + "may cast the exiled card without paying its mana cost if it's a spell with mana value less than or "
         + "equal to Ryan's power. Put the exiled cards not cast this way on the bottom of your library in a "
         + "random order.\nDoctor's companion (You can have two commanders if the other is the Doctor.)")]
-    public void Classify_TheCheatPassOfOctober16_HideawayAndCappedCasts_AreNotCheat(string name, string typeLine, string oracle)
+    public void Classify_HideawayAndCappedCasts_AreNotCheat(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // Read 2026-10-25 by rulings already made, each the one wording a card fell
-    // through: a noun list ending in a land out of the hand (Court of Bounty), a
-    // typed spell out of the hand or graveyard paid with life (Anrakyr), suspend
-    // spelled out with time counters (Alaundo). Ruled the same day on Covert
-    // Technician that a cap the board sets is an X cap; overturned 2026-11-03
-    // ("Ogni tetto fuori"), Covert Technician and Anticausal Vestige moved to
-    // AnyCapOnACardFromTheHand. The reveals UNTIL a creature (Aspiring Champion, Atla
-    // Palani), Over the Top's permanents revealed this way and Ignite the
-    // Future's pile played free, read the same day, left on 2026-11-03: they
-    // come off the top.
+    // Each one a separate wording: a noun list ending in a land out of the hand (Court of Bounty), a typed
+    // spell out of the hand or graveyard paid with life (Anrakyr), suspend spelled out with time counters
+    // (Alaundo).
     [InlineData("Court of Bounty", "Enchantment",
         "When this enchantment enters, you become the monarch.\nAt the beginning of your upkeep, you may put a "
         + "land card from your hand onto the battlefield. If you're the monarch, instead you may put a creature "
@@ -224,20 +199,17 @@ public sealed partial class EffectClassifierTests
         + "its mana value. It gains \"When the last time counter is removed from this card, if it's exiled, you "
         + "may cast it without paying its mana cost. If you cast a creature spell this way, it gains haste "
         + "until end of turn.\" Then remove a time counter from each other card you own in exile.")]
-    public void Classify_TheCheatPassOfOctober25_TheReadings_AreCheat(string name, string typeLine, string oracle)
+    public void Classify_ALandListALifePaidSpellAndASpelledOutSuspend_AreCheat(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // Ruled 2026-10-25: a tutor for a copy of a creature on the battlefield is
-    // Tutor alone (March of Burgeoning Life, 'stesso nome'), and Hama's
-    // waterbending {X}, which pays the whole mana value, was left out of the cost
-    // paid otherwise. Kept out by the rulings the new wordings sit next to: a
-    // strict 'less than' and 'equal or lesser' are the lesser cap (Arni Metalbrow,
-    // Kodama of the East Tree, Kethek), a land revealed is Ramp (Clifftop
-    // Lookout), and a card casting itself (Squee), a copy (Blue Mage's Cane) or a
-    // fixed cap (Primal Prayers) is not a cost paid otherwise.
+    // A tutor for a copy of a creature on the battlefield is Tutor alone (March of Burgeoning Life), and
+    // Hama's waterbending {X}, which pays the whole mana value, is not a cost paid otherwise. Also out: a
+    // strict 'less than' and 'equal or lesser' are the lesser cap (Arni Metalbrow, Kodama of the East Tree,
+    // Kethek), a land revealed is Ramp (Clifftop Lookout), and a card casting itself (Squee), a copy (Blue
+    // Mage's Cane) or a fixed cap (Primal Prayers) is not a cost paid otherwise.
     [InlineData("March of Burgeoning Life", "Instant",
         "As an additional cost to cast this spell, you may exile any number of green cards from your hand. "
         + "This spell costs {2} less to cast for each card exiled this way.\nChoose target creature with mana "
@@ -277,19 +249,17 @@ public sealed partial class EffectClassifierTests
         "When this enchantment enters, you get {E}{E} (two energy counters).\nYou may cast creature spells "
         + "with mana value 3 or less by paying {E} rather than paying their mana costs. If you cast a spell "
         + "this way, you may cast it as though it had flash.")]
-    public void Classify_TheCheatPassOfOctober25_AreNotCheat(string name, string typeLine, string oracle)
+    public void Classify_CopiesLesserCapsAndCostsNotSkipped_AreNotCheat(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // Ruled 2026-11-03 ("toglierei Cheat ad entrambe perché la carta torna in
-    // mano"): a creature put onto the battlefield and returned to the hand at the
-    // next end step or at end of combat is not Cheat, wherever it came from.
-    // Named: Anzrag's Rampage, Random Encounter. Reached: Arthur, Marigold Knight
-    // (handed back), Nahiri, the Harbinger, Swift Warkite. From the HAND too
-    // ("Sì, da qualunque zona"): Ilharg, the Raze-Boar and Surprise Deployment.
-    // And the return granted in a quote to the creature put (Aethermage's Touch).
+    // A creature put onto the battlefield and returned to the hand at the next end step or at end of combat
+    // is not Cheat, wherever it came from, because the card goes back to the hand (Anzrag's Rampage, Random
+    // Encounter, Arthur, Marigold Knight, Nahiri, the Harbinger, Swift Warkite). From the HAND too (Ilharg,
+    // the Raze-Boar, Surprise Deployment), and also when the return is granted in a quote to the creature put
+    // (Aethermage's Touch).
     [InlineData("Aethermage's Touch", "Instant",
         "Reveal the top four cards of your library. You may put a creature card from among them onto the "
         + "battlefield. It gains \"At the beginning of your end step, return this creature to its owner's hand.\" "
@@ -327,17 +297,15 @@ public sealed partial class EffectClassifierTests
         "Cast this spell only during combat.\nYou may put a nonwhite creature card from your hand onto the "
         + "battlefield. At the beginning of the next end step, return that creature to your hand. (Return it "
         + "only if it's on the battlefield.)")]
-    public void Classify_TheNovember3CheatPass_ACreatureThatGoesBackToTheHand_IsNotCheat(string name, string typeLine, string oracle)
+    public void Classify_ACreatureThatGoesBackToTheHand_IsNotCheat(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // Cauldron Dance keeps Cheat through its OTHER sentence: a creature from the
-    // hand put onto the battlefield and SACRIFICED at the end step, not returned.
-    // Dermoplasm returns itself, not the creature it puts. Metathran Aerostat
-    // left this test on 2026-12-14: its "mana value X" is a cap since 2026-12-13,
-    // see Classify_TheDecember13Ruling_AnXChosenOrAPowerPlusToughnessCap_IsNotCheat.
+    // Cauldron Dance keeps Cheat through its OTHER sentence: a creature from the hand put onto the
+    // battlefield and SACRIFICED at the end step, not returned. Dermoplasm returns itself, not the creature
+    // it puts.
     [InlineData("Cauldron Dance", "Instant",
         "Cast this spell only during combat.\nReturn target creature card from your graveyard to the "
         + "battlefield. That creature gains haste. Return it to your hand at the beginning of the next end "
@@ -348,19 +316,16 @@ public sealed partial class EffectClassifierTests
         + "any time for its morph cost.)\nWhen this creature is turned face up, you may put a creature card with "
         + "a morph ability from your hand onto the battlefield face up. If you do, return this creature to its "
         + "owner's hand.")]
-    public void Classify_TheNovember3CheatPass_ACreatureNotGivenBack_IsStillCheat(string name, string typeLine, string oracle)
+    public void Classify_ACreatureNotGivenBack_IsStillCheat(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // Overturned 2026-11-03 by the redefinition ('1. CA'): Cheat is the cost
-    // skipped on a card the player CHOSE, and nothing off the top of a library is.
-    // A card off the top cast free, once or again and again, mine or an opponent's
-    // (the again-and-again Cheat of the same morning, Caves of Chaos Adventurer
-    // and Gríma), and a pile cast free, under an X cap or none (Kotis, Villainous
-    // Wealth, the 2026-10-13 'carta grossa'). Fevered Suspicion's 'among those
-    // nonland cards' had got past the plural permission.
+    // Cheat is the cost skipped on a card the player CHOSE, and nothing off the top of a library is: a card
+    // off the top cast free, once or again and again, mine or an opponent's (Caves of Chaos Adventurer,
+    // Gríma), and a pile cast free, under an X cap or none (Kotis, Villainous Wealth). Fevered Suspicion's
+    // 'among those nonland cards' is a pile too.
     [InlineData("Caves of Chaos Adventurer", "Creature — Human Barbarian",
         "Trample\nWhen this creature enters, you take the initiative.\nWhenever this creature attacks, exile "
         + "the top card of your library. If you've completed a dungeon, you may play that card this turn "
@@ -440,11 +405,9 @@ public sealed partial class EffectClassifierTests
         + "cast any number of spells from among those nonland cards without paying their mana costs.\nRebound "
         + "(If you cast this spell from your hand, exile it as it resolves. At the beginning of your next "
         + "upkeep, you may cast this card from exile without paying its mana cost.)")]
-    // Overturned the same day: the cost paid otherwise for a card off the top, the
-    // 2026-10-25 Xander's Pact ruling ('Cheat a tutti'): life (Xander's Pact,
-    // Bismuth Mindrender, Nashi, Valgavoth, Gwenom), a discard (The Infamous
-    // Cruelclaw), {1} (Jadzi), and Eye of Duskmantle's surveilled cards, which
-    // keeps Regrowth.
+    // Nor is the cost paid otherwise for a card off the top: life (Xander's Pact, Bismuth Mindrender, Nashi,
+    // Valgavoth, Gwenom), a discard (The Infamous Cruelclaw), {1} (Jadzi), and Eye of Duskmantle's surveilled
+    // cards, which keeps Regrowth.
     [InlineData("Xander's Pact", "Sorcery",
         "Casualty 2 (As you cast this spell, you may sacrifice a creature with power 2 or greater. When you "
         + "do, copy this spell.)\nEach opponent exiles the top card of their library. You may cast spells from "
@@ -535,20 +498,17 @@ public sealed partial class EffectClassifierTests
         + "reveal a nonland card with mana value 3 or greater. Exile that card with three time counters on it. "
         + "If it doesn't have suspend, it gains suspend. Put the rest of the revealed cards on the bottom of "
         + "your library in a random order.")]
-    public void Classify_TheNovember3Redefinition_ACardOffTheTop_IsNotCheat(string name, string typeLine, string oracle)
+    public void Classify_ACardOffTheTop_IsNotCheat(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // Ruled 2026-11-03 ('7. OK'): a real FIXED alternative cost for spells the
-    // player chooses is no cap, so it is Cheat: the five colours of Leyline of
-    // Mutation, Fist of Suns and Jodah, Nissa, Worldsoul Speaker's eight energy,
-    // Conspiracy Unraveler's collect evidence 10, all untagged by hand before
-    // 10-25. Read by the same ruling and handed back: Darksteel Monolith's
-    // colorless spell from the hand, Demon of Fate's Design's enchantment spell
-    // paid with life; Marshland Bloodcaster's next spell, unreviewed. Tooth and
-    // Nail, 'il cheat per eccellenza', stays Tutor and Cheat.
+    // A real FIXED alternative cost for spells the player chooses is no cap, so it is Cheat: the five colours
+    // of Leyline of Mutation, Fist of Suns and Jodah, Nissa, Worldsoul Speaker's eight energy, Conspiracy
+    // Unraveler's collect evidence 10, Darksteel Monolith's colorless spell from the hand, Demon of Fate's
+    // Design's enchantment spell paid with life, Marshland Bloodcaster's next spell. Tooth and Nail stays
+    // Tutor and Cheat.
     [InlineData("Leyline of Mutation", "Enchantment",
         "If this card is in your opening hand, you may begin the game with it on the battlefield.\nYou may pay "
         + "{W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast.")]
@@ -576,22 +536,18 @@ public sealed partial class EffectClassifierTests
         "Choose one —\n• Search your library for up to two creature cards, reveal them, put them into your "
         + "hand, then shuffle.\n• Put up to two creature cards from your hand onto the battlefield.\nEntwine {2} "
         + "(Choose both if you pay the entwine cost.)")]
-    public void Classify_TheNovember3Redefinition_ARealPriceForEverySpell_IsCheat(string name, string typeLine, string oracle)
+    public void Classify_ARealPriceForEverySpell_IsCheat(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // Ruled 2026-11-03: a FIXED cap keeps a card out ('3. Fuori'; Aluren's mana
-    // value 3 or less, Marvo's 8 from the hand, '6. OK'), and so does an X the
-    // player pays: a capped tutor is Tutor alone ('1. OK'; Green Sun's Zenith,
-    // Chord of Calling, Fiend Artisan, Nature's Rhythm, Rocco), as is a fixed or a
-    // lesser one (Woodland Bellower, Protean Hulk's total, Rushed Rebirth). A
-    // permission over spells cast from EXILE is out ('8. OK': Charred Foyer keeps
-    // CardAdvantage, Tlincalli Hunter), and so is suspend granted to a card off
-    // the top (The Parting of the Ways). Winter, Cynical Opportunist's pile out of
-    // the graveyard is Reanimate by hand ('5. OK'), a family of one the code does
-    // not read.
+    // A FIXED cap keeps a card out (Aluren's mana value 3 or less, Marvo's 8 from the hand), and so does an X
+    // the player pays: a capped tutor is Tutor alone (Green Sun's Zenith, Chord of Calling, Fiend Artisan,
+    // Nature's Rhythm, Rocco), as is a fixed or a lesser one (Woodland Bellower, Protean Hulk's total, Rushed
+    // Rebirth). A permission over spells cast from EXILE is out (Charred Foyer keeps CardAdvantage, Tlincalli
+    // Hunter), and so is suspend granted to a card off the top (The Parting of the Ways). Winter, Cynical
+    // Opportunist's pile out of the graveyard is Reanimate, not Cheat.
     [InlineData("Aluren", "Enchantment",
         "Any player may cast creature spells with mana value 3 or less without paying their mana costs and as "
         + "though they had flash.")]
@@ -648,19 +604,16 @@ public sealed partial class EffectClassifierTests
         "Deathtouch\nWhenever Winter attacks, mill three cards.\nDelirium — At the beginning of your end step, "
         + "you may exile any number of cards from your graveyard with four or more card types among them. If "
         + "you do, put a permanent card from among them onto the battlefield with a finality counter on it.")]
-    public void Classify_TheNovember3Redefinition_ACapOrAnExiledCard_IsNotCheat(string name, string typeLine, string oracle)
+    public void Classify_ACapOrAnExiledCard_IsNotCheat(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // Ruled 2026-11-03 ('Ogni tetto fuori', overturning the 2026-10-25 Covert
-    // Technician ruling): every mana-value cap on a card put from the hand keeps
-    // it out, the board's as well as a fixed one. The damage dealt (Covert
-    // Technician, Broodcaller Scourge, named), the lands you control (Anticausal
-    // Vestige, untagged by hand on 10-26), a creature's power (Paladin Elizabeth
-    // Taggerdy, reached; Minn), the counters (Jhoira, reached; Aether Vial's
-    // 'equal to') and a fixed 7 (Emergency Powers).
+    // Every mana-value cap on a card put from the hand keeps it out, the board's as well as a fixed one: the
+    // damage dealt (Covert Technician, Broodcaller Scourge), the lands you control (Anticausal Vestige), a
+    // creature's power (Paladin Elizabeth Taggerdy, Minn), the counters (Jhoira; Aether Vial's 'equal to')
+    // and a fixed 7 (Emergency Powers).
     [InlineData("Covert Technician", "Artifact Creature — Human Ninja",
         "Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the "
         + "battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a "
@@ -695,19 +648,16 @@ public sealed partial class EffectClassifierTests
         "Each player shuffles their hand and graveyard into their library, then draws seven cards. Exile "
         + "Emergency Powers.\nAddendum — If you cast this spell during your main phase, you may put a permanent "
         + "card with mana value 7 or less from your hand onto the battlefield.")]
-    public void Classify_TheNovember3Redefinition_AnyCapOnACardFromTheHand_IsNotCheat(string name, string typeLine, string oracle)
+    public void Classify_AnyCapOnACardFromTheHand_IsNotCheat(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // Ruled 2026-12-13 (Cheat.md, Caps), read 2026-12-14: an X the player pays or
-    // chooses is a cap, and so is a cap on something other than the mana value. A
-    // creature card with mana value X from the hand, X the counters removed
-    // (Mercadian Lift, untagged by hand and handed back) or the mana paid
-    // (Metathran Aerostat); a spell cast for {0} with mana value X or less (As
-    // Foretold); a creature card with total power and toughness 5 or less (Meek
-    // Attack).
+    // An X the player pays or chooses is a cap, and so is a cap on something other than the mana value: a
+    // creature card with mana value X from the hand, X the counters removed (Mercadian Lift) or the mana paid
+    // (Metathran Aerostat); a spell cast for {0} with mana value X or less (As Foretold); a creature card
+    // with total power and toughness 5 or less (Meek Attack).
     [InlineData("Mercadian Lift", "Artifact",
         "{1}, {T}: Put a winch counter on this artifact.\n{T}, Remove X winch counters from this artifact: You "
         + "may put a creature card with mana value X from your hand onto the battlefield.")]
@@ -722,17 +672,15 @@ public sealed partial class EffectClassifierTests
         "{1}{R}: You may put a creature card with total power and toughness 5 or less from your hand onto the "
         + "battlefield. That creature gains haste. At the beginning of the next end step, sacrifice that "
         + "creature.")]
-    public void Classify_TheDecember13Ruling_AnXChosenOrAPowerPlusToughnessCap_IsNotCheat(string name, string typeLine, string oracle)
+    public void Classify_AnXChosenOrAPowerPlusToughnessCap_IsNotCheat(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // Read 2026-11-03 by rulings already made, both untagged by hand on 10-26:
-    // suspend granted to the spell just cast and paid for from the hand is
-    // Taigam's (Gandalf of the Secret Fire), and a LIST of types is a tribe (Dr.
-    // Eggman's 'a Construct, Robot, or Vehicle card', which the opponent may
-    // refuse as well).
+    // Suspend granted to the spell just cast and paid for from the hand is Taigam's (Gandalf of the Secret
+    // Fire), and a LIST of types is a tribe (Dr. Eggman's 'a Construct, Robot, or Vehicle card', which the
+    // opponent may refuse as well).
     [InlineData("Gandalf of the Secret Fire", "Legendary Creature — Avatar Wizard",
         "Whenever you cast an instant or sorcery spell from your hand during an opponent's turn, exile that "
         + "card with three time counters on it instead of putting it into your graveyard as it resolves. Then "
@@ -742,18 +690,15 @@ public sealed partial class EffectClassifierTests
         "Flying\nAt the beginning of your end step, draw a card. Then each opponent faces a villainous choice "
         + "— That player discards a card, or you may put a Construct, Robot, or Vehicle card from your hand "
         + "onto the battlefield.")]
-    public void Classify_TheNovember3Readings_ThePaidSpellAndATribeList_AreNotCheat(string name, string typeLine, string oracle)
+    public void Classify_ThePaidSpellAndATribeList_AreNotCheat(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // Pinned on 2026-11-03 as what the again-and-again reading left out: a
-    // ONE-SHOT (Hidetsugu and Kairi's death trigger), a CAP (Rashmi's lesser
-    // mana value, Powerbalance's same mana value, Keldon Flamesage's mana value X
-    // or less) and a TRIBAL one (Descendants' Path, Leaf-Crowned Elder). The
-    // redefinition the same day keeps them out for the wider reason: nothing off
-    // the top is Cheat.
+    // A ONE-SHOT (Hidetsugu and Kairi's death trigger), a CAP (Rashmi's lesser mana value, Powerbalance's
+    // same mana value, Keldon Flamesage's mana value X or less) and a TRIBAL one (Descendants' Path,
+    // Leaf-Crowned Elder). Nothing off the top is Cheat.
     [InlineData("Hidetsugu and Kairi", "Legendary Creature — Ogre Demon Dragon",
         "Flying\nWhen Hidetsugu and Kairi enters, draw three cards, then put two cards from your hand on top "
         + "of your library in any order.\nWhen Hidetsugu and Kairi dies, exile the top card of your library. "
@@ -779,7 +724,7 @@ public sealed partial class EffectClassifierTests
         "Kinship — At the beginning of your upkeep, you may look at the top card of your library. If it "
         + "shares a creature type with this creature, you may reveal it. If you do, you may play that card "
         + "without paying its mana cost.")]
-    public void Classify_TheNovember3CheatPass_OneOffOrCappedOrTribalFreeCard_IsNotCheat(string name, string typeLine, string oracle)
+    public void Classify_OneOffOrCappedOrTribalFreeCard_IsNotCheat(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
@@ -795,16 +740,14 @@ public sealed partial class EffectClassifierTests
     [InlineData("Stolen Goods", "Sorcery",
         "Target opponent exiles cards from the top of their library until they exile a nonland card. Until "
         + "end of turn, you may cast that card without paying its mana cost.")]
-    public void Classify_TheNovember3CheatPass_AFreeCardTheOpponentCastsOrOneOff_IsNotCheat(string name, string typeLine, string oracle)
+    public void Classify_AFreeCardTheOpponentCastsOrOneOff_IsNotCheat(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // ONE card off the top of a library cast by an ability that runs once is no
-    // Cheat, free or paid otherwise, ruled 2026-11-03 ('Mai Cheat'): Amped
-    // Raptor's energy (named), Vault 112's chapter III (reached; Filter stays).
-    // The redefinition the same day took every card off the top out.
+    // ONE card off the top of a library cast by an ability that runs once is no Cheat, free or paid
+    // otherwise: Amped Raptor's energy, Vault 112's chapter III (Filter stays). No card off the top is.
     [InlineData("Amped Raptor", "Creature — Dinosaur",
         "First strike\nWhen this creature enters, you get {E}{E} (two energy counters). Then if you cast it "
         + "from your hand, exile cards from the top of your library until you exile a nonland card. You may "
@@ -814,16 +757,14 @@ public sealed partial class EffectClassifierTests
         + "up to one target creature and put a stun counter on it. You get {E}{E} (two energy counters).\nIII — "
         + "Pay any amount of {E}. If you paid one or more {E} this way, shuffle your library, then exile that "
         + "many cards from the top. You may play one of those cards without paying its mana cost.")]
-    public void Classify_TheNovember3CheatPass_OneCardOffTheTopOnce_IsNotCheat(string name, string typeLine, string oracle)
+    public void Classify_OneCardOffTheTopOnce_IsNotCheat(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // Invasion of Alara keeps Cheat through its back face, an artifact put from
-    // the hand. Its front, one of two cards off the top cast free, and Xander's
-    // Pact were pinned here as a pile ('Pile restano Cheat', 2026-11-03); the
-    // redefinition the same day took every pile off the top out.
+    // Invasion of Alara keeps Cheat through its back face, an artifact put from the hand. Its front, one of
+    // two cards off the top cast free, is a pile off the top and no Cheat.
     [InlineData("Invasion of Alara // Awaken the Maelstrom", "Battle — Siege // Sorcery",
         "When this Siege enters, exile cards from the top of your library until you exile two nonland cards "
         + "with mana value 4 or less. You may cast one of those two cards without paying its mana cost. Put one "
@@ -838,36 +779,32 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-05 under the 2026-11-03 Wumpus Aberration ruling: an opponent
-    // putting a card from their own hand is not Cheat, also when the card says
-    // that player after an exile (Divine Gambit).
+    // An opponent putting a card from their own hand is not Cheat, also when the card says that player after
+    // an exile (Divine Gambit, Wumpus Aberration).
     [InlineData("Divine Gambit", "Sorcery",
         "Exile target artifact, creature, or enchantment an opponent controls. That player may put a "
         + "permanent card from their hand onto the battlefield.")]
     [InlineData("Wumpus Aberration", "Creature — Eldrazi Beast",
         "Devoid (This card has no color.)\nWhen you cast this spell, if {C} wasn't spent to cast it, target "
         + "opponent may put a creature card from their hand onto the battlefield.\nTrample")]
-    public void Classify_TheNovember5Ruling_ThatPlayerPutsFromTheirHandAfterAnExile_IsNotCheat(string name, string typeLine, string oracle)
+    public void Classify_ThatPlayerPutsFromTheirHandAfterAnExile_IsNotCheat(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // ...but a clause that carries you too stays Cheat: Braids, Conjurer Adept at
-    // each player's upkeep (Hunted Wumpus was here until 2026-12-12: the human
-    // left it untagged, see the December 12 veto theory below).
+    // ...but a clause that carries you too stays Cheat: Braids, Conjurer Adept at each player's upkeep.
     [InlineData("Braids, Conjurer Adept", "Legendary Creature — Human Wizard",
         "At the beginning of each player's upkeep, that player may put an artifact, creature, or land card "
         + "from their hand onto the battlefield.")]
-    public void Classify_TheNovember5Ruling_EachPlayersUpkeepStaysCheat(string name, string typeLine, string oracle)
+    public void Classify_EachPlayersUpkeepStaysCheat(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // Ruled 2026-11-08 ('Cheat'): a creature card searched out of an OPPONENT'S
-    // library and put onto the battlefield is a chosen card with its cost skipped,
-    // as Natural Order; no permanent of theirs is taken, so no Steal.
+    // A creature card searched out of an OPPONENT'S library and put onto the battlefield is a chosen card
+    // with its cost skipped, as Natural Order; no permanent of theirs is taken, so no Steal.
     [InlineData("Bribery", "Sorcery",
         "Search target opponent's library for a creature card and put that card onto the battlefield under "
         + "your control. Then that player shuffles.")]
@@ -876,7 +813,7 @@ public sealed partial class EffectClassifierTests
         + "three time counters on it. At the beginning of your upkeep, remove a time counter. When the last is "
         + "removed, you may cast it without paying its mana cost.)\nSearch target opponent's library for a "
         + "creature card and put that card onto the battlefield under your control. Then that player shuffles.")]
-    public void Classify_TheNovember8Ruling_BriberySearchesTheirLibrary_IsCheatNotSteal(string name, string typeLine, string oracle)
+    public void Classify_BriberySearchesTheirLibrary_IsCheatNotSteal(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -885,25 +822,23 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // 2026-12-12: 'a noncreature or Robot spell from your hand without paying its
-    // mana cost' is no tribe's cheat (Vision, Cheat by hand 12-09); Tinker is the
-    // search for an artifact on the spell's own line (Cheat by hand 12-06).
+    // 'A noncreature or Robot spell from your hand without paying its mana cost' is no tribe's cheat
+    // (Vision); Tinker is the search for an artifact on the spell's own line.
     [InlineData("Vision, Spectral Synthezoid", "Legendary Artifact Creature — Robot Hero",
         "Flying\nOnce during each of your turns, you may cast a noncreature or Robot spell from your hand "
         + "without paying its mana cost.")]
     [InlineData("Tinker", "Sorcery",
         "As an additional cost to cast this spell, sacrifice an artifact.\nSearch your library for an artifact "
         + "card, put that card onto the battlefield, then shuffle.")]
-    public void Classify_TheDecember12Reading_ANoncreatureOrTribeSpellFromTheHand_IsCheat(string name, string typeLine, string oracle)
+    public void Classify_ANoncreatureOrTribeSpellFromTheHand_IsCheat(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
 
     [Theory]
-    // 2026-12-12: the opponents putting from their own hand are no Cheat of yours
-    // (Hunted Wumpus, untagged 12-10); the search for an artifact paid as the cost
-    // of something else stays Tutor alone (Vexing Puzzlebox, Dyfed, Templar
-    // Knight, Transmutation Font), which is why the Tinker rule is anchored.
+    // The opponents putting from their own hand are no Cheat of yours (Hunted Wumpus); the search for an
+    // artifact paid as the cost of something else stays Tutor alone (Vexing Puzzlebox, Dyfed, Templar Knight,
+    // Transmutation Font), which is why the Tinker rule is anchored.
     [InlineData("Hunted Wumpus", "Creature — Beast",
         "When this creature enters, each other player may put a creature card from their hand onto the "
         + "battlefield.")]
@@ -925,7 +860,7 @@ public sealed partial class EffectClassifierTests
         "{T}: Create your choice of a Blood token, a Clue token, or a Food token.\n{3}, {T}, Sacrifice three "
         + "artifact tokens with different names: Search your library for an artifact card, put it onto the "
         + "battlefield, then shuffle. Activate only as a sorcery.")]
-    public void Classify_TheDecember12Veto_EachOtherPlayerPutsFromTheirHandOrAnArtifactSearchBehindACost_IsNotCheat(string name, string typeLine, string oracle)
+    public void Classify_TheirOwnHandOrAnArtifactSearchBehindACost_IsNotCheat(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
@@ -938,7 +873,7 @@ public sealed partial class EffectClassifierTests
         + "next red or green creature spell you cast this turn can be cast without paying its mana cost.\nII — "
         + "Put three +1/+1 counters on target creature you control.\nIII — Choose target creature you control. "
         + "Until end of turn, double its power and toughness and it gains trample.")]
-    public void Classify_TheDecember23Ruling_AFreeSpellLimitedByColourAndType_IsCheat(string name, string typeLine, string oracle)
+    public void Classify_AFreeSpellLimitedByColourAndType_IsCheat(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }
@@ -954,7 +889,7 @@ public sealed partial class EffectClassifierTests
         + "owner of up to one target creature draws two cards, then shuffles that creature into their "
         + "library.\nII — You may put a Spacecraft card from your hand or graveyard onto the battlefield.\nIII — "
         + "You and target opponent each draw two cards.")]
-    public void Classify_TheDecember24Veto_TheCounteredSpellsControllerOrATribe_IsNotCheat(string name, string typeLine, string oracle)
+    public void Classify_TheCounteredSpellsControllerOrATribe_IsNotCheat(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Cheat));
     }

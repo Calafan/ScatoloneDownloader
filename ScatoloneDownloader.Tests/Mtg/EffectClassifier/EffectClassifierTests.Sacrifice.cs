@@ -19,8 +19,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Infernal Tribute", "Enchantment", "{2}, Sacrifice a nontoken permanent: Draw a card.")]
     [InlineData("Dwarven Weaponsmith", "Creature — Dwarf",
         "{T}, Sacrifice an artifact: Put a +1/+1 counter on target creature. Activate only during your upkeep.")]
-    // Ruled 2026-09-25: only a REPEATABLE outlet, fed creatures or artifacts.
-    // An artifact outlet the human had left untagged…
+    // Only a REPEATABLE outlet, fed creatures or artifacts.
     [InlineData("Orcish Mechanics", "Creature — Orc",
         "{T}, Sacrifice an artifact: This creature deals 2 damage to any target.")]
     // …a sacrifice every upkeep, forced or usable only then…
@@ -75,9 +74,8 @@ public sealed partial class EffectClassifierTests
     [InlineData("City of Shadows", "Land",
         "{T}, Exile a creature you control: Put a storage counter on this land.\n{T}: Add {C} for each storage "
         + "counter on this land.")]
-    // Words in the type's slot that are no creature type stay fuel (2026-12-13):
-    // nontoken, artifact, a colour, untapped. Lower case, where a type is
-    // capitalised.
+    // Words in the type's slot that are no creature type stay fuel: nontoken, artifact, a colour, untapped.
+    // Lower case, where a type is capitalised.
     [InlineData("Knight of the Last Breath", "Creature — Giant Knight",
         "{3}, Sacrifice another nontoken creature: Create a 1/1 white and black Spirit creature token with "
         + "flying.\nAfterlife 3 (When this creature dies, create three 1/1 white and black Spirit creature "
@@ -96,10 +94,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-06, both Sacrifice by hand: 'Sacrifice UP TO THREE permanents:'
-    // is a cost in front of a colon whatever the number (Baba Lysaga, Night
-    // Witch), and an opponent's optional reply to YOUR sacrifice, 'if you do, each
-    // opponent may sacrifice a permanent', is no edict (Braids, Arisen Nightmare).
+    // 'Sacrifice UP TO THREE permanents:' is a cost in front of a colon whatever the number (Baba Lysaga,
+    // Night Witch), and an opponent's optional reply to YOUR sacrifice, 'if you do, each opponent may
+    // sacrifice a permanent', is no edict (Braids, Arisen Nightmare).
     [InlineData("Baba Lysaga, Night Witch", "Legendary Creature — Human Warlock",
         "{T}, Sacrifice up to three permanents: If there were three or more card types among the sacrificed "
         + "permanents, each opponent loses 3 life, you gain 3 life, and you draw three cards.")]
@@ -107,15 +104,13 @@ public sealed partial class EffectClassifierTests
         "At the beginning of your end step, you may sacrifice an artifact, creature, enchantment, land, or "
         + "planeswalker. If you do, each opponent may sacrifice a permanent of their choice that shares a card "
         + "type with it. For each opponent who doesn't, that player loses 2 life and you draw a card.")]
-    public void Classify_TheNovember6Readings_IsSacrifice(string name, string typeLine, string oracle)
+    public void Classify_ASacrificeOfUpToThreeOrOneOpponentsMayAnswer_IsSacrifice(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Sacrifice));
     }
 
     [Theory]
-    // Read 2026-11-10 under the 09-25 "una tantum": a cost whose effect turns the
-    // card into something else is paid once (Ecstatic Awakener, untagged by hand
-    // 2026-11-06)…
+    // A cost whose effect turns the card into something else is paid once (Ecstatic Awakener).
     [InlineData("Ecstatic Awakener // Awoken Demon", "Creature — Human Wizard // Creature — Demon",
         "{2}{B}, Sacrifice another creature: Draw a card, then transform this creature. Activate only once "
         + "each turn.")]
@@ -138,12 +133,12 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-12: a hyphenated qualifier is one word, so Dreadfeast Demon's
-    // end-step 'sacrifice a non-Demon creature' is the repeating outlet.
+    // A hyphenated qualifier is one word, so Dreadfeast Demon's end-step 'sacrifice a non-Demon creature' is
+    // the repeating outlet.
     [InlineData("Dreadfeast Demon", "Creature — Demon",
         "Flying\nAt the beginning of your end step, sacrifice a non-Demon creature. If you do, create a token "
         + "that's a copy of this creature.")]
-    public void Classify_TheNovember12Readings_AHyphenatedQualifier_IsSacrifice(string name, string typeLine, string oracle)
+    public void Classify_AHyphenatedQualifier_IsSacrifice(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Sacrifice));
     }
@@ -157,9 +152,8 @@ public sealed partial class EffectClassifierTests
         "As an additional cost to cast this spell, sacrifice a green creature.\nSearch your library for a green creature card, put it onto the battlefield, then shuffle.")]
     [InlineData("Harrow", "Instant",
         "As an additional cost to cast this spell, sacrifice a land.\nSearch your library for up to two basic land cards, put them onto the battlefield, then shuffle.")]
-    // Ruled 2026-09-25: a sacrifice made ONCE is not an outlet, however it is
-    // worded — entering, "rather than pay", kicker, exploit, a spell, "any
-    // number" at a time.
+    // A sacrifice made ONCE is not an outlet, however it is worded — entering, "rather than pay", kicker,
+    // exploit, a spell, "any number" at a time.
     [InlineData("Boilerbilges Ripper", "Creature — Human Assassin",
         "When this creature enters, you may sacrifice another creature or enchantment. When you do, this "
         + "creature deals 2 damage to any target.")]
@@ -196,8 +190,7 @@ public sealed partial class EffectClassifierTests
         + "Dog you control deals combat damage to a player, create a Food token, then investigate.")]
     [InlineData("Grave Pact", "Enchantment",
         "Whenever a creature you control dies, each other player sacrifices a creature of their choice.")]
-    // A trigger the OPPONENT fires is a price, not an outlet: ruled 2026-09-25,
-    // "un effetto extra non è a comando".
+    // A trigger the OPPONENT fires is a price, not an outlet: the extra effect is not at your command.
     [InlineData("Oath of Lim-Dûl", "Enchantment",
         "Whenever you lose life, for each 1 life you lost, sacrifice a permanent other than this enchantment "
         + "unless you discard a card. (Damage dealt to you causes you to lose life.)\n{B}{B}: Draw a card.")]
@@ -219,10 +212,8 @@ public sealed partial class EffectClassifierTests
         "Indestructible\n{T}: Add {B}.\n{6}{B}, {T}, Exile a creature you control: Harness The Soul Stone. "
         + "(Once harnessed, its ∞ ability is active.)\n∞ — At the beginning of your upkeep, return target "
         + "creature card from your graveyard to the battlefield.")]
-    // Ruled 2026-12-13 (Sacrifice.md, Tribes): fuel LIMITED to a creature TYPE is
-    // out, also when the card writes 'creature' after the type. Airdrop Condor and
-    // Starlit Sanctum were Sacrifice by hand, Atogatog too; Blood-Chin Fanatic was
-    // unreviewed.
+    // Fuel LIMITED to a creature TYPE is out, also when the card writes 'creature' after the type (Airdrop
+    // Condor, Starlit Sanctum, Atogatog, Blood-Chin Fanatic).
     [InlineData("Airdrop Condor", "Creature — Bird",
         "Flying\n{1}{R}, Sacrifice a Goblin creature: This creature deals damage equal to the sacrificed "
         + "creature's power to any target.")]
@@ -245,7 +236,7 @@ public sealed partial class EffectClassifierTests
     // The fuel is the lands, and the card goes with them once.
     [InlineData("Sandstone Deadfall", "Artifact",
         "{T}, Sacrifice two lands and this artifact: Destroy target attacking creature.")]
-    public void Classify_TheDecember23Reading_LandsAndTheCardItself_IsNotSacrifice(string name, string typeLine, string oracle)
+    public void Classify_LandsAndTheCardItself_IsNotSacrifice(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Sacrifice));
     }
@@ -288,14 +279,13 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-12-25: the loyalty ability comes again, and you aim it at your
-    // own creature.
+    // The loyalty ability comes again, and you aim it at your own creature.
     [InlineData("Sarkhan the Mad", "Legendary Planeswalker — Sarkhan",
         "0: Reveal the top card of your library and put it into your hand. Sarkhan deals damage to himself "
         + "equal to that card's mana value.\n−2: Target creature's controller sacrifices it, then that player "
         + "creates a 5/5 red Dragon creature token with flying.\n−4: Each Dragon creature you control deals "
         + "damage equal to its power to target player or planeswalker.")]
-    public void Classify_TheDecember25Ruling_ALoyaltyAbilityThatTradesOneOfYours_IsSacrifice(string name, string typeLine, string oracle)
+    public void Classify_ALoyaltyAbilityThatTradesOneOfYours_IsSacrifice(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Sacrifice));
     }

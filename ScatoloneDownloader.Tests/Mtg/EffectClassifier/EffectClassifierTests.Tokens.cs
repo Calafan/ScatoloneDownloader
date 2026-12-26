@@ -21,15 +21,10 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A creature body does not have to arrive as a token: the deck cares about
-    // the creatures, not the wording that made them. Ruled 2026-09-15 and
-    // REAFFIRMED 2026-09-19, when the hand tags were found split 21 to 14 on
-    // the identical earthbend wording. None of the 21 tagged ones makes a real
-    // token, so the split was an inconsistency rather than a distinction.
+    // A creature body does not have to arrive as a token: the deck cares about the creatures, not the wording
+    // that made them.
     [InlineData("Nature's Revolt", "Enchantment", "All lands are 2/2 creatures that are still lands.")]
-    // This case was Badgermole Cub until 2026-09-24, when a CREATURE that
-    // earthbends once stopped being Tokens (see the ruling test below); the
-    // keyword still counts, and a sorcery is where it is pinned now.
+    // The keyword counts on a sorcery; a CREATURE that earthbends once is not Tokens.
     [InlineData("Earthbending Lesson", "Sorcery — Lesson",
         "Earthbend 4. (Target land you control becomes a 0/0 creature with haste that's still a land. Put four "
         + "+1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)")]
@@ -38,9 +33,7 @@ public sealed partial class EffectClassifierTests
     // the first realignment pass miss all five of these.
     [InlineData("Quirion Druid", "Creature — Elf Druid",
         "{G}, {T}: Target land becomes a 2/2 green creature that's still a land. (This effect lasts indefinitely.)")]
-    // Four keywords that put a body on the board and never say "token" in a
-    // shape the rules can read. Ruled 2026-09-19; 29 reviewed cards carry one
-    // and 24 were already tagged by hand.
+    // Four keywords that put a body on the board and never say "token" in a shape the rules can read.
     [InlineData("Cryptic Coat", "Artifact — Equipment",
         "When this Equipment enters, cloak the top card of your library, then attach this Equipment to it. "
         + "(To cloak a card, put it onto the battlefield face down as a 2/2 creature with ward {2}. Turn it "
@@ -65,9 +58,7 @@ public sealed partial class EffectClassifierTests
         "Thopters you control get +1/+1.\n"
         + "If one or more artifact tokens would be created under your control, those tokens plus an additional "
         + "1/1 colorless Thopter artifact creature token with flying are created instead.")]
-    // INCUBATE from a spell or as something enters makes a body, ruled 2026-09-29
-    // ("solo da magia/ingresso"): Eyes of Gitaxias, tagged by the human, and
-    // Sunfall.
+    // INCUBATE from a spell or as something enters makes a body (Eyes of Gitaxias, Sunfall).
     [InlineData("Eyes of Gitaxias", "Sorcery",
         "Incubate 3. (Create an Incubator token with three +1/+1 counters on it and \"{2}: Transform this "
         + "token.\" It transforms into a 0/0 Phyrexian artifact creature.)\nDraw a card.")]
@@ -75,8 +66,8 @@ public sealed partial class EffectClassifierTests
         "Exile all creatures. Incubate X, where X is the number of creatures exiled this way. (Create an "
         + "Incubator token with X +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a "
         + "0/0 Phyrexian artifact creature.)")]
-    // Read 2026-10-13: a LAND or ARTIFACT that animates itself (ruled), an
-    // amass printed bare, and cards put face down as 2/2s from a library.
+    // A LAND or ARTIFACT that animates itself, an amass printed bare, and cards put face down as 2/2s from a
+    // library.
     [InlineData("Restless Vinestalk", "Land",
         "This land enters tapped.\n{T}: Add {G} or {U}.\n{3}{G}{U}: Until end of turn, this land becomes a 5/5 "
         + "green and blue Plant creature with trample. It's still a land.\nWhenever this land attacks, up to one "
@@ -91,10 +82,9 @@ public sealed partial class EffectClassifierTests
         "Flying\nWhenever this Vehicle deals combat damage to a player, put the top two cards of that player's "
         + "library onto the battlefield face down under your control. They're 2/2 Cyberman artifact "
         + "creatures.\nCrew 4")]
-    // A copied PERMANENT spell is no body (2026-12-13, "No, come Tamiyo e Iron
-    // Man"), so CopiesYourCreatureSpell does not read it.
-    // Somebody else creating is blanked sentence by sentence, not for the whole
-    // card: the Spirits of chapter III and the Samurai you make are yours.
+    // A copied PERMANENT spell is no body, so CopiesYourCreatureSpell does not read it. Somebody else
+    // creating is blanked sentence by sentence, not for the whole card: the Spirits of chapter III and the
+    // Samurai you make are yours.
     [InlineData("Oath of the Grey Host", "Enchantment — Saga",
         "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — You and "
         + "target opponent each create a Food token.\nII — Each opponent loses 3 life. Create a Treasure "
@@ -102,9 +92,8 @@ public sealed partial class EffectClassifierTests
     [InlineData("Eiganjo Uprising", "Sorcery",
         "Create X 2/2 white Samurai creature tokens with vigilance. They gain menace and haste until end of "
         + "turn.\nEach opponent creates X minus one 2/2 white Samurai creature tokens with vigilance.")]
-    // Land animations read wider 2026-10-15 (tagged 11 to 2): an X/X, an Aura's
-    // "enchanted land is a 3/3", "It becomes" after the land is named, lands
-    // becoming a copy of a creature, and a land cast face down by disguise.
+    // Land animations: an X/X, an Aura's "enchanted land is a 3/3", "It becomes" after the land is named,
+    // lands becoming a copy of a creature, and a land cast face down by disguise.
     [InlineData("Jolrael, Voice of Zhalfir", "Legendary Creature — Human Druid",
         "At the beginning of combat on your turn, up to one target land you control becomes an X/X green and "
         + "blue Bird creature with flying and haste until end of turn, where X is the number of cards in your "
@@ -131,10 +120,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // An ARTIFACT the card animates is a body like the land, ruled 2026-10-15
-    // ("Tokens, come le terre") after the hand tags were split 6 to 7 on identical
-    // wordings: Majestic Metamorphosis tagged and Relic's Roar not, Katsumasa
-    // tagged and Tough Cookie not. Target or enchanted, until end of turn or for
+    // An ARTIFACT the card animates is a body like the land, target or enchanted, until end of turn or for
     // good.
     [InlineData("Majestic Metamorphosis", "Instant",
         "Until end of turn, target artifact or creature becomes a 4/4 Angel artifact creature and gains "
@@ -164,7 +150,7 @@ public sealed partial class EffectClassifierTests
         + "Draw two cards. Then discard two cards unless you discard an artifact card.\n−2: Target artifact "
         + "becomes an artifact creature. If it isn't a Vehicle, it has base power and toughness 4/4.\n−6: You "
         + "get an emblem with \"Whenever an artifact you control becomes tapped, draw a card.\"")]
-    // A NONTOKEN artifact is the same artifact, read 2026-11-10 (tagged by hand).
+    // A NONTOKEN artifact is the same artifact.
     [InlineData("The Blackstaff of Waterdeep", "Legendary Artifact",
         "You may choose not to untap The Blackstaff of Waterdeep during your untap step.\nAnimate Walking "
         + "Statue — {1}{U}, {T}: Another target nontoken artifact you control becomes a 4/4 artifact creature "
@@ -175,9 +161,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // An ENCHANTMENT that animates itself joined the 2026-10-13 ruling on lands
-    // and artifacts on 2026-10-15 ("Tokens, come terre e artefatti"): three tagged
-    // by hand, Ride the Shoopuf reached.
+    // An ENCHANTMENT that animates itself is a body like a land or an artifact (Ride the Shoopuf).
     [InlineData("Reverberating Summons", "Enchantment",
         "At the beginning of each combat, if you've cast two or more spells this turn, this enchantment "
         + "becomes a 3/3 Monk creature with haste in addition to its other types until end of turn.\n{1}{R}, "
@@ -201,11 +185,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Plain MANIFEST is a body like cloak, ruled 2026-10-15 ("Tokens come cloak"):
-    // Orochi Soul-Reaver and Kozilek tagged by hand, Guardian of the Forgotten
-    // reached. Kozilek's players each manifest two, which can reach three for a
-    // creature cast once. Vannifar cloaks a card from hand in a mode of a
-    // repeating trigger.
+    // Plain MANIFEST is a body like cloak (Orochi Soul-Reaver, Kozilek, Guardian of the Forgotten). Kozilek's
+    // players each manifest two, which can reach three for a creature cast once. Vannifar cloaks a card from
+    // hand in a mode of a repeating trigger.
     [InlineData("Orochi Soul-Reaver", "Creature — Snake Ninja Rogue",
         "Ninjutsu {3}{B} ({3}{B}, Return an unblocked attacker you control to hand: Put this card onto the "
         + "battlefield from your hand tapped and attacking.)\nWhenever one or more creatures you control deal "
@@ -232,10 +214,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A LIEUTENANT line works only while you control your commander, and a cube
-    // game has none: ruled 2026-10-15 for every tag ("mai conta, per nessun tag").
-    // Ironwill Forger was tagged for its myriad, handed back. An X sized by your
-    // commanders is the same nothing (Cactus Preserve).
+    // A LIEUTENANT line works only while you control your commander, and a cube game has none, so it never
+    // counts, for any tag (Ironwill Forger). An X sized by your commanders is the same nothing (Cactus
+    // Preserve).
     [InlineData("Siege-Gang Lieutenant", "Creature — Goblin",
         "Lieutenant — At the beginning of combat on your turn, if you control your commander, create two 1/1 "
         + "red Goblin creature tokens. Those tokens gain haste until end of turn.\n{2}, Sacrifice a Goblin: This "
@@ -271,12 +252,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A TOKEN COPY is a body only when what it copies is a creature, ruled
-    // 2026-09-19. Asked of the LINE that makes the copy, because the type word
-    // that answers it sits in the trigger beside the verb. The case was Ran and
-    // Shaw until 2026-09-24, when a creature copying itself ONCE stopped being
-    // Tokens; it moved to the ruling test below, and a copy made on every
-    // attack (exert) is pinned here instead.
+    // A TOKEN COPY is a body only when what it copies is a creature. It is asked of the LINE that makes the
+    // copy, because the type word that answers it sits in the trigger beside the verb. A creature that copies
+    // itself ONCE is not Tokens; a copy made on every attack (exert) is.
     [InlineData("Sandstorm Crasher", "Creature — Minotaur Berserker Wizard",
         "Trample\nYou may exert this creature as it attacks. When you do, create a tapped and attacking token "
         + "that's a copy of target creature you control. Sacrifice the token at the beginning of the next end "
@@ -298,9 +276,8 @@ public sealed partial class EffectClassifierTests
         + "Whenever a nontoken Equipment you control enters, create a token that's a copy of it, except it has "
         + "\"This Equipment's equip abilities cost {2} less to activate.\" Sacrifice that token at the beginning "
         + "of the next upkeep.")]
-    // A copy of a permanent ATTACHED to a creature is an Aura or an Equipment,
-    // whatever creature the line names (2026-10-15). And a copy made of another
-    // permanent is no body.
+    // A copy of a permanent ATTACHED to a creature is an Aura or an Equipment, whatever creature the line
+    // names. And a copy made of another permanent is no body.
     [InlineData("Arna Kennerüd, Skycaptain", "Legendary Creature — Human Knight",
         "Flying, lifelink\nWard—Discard a card.\nWhenever a modified creature you control attacks, double the "
         + "number of each kind of counter on it. Then for each nontoken permanent attached to it, create a "
@@ -317,11 +294,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A CREATURE that makes one or two bodies, ONCE, is not Tokens. Ruled
-    // 2026-09-24: a creature is already a creature, and the tag marks the
-    // noncreature cards the cube files among them. It settled a split — the
-    // Ally sentence on Katara was tagged, the same sentence on Kyoshi Warriors
-    // was not.
+    // A CREATURE that makes one or two bodies, ONCE, is not Tokens: a creature is already a creature, and the
+    // tag marks the noncreature cards the cube files among them.
     [InlineData("Katara, Water Tribe's Hope", "Legendary Creature — Human Warrior Ally",
         "Vigilance\nWhen Katara enters, create a 1/1 white Ally creature token.\n"
         + "Waterbend {X}: Creatures you control have base power and toughness X/X until end of turn. X can't be "
@@ -355,10 +329,8 @@ public sealed partial class EffectClassifierTests
     [InlineData("Leering Onlooker", "Creature — Vampire",
         "Flying\n{2}{B}{B}, Exile this card from your graveyard: Create two tapped 1/1 black Bat creature tokens "
         + "with flying.")]
-    // …while the Incubator a creature leaves when it DIES only replaces it
-    // (Furnace Gremlin, untagged by the human on 2026-09-29), and one a creature
-    // makes once as it enters is the 2026-09-24 few-bodies-once rule (Converter
-    // Beast).
+    // …while the Incubator a creature leaves when it DIES only replaces it (Furnace Gremlin), and one a
+    // creature makes once as it enters falls under the few-bodies-once rule (Converter Beast).
     [InlineData("Furnace Gremlin", "Creature — Phyrexian Gremlin",
         "{1}{R}: This creature gets +1/+0 until end of turn.\nWhen this creature dies, incubate X, where X is "
         + "its power. (Create an Incubator token with X +1/+1 counters on it and \"{2}: Transform this token.\" "
@@ -366,7 +338,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Converter Beast", "Creature — Phyrexian Beast",
         "When this creature enters, incubate 5. (Create an Incubator token with five +1/+1 counters on it and "
         + "\"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)")]
-    // An amass once, as it enters, is the same one body once (2026-10-13).
+    // An amass once, as it enters, is the same one body once.
     [InlineData("Dunland Crebain", "Creature — Bird Horror",
         "Flying\nWhen this creature enters, amass Orcs 2. (Put two +1/+1 counters on an Army you control. It's "
         + "also an Orc. If you don't control an Army, create a 0/0 black Orc Army creature token first.)")]
@@ -374,10 +346,9 @@ public sealed partial class EffectClassifierTests
         "When Grishnákh enters, amass Orcs 2. When you do, until end of turn, gain control of target "
         + "nonlegendary creature an opponent controls with power less than or equal to the amassed Army's "
         + "power. Untap that creature. It gains haste until end of turn.")]
-    // A quote that ends its sentence keeps the full stop: Twisted Sewer-Witch
-    // makes one Rat, and the Roles after it are no bodies. An artifact animated
-    // once as the creature enters is one body once (Unctus's Retrofitter),
-    // 2026-10-15.
+    // A quote that ends its sentence keeps the full stop: Twisted Sewer-Witch makes one Rat, and the Roles
+    // after it are no bodies. An artifact animated once as the creature enters is one body once (Unctus's
+    // Retrofitter).
     [InlineData("Twisted Sewer-Witch", "Creature — Human Warlock",
         "When this creature enters, create a 1/1 black Rat creature token with \"This creature can't block.\" "
         + "Then for each Rat you control, create a Wicked Role token attached to that Rat. (If you control "
@@ -387,8 +358,7 @@ public sealed partial class EffectClassifierTests
         "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhen this creature "
         + "enters, up to one target artifact you control becomes an artifact creature with base power and "
         + "toughness 4/4 for as long as this creature remains on the battlefield.")]
-    // A creature that manifests ONE card once, as it enters or dies, is one body
-    // once like any other (2026-10-15, with the manifest ruling).
+    // A creature that manifests ONE card once, as it enters or dies, is one body once like any other.
     [InlineData("Temur War Shaman", "Creature — Human Shaman",
         "When this creature enters, manifest the top card of your library. (Put that card onto the "
         + "battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a "
@@ -397,10 +367,8 @@ public sealed partial class EffectClassifierTests
     [InlineData("Sultai Emissary", "Creature — Zombie Warrior",
         "When this creature dies, manifest the top card of your library. (Put that card onto the battlefield "
         + "face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)")]
-    // Under the 2026-10-27 encore and unearth count: one body unearthed is two
-    // (Scrapwork Cohort); the exiled creature's 4/3 is its controller's (Amphin
-    // Mutineer). Graywater's Fixer, here under 'le copie non contano', moved
-    // 2026-11-10 to Classify_TemporaryBodies_AreTokens ("Contano tutti").
+    // Under the encore and unearth count: one body unearthed is two (Scrapwork Cohort); the exiled creature's
+    // 4/3 is its controller's (Amphin Mutineer).
     [InlineData("Scrapwork Cohort", "Artifact Creature — Soldier",
         "When this creature enters, create a 1/1 colorless Soldier artifact creature token.\nUnearth {2}{W} "
         + "({2}{W}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the "
@@ -417,12 +385,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A temporary body is a body, ruled 2026-11-10 ('Contano tutti': it attacks
-    // and can be sacrificed), overturning 'le copie non contano' of 2026-10-27:
-    // encore GRANTED to every card of a kind in your graveyard repeats
-    // (Graywater's Fixer, Wire Surgeons, Sliver Gravemother, tagged by name), and
-    // myriad printed bare is myriad (Battle Angels of Tyr, The Master, Multiplied,
-    // handed back).
+    // A temporary body is a body (it attacks and can be sacrificed): encore GRANTED to every card of a kind
+    // in your graveyard repeats (Graywater's Fixer, Wire Surgeons, Sliver Gravemother), and myriad printed
+    // bare is myriad (Battle Angels of Tyr, The Master, Multiplied).
     [InlineData("Graywater's Fixer", "Creature — Lizard Mercenary",
         "Each outlaw creature card in your graveyard has encore {X}, where X is its mana value. (Exile it and "
         + "pay its encore cost: For each opponent, create a token copy that attacks that opponent this turn if "
@@ -453,9 +418,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A Vehicle TOKEN needs crew like a Vehicle card, ruled 2026-10-27 ('No, serve
-    // crew come le carte'): Pia Nalaar and Chandra, Spark Hunter untagged by name,
-    // Lita untagged by hand.
+    // A Vehicle TOKEN needs crew like a Vehicle card (Pia Nalaar; Chandra, Spark Hunter; Lita).
     [InlineData("Pia Nalaar, Chief Mechanic", "Legendary Creature — Human Artificer",
         "Whenever one or more artifact creatures you control deal combat damage to a player, you get {E}{E} "
         + "(two energy counters).\nAt the beginning of your end step, you may pay one or more {E}. If you do, "
@@ -478,11 +441,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A body on a tribe's trigger counts only when the card sets it off by itself,
-    // ruled 2026-10-27 ('i tribali contano solo se generano da soli'): another or
-    // a nontoken member (Siege Veteran, Baboon Spirit, Deeproot Pilgrimage, Black
-    // Panther with its modes), a tribe the card neither is nor makes (Bishop of
-    // Wings), a tribe's spell cast (Urtet, Rin and Seri).
+    // A body on a tribe's trigger counts only when the card sets it off by itself. It does not with another
+    // or a nontoken member (Siege Veteran, Baboon Spirit, Deeproot Pilgrimage, Black Panther with its modes),
+    // a tribe the card neither is nor makes (Bishop of Wings), or a tribe's spell cast (Urtet, Rin and Seri).
     [InlineData("Siege Veteran", "Creature — Human Soldier",
         "At the beginning of combat on your turn, put a +1/+1 counter on target creature you "
         + "control.\nWhenever another nontoken Soldier you control dies, create a 1/1 colorless Soldier artifact "
@@ -515,10 +476,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The other side of the 2026-10-27 tribal ruling: a card of the tribe saying
-    // 'a' or 'one or more' (General Kreat, Zeriam), one making the tribe's tokens
-    // itself (Origin of the Hidden Ones), and a land type, which is no tribe
-    // (Hazezon, Titania).
+    // The other side of the tribal ruling: a card of the tribe saying 'a' or 'one or more' (General Kreat,
+    // Zeriam), one making the tribe's tokens itself (Origin of the Hidden Ones), and a land type, which is no
+    // tribe (Hazezon, Titania).
     [InlineData("General Kreat, the Boltbringer", "Legendary Creature — Goblin Soldier",
         "Whenever one or more Goblins you control attack, create a 1/1 red Goblin creature token that's "
         + "tapped and attacking.\nWhenever another creature you control enters, General Kreat deals 1 damage to "
@@ -579,9 +539,8 @@ public sealed partial class EffectClassifierTests
         + "you may pay {2}. If you do, create a 1/1 black and green Pest creature token with \"When this token "
         + "dies, you gain 1 life.\"\nWhenever you gain life, you may pay {1}. If you do, put a +1/+1 counter on "
         + "each creature you control and those creatures gain trample until end of turn.")]
-    // Read 2026-10-13: DASH returns it to hand, so its enters trigger repeats
-    // (Riders of Rohan); an incubate repeated X times; an amass on a trigger
-    // that repeats, printed bare.
+    // DASH returns it to hand, so its enters trigger repeats (Riders of Rohan); an incubate repeated X times;
+    // an amass on a trigger that repeats, printed bare.
     [InlineData("Riders of Rohan", "Creature — Human Knight",
         "When this creature enters, create two 2/2 red Human Knight creature tokens with trample and "
         + "haste.\nDash {4}{R}{W} (You may cast this spell for its dash cost. If you do, it gains haste, and "
@@ -594,9 +553,8 @@ public sealed partial class EffectClassifierTests
         "Ward—Sacrifice a legendary artifact or legendary creature.\nWhenever an opponent casts a spell, amass "
         + "Orcs 1.\nWhenever an Army you control deals combat damage to a player, the Ring tempts you.\nWhenever "
         + "the Ring tempts you, you may discard your hand. If you do, draw four cards.")]
-    // "Instead create X of those tokens" counts the creature tokens named before
-    // it, and storm on a creature makes a token per spell cast before it
-    // (2026-10-15).
+    // "Instead create X of those tokens" counts the creature tokens named before it, and storm on a creature
+    // makes a token per spell cast before it.
     [InlineData("Adipose Offspring", "Creature — Alien",
         "Emerge {5}{W} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced "
         + "by that creature's mana value.)\nWhen this creature enters, create a 2/2 white Alien creature token. "
@@ -605,12 +563,10 @@ public sealed partial class EffectClassifierTests
     [InlineData("Stormscale Scion", "Creature — Dragon",
         "Flying\nOther Dragons you control get +1/+1.\nStorm (When you cast this spell, copy it for each spell "
         + "cast before it this turn. Copies become tokens.)")]
-    // Ruled 2026-10-27: ENCORE and UNEARTH bring the creature back, and the bodies
-    // of every entry count together, three or more is Tokens. Encore at the 2vs2
-    // table is the card plus two copies, entering and dying (Broodmate Tyrant's
-    // Dragon, Exquisite Huntmaster's Elf on death); unearth enters twice (Royal
-    // Warden's two Necrons are four). Read the same day: a Tarmogoyf token printed
-    // with no reminder (Disa the Restless).
+    // ENCORE and UNEARTH bring the creature back, and the bodies of every entry count together: three or more
+    // is Tokens. Encore at the 2vs2 table is the card plus two copies, entering and dying (Broodmate Tyrant's
+    // Dragon, Exquisite Huntmaster's Elf on death); unearth enters twice (Royal Warden's two Necrons are
+    // four). Also a Tarmogoyf token printed with no reminder (Disa the Restless).
     [InlineData("Broodmate Tyrant", "Creature — Dragon",
         "Flying\nWhen this creature enters, create a 5/5 red Dragon creature token with flying.\nEncore "
         + "{5}{B}{R}{G}")]
@@ -634,8 +590,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A NONCREATURE card is Tokens for a single body — the other half of the
-    // 2026-09-24 ruling. The FRONT face decides: this Sidequest transforms into
+    // A NONCREATURE card is Tokens for a single body. The FRONT face decides: this Sidequest transforms into
     // a creature, and the card you cast is an enchantment.
     [InlineData("Sarcomancy", "Enchantment",
         "When this enchantment enters, create a 2/2 black Zombie creature token.\nAt the beginning of your "
@@ -647,14 +602,13 @@ public sealed partial class EffectClassifierTests
         + "transforms into Black Chocobo, search your library for a land card, put it onto the battlefield "
         + "tapped, then shuffle.\nLandfall — Whenever a land you control enters, Birds you control get +1/+0 "
         + "until end of turn.")]
-    // A named token inside a quoted grant, its creature type in the reminder after
-    // the quote (Tarmogoyf Nest, 2026-10-15).
+    // A named token inside a quoted grant, its creature type in the reminder after the quote (Tarmogoyf
+    // Nest).
     [InlineData("Tarmogoyf Nest", "Kindred Enchantment — Lhurgoyf Aura",
         "Enchant land\nEnchanted land has \"{1}{G}, {T}: Create a Tarmogoyf token.\" (It's a {1}{G} Lhurgoyf "
         + "creature with \"Tarmogoyf's power is equal to the number of card types among cards in all graveyards "
         + "and its toughness is equal to that number plus 1.\")")]
-    // Cloak THOSE CARDS, a pile with library cards in it (Become Anonymous, read
-    // 2026-10-27).
+    // Cloak THOSE CARDS, a pile with library cards in it (Become Anonymous).
     [InlineData("Become Anonymous", "Instant",
         "Exile target nontoken creature you own and the top two cards of your library in a face-down pile, "
         + "shuffle that pile, then cloak those cards. They enter tapped. (To cloak a card, put it onto the "
@@ -681,8 +635,8 @@ public sealed partial class EffectClassifierTests
         "Haste\nSurvival — At the beginning of your second main phase, if this creature is tapped, put three "
         + "+1/+1 counters on up to one target land you control. That land becomes a 0/0 Elemental creature in "
         + "addition to its other types. It gains haste until your next turn.")]
-    // The counters put on the card itself, or on a permanent of yours named by
-    // type, before "It becomes a 0/0" (2026-10-15).
+    // The counters put on the card itself, or on a permanent of yours named by type, before "It becomes a
+    // 0/0".
     [InlineData("Haunted Screen", "Artifact",
         "{T}: Add {W} or {B}.\n{T}, Pay 1 life: Add {G}, {U}, or {R}.\n{7}: Put seven +1/+1 counters on this "
         + "artifact. It becomes a 0/0 Spirit creature in addition to its other types. Activate only once.")]
@@ -703,8 +657,8 @@ public sealed partial class EffectClassifierTests
     [InlineData("Tireless Tracker", "Creature — Human Scout", "Whenever a land you control enters, investigate. (Create a Clue token.)")]
     [InlineData("Afterlife", "Instant", "Destroy target creature. It can't be regenerated. Its controller creates a 1/1 white Spirit creature token with flying.")]
     [InlineData("Phelddagrif", "Legendary Creature — Hippo", "{G}: Phelddagrif gains trample until end of turn. Target opponent creates a 1/1 green Hippo creature token.")]
-    // A NONCREATURE token named in passing makes nothing (2026-10-13), and
-    // cards put face down out of EXILE are reanimated, not made.
+    // A NONCREATURE token named in passing makes nothing, and cards put face down out of EXILE are
+    // reanimated, not made.
     [InlineData("Bloodroot Apothecary", "Creature — Squirrel Druid",
         "Toxic 2 (Players dealt combat damage by this creature also get two poison counters. A player with "
         + "ten or more poison counters loses the game.)\nWhen this creature enters, you and target opponent each "
@@ -715,11 +669,9 @@ public sealed partial class EffectClassifierTests
         + "Target player mills two cards, then exiles their graveyard.\nIII — Put all creature cards exiled with "
         + "this enchantment onto the battlefield face down under your control. They're 2/2 Cyberman artifact "
         + "creatures.")]
-    // Read 2026-10-15: the consolation body of the creature just destroyed goes to
-    // its controller (14 reviewed, none tagged); re-cloaking creatures already
-    // yours, a trigger that only watches a manifest dread, cards manifested out of
-    // a graveyard, and a non-creature token whose reminder mentions creatures make
-    // no body.
+    // The consolation body of the creature just destroyed goes to its controller; re-cloaking creatures
+    // already yours, a trigger that only watches a manifest dread, cards manifested out of a graveyard, and a
+    // non-creature token whose reminder mentions creatures make no body.
     [InlineData("Ovinomancer", "Creature — Human Wizard",
         "When this creature enters, sacrifice it unless you return three basic lands you control to their "
         + "owner's hand.\n{T}, Return this creature to its owner's hand: Destroy target creature. It can't be "
@@ -743,9 +695,8 @@ public sealed partial class EffectClassifierTests
         + "player, create a Treasure token.\" (It can't be blocked except by two or more creatures. The token is "
         + "an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nWhen enchanted creature "
         + "dies, draw a card.")]
-    // A TARGETED destroy stays the victim's with several targets too (Soul of
-    // Emancipation, 0 of 3 reviewed tagged), and so does the board of ONE target
-    // player (Mogg Infestation), 2026-11-28.
+    // A TARGETED destroy stays the victim's with several targets too (Soul of Emancipation), and so does the
+    // board of ONE target player (Mogg Infestation).
     [InlineData("Soul of Emancipation", "Creature — Avatar",
         "When this creature enters, destroy up to three other target nonland permanents. For each of those "
         + "permanents, its controller creates a 3/3 white Angel creature token with flying.")]
@@ -764,8 +715,7 @@ public sealed partial class EffectClassifierTests
     // The token that never says "creature token" because it is a copy of one.
     [InlineData("Kiki-Jiki, Mirror Breaker", "Legendary Creature — Goblin Shaman",
         "{T}: Create a token that's a copy of another target nonlegendary creature you control. That token gains haste.")]
-    // EACH PLAYER includes you, read 2026-10-15: every reviewed card on which each
-    // player creates a creature token is tagged.
+    // EACH PLAYER includes you.
     [InlineData("Waiting in the Weeds", "Sorcery",
         "Each player creates a 1/1 green Cat creature token for each untapped Forest they control.")]
     [InlineData("The War Games", "Enchantment — Saga",
@@ -783,9 +733,8 @@ public sealed partial class EffectClassifierTests
     [InlineData("Liege of the Hollows", "Creature — Spirit",
         "When this creature dies, each player may pay any amount of mana. Then each player creates a number "
         + "of 1/1 green Squirrel creature tokens equal to the amount of mana they paid this way.")]
-    // A MASS destroy that hands every controller a body is each player again,
-    // ruled 2026-11-28 ("è di massa"): Rampage of the Clans by name, The Phasing
-    // of Zhalfir reached.
+    // A MASS destroy that hands every controller a body is each player again (Rampage of the Clans, The
+    // Phasing of Zhalfir).
     [InlineData("Rampage of the Clans", "Instant",
         "Destroy all artifacts and enchantments. For each permanent destroyed this way, its controller "
         + "creates a 3/3 green Centaur creature token.")]
@@ -802,9 +751,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // An Adventure's or an Omen's spell face counts on its own, ruled 2026-10-30
-    // ("l'avventura conta a sé"): Animating Faerie tagged by hand, and the four
-    // untagged before the ruling handed back.
+    // An Adventure's or an Omen's spell face counts on its own (Animating Faerie).
     [InlineData("Animating Faerie // Bring to Life", "Creature — Faerie // Sorcery — Adventure",
         "Flying\nTarget noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 "
         + "counters on it.")]
@@ -827,8 +774,7 @@ public sealed partial class EffectClassifierTests
         "Menace, trample\nAt the beginning of your upkeep, you may sacrifice an artifact, enchantment, or "
         + "token. If you don't, tap this creature.\nCreate a 1/1 white Human creature token and a Food token. "
         + "(Then exile this card. You may cast the creature later from exile.)")]
-    // Any instant or sorcery face is cast on its own, read 2026-11-10: a modal
-    // back (Extus, tagged by hand) and a prepared creature's spell.
+    // Any instant or sorcery face is cast on its own: a modal back (Extus) and a prepared creature's spell.
     [InlineData("Extus, Oriq Overlord // Awaken the Blood Avatar", "Legendary Creature — Human Warlock // Sorcery",
         "Double strike\nMagecraft — Whenever you cast or copy an instant or sorcery spell, return target "
         + "nonlegendary creature card from your graveyard to your hand.\nAs an additional cost to cast this "
@@ -845,18 +791,15 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A copy of a CREATURE spell becomes a token and is Tokens, not Redirect,
-    // ruled 2026-09-28: "copia una magia creature è Token".
+    // A copy of a CREATURE spell becomes a token and is Tokens, not Redirect.
     [InlineData("Case of the Shifting Visage", "Enchantment — Case",
         "At the beginning of your upkeep, surveil 1.\nTo solve — There are fifteen or more cards in your "
         + "graveyard. (If unsolved, solve at the beginning of your end step.)\nSolved — Whenever you cast a "
         + "nonlegendary creature spell, copy that spell. (The copy becomes a token.)")]
-    // Double Down and Thurid moved 2026-11-10 to
-    // Classify_ATribesSpellCopied_IsNotTokens (the tribal rule).
     [InlineData("Jackal, Genius Geneticist", "Legendary Creature — Human Scientist Villain",
         "Trample\nWhenever you cast a creature spell with mana value equal to Jackal's power, copy that spell, "
         + "except the copy isn't legendary. Then put a +1/+1 counter on Jackal. (The copy becomes a token.)")]
-    // 'You may copy it' is the same copy, read 2026-11-10.
+    // 'You may copy it' is the same copy.
     [InlineData("Donal, Herald of Wings", "Legendary Creature — Human Wizard",
         "Whenever you cast a nonlegendary creature spell with flying, you may copy it, except the copy is a "
         + "1/1 Spirit in addition to its other types. Do this only once each turn. (The copy becomes a token.)")]
@@ -869,17 +812,12 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A TRIBE's spell copied is the 2026-10-27 tribal rule, ruled 2026-11-10
-    // ('Fuori, come 10-27'): the card does not make the body by itself. Thurid,
-    // Archmage of Echoes and Double Down untagged by name (moved here from the
-    // Tokens theories), Tawnos untagged by hand; demonstrate's reminder hands an
-    // opponent a copy (Silverquill Lecturer, untagged). Archmage's copy is
-    // out on two counts since 2026-12-13: a tribe's spell, and a PERMANENT
-    // spell, which asks for no creature. No store card prints the permanent
-    // wording without a tribe, so this case stays green with either one
-    // alone; it goes red only with both gone (the cast branch of
-    // BlankTribalBodyTriggers returning the line, and "permanent" back in
-    // CopiesYourCreatureSpell).
+    // A TRIBE's spell copied falls under the tribal rule: the card does not make the body by itself (Thurid,
+    // Mare of Destiny, Double Down, Tawnos). Demonstrate's reminder hands an opponent a copy (Silverquill
+    // Lecturer). Archmage's copy is out on two counts: a tribe's spell, and a PERMANENT spell, which asks for
+    // no creature. No store card prints the permanent wording without a tribe, so this case stays green with
+    // either one alone; it goes red only with both gone (the cast branch of BlankTribalBodyTriggers returning
+    // the line, and "permanent" back in CopiesYourCreatureSpell).
     [InlineData("Thurid, Mare of Destiny", "Legendary Creature — Pegasus",
         "Flying, lifelink\nWhenever you cast a Pegasus, Unicorn, or Horse creature spell, copy it. (The copy "
         + "becomes a token.)\nOther Pegasi, Unicorns, and Horses you control get +1/+1.")]
@@ -901,24 +839,21 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Any token of yours made a creature is a body like an animated artifact,
-    // ruled 2026-10-27 on Halsin, Emerald Archdruid (Tokens, niente Buff).
+    // Any token of yours made a creature is a body like an animated artifact (Halsin, Emerald Archdruid).
     [InlineData("Halsin, Emerald Archdruid", "Legendary Creature — Elf Druid",
         "{1}: Until end of turn, target token you control becomes a green Bear creature with base power and "
         + "toughness 4/4 in addition to its other colors and types.\nChoose a Background (You can have a "
         + "Background as a second commander.)")]
-    public void Classify_TheOctober27BuffPass_ATokenMadeACreature_IsTokens(string name, string typeLine, string oracle)
+    public void Classify_ATokenMadeACreature_IsTokens(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
 
     [Theory]
-    // Ruled 2026-10-24. Any NONCREATURE card cast face down is a 2/2 body, like
-    // the land (Gift of Doom tagged; Concealed Weapon and True Identity
-    // realigned). You AND that player each creating is one for you too (Master of
-    // Ceremonies, Sylvan Offering). Squad keeps its bodies (Sicarian Infiltrator,
-    // a slip). A copy of a permanent on the battlefield is still a body: the
-    // PERMANENT CARD veto must not reach Doppelgang or Extravagant Replication.
+    // Any NONCREATURE card cast face down is a 2/2 body, like the land (Gift of Doom, Concealed Weapon, True
+    // Identity). You AND that player each creating is one for you too (Master of Ceremonies, Sylvan
+    // Offering). Squad keeps its bodies (Sicarian Infiltrator). A copy of a permanent on the battlefield is
+    // still a body: the PERMANENT CARD veto must not reach Doppelgang or Extravagant Replication.
     [InlineData("Gift of Doom", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature has deathtouch and indestructible.\nMorph—Sacrifice another "
         + "creature. (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for "
@@ -948,17 +883,15 @@ public sealed partial class EffectClassifierTests
     [InlineData("Extravagant Replication", "Enchantment",
         "At the beginning of your upkeep, create a token that's a copy of another target nonland permanent "
         + "you control.")]
-    public void Classify_TheOctober24TokensPass_IsTokens(string name, string typeLine, string oracle)
+    public void Classify_FaceDownCardsSharedBodiesAndPermanentCopies_IsTokens(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
 
     [Theory]
-    // Ruled 2026-10-24. A token copy of a nonland PERMANENT CARD from a graveyard
-    // asks for no creature (Tamiyo, Compleated Sage, untagged by hand). A Vehicle
-    // that becomes a creature on its own is not a body it makes, against 19
-    // reviewed (Weatherlight Compleated a slip, War Balloon). The Treasure you and
-    // an opponent each create is still no body (Bloodroot Apothecary).
+    // A token copy of a nonland PERMANENT CARD from a graveyard asks for no creature (Tamiyo, Compleated
+    // Sage). A Vehicle that becomes a creature on its own is not a body it makes (Weatherlight Compleated,
+    // War Balloon). The Treasure you and an opponent each create is still no body (Bloodroot Apothecary).
     [InlineData("Tamiyo, Compleated Sage", "Legendary Planeswalker — Tamiyo",
         "Compleated ({G/U/P} can be paid with {G}, {U}, or 2 life. If life was paid, this planeswalker enters "
         + "with two fewer loyalty counters.)\n+1: Tap up to one target artifact or creature. It doesn't untap "
@@ -975,17 +908,15 @@ public sealed partial class EffectClassifierTests
         "Flying\n{1}: Put a fire counter on this Vehicle.\nAs long as this Vehicle has three or more fire "
         + "counters on it, it's an artifact creature.\nCrew 3 (Tap any number of creatures you control with "
         + "total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)")]
-    public void Classify_TheOctober24TokensPass_IsNotTokens(string name, string typeLine, string oracle)
+    public void Classify_ACardCopyAVehicleOrASharedTreasure_IsNotTokens(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
 
     [Theory]
-    // Read 2026-11-05 under the 2026-10-13 ruling (a land or artifact that
-    // animates itself is a body): an artifact that BECOMES an X/X (Ebony Fly,
-    // Chimeric Staff, Angel's Tomb, Riddleform), and the base power and toughness
-    // after the word creature (Mimic; Dire Mimic, reviewed 11-03 without the tag,
-    // is handed back with it).
+    // A land or artifact that animates itself is a body: an artifact that BECOMES an X/X (Ebony Fly, Chimeric
+    // Staff, Angel's Tomb, Riddleform), and the base power and toughness after the word creature (Mimic, Dire
+    // Mimic).
     [InlineData("Ebony Fly", "Artifact",
         "This artifact enters tapped.\n{T}: Add {C}.\n{4}: Roll a d6. Until end of turn, you may have this "
         + "artifact become an X/X Insect artifact creature with flying, where X is the result.\nWhenever this "
@@ -1005,7 +936,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Angel's Tomb", "Artifact",
         "Whenever a creature you control enters, you may have this artifact become a 3/3 white Angel artifact "
         + "creature with flying until end of turn.")]
-    public void Classify_TheNovember5Readings_AnArtifactThatAnimatesItself_IsTokens(string name, string typeLine, string oracle)
+    public void Classify_AnArtifactThatAnimatesItself_IsTokens(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
@@ -1017,15 +948,14 @@ public sealed partial class EffectClassifierTests
         "This land enters tapped.\n{T}: Add one mana of any type that a land you control could produce.\n{3}: "
         + "Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest "
         + "mana value among your commanders. It's still a land.")]
-    public void Classify_TheNovember5Readings_ACommandersXAnimation_IsNotTokens(string name, string typeLine, string oracle)
+    public void Classify_ACommandersXAnimation_IsNotTokens(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
 
     [Theory]
-    // Read 2026-11-05 under the 2026-09-25 ruling (a noncreature turned into a 0/0
-    // creature with counters is a body): Tawnos's Tinkering, Tokens + Buff by
-    // hand, and the cards that word it the same way.
+    // A noncreature turned into a 0/0 creature with counters is a body: Tawnos's Tinkering and the cards that
+    // word it the same way.
     [InlineData("Tawnos's Tinkering", "Instant",
         "Put two +1/+1 counters on target artifact, creature, or land you control. Untap that permanent. If "
         + "it isn't a creature, it becomes a 0/0 creature in addition to its other types.")]
@@ -1045,23 +975,21 @@ public sealed partial class EffectClassifierTests
         + "target artifact cards from your graveyard to your hand.\n{4}{U}: Level 3\nAt the beginning of combat "
         + "on your turn, put three +1/+1 counters on target artifact you control. If it isn't a creature, it "
         + "becomes a 0/0 Robot creature in addition to its other types.")]
-    public void Classify_TheNovember5Readings_CountersOnAPermanentThatMayNotBeACreature_IsTokens(string name, string typeLine, string oracle)
+    public void Classify_CountersOnAPermanentThatMayNotBeACreature_IsTokens(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
 
     [Theory]
-    // Read 2026-11-05 under the 2026-09-24 rule: the decayed reminder, sacrifice
-    // it at end of combat, is the token's own life and no repeat of the ability. A
-    // creature making one decayed Zombie once is not Tokens (Falcon Abomination,
-    // reviewed untagged).
+    // The decayed reminder, sacrifice it at end of combat, is the token's own life and no repeat of the
+    // ability. A creature making one decayed Zombie once is not Tokens (Falcon Abomination).
     [InlineData("Falcon Abomination", "Creature — Zombie Bird",
         "Flying\nWhen this creature enters, create a 2/2 black Zombie creature token with decayed. (It can't "
         + "block. When it attacks, sacrifice it at end of combat.)")]
     [InlineData("Hobbling Zombie", "Creature — Zombie",
         "Deathtouch\nWhen this creature dies, create a 2/2 black Zombie creature token with decayed. (It can't "
         + "block. When it attacks, sacrifice it at end of combat.)")]
-    public void Classify_TheNovember5Readings_OneDecayedZombieOnce_IsNotTokens(string name, string typeLine, string oracle)
+    public void Classify_OneDecayedZombieOnce_IsNotTokens(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
@@ -1078,78 +1006,74 @@ public sealed partial class EffectClassifierTests
         "At the beginning of your end step, if you control no creatures with decayed, create a 2/2 black "
         + "Zombie creature token with decayed. (It can't block. When it attacks, sacrifice it at end of "
         + "combat.)")]
-    public void Classify_TheNovember5Readings_ADecayedMakerThatRepeats_IsTokens(string name, string typeLine, string oracle)
+    public void Classify_ADecayedMakerThatRepeats_IsTokens(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
 
     [Theory]
-    // Read 2026-11-12: a die's table rows belong to the roll, so a token copy made
-    // on Delina's attack trigger, one line below the roll, is made on every
-    // attack.
+    // A die's table rows belong to the roll, so a token copy made on Delina's attack trigger, one line below
+    // the roll, is made on every attack.
     [InlineData("Delina, Wild Mage", "Legendary Creature — Elf Shaman",
         "Whenever Delina attacks, choose target creature you control, then roll a d20.\n1—14 | Create a tapped "
         + "and attacking token that's a copy of that creature, except it's not legendary and it has \"At end of "
         + "combat, exile this token.\"\n15—20 | Create one of those tokens. You may roll again.")]
-    public void Classify_TheNovember12Readings_ADieRowUnderARepeatingTrigger_IsTokens(string name, string typeLine, string oracle)
+    public void Classify_ADieRowUnderARepeatingTrigger_IsTokens(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
 
     [Theory]
-    // Read 2026-11-12: a cost that sacrifices ANOTHER member of a tribe is the
-    // trigger on another in a cost's clothes (Cleaver Skaab, untagged by hand).
+    // A cost that sacrifices ANOTHER member of a tribe is the trigger on another in a cost's clothes (Cleaver
+    // Skaab).
     [InlineData("Cleaver Skaab", "Creature — Zombie Horror",
         "{3}, {T}, Sacrifice another Zombie: Create two tokens that are copies of the sacrificed creature.")]
-    public void Classify_TheNovember12Readings_ACostThatSacrificesAnotherOfATribe_IsNotTokens(string name, string typeLine, string oracle)
+    public void Classify_ACostThatSacrificesAnotherOfATribe_IsNotTokens(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
 
     [Theory]
-    // Read 2026-11-12: the bodies a creature makes as it enters and as it dies are
-    // counted together, as encore's are (Specimen Collector, two plus one).
+    // The bodies a creature makes as it enters and as it dies are counted together, as encore's are (Specimen
+    // Collector, two plus one).
     [InlineData("Specimen Collector", "Creature — Vedalken Wizard",
         "When this creature enters, create a 1/1 green Squirrel creature token and a 0/3 blue Crab creature "
         + "token.\nWhen this creature dies, create a token that's a copy of target token you control.")]
-    public void Classify_TheNovember12Readings_BodiesOfOneLifeCountedTogether_IsTokens(string name, string typeLine, string oracle)
+    public void Classify_BodiesOfOneLifeCountedTogether_IsTokens(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
 
     [Theory]
-    // 2026-11-24: an animated land (Crawling Barrens) is a body; Volo copies a
-    // creature spell that doesn't share a creature type, which is not tribal.
+    // An animated land (Crawling Barrens) is a body; Volo copies a creature spell that doesn't share a
+    // creature type, which is not tribal.
     [InlineData("Crawling Barrens", "Land",
         "{T}: Add {C}.\n{4}: Put two +1/+1 counters on this land. Then you may have it become a 0/0 Elemental "
         + "creature until end of turn. It's still a land.")]
     [InlineData("Volo, Guide to Monsters", "Legendary Creature — Human Wizard",
         "Whenever you cast a creature spell that doesn't share a creature type with a creature you control or "
         + "a creature card in your graveyard, copy that spell. (A copy of a creature spell becomes a token.)")]
-    public void Classify_TheNovember24Readings_IsTokens(string name, string typeLine, string oracle)
+    public void Classify_AnAnimatedLandOrANonTribalSpellCopy_IsTokens(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
 
     [Theory]
-    // 2026-11-24: Jace, Mirror Mage copies itself, a planeswalker, not a creature
-    // body.
+    // Jace, Mirror Mage copies itself, a planeswalker, not a creature body.
     [InlineData("Jace, Mirror Mage", "Legendary Planeswalker — Jace",
         "Kicker {2}\nWhen Jace enters, if Jace was kicked, create a token that's a copy of Jace, except it's "
         + "not legendary and its starting loyalty is 1.\n+1: Scry 2.\n0: Draw a card and reveal it. Remove a "
         + "number of loyalty counters equal to that card's mana value from Jace.")]
-    public void Classify_TheNovember24Readings_ACopyOfAPlaneswalker_IsNotTokens(string name, string typeLine, string oracle)
+    public void Classify_ACopyOfAPlaneswalker_IsNotTokens(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
 
     [Theory]
-    // Read 2026-12-06: an enchantment that calls itself 'this permanent' and
-    // animates itself (the Hidden, Opal and Veiled cycles, 17 of 17 by hand;
-    // Veiled Sentry with no printed size); one trigger on 'enters or dies' makes
-    // its bodies twice (Goblin Marshal, two plus two). Ruled 2026-12-08: every
-    // enchantment or artifact made a creature (Opalescence by hand, Titania's Song
-    // handed back).
+    // An enchantment that calls itself 'this permanent' and animates itself (the Hidden, Opal and Veiled
+    // cycles; Veiled Sentry with no printed size); one trigger on 'enters or dies' makes its bodies twice
+    // (Goblin Marshal, two plus two). Every enchantment or artifact made a creature (Opalescence, Titania's
+    // Song).
     [InlineData("Hidden Ancients", "Enchantment",
         "When an opponent casts an enchantment spell, if this permanent is an enchantment, it becomes a 5/5 "
         + "Treefolk creature.")]
@@ -1167,29 +1091,26 @@ public sealed partial class EffectClassifierTests
         "Each noncreature artifact loses all abilities and becomes an artifact creature with power and "
         + "toughness each equal to its mana value. If this enchantment leaves the battlefield, this effect "
         + "continues until end of turn.")]
-    public void Classify_TheDecember6Readings_IsTokens(string name, string typeLine, string oracle)
+    public void Classify_AnimatedPermanentsAndBodiesMadeTwice_IsTokens(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
 
     [Theory]
-    // 2026-12-06: 'enters or dies, create a' token is two bodies, still under
-    // three (Mogg War Marshal; 5 of 5 reviewed untagged).
+    // 'enters or dies, create a' token is two bodies, still under three (Mogg War Marshal).
     [InlineData("Mogg War Marshal", "Creature — Goblin Warrior",
         "Echo {1}{R} (At the beginning of your upkeep, if this came under your control since the beginning of "
         + "your last upkeep, sacrifice it unless you pay its echo cost.)\nWhen this creature enters or dies, "
         + "create a 1/1 red Goblin creature token.")]
-    public void Classify_TheDecember6Readings_OneBodyOnEntersOrDies_IsNotTokens(string name, string typeLine, string oracle)
+    public void Classify_OneBodyOnEntersOrDies_IsNotTokens(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
 
     [Theory]
-    // Read 2026-12-12: an enchantment that animates itself with no printed
-    // size (Beorn's Hospitality, under the 2026-10-15 enchantment ruling, 5 of 5
-    // reviewed tagged), and a trigger on every player's turn or spell that hands
-    // its bodies to 'that player' or 'they', who is you as well (Infernal Genesis,
-    // Nantuko Shrine, under the 2026-10-15 'each player includes you').
+    // An enchantment that animates itself with no printed size (Beorn's Hospitality), and a trigger on every
+    // player's turn or spell that hands its bodies to 'that player' or 'they', who is you as well (Infernal
+    // Genesis, Nantuko Shrine).
     [InlineData("Beorn's Hospitality", "Enchantment",
         "Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature you "
         + "control.\n{5}{G}{G}: This enchantment becomes a Bear creature in addition to its other types and "
@@ -1201,28 +1122,26 @@ public sealed partial class EffectClassifierTests
     [InlineData("Nantuko Shrine", "Enchantment",
         "Whenever a player casts a spell, that player creates X 1/1 green Squirrel creature tokens, where X "
         + "is the number of cards in all graveyards with the same name as that spell.")]
-    public void Classify_TheDecember12Readings_IsTokens(string name, string typeLine, string oracle)
+    public void Classify_SizelessAnimationsAndBodiesForThatPlayer_IsTokens(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
 
     [Theory]
-    // The 2026-12-12 reading of 'that player creates' stays on a trigger of EVERY
-    // player: after a target (Mogg Infestation) the bodies are the target's.
+    // 'That player creates' reaches you only on a trigger of EVERY player: after a target (Mogg Infestation)
+    // the bodies are the target's.
     [InlineData("Mogg Infestation", "Sorcery",
         "Destroy all creatures target player controls. For each creature that died this way, that player "
         + "creates two 1/1 red Goblin creature tokens.")]
-    public void Classify_TheDecember12Readings_ThatPlayerAfterATarget_IsNotTokens(string name, string typeLine, string oracle)
+    public void Classify_ThatPlayerAfterATarget_IsNotTokens(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
 
     [Theory]
-    // Ruled 2026-12-17: a noncreature card that transforms into a creature is no
-    // body besides the card. Its creature face is the card itself, which the
-    // counts already take as a creature, since the macro type reads every face of
-    // the type line (58 of 59 reviewed untagged when ruled; Skin Invasion, the one
-    // tagged, overturned). An Aura, a Saga and a battle.
+    // A noncreature card that transforms into a creature is no body besides the card. Its creature face is
+    // the card itself, which the counts already take as a creature, since the macro type reads every face of
+    // the type line. An Aura, a Saga and a battle.
     [InlineData("Skin Invasion // Skin Shedder", "Enchantment — Aura // Creature — Insect Horror",
         "Enchant creature\nEnchanted creature attacks each combat if able.\nWhen enchanted creature dies, "
         + "return this card to the battlefield transformed under your control.")]
@@ -1237,7 +1156,7 @@ public sealed partial class EffectClassifierTests
         + "defeated, exile it, then cast it transformed.)\nWhen this Siege enters, it deals 3 damage to each "
         + "creature and each planeswalker.\nWard—Pay 2 life.\nWhenever you cast a spell, this creature deals 2 "
         + "damage to each opponent.")]
-    public void Classify_TheDecember17Ruling_ANoncreatureCardThatTransformsIntoACreature_IsNotTokens(string name, string typeLine, string oracle)
+    public void Classify_ANoncreatureCardThatTransformsIntoACreature_IsNotTokens(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
@@ -1277,7 +1196,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Druid's Deliverance", "Instant",
         "Prevent all combat damage that would be dealt to you this turn. Populate. (Create a token that's a "
         + "copy of a creature token you control.)")]
-    public void Classify_TheDecember20Readings_IsTokens(string name, string typeLine, string oracle)
+    public void Classify_AnimatedLandTypesControllersCopiesAndPopulate_IsTokens(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
@@ -1288,7 +1207,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Awakener Druid", "Creature — Human Druid",
         "When this creature enters, target Forest becomes a 4/5 green Treefolk creature for as long as this "
         + "creature remains on the battlefield. It's still a land.")]
-    public void Classify_TheDecember20Readings_ACreatureAnimatingOneForestOnce_IsNotTokens(string name, string typeLine, string oracle)
+    public void Classify_ACreatureAnimatingOneForestOnce_IsNotTokens(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
@@ -1300,7 +1219,7 @@ public sealed partial class EffectClassifierTests
         "Shadow (This creature can block or be blocked by only creatures with shadow.)\nAttacking Ninjas and "
         + "Rogues you control have deathtouch.\nWhenever one or more Ninjas and/or Rogues you control deal "
         + "combat damage to a player, create a 1/1 black Rat Rogue creature token.")]
-    public void Classify_TheDecember23Reading_ATriggerOnEitherOfTwoTribes_IsTokens(string name, string typeLine, string oracle)
+    public void Classify_ATriggerOnEitherOfTwoTribes_IsTokens(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
@@ -1327,7 +1246,7 @@ public sealed partial class EffectClassifierTests
         "Destroy target tapped creature.\nAwaken 3—{5}{W} (If you cast this spell for {5}{W}, also put three "
         + "+1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's "
         + "still a land.)")]
-    public void Classify_TheDecember24Reading_Awaken_IsTokens(string name, string typeLine, string oracle)
+    public void Classify_Awaken_IsTokens(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }
@@ -1409,7 +1328,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-12-25: the creature is one of yours, traded for a better body.
+    // The creature is one of yours, traded for a better body.
     [InlineData("Sarkhan the Mad", "Legendary Planeswalker — Sarkhan",
         "0: Reveal the top card of your library and put it into your hand. Sarkhan deals damage to himself "
         + "equal to that card's mana value.\n−2: Target creature's controller sacrifices it, then that player "
@@ -1418,7 +1337,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Mercy Killing", "Instant",
         "Target creature's controller sacrifices it, then creates X 1/1 green and white Elf Warrior creature "
         + "tokens, where X is that creature's power.")]
-    public void Classify_TheDecember25Ruling_ACreatureSacrificedByItsControllerForABetterBody_IsTokens(string name, string typeLine, string oracle)
+    public void Classify_ACreatureSacrificedByItsControllerForABetterBody_IsTokens(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
     }

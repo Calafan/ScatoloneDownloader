@@ -6,16 +6,14 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Theory]
-    // Taking a card out of their revealed hand into exile is Discard (2026-09-25),
-    // Intimidation Tactics by name the same day.
+    // Taking a card out of their revealed hand into exile is Discard (Intimidation Tactics).
     [InlineData("Aggressive Negotiations", "Sorcery",
         "Target opponent reveals their hand. You choose a nonland card from it and exile that card. Put a "
         + "+1/+1 counter on up to one target creature you control.")]
     [InlineData("Intimidation Tactics", "Sorcery",
         "Target opponent reveals their hand. You choose an artifact or creature card from it. Exile that "
         + "card.\nCycling {3} ({3}, Discard this card: Draw a card.)")]
-    // Read 2026-11-29: the card chosen from their graveyard
-    // OR hand, Discard by hand on 2 of 2 reviewed.
+    // The card chosen from their graveyard OR hand.
     [InlineData("Memory Leak", "Sorcery",
         "Target opponent reveals their hand. You choose a nonland card from that player's graveyard or hand "
         + "and exile it.\nCycling {1} ({1}, Discard this card: Draw a card.)")]
@@ -29,12 +27,10 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Five wordings read 2026-09-28, each tagged on every reviewed card using
-    // it: the punisher's "unless that player … discards a card", the chosen card
-    // discarded by a pronoun ("they discard it", "the player discards that
-    // card"), "they discard a card" after a player is named, a list ("sacrifices
-    // a creature, discards a card"), and the name search through a hand. Tinybones
-    // pins that a card watching a discard AND causing one keeps the tag.
+    // The punisher's "unless that player … discards a card", the chosen card discarded by a pronoun ("they
+    // discard it", "the player discards that card"), "they discard a card" after a player is named, a list
+    // ("sacrifices a creature, discards a card"), and the name search through a hand. Tinybones shows that a
+    // card watching a discard AND causing one keeps the tag.
     [InlineData("Perforating Artist", "Creature — Devil",
         "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nRaid — At the "
         + "beginning of your end step, if you attacked this turn, each opponent loses 3 life unless that player "
@@ -95,13 +91,11 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-09-28, each settling a split: a card EXILED from their hand
-    // (Unscrupulous Agent, the same sentence as Ruthless Negotiation;
-    // Crabomination's card at random), a card chosen from their hand and put on
-    // their LIBRARY (Painful Memories, as Agonizing Memories), the whole hand
-    // looked at and EXILED (Apple of Eden, "come Wheel of Fortune e sorelle"), a
-    // symmetric REPLACEMENT of the draw (Chains of Mephistopheles), and Nicol
-    // Bolas's "that player discards their hand", whose missing tag was a slip.
+    // Each of these is Discard: a card EXILED from their hand (Unscrupulous Agent, the same sentence as
+    // Ruthless Negotiation; Crabomination's card at random), a card chosen from their hand and put on their
+    // LIBRARY (Painful Memories, as Agonizing Memories), the whole hand looked at and EXILED (Apple of Eden),
+    // a symmetric REPLACEMENT of the draw (Chains of Mephistopheles), and Nicol Bolas's "that player discards
+    // their hand".
     [InlineData("Unscrupulous Agent", "Creature — Elf Detective",
         "When this creature enters, target opponent exiles a card from their hand.")]
     [InlineData("Crabomination", "Creature — Crab Demon",
@@ -124,21 +118,19 @@ public sealed partial class EffectClassifierTests
     [InlineData("Nicol Bolas", "Legendary Creature — Elder Dragon",
         "Flying\nAt the beginning of your upkeep, sacrifice Nicol Bolas unless you pay {U}{B}{R}.\nWhenever "
         + "Nicol Bolas deals damage to an opponent, that player discards their hand.")]
-    // Confirmed 2026-09-29: a punisher that offers the OPPONENTS the choice
-    // outright, "each opponent may sacrifice … or discard a card".
+    // A punisher that offers the OPPONENTS the choice outright, "each opponent may sacrifice … or discard a
+    // card".
     [InlineData("Osseous Sticktwister", "Artifact Creature — Scarecrow",
         "Lifelink\nDelirium — At the beginning of your end step, if there are four or more card types among "
         + "cards in your graveyard, each opponent may sacrifice a nonland permanent of their choice or discard "
         + "a card. Then this creature deals damage equal to its power to each opponent who didn't sacrifice a "
         + "permanent or discard a card this way.")]
-    // The hand looked at and a card exiled from it in a second sentence: Deep-
-    // Cavern Bat, tagged by the human on 2026-09-29.
+    // The hand looked at and a card exiled from it in a second sentence (Deep-Cavern Bat).
     [InlineData("Deep-Cavern Bat", "Creature — Bat",
         "Flying, lifelink\nWhen this creature enters, look at target opponent's hand. You may exile a nonland "
         + "card from it until this creature leaves the battlefield.")]
-    // Read 2026-11-10: the exile from their hand written as
-    // YOURS, 'exile all cards from that player's hand' (Elder Brain, Thought
-    // Distortion; 3 of 3 reviewed with Isildur's Fateful Strike).
+    // The exile from their hand written as YOURS, 'exile all cards from that player's hand' (Elder Brain,
+    // Thought Distortion, Isildur's Fateful Strike).
     [InlineData("Elder Brain", "Creature — Horror",
         "Menace\nWhenever this creature attacks a player, exile all cards from that player's hand, then they "
         + "draw that many cards. You may play lands and cast spells from among the exiled cards for as long as "
@@ -153,12 +145,10 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-09-28: "each player MAY discard" is a choice everybody makes,
-    // you included, and attacks nobody's hand (Mind Bomb; The Death of Gwen
-    // Stacy, whose hand tag was corrected); a card exiled that they may still
-    // PLAY is not lost (Lightstall Inquisitor, Elkin Lair); and a discard of
-    // YOUR OWN is a cost — the four hand tags that said otherwise were ruled
-    // errors (Professor Zei, Sabin, Stormbind, Summon: G.F. Ifrit).
+    // "Each player MAY discard" is a choice everybody makes, you included, and attacks nobody's hand (Mind
+    // Bomb, The Death of Gwen Stacy); a card exiled that they may still PLAY is not lost (Lightstall
+    // Inquisitor, Elkin Lair), unless you chose it from a hand you looked at; and a discard of YOUR OWN is a
+    // cost (Professor Zei, Sabin, Stormbind, Summon: G.F. Ifrit).
     [InlineData("Mind Bomb", "Sorcery",
         "Each player may discard up to three cards. Mind Bomb deals damage to each player equal to 3 minus "
         + "the number of cards they discarded this way.")]
@@ -186,8 +176,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Summon: G.F. Ifrit", "Enchantment Creature — Saga Demon",
         "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\nI, II — You "
         + "may discard a card. If you do, draw a card.\nIII, IV — Add {R}.")]
-    // Confirmed 2026-09-29: a SYMMETRIC punisher follows "each player may
-    // discard" — everybody chooses, you included.
+    // A SYMMETRIC punisher follows "each player may discard": everybody chooses, you included.
     [InlineData("Possessed Portal", "Artifact",
         "If a player would draw a card, that player skips that draw instead.\nAt the beginning of each end "
         + "step, each player sacrifices a permanent of their choice unless they discard a card.")]
@@ -196,12 +185,7 @@ public sealed partial class EffectClassifierTests
         + "their choice. If that player can't, they discard a card, they lose 2 life, you draw a card, you gain "
         + "2 life, you create a 2/2 white Knight creature token with vigilance, then you sacrifice this "
         + "enchantment.")]
-    // Elite Spellbinder sat here until 2026-10-15, when the card YOU choose
-    // from a hand you looked at was ruled Discard even though its owner may
-    // still play it (Invasion of Gobakhan, in
-    // Classify_TheOctoberSmallGaps_CarryTheTag).
-    // Read 2026-11-10: a name search that starts from a card
-    // in a GRAVEYARD (Kotose, untagged; Deadly Cover-Up the same).
+    // A name search that starts from a card in a GRAVEYARD (Kotose, Deadly Cover-Up).
     [InlineData("Kotose, the Silent Spider", "Legendary Creature — Human Ninja",
         "When Kotose enters, exile target card other than a basic land card from an opponent's graveyard. "
         + "Search that player's graveyard, hand, and library for any number of cards with the same name as that "
@@ -227,14 +211,11 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-10 with the definition (Hymn to Tourach): a hand shuffled into
-    // its library when the card makes everybody, or a player it names, do it
-    // ('anche Timetwister o Wheel of Fortune lo sono perché scegli tu quando
-    // farlo'; Winds of Change reached, Sway of the Stars past the graveyard and
-    // the permanents, Jace's -12 on 'that player'), and a card of their hand put
-    // back on their library: Jester's Mask by name, where you then pick their new
-    // hand, Chittering Rats and Sadistic Augermage, where they pick the card and
-    // lose the draw ('perde una pescata').
+    // Discard, defined from Hymn to Tourach: a hand shuffled into its library when the card makes everybody,
+    // or a player it names, do it, because you choose when (Timetwister, Wheel of Fortune, Winds of Change,
+    // Sway of the Stars past the graveyard and the permanents, Jace's -12 on 'that player'), and a card of
+    // their hand put back on their library: Jester's Mask, where you then pick their new hand, Chittering
+    // Rats and Sadistic Augermage, where they pick the card and lose the draw.
     [InlineData("Timetwister", "Sorcery",
         "Each player shuffles their hand and graveyard into their library, then draws seven cards. (Then put "
         + "Timetwister into its owner's graveyard.)")]
@@ -256,19 +237,17 @@ public sealed partial class EffectClassifierTests
         "When this creature enters, target opponent puts a card from their hand on top of their library.")]
     [InlineData("Sadistic Augermage", "Creature — Human Wizard",
         "When this creature dies, each player puts a card from their hand on top of their library.")]
-    public void Classify_TheNovember10Definition_AHandShuffledOrPutBack_IsDiscard(string name, string typeLine, string oracle)
+    public void Classify_AHandShuffledOrPutBack_IsDiscard(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
     }
 
     [Theory]
-    // Ruled 2026-11-10, the other side of the same definition: Teferi's Puzzle Box
-    // resets every hand every draw step by itself, nobody chooses when, and
-    // Widespread Panic waits on THEIR shuffle; Step Between Worlds lets each
-    // player choose and Weftwalking shuffles your own hand; 'discards ANY NUMBER
-    // of cards, then draws that many' is the same choice as 'each player may
-    // discard', a loot given away (Flux -Discard by name, Steal the Show and
-    // Fervent Mastery the same words).
+    // Not Discard by the same definition: Teferi's Puzzle Box resets every hand every draw step by itself,
+    // nobody chooses when, and Widespread Panic waits on THEIR shuffle; Step Between Worlds lets each player
+    // choose and Weftwalking shuffles your own hand; 'discards ANY NUMBER of cards, then draws that many' is
+    // the same choice as 'each player may discard', a loot given away (Flux, Steal the Show, Fervent
+    // Mastery).
     [InlineData("Teferi's Puzzle Box", "Artifact",
         "At the beginning of each player's draw step, that player puts the cards in their hand on the bottom "
         + "of their library in any order, then draws that many cards.")]
@@ -294,14 +273,13 @@ public sealed partial class EffectClassifierTests
         "You may pay {2}{R}{R} rather than pay this spell's mana cost.\nIf the {2}{R}{R} cost was paid, an "
         + "opponent discards any number of cards, then draws that many cards.\nSearch your library for up to "
         + "three cards, put them into your hand, shuffle, then discard three cards at random.")]
-    public void Classify_TheNovember10Definition_NotChosenWhenOrTheirOwnChoice_IsNotDiscard(string name, string typeLine, string oracle)
+    public void Classify_NotChosenWhenOrTheirOwnChoice_IsNotDiscard(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
     }
 
     [Theory]
-    // 2026-11-24 (V): ward-discard and its reminder text is a toll on their spell,
-    // not a Discard; 9 of 10 reviewed untagged.
+    // Ward-discard and its reminder text is a toll on their spell, not a Discard.
     [InlineData("Westgate Regent", "Creature — Vampire",
         "Flying\nWard—Discard a card. (Whenever this creature becomes the target of a spell or ability an "
         + "opponent controls, counter it unless that player discards a card.)\nWhenever this creature deals "
@@ -311,15 +289,14 @@ public sealed partial class EffectClassifierTests
     [InlineData("Sunset Saboteur", "Creature — Human Rogue",
         "Menace\nWard—Discard a card.\nWhenever this creature attacks, put a +1/+1 counter on target creature "
         + "an opponent controls.")]
-    public void Classify_TheNovember24Ruling_AWardPaidInADiscard_IsNotDiscard(string name, string typeLine, string oracle)
+    public void Classify_AWardPaidInADiscard_IsNotDiscard(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
     }
 
     [Theory]
-    // 2026-12-12: 'Each player exiles two cards from their hand' (Mind Swords) and
-    // a card revealed at random from their hand and exiled (Planeswalker's
-    // Mischief), both Discard by hand 12-10.
+    // 'Each player exiles two cards from their hand' (Mind Swords) and a card revealed at random from their
+    // hand and exiled (Planeswalker's Mischief).
     [InlineData("Mind Swords", "Sorcery",
         "If you control a Swamp, you may sacrifice a creature rather than pay this spell's mana cost.\nEach "
         + "player exiles two cards from their hand.")]
@@ -328,30 +305,28 @@ public sealed partial class EffectClassifierTests
         + "card, exile it. You may cast it without paying its mana cost for as long as it remains exiled. At "
         + "the beginning of the next end step, if you haven't cast it, return it to its owner's hand. Activate "
         + "only as a sorcery.")]
-    public void Classify_TheDecember12Readings_EachPlayerExilesFromHandOrARandomCardExiled_IsDiscard(string name, string typeLine, string oracle)
+    public void Classify_EachPlayerExilesFromHandOrARandomCardExiled_IsDiscard(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
     }
 
     [Theory]
-    // 2026-12-12: the loot handed to a player and the 'if that player discards ...
-    // this way' rider are one Filter ability (Lumengrid Augur, Filter alone by
-    // hand 12-10); Reckless Scholar is the loot alone.
+    // The loot handed to a player and the 'if that player discards ... this way' rider are one Filter ability
+    // (Lumengrid Augur); Reckless Scholar is the loot alone.
     [InlineData("Lumengrid Augur", "Creature — Vedalken Wizard",
         "{1}, {T}: Target player draws a card, then discards a card. If that player discards an artifact card "
         + "this way, untap this creature.")]
     [InlineData("Reckless Scholar", "Creature — Human Wizard",
         "{T}: Target player draws a card, then discards a card.")]
-    public void Classify_TheDecember12Veto_ALootAndTheSentenceThatWatchesItsDiscard_IsNotDiscard(string name, string typeLine, string oracle)
+    public void Classify_ALootAndTheSentenceThatWatchesItsDiscard_IsNotDiscard(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
     }
 
     [Theory]
-    // 2026-12-20: every other player's hand (Syphon Mind), the mandatory 'each
-    // player ..., then discards' past a long clause (Noxious Vapors, Pox), a list
-    // past a long first item (Archon of Cruelty), and a loot whose discard is at
-    // random (Burning Inquiry, Noggle Ransacker).
+    // Every other player's hand (Syphon Mind), the mandatory 'each player ..., then discards' past a long
+    // clause (Noxious Vapors, Pox), a list past a long first item (Archon of Cruelty), and a loot whose
+    // discard is at random (Burning Inquiry, Noggle Ransacker).
     [InlineData("Syphon Mind", "Sorcery",
         "Each other player discards a card. You draw a card for each card discarded this way.")]
     [InlineData("Noxious Vapors", "Sorcery",
@@ -368,16 +343,15 @@ public sealed partial class EffectClassifierTests
         "Each player draws three cards, then discards three cards at random.")]
     [InlineData("Noggle Ransacker", "Creature — Noggle Rogue",
         "When this creature enters, each player draws two cards, then discards a card at random.")]
-    public void Classify_TheDecember20Readings_EveryOtherHandOrAHandPastALongClause_IsDiscard(string name, string typeLine, string oracle)
+    public void Classify_EveryOtherHandOrAHandPastALongClause_IsDiscard(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
     }
 
     [Theory]
-    // 2026-12-20: a loot handed to a player that discards as many as it drew
-    // (Cephalid Coliseum), connive's 'its controller draws a card, then discards a
-    // card' (Security Bypass), and your own loot after a trigger that names an
-    // opponent (Looter il-Kor).
+    // A loot handed to a player that discards as many as it drew (Cephalid Coliseum), connive's 'its
+    // controller draws a card, then discards a card' (Security Bypass), and your own loot after a trigger
+    // that names an opponent (Looter il-Kor).
     [InlineData("Cephalid Coliseum", "Land",
         "{T}: Add {U}. This land deals 1 damage to you.\nThreshold — {U}, {T}, Sacrifice this land: Target "
         + "player draws three cards, then discards three cards. Activate only if there are seven or more cards "
@@ -390,7 +364,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Looter il-Kor", "Creature — Kor Rogue",
         "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever this creature "
         + "deals damage to an opponent, draw a card, then discard a card.")]
-    public void Classify_TheDecember20Readings_ALootOfAsManyAsItDrewOrYourOwn_IsNotDiscard(string name, string typeLine, string oracle)
+    public void Classify_ALootOfAsManyAsItDrewOrYourOwn_IsNotDiscard(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
     }
@@ -407,7 +381,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Careful Consideration", "Instant",
         "Target player draws four cards, then discards three cards. If you cast this spell during your main "
         + "phase, instead that player draws four cards, then discards two cards.")]
-    public void Classify_TheDecember24Veto_ALootOrAChoiceForYourTeam_IsNotDiscard(string name, string typeLine, string oracle)
+    public void Classify_ALootOrAChoiceForYourTeam_IsNotDiscard(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
     }
@@ -421,7 +395,7 @@ public sealed partial class EffectClassifierTests
         + "creature.")]
     [InlineData("Skull Rend", "Sorcery",
         "Skull Rend deals 2 damage to each opponent. Those players each discard two cards at random.")]
-    public void Classify_TheDecember24Readings_AreDiscard(string name, string typeLine, string oracle)
+    public void Classify_AHandAttackedByThosePlayersOrPlayedByYou_IsDiscard(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));
     }

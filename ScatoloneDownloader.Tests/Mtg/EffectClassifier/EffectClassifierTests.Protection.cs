@@ -6,10 +6,8 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Theory]
-    // Damage prevention is the other half of Protection, ruled 2026-09-15. Both
-    // wordings count: the effect first, and the source first. The source first
-    // aims at a creature here (Samite Blessing); at you alone it is Fog (see
-    // Classify_AShieldOnYouAlone_IsFogAlone).
+    // Damage prevention is the other half of Protection. Both wordings count: the effect first, and the
+    // source first. The source first aims at a creature here (Samite Blessing); at you alone it is Fog.
     [InlineData("Samite Blessing", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature has \"{T}: The next time a source of your choice would deal "
         + "damage to target creature this turn, prevent that damage.\"")]
@@ -44,11 +42,6 @@ public sealed partial class EffectClassifierTests
     [Fact]
     public void Classify_StaticPreventionOverAnArea_IsProtection()
     {
-        // OVERTURNED 2026-09-29. Until then this test was
-        // Classify_StaticPrevention_FailsTheSameTimingGateAsAPrintedKeyword and
-        // asserted the opposite: Bubble Matrix sits on the board and is never
-        // held up. The human then ruled that a static shield over an AREA is
-        // Protection ("le protezioni statiche ad area … mettiamole Protection").
         CardEffect result = EffectClassifier.Classify(
             MakeCard("Bubble Matrix", "Artifact", "Prevent all damage that would be dealt to creatures."));
 
@@ -56,12 +49,10 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A STATIC shield over an AREA is Protection, ruled 2026-09-29: a group of
-    // your permanents named by card type or colour (Restricted Office, The Walls
-    // of Ba Sing Se, Righteous War, Shalai, Tam), a targeting ban on everybody
-    // (Dense Foliage), static prevention for creatures (Inner Sanctum, Crystal
-    // Barricade), and damage to you and your permanents redirected to one
-    // (Ancient Adamantoise).
+    // A STATIC shield over an AREA is Protection: a group of your permanents named by card type or colour
+    // (Restricted Office, The Walls of Ba Sing Se, Righteous War, Shalai, Tam), a targeting ban on everybody
+    // (Dense Foliage), static prevention for creatures (Inner Sanctum, Crystal Barricade), and damage to you
+    // and your permanents redirected to one (Ancient Adamantoise).
     [InlineData("Restricted Office // Lecture Hall", "Enchantment — Room // Enchantment — Room",
         "When you unlock this door, destroy all creatures with power 3 or greater.\n(You may cast either half. "
         + "That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to "
@@ -136,8 +127,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Sigarda, Heron's Grace", "Legendary Creature — Angel",
         "Flying\nYou and Humans you control have hexproof.\n{2}, Exile a card from your graveyard: Create a 1/1 "
         + "white Human Soldier creature token.")]
-    // A shield for the PLAYER ALONE is neither Protection nor Pacify, ruled
-    // 2026-09-29 ("nessuno dei due"); shroud's reminder goes with it.
+    // A shield for the PLAYER ALONE is neither Protection nor Pacify; shroud's reminder goes with it.
     [InlineData("Absolute Virtue", "Legendary Creature — Avatar Warrior",
         "This spell can't be countered.\nFlying\nYou have protection from each of your opponents. (You can't be "
         + "dealt damage, enchanted, or targeted by anything controlled by your opponents.)")]
@@ -159,10 +149,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // REGENERATION of somebody else is Protection, ruled 2026-09-28 ("sì"). This
-    // OVERTURNS Classify_TargetedRegeneration_IsNotProtection, which pinned Death
-    // Ward as a deliberate miss on the 2026-09-05 measurement; it was removed the
-    // same day and Death Ward is pinned here instead.
+    // REGENERATION of somebody else is Protection (Death Ward).
     [InlineData("Death Ward", "Instant",
         "Regenerate target creature.")]
     [InlineData("Village Elder", "Creature — Human Druid",
@@ -290,9 +277,8 @@ public sealed partial class EffectClassifierTests
     [InlineData("Revitalizing Repast // Old-Growth Grove", "Instant // Land",
         "Put a +1/+1 counter on target creature. It gains indestructible until end of turn.\nThis land enters "
         + "tapped.\n{T}: Add {B} or {G}.")]
-    // Ruled 2026-09-29, "si possono usare instant quindi contano": a blink on a
-    // modal bullet under a trigger on casting a NONCREATURE spell (Kykar), and
-    // one with the clock first, "at the beginning of the next end step, return
+    // Instants can set these off, so they count: a blink on a modal bullet under a trigger on casting a
+    // NONCREATURE spell (Kykar), and one with the clock first, "at the beginning of the next end step, return
     // that card", on a card with flash (Phelia).
     [InlineData("Kykar, Zephyr Awakener", "Legendary Creature — Bird Wizard",
         "Flying\nWhenever you cast a noncreature spell, choose one —\n• Exile another target creature you "
@@ -308,12 +294,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // An UNSUMMON of your own held up in response IS Protection. Taken out on
-    // 2026-09-29 ("Unsummon su se stessi non è protection") and put back the
-    // same day — "una creatura flash che entra e rimbalza qualcosa di tuo conta
-    // protection -> anche Dour Port-Mage può tornare Protection" — for every
-    // instant-speed form, the instant included (Narrow Escape). It answers
-    // nobody, so it is still not Bounce.
+    // An UNSUMMON of your own held up in response IS Protection, in every instant-speed form: the instant
+    // (Narrow Escape) and the flash creature that returns something of yours as it enters (Dour Port-Mage).
+    // It answers nobody, so it is not Bounce.
     [InlineData("Dour Port-Mage", "Creature — Frog Wizard",
         "Whenever one or more other creatures you control leave the battlefield without dying, draw a "
         + "card.\n{1}{U}, {T}: Return another target creature you control to its owner's hand.")]
@@ -332,9 +315,8 @@ public sealed partial class EffectClassifierTests
         "{U}, {T}: Return target permanent you control to its owner's hand.")]
     [InlineData("Narrow Escape", "Instant",
         "Return target permanent you control to its owner's hand. You gain 4 life.")]
-    // The type may come as a pair, read 2026-11-29: Rescue's artifact or creature
-    // (Protection by hand), Fleetfoot Panther's green or white creature and Escape
-    // Routes's activated white or black creature (both unreviewed).
+    // The type may come as a pair: Rescue's artifact or creature, Fleetfoot Panther's green or white creature
+    // and Escape Routes's activated white or black creature.
     [InlineData("Rescue, Pepper Potts", "Legendary Artifact Creature — Human Hero",
         "Flash\nFlying\nWhen Rescue enters, return up to one other target artifact or creature you control to "
         + "its owner's hand. If it was an artifact, put a +1/+1 counter on Rescue.")]
@@ -351,9 +333,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The gate asked of the LINE since 2026-09-28: an unrelated activation no
-    // longer vouches for a static shield (Flickering Ward's return, Paladin's
-    // Arms' equip, Cathedral Acolyte's counter, Redemption Arc's exile).
+    // The gate is asked of the LINE: an unrelated activation does not vouch for a static shield (Flickering
+    // Ward's return, Paladin's Arms' equip, Cathedral Acolyte's counter, Redemption Arc's exile).
     [InlineData("Flickering Ward", "Enchantment — Aura",
         "Enchant creature\nAs this Aura enters, choose a color.\nEnchanted creature has protection from the "
         + "chosen color. This effect doesn't remove this Aura.\n{W}: Return this Aura to its owner's hand.")]
@@ -373,10 +354,7 @@ public sealed partial class EffectClassifierTests
         "Commanders you control have ward {2}.\n{T}: Add {W}{W}. Spend this mana only to cast Aura and/or "
         + "Equipment spells.\n{T}: Attach target Aura or Equipment you control to target creature you control. "
         + "Activate only as a sorcery.")]
-    // A shield for ONE TRIBE or for TOKENS (0 of 4 tagged, the Buff reading of
-    // 2026-09-21), a tribe's regeneration, and a shield being TAKEN AWAY (0 of
-    // 5). Ainok Strike Leader was pinned as Protection by
-    // Classify_EffectsAimedAtSomethingElse_Survive until that day.
+    // A shield for ONE TRIBE or for TOKENS, a tribe's regeneration, and a shield being TAKEN AWAY.
     [InlineData("Ainok Strike Leader", "Creature — Dog Warrior",
         "Whenever you attack with this creature and/or your commander, for each opponent, create a 1/1 red "
         + "Goblin creature token that's tapped and attacking that player.\nSacrifice this creature: Creature "
@@ -437,34 +415,31 @@ public sealed partial class EffectClassifierTests
         "Enchant modified creature (Equipment, Auras its controller controls, and counters are "
         + "modifications.)\nEnchanted creature gets +3/+3 and has reach and vigilance.\nUmbra armor (If enchanted "
         + "creature would be destroyed, instead remove all damage from it and destroy this Aura.)")]
-    // "IT" opening a sentence after "this creature" is the card itself (2026-09-29).
+    // "IT" opening a sentence after "this creature" is the card itself.
     [InlineData("Pristine Skywise", "Creature — Dragon",
         "Flying\nWhenever you cast a noncreature spell, untap this creature. It gains protection from the "
         + "color of your choice until end of turn.")]
     [InlineData("Seasoned Hallowblade", "Creature — Human Warrior",
         "Discard a card: Tap this creature. It gains indestructible until end of turn. (Damage and effects "
         + "that say \"destroy\" don't destroy it.)")]
-    // "HE" or "SHE" is always the card itself (2026-09-29).
+    // "HE" or "SHE" is always the card itself.
     [InlineData("Miles Morales // Ultimate Spider-Man", "Legendary Creature — Human Citizen Hero // Legendary Creature — Spider Human Hero",
         "When Miles Morales enters, put a +1/+1 counter on each of up to two target creatures.\n{3}{R}{G}{W}: "
         + "Transform Miles Morales. Activate only as a sorcery.\nFirst strike, haste\nCamouflage — {2}: Put a "
         + "+1/+1 counter on Ultimate Spider-Man. He gains hexproof and becomes colorless until end of "
         + "turn.\nWhenever you attack, double the number of each kind of counter on each Spider and legendary "
         + "creature you control.")]
-    // A BLINK at SORCERY SPEED saves nothing (2026-09-29), and since 2026-11-10
-    // no shield does (Classify_EnduranceBobblehead_IsBuffNotProtection).
+    // No shield at SORCERY SPEED saves anything, a BLINK included.
     [InlineData("Lilysplash Mentor", "Creature — Frog Druid",
         "Reach\n{1}{G}{U}: Exile another target creature you control, then return it to the battlefield under "
         + "its owner's control with a +1/+1 counter on it. Activate only as a sorcery.")]
-    // A shield taken away in the singular, joined 2026-09-29 when the human took
-    // Protection off Rebel Salvo.
+    // A shield taken away in the singular (Rebel Salvo).
     [InlineData("Rebel Salvo", "Instant",
         "Affinity for Equipment (This spell costs {1} less to cast for each Equipment you control.)\nRebel "
         + "Salvo deals 5 damage to target creature or planeswalker. That permanent loses indestructible until "
         + "end of turn.")]
-    // IT after a sentence that names the card by its NAME is the card too, read
-    // 2026-11-29 (Silvar, untagged by hand; a sacrifice-fed self-shield is
-    // untagged on 10 of 10).
+    // IT after a sentence that names the card by its NAME is the card too (Silvar); a sacrifice-fed
+    // self-shield is not Protection.
     [InlineData("Silvar, Devourer of the Free", "Legendary Creature — Cat Nightmare",
         "Partner with Trynn, Champion of Freedom (When this creature enters, target player may put Trynn into "
         + "their hand from their library, then shuffle.)\nMenace\nSacrifice a Human: Put a +1/+1 counter on "
@@ -475,9 +450,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A shield an Aura or an Equipment gives the creature it is ON, ruled
-    // 2026-09-29: the Aura went on at sorcery speed, whatever its ability costs
-    // afterwards.
+    // A shield an Aura or an Equipment gives the creature it is ON: the Aura went on at sorcery speed,
+    // whatever its ability costs afterwards.
     [InlineData("Carapace", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature gets +0/+2.\nSacrifice this Aura: Regenerate enchanted creature.")]
     [InlineData("Regeneration", "Enchantment — Aura",
@@ -507,8 +481,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // …but a FLASH Aura still answers, and an ability the Aura hands its creature
-    // in quotes, or one aimed at a target, shields somebody else (2026-09-29).
+    // …but a FLASH Aura still answers, and an ability the Aura hands its creature in quotes, or one aimed at
+    // a target, shields somebody else.
     [InlineData("Serpent Skin", "Enchantment — Aura",
         "Flash\nEnchant creature\nEnchanted creature gets +1/+1.\n{G}: Regenerate enchanted creature.")]
     [InlineData("Samite Blessing", "Enchantment — Aura",
@@ -528,9 +502,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A shield on a creature the same card destroys at the next end step saves
-    // nothing, ruled 2026-09-29 by name: "il muro viene distrutto alla fine, non è
-    // una protezione".
+    // A shield on a creature the same card destroys at the next end step saves nothing.
     [InlineData("Glyph of Destruction", "Instant",
         "Target blocking Wall you control gets +10/+0 until end of combat. Prevent all damage that would be "
         + "dealt to it this turn. Destroy it at the beginning of the next end step.")]
@@ -612,7 +584,7 @@ public sealed partial class EffectClassifierTests
         "Flash\nIf a player would begin an extra turn, that player skips that turn instead.\n{4}, {T}, Exile "
         + "Gerrard's Hourglass Pendant: Return to the battlefield tapped all artifact, creature, enchantment, "
         + "and land cards in your graveyard that were put there from the battlefield this turn.")]
-    public void Classify_TheOctoberProtectionGaps_AreProtection(string name, string typeLine, string? keyword, string oracle)
+    public void Classify_SavesOfYourOwnInLessCommonWordings_AreProtection(string name, string typeLine, string? keyword, string oracle)
     {
         Card card = MakeCard(name, typeLine, oracle, keyword is null ? null : [keyword]);
 
@@ -635,7 +607,7 @@ public sealed partial class EffectClassifierTests
         "Trample\nPhasing (This phases in or out before you untap during each of your untap steps. While it's "
         + "phased out, it's treated as though it doesn't exist.)\nAt the beginning of your upkeep, all lands "
         + "you control phase out. (They phase in before you untap during your next untap step.)")]
-    public void Classify_TheOctoberProtectionMisreadings_AreNotProtection(string name, string typeLine, string? keyword, string oracle)
+    public void Classify_ATribesShieldTheirGraveyardAndLandsPhasedAsACost_AreNotProtection(string name, string typeLine, string? keyword, string oracle)
     {
         Card card = MakeCard(name, typeLine, oracle, keyword is null ? null : [keyword]);
 
@@ -649,18 +621,16 @@ public sealed partial class EffectClassifierTests
         + "hand, then shuffle.\n{3}: This artifact becomes a 9/9 Phyrexian Construct artifact creature, loses "
         + "all abilities, and gains indestructible and toxic 9. Activate only if there are nine or more lands "
         + "with different names among the basic, Sphere, and Locus lands you control.")]
-    public void Classify_TheOctober16Pass_AllAbilities_IsNotProtection(string name, string typeLine, string oracle)
+    public void Classify_LosingAllAbilities_IsNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Readings of 2026-10-24, each under a ruling docs/ontology/Protection.md
-    // already holds: a granted return from death that also comes back from exile,
-    // to the hand; a morph Aura attached as it is turned face up; a blink whose
-    // return opens a d20 table; an exile its controller may accept, brought back
-    // by a second activation; target creatures phased out in the plural, and a
-    // target permanent; ward over you and your permanents written out in full.
+    // A granted return from death that also comes back from exile, to the hand; a morph Aura attached as it
+    // is turned face up; a blink whose return opens a d20 table; an exile its controller may accept, brought
+    // back by a second activation; target creatures phased out in the plural, and a target permanent; ward
+    // over you and your permanents written out in full.
     [InlineData("Ashnod's Intervention", "Instant",
         "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies or is put into "
         + "exile from the battlefield, return it to its owner's hand.\"")]
@@ -690,16 +660,15 @@ public sealed partial class EffectClassifierTests
         "Whenever you or a permanent you control becomes the target of a spell or ability an opponent "
         + "controls, counter that spell or ability unless that player pays 4 life.\nWhenever you copy a spell, "
         + "up to one target opponent may also copy that spell. They may choose new targets for that copy.")]
-    public void Classify_TheOctober24ProtectionReadings_AreProtection(string name, string typeLine, string oracle)
+    public void Classify_ReturnsBlinksPhasingAndWardInOtherWordings_AreProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Misreadings of 2026-10-24: IT opening a sentence after an activation cost
-    // that names a land you control is still the card itself; a tribe's prevention
-    // is a tribe's shield; a permanent that cannot phase in for as long as
-    // something holds it is the O-ring shape, not a save.
+    // IT opening a sentence after an activation cost that names a land you control is still the card itself;
+    // a tribe's prevention is a tribe's shield; a permanent that cannot phase in for as long as something
+    // holds it is the O-ring shape, not a save.
     [InlineData("Trench Behemoth", "Creature — Kraken",
         "Return a land you control to its owner's hand: Untap this creature. It gains hexproof until end of "
         + "turn.\nLandfall — Whenever a land you control enters, target creature an opponent controls attacks "
@@ -717,33 +686,29 @@ public sealed partial class EffectClassifierTests
         + "Skipped chapters don't trigger. Sacrifice after III.)\nI, II — Another target nonland permanent "
         + "phases out. It can't phase in for as long as you control this Saga.\nIII — Destroy all creatures. For "
         + "each creature destroyed this way, its controller creates a 2/2 black Phyrexian creature token.")]
-    public void Classify_TheOctober24ProtectionMisreadings_AreNotProtection(string name, string typeLine, string oracle)
+    public void Classify_ASelfShieldATribesShieldAndPhasingHeldAway_AreNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Ruled 2026-10-25: a condition the card makes true itself as it enters is no
-    // condition, so Dawnglade Regent's monarch shield is static; a return held up
-    // for one creature that dies this turn is a save (Cryptek).
+    // A condition the card makes true itself as it enters is no condition, so Dawnglade Regent's monarch
+    // shield is static; a return held up for one creature that dies this turn is a save (Cryptek).
     [InlineData("Dawnglade Regent", "Creature — Elk",
         "When this creature enters, you become the monarch.\nAs long as you're the monarch, permanents you "
         + "control have hexproof.")]
     [InlineData("Cryptek", "Artifact Creature — Necron Wizard",
         "{1}{B}, {T}: Choose another target artifact creature you control. When that creature dies this turn, "
         + "return it to the battlefield tapped under your control.")]
-    public void Classify_TheOctober25ProtectionRulings_AreProtection(string name, string typeLine, string oracle)
+    public void Classify_AConditionTheCardMeetsAndASaveFromDeath_AreProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Ruled 2026-10-25: protection from a creature type over the area is no shield
-    // of this tag (Gor Muldrak's Salamanders), and a death trigger that returns
-    // your creature is not one either (Magnanimous Magistrate). The second half
-    // was overturned 2026-11-10 for an area with no condition (Valkyrie's Call,
-    // Classify_TheNovember10Ruling_AReturnFromDeathOverAnArea_IsProtection);
-    // Magistrate stays out on its condition, a budget of reprieve counters.
+    // Protection from a creature type over the area is no shield of this tag (Gor Muldrak's Salamanders). A
+    // death trigger that returns your creature on a condition is not one either: Magnanimous Magistrate runs
+    // on a budget of reprieve counters.
     [InlineData("Gor Muldrak, Amphinologist", "Legendary Creature — Human Scout",
         "You and permanents you control have protection from Salamanders.\nAt the beginning of your end step, "
         + "each player who controls the fewest creatures creates a 4/3 blue Salamander Warrior creature token.")]
@@ -751,13 +716,13 @@ public sealed partial class EffectClassifierTests
         "This creature enters with five reprieve counters on it.\nWhenever another nontoken creature you "
         + "control dies, if its mana value was 1 or greater, you may remove that many reprieve counters from "
         + "this creature. If you do, return that card to the battlefield under its owner's control.")]
-    public void Classify_TheOctober25ProtectionRulings_AreNotProtection(string name, string typeLine, string oracle)
+    public void Classify_ATribesAreaShieldAndAReturnOnABudget_AreNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // The plural you control is a save of your own and not Pacify (2026-10-25).
+    // Your own permanents phased out in the plural are a save and not Pacify.
     [InlineData("Gallifrey Falls // No More", "Instant // Instant",
         "Gallifrey Falls deals 4 damage to each creature. If a creature dealt damage this way would die this "
         + "turn, exile it instead.\nFuse (You may cast one or both halves of this card from your hand.)\nAny "
@@ -767,7 +732,7 @@ public sealed partial class EffectClassifierTests
         "Flash\nVigilance\nWhen this creature enters, any number of other target creatures you control phase "
         + "out. (Treat them and anything attached to them as though they don't exist until their controller's "
         + "next turn.)")]
-    public void Classify_TheOctober25PhasingRuling_YourOwnIsProtectionAlone(string name, string typeLine, string oracle)
+    public void Classify_PhasingOutYourOwn_IsProtectionAlone(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -776,15 +741,13 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-05 under the phasing ruling: Slip Out the Back's Put a +1/+1
-    // counter on target creature. It phases out. is a shield with the counter as
-    // its rider (Protection alone by hand, 2026-11-03). The it phases out of the
-    // sentence before is read for Protection only, and the until and can't phase
-    // in guards stay.
+    // Slip Out the Back's "Put a +1/+1 counter on target creature. It phases out." is a shield with the
+    // counter as its rider. The "it phases out" of the sentence before is read for Protection only, and the
+    // "until" and "can't phase in" guards stay.
     [InlineData("Slip Out the Back", "Instant",
         "Put a +1/+1 counter on target creature. It phases out. (Treat it and anything attached to it as "
         + "though they don't exist until its controller's next turn.)")]
-    public void Classify_TheNovember5ItPhasesOutAfterACounter_IsProtectionNotBuff(string name, string typeLine, string oracle)
+    public void Classify_ItPhasesOutAfterACounter_IsProtectionNotBuff(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -793,12 +756,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-05: an instant that exiles a target permanent and brings it
-    // straight back is a save when you can hold it up, whoever's it is (Planar
-    // Incision, Protection by hand, with Twining Twins and Parting Gust already
-    // tagged), the anybody's-blink of Protection.md 2026-09-28 without the wait.
-    // Eldrazi Confluence's blink mode is the reviewed card this reading reaches
-    // against its hand tag.
+    // An instant that exiles a target permanent and brings it straight back is a save when you can hold it
+    // up, whoever's it is (Planar Incision, Twining Twins, Parting Gust): the anybody's-blink of
+    // Protection.md without the wait.
     [InlineData("Planar Incision", "Instant",
         "Exile target artifact or creature, then return it to the battlefield under its owner's control with "
         + "a +1/+1 counter on it.")]
@@ -810,15 +770,14 @@ public sealed partial class EffectClassifierTests
         + "create a tapped 1/1 blue Fish creature token before its other effects.)\nExile target nontoken "
         + "creature. If the gift wasn't promised, return that card to the battlefield under its owner's control "
         + "with a +1/+1 counter on it at the beginning of the next end step.")]
-    public void Classify_TheNovember5InstantBlinkOfAnyonesPermanent_IsProtection(string name, string typeLine, string oracle)
+    public void Classify_AnInstantBlinkOfAnyonesPermanent_IsProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Read 2026-11-05: target creatures phased out by choice are a save, whether
-    // the targets are listed (Spectral Adversary's artifacts, creatures, and/or
-    // enchantments) or the phasing is an option of the next sentence (Change of
+    // Target creatures phased out by choice are a save, whether the targets are listed (Spectral Adversary's
+    // artifacts, creatures, and/or enchantments) or the phasing is an option of the next sentence (Change of
     // Plans: connive, then you may have any number of them phase out).
     [InlineData("Spectral Adversary", "Creature — Spirit",
         "Flash\nFlying\nWhen this creature enters, you may pay {1}{U} any number of times. When you pay this "
@@ -829,22 +788,20 @@ public sealed partial class EffectClassifierTests
         + "a creature connive, draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 "
         + "counter on that creature. Treat phased-out permanents and anything attached to them as though they "
         + "don't exist until their controller's next turn.)")]
-    public void Classify_TheNovember5PhasingOutTargetCreatures_IsProtection(string name, string typeLine, string oracle)
+    public void Classify_PhasingOutTargetCreatures_IsProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Read 2026-11-05: Semester's End exiles any number of target creatures and/or
-    // planeswalkers YOU control and returns each at the end step, a blink of your
-    // own and no answer to anything (Protection alone by hand).
+    // Semester's End exiles any number of target creatures and/or planeswalkers YOU control and returns each
+    // at the end step, a blink of your own and no answer to anything.
     [InlineData("Semester's End", "Instant",
         "Exile any number of target creatures and/or planeswalkers you control. At the beginning of the next "
         + "end step, return each of them to the battlefield under its owner's control. Each of them enters with "
         + "an additional +1/+1 counter on it if it's a creature and an additional loyalty counter on it if it's "
         + "a planeswalker.")]
-    // Read 2026-11-29 (2 of 2 reviewed tagged): a NUMBER before target is
-    // the same blink of your own, returned at the end step (Temporal Tribulation)
+    // A NUMBER before target is the same blink of your own, returned at the end step (Temporal Tribulation)
     // or on the spot (Gone Fishing).
     [InlineData("Temporal Tribulation", "Instant",
         "Exile two target permanents you control. Return those cards to the battlefield under their owner's "
@@ -854,7 +811,7 @@ public sealed partial class EffectClassifierTests
         "Vigilance\nWard {2} (Whenever this creature becomes the target of a spell or ability an opponent "
         + "controls, counter it unless that player pays {2}.)\nExile two target creatures and/or lands you "
         + "control, then return them to the battlefield under their owner's control.")]
-    public void Classify_TheNovember5ProtectionPass_ExileYoursAndBringThemBack_IsProtectionNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_ExileYoursAndBringThemBack_IsProtectionNotRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -863,28 +820,26 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-05: Guardian Naga's "during your turn, prevent all damage that
-    // would be dealt to this creature" shields the creature itself, not a save
-    // for anyone else, and a target on the Adventure face (Disenchant by hand)
-    // is no reason to read it as one.
+    // Guardian Naga's "during your turn, prevent all damage that would be dealt to this creature" shields the
+    // creature itself, not a save for anyone else, and a target on the Adventure face is no reason to read it
+    // as one.
     [InlineData("Guardian Naga // Banishing Coils", "Creature — Snake // Instant — Adventure",
         "Vigilance\nDuring your turn, prevent all damage that would be dealt to this creature.\nExile target "
         + "artifact or enchantment. (Then exile this card. You may cast the creature later from exile.)")]
-    public void Classify_TheNovember5ProtectionPass_AnEffectThatSpendsItselfOnTheCreature_IsNotProtection(string name, string typeLine, string oracle)
+    public void Classify_AnEffectThatSpendsItselfOnTheCreature_IsNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // RULED 2026-11-05 (Solo Buff): a toughness-only bonus is Buff and not
-    // Protection, flash or not. Paladin's Shield is named (flash, attaches on
-    // entering, +0/+2); Great Defender's instant +0/+X is beside it.
+    // A toughness-only bonus is Buff and not Protection, flash or not: Paladin's Shield (flash, attaches on
+    // entering, +0/+2) and Great Defender's instant +0/+X.
     [InlineData("Paladin's Shield", "Artifact — Equipment",
         "Flash\nWhen this Equipment enters, attach it to target creature you control.\nEquipped creature gets "
         + "+0/+2.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)")]
     [InlineData("Great Defender", "Instant",
         "Target creature gets +0/+X until end of turn, where X is its mana value.")]
-    public void Classify_TheNovember5Ruling_AToughnessOnlyBonus_IsBuffNotProtection(string name, string typeLine, string oracle)
+    public void Classify_AToughnessOnlyBonus_IsBuffNotProtection(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -893,10 +848,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-10 (Protection.md, Held up): a shield whose recipient is chosen at
-    // sorcery speed answers nothing, whatever it is - indestructible until end of
-    // turn, an indestructible counter - as Lilysplash Mentor's blink already did
-    // not (Endurance Bobblehead is pinned in the Buff file).
+    // A shield whose recipient is chosen at sorcery speed answers nothing, whatever it is (indestructible
+    // until end of turn, an indestructible counter, a blink): Protection.md, Held up.
     [InlineData("Burdened Stoneback", "Creature — Giant Warrior",
         "This creature enters with two -1/-1 counters on it.\n{1}{W}, Remove a counter from this creature: "
         + "Target creature gains indestructible until end of turn. Activate only as a sorcery. (Damage and "
@@ -904,17 +857,15 @@ public sealed partial class EffectClassifierTests
     [InlineData("Daring Fiendbonder", "Creature — Human Warlock",
         "Haste\nThis creature attacks each combat if able.\n{1}{B}, Exile this card from your graveyard: Put an "
         + "indestructible counter on target creature. Activate only as a sorcery.")]
-    public void Classify_TheNovember10Ruling_AShieldChosenAtSorcerySpeed_IsNotProtection(string name, string typeLine, string oracle)
+    public void Classify_AShieldChosenAtSorcerySpeed_IsNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Ruled 2026-11-10 (Protection.md, Returns from death), overturning 2026-10-25: a return from
-    // death over an area of your creatures with no condition is the static area
-    // shield. Valkyrie's Call named; persist and undying handed to the same area
-    // (Isilu, Mikaeus), Avacyn and Luminous Broodmoth reached. Yarus, named here
-    // too, was moved to the NOT theory below the same evening.
+    // A return from death over an area of your creatures with no condition is the static area shield
+    // (Protection.md, Returns from death): Valkyrie's Call, persist and undying handed to the same area
+    // (Isilu, Mikaeus), Avacyn and Luminous Broodmoth.
     [InlineData("Valkyrie's Call", "Enchantment",
         "Whenever a nontoken, non-Angel creature you control dies, return that card to the battlefield under "
         + "its owner's control with a +1/+1 counter on it. It has flying and is an Angel in addition to its "
@@ -938,7 +889,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Luminous Broodmoth", "Creature — Insect",
         "Flying\nWhenever a creature you control without flying dies, return it to the battlefield under its "
         + "owner's control with a flying counter on it.")]
-    public void Classify_TheNovember10Ruling_AReturnFromDeathOverAnArea_IsProtection(string name, string typeLine, string oracle)
+    public void Classify_AReturnFromDeathOverAnArea_IsProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
@@ -978,36 +929,32 @@ public sealed partial class EffectClassifierTests
         "Equipped creature has lifelink.\nWhenever equipped creature dies, return that card to the battlefield "
         + "under its owner's control at the beginning of the next end step.\nEquip {4} ({4}: Attach to target "
         + "creature you control. Equip only as a sorcery.)")]
-    // Yedora, Grave Gardener: the creature comes back face down as a Forest land
-    // (2026-11-10 evening).
+    // Yedora, Grave Gardener: the creature comes back face down as a Forest land.
     [InlineData("Yedora, Grave Gardener", "Legendary Creature — Treefolk Druid",
         "Whenever another nontoken creature you control dies, you may return it to the battlefield face down "
         + "under its owner's control. It's a Forest land. (It has no other types or abilities.)")]
-    public void Classify_TheNovember10Ruling_AReturnFromDeathThatIsNoArea_IsNotProtection(string name, string typeLine, string oracle)
+    public void Classify_AReturnFromDeathThatIsNoArea_IsNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Read 2026-11-10: your own creature exiled and CLOAKED back, at instant
-    // speed, is the blink that saves (Become Anonymous, Tokens and Protection by
-    // hand).
+    // Your own creature exiled and CLOAKED back, at instant speed, is the blink that saves (Become
+    // Anonymous).
     [InlineData("Become Anonymous", "Instant",
         "Exile target nontoken creature you own and the top two cards of your library in a face-down pile, "
         + "shuffle that pile, then cloak those cards. They enter tapped. (To cloak a card, put it onto the "
         + "battlefield face down as a 2/2 creature with ward {2}. Turn it face up any time for its mana cost if "
         + "it's a creature card.)")]
-    public void Classify_TheNovember10Readings_AreProtection(string name, string typeLine, string oracle)
+    public void Classify_YourOwnExiledAndCloakedBack_AreProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Read 2026-11-10: the target of the damage the card deals is not who the
-    // grant after and goes to (Ellie, Vengeful Hunter shields herself); and a
-    // spell kept from a counter is no permanent saved, 0 of 7 reviewed tagged
-    // (Mistrise Village, held up; Vexing Shusher, Surrak Dragonclaw, Cavern of
-    // Souls).
+    // The target of the damage the card deals is not who the grant after "and" goes to (Ellie, Vengeful
+    // Hunter shields herself); and a spell kept from a counter is no permanent saved (Mistrise Village, held
+    // up; Vexing Shusher, Surrak Dragonclaw, Cavern of Souls).
     [InlineData("Ellie, Vengeful Hunter", "Legendary Creature — Human Survivor",
         "Pay 2 life, Sacrifice another creature: Ellie deals 2 damage to target player and gains "
         + "indestructible until end of turn.\nPartner—Survivors (You can have two commanders if both have this "
@@ -1023,17 +970,15 @@ public sealed partial class EffectClassifierTests
     [InlineData("Cavern of Souls", "Land",
         "As this land enters, choose a creature type.\n{T}: Add {C}.\n{T}: Add one mana of any color. Spend "
         + "this mana only to cast a creature spell of the chosen type, and that spell can't be countered.")]
-    public void Classify_TheNovember10Readings_AreNotProtection(string name, string typeLine, string oracle)
+    public void Classify_ASelfShieldAndSpellsKeptFromACounter_AreNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Read 2026-11-12 under the 'Solo Protection' ruling, each Protection by hand:
-    // permanent cards 'in graveyards' that were put there from the battlefield
-    // this turn, returned under their owners' control (Sudden Salvation); and 'if
-    // a permanent you control would be put into a graveyard from the battlefield
-    // this turn, exile it instead. Return it' (Cosmic Intervention).
+    // Permanent cards 'in graveyards' that were put there from the battlefield this turn, returned under
+    // their owners' control (Sudden Salvation); and 'if a permanent you control would be put into a graveyard
+    // from the battlefield this turn, exile it instead. Return it' (Cosmic Intervention).
     [InlineData("Sudden Salvation", "Instant",
         "Choose up to three target permanent cards in graveyards that were put there from the battlefield "
         + "this turn. Return them to the battlefield tapped under their owners' control. You draw a card for "
@@ -1043,30 +988,28 @@ public sealed partial class EffectClassifierTests
         + "instead. Return it to the battlefield under its owner's control at the beginning of the next end "
         + "step.\nForetell {1}{W} (During your turn, you may pay {2} and exile this card from your hand face "
         + "down. Cast it on a later turn for its foretell cost.)")]
-    public void Classify_TheNovember12Readings_WhatDiedThisTurnSavedByAnInstant_IsProtection(string name, string typeLine, string oracle)
+    public void Classify_WhatDiedThisTurnSavedByAnInstant_IsProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Read 2026-11-12: a flash creature that exiles another creature you control
-    // until it leaves the battlefield saves it (Phantom Steed).
+    // A flash creature that exiles another creature you control until it leaves the battlefield saves it
+    // (Phantom Steed).
     [InlineData("Phantom Steed", "Creature — Horse Illusion",
         "Flash\nWhen this creature enters, exile another target creature you control until this creature "
         + "leaves the battlefield.\nWhenever this creature attacks, create a tapped and attacking token that's a "
         + "copy of the exiled card, except it's an Illusion in addition to its other types. Sacrifice that "
         + "token at end of combat.")]
-    public void Classify_TheNovember12Readings_YourOwnHeldUntilThisLeaves_IsProtection(string name, string typeLine, string oracle)
+    public void Classify_YourOwnHeldUntilThisLeaves_IsProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Ruled 2026-11-24, Protection by hand: Linvala's chosen hexproof or
-    // indestructible for your creatures, Minion's Return (an Aura with flash that
-    // returns the creature), and Callaphe's tax on spells that target your
-    // creatures and enchantments, ward by another name. Jubilant Skybonder, flyers
-    // only, is reached.
+    // Linvala's chosen hexproof or indestructible for your creatures, Minion's Return (an Aura with flash
+    // that returns the creature), and Callaphe's tax on spells that target your creatures and enchantments,
+    // ward by another name. Jubilant Skybonder, flyers only, counts too.
     [InlineData("Linvala, Shield of Sea Gate", "Legendary Creature — Angel Wizard",
         "Flying\nAt the beginning of combat on your turn, if you have a full party, choose target nonland "
         + "permanent an opponent controls. Until your next turn, it can't attack or block, and its activated "
@@ -1082,18 +1025,16 @@ public sealed partial class EffectClassifierTests
     [InlineData("Jubilant Skybonder", "Creature — Human Wizard",
         "Flying\nCreatures you control with flying have \"Spells your opponents cast that target this creature "
         + "cost {2} more to cast.\"")]
-    public void Classify_TheNovember24Rulings_IsProtection(string name, string typeLine, string oracle)
+    public void Classify_AChosenShieldAFlashAuraReturnAndATargetTax_IsProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Ruled 2026-11-24, untagged: a shield on the HOST of an Aura is fixed at the
-    // attachment, not chosen in response (Bronzehide Lion's Aura, like every
-    // Aura's creature); the same Aura without flash is Reanimate alone (False
-    // Demise, Necrogen Communion, Unholy Indenture); and a tax on spells aimed at ONE
-    // creature is a price (Charix, Boreal Elemental, Pursued Whale, Esior's
-    // commanders).
+    // A shield on the HOST of an Aura is fixed at the attachment, not chosen in response (Bronzehide Lion's
+    // Aura, like every Aura's creature); the same return on an Aura without flash is Reanimate alone (False
+    // Demise, Necrogen Communion, Unholy Indenture); and a tax on spells aimed at ONE creature is a price
+    // (Charix, Boreal Elemental, Pursued Whale, Esior's commanders).
     [InlineData("Bronzehide Lion", "Creature — Cat",
         "{G}{W}: This creature gains indestructible until end of turn.\nWhen this creature dies, return it to "
         + "the battlefield. It's an Aura enchantment with enchant creature you control and \"{G}{W}: Enchanted "
@@ -1108,10 +1049,6 @@ public sealed partial class EffectClassifierTests
     [InlineData("Unholy Indenture", "Enchantment — Aura",
         "Enchant creature\nWhen enchanted creature dies, return that card to the battlefield under your "
         + "control with a +1/+1 counter on it.")]
-    // Fungal Fortitude, a FLASH Aura whose creature comes back "under its owner's
-    // control", pinned here as not Protection until 2026-12-13, was ruled
-    // Protection that day like Minion's Return and moved to
-    // Classify_TheDecember13Readings_AreProtection.
     [InlineData("Charix, the Raging Isle", "Legendary Creature — Leviathan Crab",
         "Spells your opponents cast that target Charix cost {2} more to cast.\n{3}: Charix gets +X/-X until "
         + "end of turn, where X is the number of Islands you control.")]
@@ -1124,22 +1061,18 @@ public sealed partial class EffectClassifierTests
     [InlineData("Esior, Wardwing Familiar", "Legendary Creature — Bird",
         "Flying\nSpells your opponents cast that target one or more commanders you control cost {3} more to "
         + "cast.\nPartner (You can have two commanders if both have partner.)")]
-    public void Classify_TheNovember24Rulings_IsNotProtection(string name, string typeLine, string oracle)
+    public void Classify_AHostShieldAPlainAuraAndATaxOnOne_IsNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Read 2026-12-08 (Protection.md): all
-    // creatures given a shield statically (Absolute Grace, Absolute Law, the area
-    // of everybody like Dense Foliage); a prevention with no recipient, the source
-    // first or a target spell's damage, behind a card put on top as an activation
-    // cost (Penance, Hidden Retreat); your own unsummoned at instant speed, any
-    // number of them, this creature with one, or each player's (Scapegoat, Wizard
-    // Mentor, Curfew); every creature returned to its owner from death (Lifeline);
-    // damage to your creature dealt to another target creature (Kor Chant). Snow
-    // Hound, reviewed 09-05 before the 09-29 unsummon ruling, is reached and
-    // handed back.
+    // All creatures given a shield statically (Absolute Grace, Absolute Law, the area of everybody like Dense
+    // Foliage); a prevention with no recipient, the source first or a target spell's damage, behind a card
+    // put on top as an activation cost (Penance, Hidden Retreat); your own unsummoned at instant speed, any
+    // number of them, this creature with one, or each player's (Scapegoat, Wizard Mentor, Curfew); every
+    // creature returned to its owner from death (Lifeline); damage to your creature dealt to another target
+    // creature (Kor Chant).
     [InlineData("Absolute Grace", "Enchantment",
         "All creatures have protection from black.")]
     [InlineData("Absolute Law", "Enchantment",
@@ -1165,26 +1098,23 @@ public sealed partial class EffectClassifierTests
         + "is dealt to another target creature instead.")]
     [InlineData("Snow Hound", "Creature — Dog",
         "{1}, {T}: Return this creature and target green or blue creature you control to their owner's hand.")]
-    // Unreviewed, reached by the Kor Chant reading: anybody's target creature
-    // (Carom), and the damage dealt to you instead (Sivvi's Valor), Blood of the
-    // Martyr's save of 2026-09-28 in the other word order.
+    // Anybody's target creature counts (Carom), and so does the damage dealt to you instead (Sivvi's Valor),
+    // Blood of the Martyr's save in the other word order.
     [InlineData("Carom", "Instant",
         "The next 1 damage that would be dealt to target creature this turn is dealt to another target "
         + "creature instead.\nDraw a card.")]
     [InlineData("Sivvi's Valor", "Instant",
         "If you control a Plains, you may tap an untapped creature you control rather than pay this spell's "
         + "mana cost.\nAll damage that would be dealt to target creature this turn is dealt to you instead.")]
-    public void Classify_TheDecember6Readings_AreProtection(string name, string typeLine, string oracle)
+    public void Classify_StaticShieldsUnsummonsAndRedirectedDamage_AreProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // The edges of the 2026-12-08 readings: a source of your OWN whose damage is
-    // prevented is a drawback, not a shield (Desperate Gambit's 'the next time it
-    // would deal damage this turn, prevent that damage'), and damage to THIS
-    // creature redirected to one of yours is a self-shield (Spirit en-Kor, 0 of 5
-    // en-Kor reviewed tagged).
+    // A source of your OWN whose damage is prevented is a drawback, not a shield (Desperate Gambit's 'the
+    // next time it would deal damage this turn, prevent that damage'), and damage to THIS creature redirected
+    // to one of yours is a self-shield (Spirit en-Kor).
     [InlineData("Desperate Gambit", "Instant",
         "Choose a source you control and flip a coin. If you win the flip, the next time that source would "
         + "deal damage this turn, it deals double that damage instead. If you lose the flip, the next time it "
@@ -1192,21 +1122,17 @@ public sealed partial class EffectClassifierTests
     [InlineData("Spirit en-Kor", "Creature — Kor Spirit",
         "Flying\n{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target "
         + "creature you control instead.")]
-    public void Classify_TheDecember6Readings_AreNotProtection(string name, string typeLine, string oracle)
+    public void Classify_YourOwnSourcePreventedOrDamageMovedOffItself_AreNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Read 2026-12-12, each Protection by hand (12-09/10) and never proposed, each
-    // the one reviewed card that says it: the damage of the colour or the source
-    // you choose, said with the damage first (Prismatic Strands, Rith's Charm's
-    // mode), your own creatures chosen as targets and returned to your hand (The
-    // Eagles Are Coming!), each player's from their own graveyard what was put
-    // there from the battlefield this turn (Second Sunrise: the broad form is 9
-    // tagged and 6 untagged, so only 'each player returns' is read) and a creature
-    // that dies, back to the hand for mana (Sigil of the New Dawn). Curfew's
-    // Bounce is in the next theory.
+    // The damage of the colour or the source you choose, said with the damage first (Prismatic Strands,
+    // Rith's Charm's mode), your own creatures chosen as targets and returned to your hand (The Eagles Are
+    // Coming!), each player's from their own graveyard what was put there from the battlefield this turn
+    // (Second Sunrise; of the broad form only 'each player returns' is read) and a creature that dies, back
+    // to the hand for mana (Sigil of the New Dawn).
     [InlineData("Prismatic Strands", "Instant",
         "Prevent all damage that sources of the color of your choice would deal this turn.\nFlashback—Tap an "
         + "untapped white creature you control. (You may cast this card from your graveyard for its flashback "
@@ -1225,19 +1151,17 @@ public sealed partial class EffectClassifierTests
     [InlineData("Sigil of the New Dawn", "Enchantment",
         "Whenever a creature is put into your graveyard from the battlefield, you may pay {1}{W}. If you do, "
         + "return that card to your hand.")]
-    public void Classify_TheDecember12Readings_AreProtection(string name, string typeLine, string oracle)
+    public void Classify_PreventionUnsummoningYourOwnAndReturnsFromDeath_AreProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Read 2026-12-12: Curfew's 'each player returns a creature they control to
-    // its owner's hand' is Bounce as well as Protection, as the hand has tagged it
-    // since 2026-12-06 (Bounce.md left the form unproposed while no card was
-    // reviewed).
+    // Curfew's 'each player returns a creature they control to its owner's hand' is Bounce as well as
+    // Protection.
     [InlineData("Curfew", "Instant",
         "Each player returns a creature they control to its owner's hand.")]
-    public void Classify_TheDecember12Readings_ACurfew_IsBounceAndProtection(string name, string typeLine, string oracle)
+    public void Classify_ACurfew_IsBounceAndProtection(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1246,61 +1170,50 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-12-12 (Aure senza flash non sono Protection, solo Buff al
-    // massimo): Shade's Form, an Aura without flash that hands a +1/+1 activation
-    // and a return from death, is Buff and Reanimate, no Protection. It confirms
-    // Protection.md's definition (a recipient chosen at sorcery speed), and no
-    // rule changed.
+    // An Aura without flash is Buff at most and no Protection: its recipient is chosen at sorcery speed
+    // (Protection.md). Shade's Form, which hands a +1/+1 activation and a return from death, is Buff and
+    // Reanimate.
     [InlineData("Shade's Form", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature has \"{B}: This creature gets +1/+1 until end of turn.\"\nWhen "
         + "enchanted creature dies, return that card to the battlefield under your control.")]
-    public void Classify_TheDecember12Answer_AnAuraWithoutFlashIsNotProtection(string name, string typeLine, string oracle)
+    public void Classify_AnAuraWithoutFlash_IsNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Ruled 2026-12-12: the same Aura with flash (Changing Loyalty, 'under your
-    // control') is Protection (Reanimate too by hand, which the code does not
-    // propose: Reanimate's own session), like Minion's Return of 2026-11-24.
+    // With flash the same return is Protection (Changing Loyalty, 'under your control'), like Minion's
+    // Return.
     [InlineData("Changing Loyalty", "Enchantment — Aura",
         "Flash\nReplicate {2} (When you cast this spell, copy it for each time you paid its replicate cost. "
         + "You may choose new targets for the copies. Copies become tokens.)\nEnchant creature\nWhen enchanted "
         + "creature dies, return it to the battlefield under your control.")]
-    public void Classify_TheDecember12Answer_AnAuraWithFlashIsProtection(string name, string typeLine, string oracle)
+    public void Classify_AnAuraWithFlash_IsProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Ruled 2026-12-13 ('Enduring Renewal +Protection'): the return of a creature
-    // that dies to your hand is Sigil of the New Dawn's shield without the payment
-    // (untagged 09-04, before the area ruling of 2026-11-10).
+    // The return of a creature that dies to your hand is Sigil of the New Dawn's shield without the payment.
     [InlineData("Enduring Renewal", "Enchantment",
         "Play with your hand revealed.\nIf you would draw a card, reveal the top card of your library instead. "
         + "If it's a creature card, put it into your graveyard. Otherwise, draw a card.\nWhenever a creature is "
         + "put into your graveyard from the battlefield, return it to your hand.")]
-    // The same day, asked as its pair ('Si, +Protection'): Liesa, Forgotten
-    // Archangel returns your nontoken creature to the hand at the end step
-    // (untagged 11-13).
+    // Liesa, Forgotten Archangel returns your nontoken creature to the hand at the end step.
     [InlineData("Liesa, Forgotten Archangel", "Legendary Creature — Angel",
         "Flying, lifelink\nWhenever another nontoken creature you control dies, return that card to its "
         + "owner's hand at the beginning of the next end step.\nIf a creature an opponent controls would die, "
         + "exile it instead.")]
-    public void Classify_TheDecember13Answer_AReturnToTheHandFromDeathWithoutAPayment_IsProtection(string name, string typeLine, string oracle)
+    public void Classify_AReturnToTheHandFromDeathWithoutAPayment_IsProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Read 2026-12-13 under rulings Protection.md already held. Areas: a static
-    // prevention with you beside your permanents (Blessed Sanctuary, The Wanderer,
-    // and Gideon's Intervention for the sources with a chosen name; none had
-    // Protection by hand before the ruling). Prevention: a colour already printed
-    // in 'a red source of your choice' (Burrenton Forge-Tender). Auras and
-    // Equipment: a flash Aura whose creature comes back under its OWNER's control,
-    // tapped (Fungal Fortitude, moved here from the not-Protection theory of
-    // 2026-11-24, and Ferocity of the Hunt). Decaying Soil's
+    // Areas: a static prevention with you beside your permanents (Blessed Sanctuary, The Wanderer, and
+    // Gideon's Intervention for the sources with a chosen name). Prevention: a colour already printed in 'a
+    // red source of your choice' (Burrenton Forge-Tender). Auras and Equipment: a flash Aura whose creature
+    // comes back under its OWNER's control, tapped (Fungal Fortitude, Ferocity of the Hunt). Decaying Soil's
     // return to the hand under a threshold of seven cards in the graveyard.
     [InlineData("Blessed Sanctuary", "Enchantment",
         "Prevent all noncombat damage that would be dealt to you and creatures you control.\nWhenever a "
@@ -1326,35 +1239,30 @@ public sealed partial class EffectClassifierTests
         + "seven or more cards in your graveyard, this enchantment has \"Whenever a nontoken creature is put "
         + "into your graveyard from the battlefield, you may pay {1}. If you do, return that card to your "
         + "hand.\"")]
-    public void Classify_TheDecember13Readings_AreProtection(string name, string typeLine, string oracle)
+    public void Classify_StaticPreventionFlashAurasAndReturnsFromDeath_AreProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Border of the 2026-12-13 readings, pinned so that it does not widen: an
-    // Aura without flash that returns its creature under its owner's control is
-    // Steal here.
+    // An Aura without flash that returns its creature under its owner's control is Steal here, not
+    // Protection.
     [InlineData("Abduction", "Enchantment — Aura",
         "Enchant creature\nWhen this Aura enters, untap enchanted creature.\nYou control enchanted "
         + "creature.\nWhen enchanted creature dies, return that card to the battlefield under its owner's "
         + "control.")]
-    public void Classify_TheDecember13Borders_AreNotProtection(string name, string typeLine, string oracle)
+    public void Classify_PlainAurasReturningTheCreatureToItsOwner_AreNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Read 2026-12-19 under rulings Protection.md already holds, each
-    // tagged Protection by hand: a return from death handed
-    // to a creature (Rhys, Cauldron of Souls: persist), an unsummon of your own at
-    // instant speed (Saving Grasp, Part the Veil, Cloud Cover on becoming the
-    // target), a blink of anybody's board by an activation (Planar Guide), static
-    // prevention over your creatures (Lashknife Barrier), a regeneration granted
-    // in quotes beside a keyword and one spread over your creatures (Run Wild,
-    // Wrap in Vigor), the type chosen as the card enters is no tribe (Steely
-    // Resolve), a phasing of your own with a flash entry (U.S.S. Defiant) and a
-    // redirection to another target (Captain's Maneuver).
+    // A return from death handed to a creature (Rhys, Cauldron of Souls: persist), an unsummon of your own at
+    // instant speed (Saving Grasp, Part the Veil, Cloud Cover on becoming the target), a blink of anybody's
+    // board by an activation (Planar Guide), static prevention over your creatures (Lashknife Barrier), a
+    // regeneration granted in quotes beside a keyword and one spread over your creatures (Run Wild, Wrap in
+    // Vigor), the type chosen as the card enters is no tribe (Steely Resolve), a phasing of your own with a
+    // flash entry (U.S.S. Defiant) and a redirection to another target (Captain's Maneuver).
     [InlineData("Rhys, the Evermore", "Legendary Creature — Elf Warrior",
         "Flash\nWhen Rhys enters, another target creature you control gains persist until end of turn. (When "
         + "it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control "
@@ -1392,11 +1300,10 @@ public sealed partial class EffectClassifierTests
         "Return all creatures you control to their owner's hand.")]
     [InlineData("Wrap in Vigor", "Instant",
         "Regenerate each creature you control.")]
-    // Ruled 2026-12-19: regeneration of your creatures as a charm's mode (Wail of
-    // the Nim); a planeswalker type chosen as the card enters is no tribe
-    // (Deification); spell damage lessened for everybody, yours among them
-    // (Benevolent Unicorn); damage to a creature narrowed by one word sent to you
-    // or to the card (Vassal's Duty, Daughter of Autumn).
+    // Regeneration of your creatures as a charm's mode (Wail of the Nim); a planeswalker type chosen as the
+    // card enters is no tribe (Deification); spell damage lessened for everybody, yours among them
+    // (Benevolent Unicorn); damage to a creature narrowed by one word sent to you or to the card (Vassal's
+    // Duty, Daughter of Autumn).
     [InlineData("Wail of the Nim", "Instant",
         "Choose one —\n• Regenerate each creature you control.\n• Wail of the Nim deals 1 damage to each "
         + "creature and each player.\nEntwine {B} (Choose both if you pay the entwine cost.)")]
@@ -1414,18 +1321,15 @@ public sealed partial class EffectClassifierTests
     [InlineData("Daughter of Autumn", "Legendary Creature — Avatar",
         "{W}: The next 1 damage that would be dealt to target white creature this turn is dealt to Daughter "
         + "of Autumn instead.")]
-    public void Classify_TheDecember19Readings_AreProtection(string name, string typeLine, string oracle)
+    public void Classify_GrantedReturnsRegenerationAndSpreadPrevention_AreProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
 
     [Theory]
-    // Borders of the 2026-12-19 readings, pinned so that they do not widen:
-    // persist or undying on the card itself (Endling), on a tribe (Dusk Legion
-    // Sergeant) or through a quoted trigger (Haunted One); a return to hand set
-    // off by anybody's creature becoming a target (Cowardice); a tribe regenerated
-    // (Full Moon's Rise). Benevolent Unicorn was pinned here until it was ruled
-    // Protection the same day; it is in the theory above.
+    // Persist or undying on the card itself (Endling), on a tribe (Dusk Legion Sergeant) or through a quoted
+    // trigger (Haunted One); a return to hand set off by anybody's creature becoming a target (Cowardice); a
+    // tribe regenerated (Full Moon's Rise).
     [InlineData("Endling", "Creature — Zombie Shapeshifter",
         "{B}: This creature gains menace until end of turn.\n{B}: This creature gains deathtouch until end of "
         + "turn.\n{B}: This creature gains undying until end of turn. (When this creature dies, if it had no "
@@ -1446,7 +1350,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Full Moon's Rise", "Enchantment",
         "Werewolf creatures you control get +1/+0 and have trample.\nSacrifice this enchantment: Regenerate "
         + "all Werewolf creatures you control.")]
-    public void Classify_TheDecember19Borders_AreNotProtection(string name, string typeLine, string oracle)
+    public void Classify_SelfOrTribeShieldsAndAnybodysReturn_AreNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
@@ -1466,7 +1370,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Restoration Angel", "Creature — Angel",
         "Flash\nFlying\nWhen this creature enters, you may exile target non-Angel creature you control, then "
         + "return that card to the battlefield under your control.")]
-    public void Classify_TheDecember23Reading_ASaveOnAFlashCard_IsProtection(string name, string typeLine, string oracle)
+    public void Classify_ASaveOnAFlashCard_IsProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
@@ -1480,7 +1384,7 @@ public sealed partial class EffectClassifierTests
         + "nonland permanent you control and target nonland permanent you don't control to their owners' hands.")]
     [InlineData("Peel from Reality", "Instant",
         "Return target creature you control and target creature you don't control to their owners' hands.")]
-    public void Classify_TheDecember24Ruling_OneOfYoursAndOneOfTheirsReturned_IsProtection(string name, string typeLine, string oracle)
+    public void Classify_OneOfYoursAndOneOfTheirsReturned_IsProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
@@ -1490,7 +1394,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Divine Deflection", "Instant",
         "Prevent the next X damage that would be dealt to you and/or permanents you control this turn. If "
         + "damage is prevented this way, Divine Deflection deals that much damage to any target.")]
-    public void Classify_TheDecember24Reading_YouAndOrYourPermanents_IsProtection(string name, string typeLine, string oracle)
+    public void Classify_YouAndOrYourPermanents_IsProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }
@@ -1500,7 +1404,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Mystifying Maze", "Land",
         "{T}: Add {C}.\n{4}, {T}: Exile target attacking creature an opponent controls. At the beginning of "
         + "the next end step, return it to the battlefield tapped under its owner's control.")]
-    public void Classify_TheDecember24Veto_ABlinkOfTheirCreature_IsNotProtection(string name, string typeLine, string oracle)
+    public void Classify_ABlinkOfTheirCreature_IsNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
     }

@@ -61,7 +61,7 @@ public sealed partial class EffectClassifierTests
         + "do, reveal cards from the top of your library until you reveal a creature card. Put that card onto "
         + "the battlefield, then shuffle the rest into your library. If that creature is a Demon, it deals "
         + "damage equal to its power to each opponent.")]
-    public void Classify_TheDecember26Ruling_ConditionOnATribe_EarnsNoTag(string name, string typeLine, CardEffect effect, string oracle)
+    public void Classify_ConditionOnATribe_EarnsNoTag(string name, string typeLine, CardEffect effect, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(effect));
     }
@@ -101,7 +101,7 @@ public sealed partial class EffectClassifierTests
         + "on the battlefield, you may pay {1}. If you do, create a token that's a copy of that Wizard. The "
         + "token gains haste. Exile it at the beginning of the next end step.\nTap five untapped Wizards you "
         + "control: Target player loses 7 life.")]
-    public void Classify_TheDecember26Ruling_CostOtherMembersPay_EarnsNoTag(string name, string typeLine, CardEffect effect, string oracle)
+    public void Classify_CostOtherMembersPay_EarnsNoTag(string name, string typeLine, CardEffect effect, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(effect));
     }
@@ -180,7 +180,7 @@ public sealed partial class EffectClassifierTests
         + "control or an Elemental card from your hand.)\nWhenever another Elemental you control enters, it "
         + "deals damage equal to its power to each opponent.\nWhen this creature leaves the battlefield, return "
         + "the exiled card to its owner's hand.")]
-    public void Classify_TheDecember26Ruling_PayoffForATribe_EarnsNoTag(string name, string typeLine, CardEffect effect, string oracle)
+    public void Classify_PayoffForATribe_EarnsNoTag(string name, string typeLine, CardEffect effect, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(effect));
     }
@@ -280,7 +280,7 @@ public sealed partial class EffectClassifierTests
         "Flash\nEach creature you control that's a Wolf or a Werewolf gets +1/+1 and has trample.")]
     [InlineData("Anointed Deacon", "Creature — Vampire Cleric", CardEffect.Buff,
         "At the beginning of combat on your turn, you may have target Vampire get +2/+0 until end of turn.")]
-    public void Classify_TheDecember26Ruling_PumpOfATribe_IsNotBuff(string name, string typeLine, CardEffect effect, string oracle)
+    public void Classify_PumpOfATribe_IsNotBuff(string name, string typeLine, CardEffect effect, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(effect));
     }
@@ -388,7 +388,7 @@ public sealed partial class EffectClassifierTests
         + "creature.\nWhenever Depala becomes tapped, you may pay {X}. If you do, reveal the top X cards of your "
         + "library, put all Dwarf and Vehicle cards from among them into your hand, then put the rest on the "
         + "bottom of your library in a random order.")]
-    public void Classify_TheDecember26Ruling_TheCardNeedsNoTribe_KeepsTheTag(string name, string typeLine, CardEffect effect, string oracle)
+    public void Classify_TheCardNeedsNoTribe_KeepsTheTag(string name, string typeLine, CardEffect effect, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(effect));
     }

@@ -40,8 +40,8 @@ namespace ScatoloneDownloader.Cube
             (card.TypeLine ?? string.Empty).Split("//")[0]
                 .Contains("Creature", StringComparison.OrdinalIgnoreCase);
 
-        // /// <summary>The type line of the second face when that is an instant or a sorcery, else
-        // null.</summary>
+        /// <summary>The type line of the second face when that is an instant or a sorcery, else
+        /// null.</summary>
         private static string? SpellFaceTypeLine(Card card)
         {
             string[] faces = (card.TypeLine ?? string.Empty).Split(" // ");

@@ -6,18 +6,15 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Theory]
-    // An answer that can point at ANY permanent is RemovePermanent, even when it
-    // will usually be pointed at a creature. Web Up and Stormplain Detainment say
-    // the same sentence, and reading only the bare "target permanent" left most
-    // of the O-ring family untouched. Ruled 2026-09-15.
+    // An answer that can point at ANY permanent is RemovePermanent, even when it will usually be pointed at a
+    // creature. Web Up and Stormplain Detainment say the same sentence.
     [InlineData("Vindicate", "Sorcery", "Destroy target permanent.")]
     [InlineData("Web Up", "Enchantment",
         "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.")]
     [InlineData("Unyielding Gatekeeper", "Creature — Elephant Cleric",
         "When this creature is turned face up, exile another target nonland permanent.")]
     [InlineData("Hide in Plain Sight", "Instant", "Exile up to one target nonland permanent.")]
-    // A COLOUR-restricted permanent kill is the same reading: the breadth is the
-    // point. Ruled 2026-09-20, having spent a day on Removal instead.
+    // A COLOUR-restricted permanent kill is the same reading: the breadth is the point.
     [InlineData("Northern Paladin", "Creature — Human Knight",
         "{W}{W}, {T}: Destroy target black permanent.")]
     [InlineData("Active Volcano", "Instant",
@@ -28,11 +25,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // RULED 2026-12-13 (reversing 2026-10-15): 'destroy target
-    // token' alone is no RemovePermanent. The whole family is these two cards:
-    // Kraul Whipcracker was RemovePermanent by hand since 2026-09-25 and has no
-    // tag since 2026-12-15; The Ruinous Wrecking Crew was Removal and Burn by
-    // hand without it.
+    // 'destroy target token' alone is no RemovePermanent (Kraul Whipcracker, The Ruinous Wrecking Crew).
     [InlineData("Kraul Whipcracker", "Creature — Insect Assassin",
         "Reach\nWhen this creature enters, destroy target token an opponent controls.")]
     [InlineData("The Ruinous Wrecking Crew", "Legendary Creature — Human Villain",
@@ -45,9 +38,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // RULED 2026-12-13: a vote is your choice when your own vote always ends at
-    // least tied for most. Council's Judgment (unreviewed, the only card worded
-    // so).
+    // A vote is your choice when your own vote always ends at least tied for most (Council's Judgment).
     [InlineData("Council's Judgment", "Sorcery",
         "Will of the council — Starting with you, each player votes for a nonland permanent you don't "
         + "control. Exile each permanent with the most votes or tied for most votes.")]
@@ -57,8 +48,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Guff Rewrites History's targets shuffled into their owners' libraries,
-    // RemovePermanent by hand (2026-10-29) like Audacious Swap.
+    // Guff Rewrites History's targets shuffled into their owners' libraries, like Audacious Swap.
     [InlineData("Guff Rewrites History", "Instant",
         "For each player, choose target nonenchantment, nonland permanent that player controls. Those "
         + "permanents' owners shuffle them into their libraries. Each player who controlled one of those "
@@ -71,9 +61,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A permanent shuffled into its owner's library, ruled RemovePermanent alone
-    // on 2026-10-27 ('Solo RemovePermanent': Audacious Swap, corrected by name);
-    // Chaos Warp reads the same.
+    // A permanent shuffled into its owner's library is RemovePermanent alone (Audacious Swap, Chaos Warp).
     [InlineData("Audacious Swap", "Instant",
         "Casualty 2 (As you cast this spell, you may sacrifice a creature with power 2 or greater. When you "
         + "do, copy this spell and you may choose a new target for the copy.)\nThe owner of target "
@@ -83,35 +71,33 @@ public sealed partial class EffectClassifierTests
     [InlineData("Chaos Warp", "Instant",
         "The owner of target permanent shuffles it into their library, then reveals the top card of their "
         + "library. If it's a permanent card, they put it onto the battlefield.")]
-    public void Classify_TheOctober27RemovalPass_APermanentShuffledAway_IsRemovePermanent(string name, string typeLine, string oracle)
+    public void Classify_APermanentShuffledAway_IsRemovePermanent(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.RemovePermanent));
     }
 
     [Theory]
-    // Read 2026-11-05: you choose a nonland permanent among each opponent's and a
-    // die picks which one is destroyed (Chaos Defiler, RemovePermanent by hand).
-    // Not the plain edict where they choose.
+    // You choose a nonland permanent among each opponent's and a die picks which one is destroyed (Chaos
+    // Defiler). Not the plain edict where they choose.
     [InlineData("Chaos Defiler", "Artifact Creature — Demon Construct",
         "Trample\nBattle Cannon — When this creature enters or dies, for each opponent, choose a nonland "
         + "permanent that player controls. Destroy one of them chosen at random.")]
-    public void Classify_TheNovember5RemovalPass_ARandomOneOfTheirChosen_IsRemovePermanent(string name, string typeLine, string oracle)
+    public void Classify_ARandomOneOfTheirChosen_IsRemovePermanent(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.RemovePermanent));
     }
 
     [Theory]
-    // The definition of 2026-11-08 (Vindicate): somebody else's permanent of any
-    // type, chosen by you, taken off the battlefield for good. A nonland permanent
-    // phased out for as long as you control the card is an O-ring on any
-    // permanent, RULED that day: The Phasing of Zhalfir, Removal by hand,
-    // corrected by name to RemovePermanent alone (Wipe stays for its chapter III).
+    // RemovePermanent, defined from Vindicate, is somebody else's permanent of any type, chosen by you, taken
+    // off the battlefield for good. A nonland permanent phased out for as long as you control the card is an
+    // O-ring on any permanent, so RemovePermanent and not Removal (The Phasing of Zhalfir; Wipe stays for its
+    // chapter III).
     [InlineData("The Phasing of Zhalfir", "Enchantment — Saga",
         "Read ahead (Choose a chapter and start with that many lore counters. Add one after your draw step. "
         + "Skipped chapters don't trigger. Sacrifice after III.)\nI, II — Another target nonland permanent "
         + "phases out. It can't phase in for as long as you control this Saga.\nIII — Destroy all creatures. For "
         + "each creature destroyed this way, its controller creates a 2/2 black Phyrexian creature token.")]
-    public void Classify_TheNovember8Definition_APermanentOfTheirsPhasedOutForGood_IsRemovePermanent(string name, string typeLine, string oracle)
+    public void Classify_APermanentOfTheirsPhasedOutForGood_IsRemovePermanent(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -120,10 +106,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // RULED 2026-11-08: a nonland permanent exiled while its owner may play or
-    // cast it is a bounce with a tax, like airbend and Prowl. Soul Partition was
-    // RemovePermanent by hand, corrected by name; Aerial Extortionist was Bounce
-    // by hand already.
+    // A nonland permanent exiled while its owner may play or cast it is a bounce with a tax, like airbend and
+    // Prowl (Soul Partition, Aerial Extortionist).
     [InlineData("Soul Partition", "Instant",
         "Exile target nonland permanent. For as long as that card remains exiled, its owner may play it. A "
         + "spell cast by an opponent this way costs {2} more to cast.")]
@@ -131,7 +115,7 @@ public sealed partial class EffectClassifierTests
         "Flying\nWhenever this creature enters or deals combat damage to a player, exile up to one target "
         + "nonland permanent. For as long as that card remains exiled, its owner may cast it.\nWhenever another "
         + "player casts a spell from anywhere other than their hand, draw a card.")]
-    public void Classify_TheNovember8Definition_AnExileItsOwnerMayPlay_IsBounceNotRemovePermanent(string name, string typeLine, string oracle)
+    public void Classify_AnExileItsOwnerMayPlay_IsBounceNotRemovePermanent(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -140,10 +124,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // RULED 2026-11-08: you choose the permanent, so an edict where THEY choose
-    // stays out, as on 2026-10-15 and 2026-10-27. Shard of the Void Dragon and
-    // Lord Xander were RemovePermanent by hand, corrected by name; Throne of the
-    // Grim Captain says the same as Shard and was untagged.
+    // You choose the permanent, so an edict where THEY choose stays out (Shard of the Void Dragon, Lord
+    // Xander, Throne of the Grim Captain).
     [InlineData("Shard of the Void Dragon", "Creature — C'tan",
         "Flying\nSpear of the Void Dragon — Whenever this creature attacks, each opponent sacrifices a nonland "
         + "permanent of their choice.\nMatter Absorption — Whenever an artifact is put into a graveyard from the "
@@ -166,25 +148,23 @@ public sealed partial class EffectClassifierTests
         "At the beginning of your end step, you may sacrifice an artifact, creature, enchantment, land, or "
         + "planeswalker. If you do, each opponent may sacrifice a permanent of their choice that shares a card "
         + "type with it. For each opponent who doesn't, that player loses 2 life and you draw a card.")]
-    public void Classify_TheNovember8Definition_AnEdictTheyChoose_IsNotRemovePermanent(string name, string typeLine, string oracle)
+    public void Classify_AnEdictTheyChoose_IsNotRemovePermanent(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.RemovePermanent));
     }
 
     [Theory]
-    // Read 2026-11-12: a colour count qualifies the permanent like 'legendary'.
+    // A colour count qualifies the permanent like 'legendary'.
     [InlineData("Vanishing Verse", "Instant",
         "Exile target monocolored permanent.")]
-    public void Classify_TheNovember12Readings_AMonocoloredPermanent_IsRemovePermanent(string name, string typeLine, string oracle)
+    public void Classify_AMonocoloredPermanent_IsRemovePermanent(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.RemovePermanent));
     }
 
     [Theory]
-    // Ruled 2026-12-19. The O-ring on up to one other nonland permanent held by
-    // the creature (Constable of the Realm, the 2026-11-29 rule) and the Aura for
-    // any permanent that taxes it every upkeep (Essence Leak, the 2026-11-24 rule)
-    // are RemovePermanent alone.
+    // The O-ring on up to one other nonland permanent held by the creature (Constable of the Realm) and the
+    // Aura for any permanent that taxes it every upkeep (Essence Leak) are RemovePermanent alone.
     [InlineData("Constable of the Realm", "Creature — Giant Soldier",
         "Renown 2 (When this creature deals combat damage to a player, if it isn't renowned, put two +1/+1 "
         + "counters on it and it becomes renowned.)\nWhenever one or more +1/+1 counters are put on this "
@@ -192,14 +172,13 @@ public sealed partial class EffectClassifierTests
     [InlineData("Essence Leak", "Enchantment — Aura",
         "Enchant permanent\nAs long as enchanted permanent is red or green, it has \"At the beginning of your "
         + "upkeep, sacrifice this permanent unless you pay its mana cost.\"")]
-    // Ruled 2026-12-19 under the same O-ring rule: the enchantment's own 'up to
-    // one other' O-ring (Aang's Iceberg, Filter alone by hand 09-10).
+    // The enchantment's own 'up to one other' O-ring falls under the same rule (Aang's Iceberg).
     [InlineData("Aang's Iceberg", "Enchantment",
         "Flash\nWhen this enchantment enters, exile up to one other target nonland permanent until this "
         + "enchantment leaves the battlefield.\nWaterbend {3}: Sacrifice this enchantment. If you do, scry 2. "
         + "(While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for "
         + "{1}.)")]
-    public void Classify_TheDecember19Rulings_AreRemovePermanentNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_ORingsAndATaxingAura_AreRemovePermanentNotRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -218,7 +197,7 @@ public sealed partial class EffectClassifierTests
         + "nonland permanents you don't control. Destroy one of them at random.")]
     [InlineData("Wild Swing", "Sorcery",
         "Choose three target nonenchantment permanents. Destroy one of them at random.")]
-    public void Classify_TheDecember23Reading_APoolYouNameAndOneDestroyedAtRandom_IsRemovePermanent(string name, string typeLine, string oracle)
+    public void Classify_APoolYouNameAndOneDestroyedAtRandom_IsRemovePermanent(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.RemovePermanent));
     }

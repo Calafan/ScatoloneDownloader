@@ -67,9 +67,8 @@ public sealed class TagConsistencyAuditorTests
     [Fact]
     public void Signature_KeepsOneApartFromMany_WhenItCountsCards()
     {
-        // Ruled 2026-09-16: "look at N, put ONE into your hand" is Filter and
-        // "put TWO" is CardAdvantage, so this tool reported Impulse against Stock
-        // Up as a contradiction when it flattened both counts to the same mark.
+        // "Look at N, put ONE into your hand" is Filter and "put TWO" is CardAdvantage: flattening both
+        // counts to the same mark would report Impulse against Stock Up as a contradiction.
         Assert.NotEqual(
             TagConsistencyAuditor.Signature("Impulse",
                 "Look at the top four cards of your library. Put one of them into your hand and the rest on the bottom."),

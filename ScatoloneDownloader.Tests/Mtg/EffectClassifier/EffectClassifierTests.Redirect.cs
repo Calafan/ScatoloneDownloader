@@ -6,10 +6,8 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Theory]
-    // A copy of the next spell cast or the next ability activated, with new
-    // targets, is Redirect, read 2026-10-30: Tzaangor Shaman (tagged 10-27;
-    // Flamehold Grappler handed back) and Dynaheir, Invoker Adept (2 of 2 with Pit
-    // Automaton).
+    // A copy of the next spell cast or the next ability activated, with new targets, is Redirect (Tzaangor
+    // Shaman, Flamehold Grappler, Dynaheir, Invoker Adept, Pit Automaton).
     [InlineData("Tzaangor Shaman", "Creature — Mutant Shaman",
         "Flying\nSorcerous Elixir — Whenever this creature deals combat damage to a player, copy the next "
         + "instant or sorcery spell you cast this turn when you cast it. You may choose new targets for the "
@@ -27,8 +25,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Redirect, widened 2026-09-19 for the possessive: Meddle says "change THAT
-    // SPELL'S TARGET" where Deflection says "change the target of".
+    // The possessive counts too: Meddle says "change THAT SPELL'S TARGET" where Deflection says "change the
+    // target of".
     [InlineData("Meddle", "Instant",
         "If target spell has only one target and that target is a creature, change that spell's "
         + "target to another creature.")]
@@ -37,7 +35,7 @@ public sealed partial class EffectClassifierTests
         + "The new target must be a player. X is twice the mana value of that spell.")]
     [InlineData("Twincast", "Instant", "Copy target instant or sorcery spell. You may choose new targets "
         + "for the copy.")]
-    // Widened 2026-09-28: new targets chosen outright, and a spell taken over.
+    // New targets chosen outright, and a spell taken over.
     [InlineData("Boltbender", "Creature — Goblin Wizard",
         "Disguise {1}{R} (You may cast this card face down for {3} as a 2/2 creature with ward {2}. Turn it "
         + "face up any time for its disguise cost.)\nWhen this creature is turned face up, you may choose new "
@@ -45,11 +43,9 @@ public sealed partial class EffectClassifierTests
     [InlineData("Invert Polarity", "Instant",
         "Choose target spell, then flip a coin. If you win the flip, gain control of that spell and you may "
         + "choose new targets for it. If you lose the flip, counter that spell.")]
-    // Read 2026-11-09 under the definition (Redirect, docs/ontology/Redirect.md):
-    // an exchange of control takes the spell (Sudden Substitution, Steal for the
-    // creature), a target spell chosen and copied in the next sentence (Tempt with
-    // Mayhem), and a copy aimed at the chosen permanent (Exterminator Magmarch,
-    // Zevlor).
+    // An exchange of control takes the spell (Sudden Substitution, Steal for the creature), a target spell
+    // chosen and copied in the next sentence (Tempt with Mayhem), and a copy aimed at the chosen permanent
+    // (Exterminator Magmarch, Zevlor).
     [InlineData("Sudden Substitution", "Instant",
         "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities "
         + "that aren't mana abilities.)\nExchange control of target noncreature spell and target creature. Then "
@@ -73,14 +69,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Copying a spell of YOUR OWN is Redirect, ruled 2026-09-28. This OVERTURNS
-    // the ruling of 2026-09-19, which took the delayed copy off all eight cards
-    // then reviewed: every such card reviewed since 09-23 had been tagged, and
-    // Ether and Jeong Jeong — pinned as NOT Redirect by this test until that day —
-    // are pinned here as Redirect instead. Taigam copies "your second spell"
-    // without offering new targets, and GIVING your spells storm or replicate is
-    // copying them, read through the reminder (Crackling Spellslinger, Djinn
-    // Illuminatus).
+    // Copying a spell of YOUR OWN is Redirect (Ether, Jeong Jeong). Taigam copies "your second spell" without
+    // offering new targets, and GIVING your spells storm or replicate is copying them, read through the
+    // reminder (Crackling Spellslinger, Djinn Illuminatus).
     [InlineData("Ether", "Artifact",
         "{T}, Exile this artifact: Add {U}. When you next cast an instant or sorcery spell this turn, "
         + "copy that spell. You may choose new targets for the copy.")]
@@ -108,18 +99,14 @@ public sealed partial class EffectClassifierTests
         "({U/R} can be paid with either {U} or {R}.)\nFlying\nEach instant and sorcery spell you cast has "
         + "replicate. The replicate cost is equal to its mana cost. (When you cast it, copy it for each time "
         + "you paid its replicate cost. You may choose new targets for the copies.)")]
-    // Reached 2026-11-09 by the definition, reviewed before the ruling of
-    // 09-28 and handed back: "you may copy it" (Spider-Verse, confirmed on
-    // 11-10). Ulalek, Feather and Frontline Heroism were here too
-    // and moved below with the ruling of 11-10 evening.
+    // "You may copy it" (Spider-Verse).
     [InlineData("Spider-Verse", "Enchantment",
         "The \"legend rule\" doesn't apply to Spiders you control.\nWhenever you cast a spell from anywhere "
         + "other than your hand, you may copy it. If you do, you may choose new targets for the copy. If the "
         + "copy is a permanent spell, it gains haste. Do this only once each turn.")]
-    // A copied ARTIFACT spell is a copy of your own spell like any other, ruled
-    // 2026-12-13 (Redirect.md, Your own spells): the trigger of Iron Man, the
-    // replicate reminder of Hugh and the casualty granted to artifact spells by
-    // Ashad. Myojin of Cryptic Dreams and Drafna are read by the copy-target rule.
+    // A copied ARTIFACT spell is a copy of your own spell like any other: the trigger of Iron Man, the
+    // replicate reminder of Hugh and the casualty granted to artifact spells by Ashad. Myojin of Cryptic
+    // Dreams and Drafna are read by the copy-target rule.
     [InlineData("Iron Man, Bleeding Edge", "Legendary Artifact Creature — Human Hero",
         "Flying\nWhenever you cast an artifact spell, you may copy it, except the copy isn't legendary. Do "
         + "this only once each turn. (The copy becomes a token.)")]
@@ -130,8 +117,7 @@ public sealed partial class EffectClassifierTests
         "The first nonlegendary artifact spell you cast each turn has casualty 2. (As you cast it, you may "
         + "sacrifice a creature with power 2 or greater. When you do, copy it. A copy of an artifact spell "
         + "becomes a token.)\nWhenever you sacrifice another creature, put a +1/+1 counter on Ashad.")]
-    // Casualty given to instants and sorceries, ruled 2026-12-15 like storm and
-    // replicate: Anhelo was reviewed without the tag, Silverquill unreviewed.
+    // Casualty given to instants and sorceries counts like storm and replicate (Anhelo, Silverquill).
     [InlineData("Anhelo, the Painter", "Legendary Creature — Vampire Assassin",
         "Deathtouch\nThe first instant or sorcery spell you cast each turn has casualty 2. (As you cast that "
         + "spell, you may sacrifice a creature with power 2 or greater. When you do, copy the spell and you may "
@@ -153,12 +139,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-10 evening, overturning the readings of 11-09 that the
-    // three cards were pinned by above. A copy aimed at "that creature /
-    // token" the trigger picked off your own spell on your own creature can
-    // only land on one of yours (Feather, Frontline Heroism, named). "Sia 1
-    // che 2": a tribal trigger is never Redirect, and copying everything you
-    // control is a doubler (Ulalek, named).
+    // A copy aimed at "that creature / token" the trigger picked off your own spell on your own creature can
+    // only land on one of yours (Feather, Frontline Heroism). A tribal trigger is never Redirect, and copying
+    // everything you control is a doubler (Ulalek).
     [InlineData("Feather, Radiant Arbiter", "Legendary Creature — Angel",
         "Flying, lifelink\nWhenever you cast a noncreature spell that targets only Feather, you may choose any "
         + "number of other creatures that spell could target and pay {2} for each of those creatures. If you "
@@ -172,7 +155,7 @@ public sealed partial class EffectClassifierTests
         "Devoid (This card has no color.)\nWhenever you cast an Eldrazi spell, you may pay {C}{C}. If you do, "
         + "copy all spells you control, then copy all other activated and triggered abilities you control. You "
         + "may choose new targets for the copies. (Mana abilities can't be copied.)")]
-    public void Classify_TheNovember10Ruling_ACopyOnlyOnYoursOrAllYouControl_IsNotRedirect(string name, string typeLine, string oracle)
+    public void Classify_ACopyOnlyOnYoursOrAllYouControl_IsNotRedirect(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Redirect));
     }
@@ -203,10 +186,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-09 with the definition. An ability copied on EVERY
-    // activation is a doubler like Panharmonicon, not a play on the stack (The
-    // Enigma Jewel ruled -Redirect, Rowan's Talent untagged, 11 of 12). Demonstrate
-    // hands an opponent a copy too (The Twelfth Doctor). A copy
+    // An ability copied on EVERY activation is a doubler like Panharmonicon, not a play on the stack (The
+    // Enigma Jewel, Rowan's Talent). Demonstrate hands an opponent a copy too (The Twelfth Doctor). A copy
     // that can only target the card itself is the self rule (Ivy).
     [InlineData("The Enigma Jewel // Locus of Enlightenment", "Legendary Artifact // Legendary Artifact",
         "The Enigma Jewel enters tapped.\n{T}: Add {C}{C}. Spend this mana only to activate abilities.\nCraft "
@@ -228,10 +209,9 @@ public sealed partial class EffectClassifierTests
     [InlineData("Ivy, Gleeful Spellthief", "Legendary Creature — Faerie Rogue",
         "Flying\nWhenever a player casts a spell that targets only a single creature other than Ivy, you may "
         + "copy that spell. The copy targets Ivy. (A copy of an Aura spell becomes a token.)")]
-    // Archmage of Echoes copies a TRIBE's permanent spell (Faerie or Wizard): a
-    // tribal cast trigger is never Redirect (Redirect.md, Tribes). It is why the
-    // 'permanent spell' guard stays on the cast-trigger rule: without it the card
-    // moves in (measured 2026-12-14).
+    // Archmage of Echoes copies a TRIBE's permanent spell (Faerie or Wizard): a tribal cast trigger is never
+    // Redirect. That is why the 'permanent spell' guard stays on the cast-trigger rule: without it the card
+    // moves in.
     [InlineData("Archmage of Echoes", "Creature — Faerie Wizard",
         "Flying, ward {2}\nWhenever you cast a Faerie or Wizard permanent spell, copy it. (The copy becomes a "
         + "token.)")]
@@ -241,24 +221,22 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-12: your own spell that targets only this creature, copied, is
-    // your own trick doubled.
+    // Your own spell that targets only this creature, copied, is your own trick doubled.
     [InlineData("Reflective Golem", "Artifact Creature — Golem",
         "Whenever you cast an instant or sorcery spell that targets only this creature, you may pay {2}. If "
         + "you do, copy that spell. You may choose new targets for the copy.")]
-    public void Classify_TheNovember12Readings_ASpellThatTargetsOnlyThisCreature_IsNotRedirect(string name, string typeLine, string oracle)
+    public void Classify_ASpellThatTargetsOnlyThisCreature_IsNotRedirect(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Redirect));
     }
 
     [Theory]
-    // 2026-12-12 (solo la carta stessa): 'Change the target of
-    // target spell or ability that targets only this creature' protects the card
-    // itself (Silver Wyvern, untagged by hand).
+    // 'Change the target of target spell or ability that targets only this creature' protects the card itself
+    // (Silver Wyvern).
     [InlineData("Silver Wyvern", "Creature — Drake",
         "Flying\n{U}: Change the target of target spell or ability that targets only this creature. The new "
         + "target must be a creature.")]
-    public void Classify_TheDecember12Veto_ChangingOnlyWhatTargetsTheCardItself_IsNotRedirect(string name, string typeLine, string oracle)
+    public void Classify_ChangingOnlyWhatTargetsTheCardItself_IsNotRedirect(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Redirect));
     }
@@ -271,7 +249,7 @@ public sealed partial class EffectClassifierTests
         + "The player who reveals the card with the greatest mana value may change the target or targets. If "
         + "two or more cards are tied for greatest, the target or targets remain unchanged. Changing targets "
         + "this way doesn't trigger abilities of permanents named Psychic Battle.")]
-    public void Classify_TheDecember23Reading_TheTargetsOfAnythingChanged_IsRedirect(string name, string typeLine, string oracle)
+    public void Classify_TheTargetsOfAnythingChanged_IsRedirect(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Redirect));
     }

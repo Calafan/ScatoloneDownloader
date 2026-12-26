@@ -6,9 +6,7 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Theory]
-    // Mana a TRIGGER adds for nothing is a source, ruled 2026-10-13 ("free any
-    // colour = source"): Ramp alone, like a bare tap. Nissa named; Muerra
-    // untagged by hand.
+    // Mana a TRIGGER adds for nothing is a source: Ramp alone, like a bare tap (Nissa).
     [InlineData("Nissa, Resurgent Animist", "Legendary Creature — Elf Scout",
         "Landfall — Whenever a land you control enters, add one mana of any color. Then if this is the second "
         + "time this ability has resolved this turn, reveal cards from the top of your library until you reveal "
@@ -29,7 +27,6 @@ public sealed partial class EffectClassifierTests
 
     [Theory]
     // Mana without a {T}, off a permanent that spends itself, or off a spell.
-    // Ruled 2026-09-15.
     [InlineData("Black Lotus", "Artifact",
         "{T}, Sacrifice this artifact: Add three mana of any one color.")]
     [InlineData("Blood Pet", "Creature — Thrull", "Sacrifice this creature: Add {B}.")]
@@ -53,16 +50,12 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A land that makes more mana than it costs, every turn, is Ramp — the one
-    // exception to "a land tapping for its own mana is just a land". Ruled
-    // 2026-09-15 off Ancient Tomb.
+    // A land that makes more mana than it costs, every turn, is Ramp: the one exception to "a land tapping
+    // for its own mana is just a land" (Ancient Tomb).
     [InlineData("Ancient Tomb", "Land", "{T}: Add {C}{C}. This land deals 2 damage to you.")]
     [InlineData("Mishra's Workshop", "Land", "{T}: Add {C}{C}{C}. Spend this mana only to cast artifact spells.")]
-    // (Karoo was pinned here, with invented text, until the Karoos lost Ramp on
-    // 2026-10-13 — see Classify_ALandOfOneColour_IsJustALand.)
-    // Three more shapes read 2026-09-29: two mana behind an ability word
-    // (Muraganda Raceway), a station land paying one for one per creature
-    // (Evendo), and a paid amount counted by the board (Three Tree City).
+    // Three more shapes: two mana behind an ability word (Muraganda Raceway), a station land paying one for
+    // one per creature (Evendo), and a paid amount counted by the board (Three Tree City).
     [InlineData("Muraganda Raceway", "Land",
         "Start your engines! (If you have no speed, it starts at 1. It increases once on each of your turns "
         + "when an opponent loses life. Max speed is 4.)\n{T}: Add {C}.\nMax speed — {T}: Add {C}{C}.")]
@@ -73,7 +66,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Three Tree City", "Legendary Land",
         "As Three Tree City enters, choose a creature type.\n{T}: Add {C}.\n{2}, {T}: Choose a color. Add an "
         + "amount of mana of that color equal to the number of creatures you control of the chosen type.")]
-    // "X mana of any one color" counted on a land, ruled 2026-10-13.
+    // "X mana of any one color" counted on a land.
     [InlineData("Baldur's Gate", "Legendary Land — Gate",
         "{T}: Add {C}.\n{2}, {T}: Add X mana of any one color, where X is the number of other Gates you "
         + "control.")]
@@ -83,10 +76,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Lands out of a graveyard the card has just FILLED itself, ruled
-    // 2026-10-13 (3 of 3 reviewed: Blossoming Tortoise, Deeproot Wayfinder,
-    // Lumra). Insidious Roots, which makes the tokens it grants mana to, keeps
-    // its Ramp beside the veto below.
+    // Lands out of a graveyard the card has just FILLED itself (Blossoming Tortoise, Deeproot Wayfinder,
+    // Lumra). Insidious Roots, which makes the tokens it grants mana to, keeps its Ramp beside the veto
+    // below.
     [InlineData("Blossoming Tortoise", "Creature — Turtle",
         "Whenever this creature enters or attacks, mill three cards, then return a land card from your "
         + "graveyard to the battlefield tapped.\nActivated abilities of lands you control cost {1} less to "
@@ -105,10 +97,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // "Dipendono da condizioni esterne, la carta di suo non è in grado di
-    // generarle -> niente tag" (2026-10-13): a graveyard nobody filled
-    // (Undergrowth Recon), tokens the card does not make (Jaheira), an explore
-    // the card does not do (Nicanzil).
+    // A condition that depends on the outside, which the card cannot make by itself, gets no Ramp: a
+    // graveyard nobody filled (Undergrowth Recon), tokens the card does not make (Jaheira), an explore the
+    // card does not do (Nicanzil).
     [InlineData("Undergrowth Recon", "Enchantment",
         "At the beginning of your upkeep, return target land card from your graveyard to the battlefield "
         + "tapped.")]
@@ -129,9 +120,8 @@ public sealed partial class EffectClassifierTests
     // self-sacrificing family spends itself for the extra one, which is why
     // Dwarven Ruins is hand-tagged as nothing.
     [InlineData("Tropical Island", "Land — Forest Island", "({T}: Add {G} or {U}.)")]
-    // A land that costs one untapped land to enter, or phases out every other
-    // turn, does not make more than it costs every turn (Balduvian Trading Post,
-    // Teferi's Isle — untagged, measured 2026-09-29).
+    // A land that costs one untapped land to enter, or phases out every other turn, does not make more than
+    // it costs every turn (Balduvian Trading Post, Teferi's Isle).
     [InlineData("Balduvian Trading Post", "Land",
         "If this land would enter, sacrifice an untapped Mountain instead. If you do, put this land onto the "
         + "battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add {C}{R}.\n{1}, {T}: This land "
@@ -145,10 +135,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A KAROO, a land that hands a land back as it enters, is not Ramp: ruled
-    // 2026-09-30 ("togliamo Ramp ai Karoo"), Karoo and Coral Atoll named. One
-    // colour, or none, is no fixing either (Guildless Commons); the two-colour
-    // Ravnica ones are ManaFixing — see Classify_ALandThatFetchesALand_IsManaFixing.
+    // A KAROO, a land that hands a land back as it enters, is not Ramp (Karoo, Coral Atoll). One colour, or
+    // none, is no fixing either (Guildless Commons); the two-colour Ravnica ones are ManaFixing.
     [InlineData("Karoo", "Land",
         "This land enters tapped.\nWhen this land enters, sacrifice it unless you return an untapped Plains "
         + "you control to its owner's hand.\n{T}: Add {C}{W}.")]
@@ -168,8 +156,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Fact]
-    // A POWERSTONE is Ramp however it is made, a land included (Hall of
-    // Tagsin, 2026-10-13); not one handed to somebody else (Cityscape Leveler).
+    // A POWERSTONE is Ramp however it is made, a land included (Hall of Tagsin); not one handed to somebody
+    // else (Cityscape Leveler).
     public void Classify_APowerstoneForYou_IsRamp()
     {
         Assert.True(EffectClassifier.Classify(MakeCard("Hall of Tagsin", "Land",
@@ -183,10 +171,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Mana you get for nothing but a tap is a mana SOURCE: the card is Ramp, and
-    // the colour is a property of the source rather than a service. Ruled
-    // 2026-09-18 — a bare {T} for any colour was tagged ManaFixing on 2 of 28
-    // reviewed cards, and for a choice of two colours 0 of 3.
+    // Mana you get for nothing but a tap is a mana SOURCE: the card is Ramp, and the colour is a property of
+    // the source rather than a service.
     [InlineData("Birds of Paradise", "Creature — Bird", "Flying\n{T}: Add one mana of any color.")]
     [InlineData("Mox Jasper", "Legendary Artifact",
         "{T}: Add one mana of any color. Activate only if you control a Dragon.")]
@@ -195,8 +181,7 @@ public sealed partial class EffectClassifierTests
     // same ability one step removed.
     [InlineData("A Realm Reborn", "Enchantment",
         "Other permanents you control have \"{T}: Add one mana of any color.\"")]
-    // The same bare tap behind an ability word (Corrupted), which the human took
-    // ManaFixing off on 2026-09-29.
+    // The same bare tap behind an ability word (Corrupted) is no ManaFixing either.
     [InlineData("Glistening Sphere", "Artifact",
         "This artifact enters tapped.\nWhen this artifact enters, proliferate.\n{T}: Add one mana of any "
         + "color.\nCorrupted — {T}: Add three mana of any one color. Activate only if an opponent has three or "
@@ -210,11 +195,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A price that is NOT mana — a life, energy, a sacrifice, the tap of other
-    // permanents — leaves a mana SOURCE, which is Ramp and not a fixer, ruled
-    // 2026-09-29 ("solo il mana converte") from the human's Ramp-only tags on
-    // Supportive Parents, Haunted Screen, Solar Transformer and Lotus Ring,
-    // overturning the 09-18 reading that pinned Gene Pollinator as a fixer.
+    // A price that is NOT mana (a life, energy, a sacrifice, the tap of other permanents) leaves a mana
+    // SOURCE, which is Ramp and not a fixer: only paying mana converts (Supportive Parents, Haunted Screen,
+    // Solar Transformer, Lotus Ring).
     [InlineData("Supportive Parents", "Creature — Human Citizen",
         "Tap two untapped creatures you control: Add one mana of any color.")]
     [InlineData("Haunted Screen", "Artifact",
@@ -250,8 +233,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The eight Ramp families ruled 2026-09-18. Each is mana you did not have to
-    // make, or a land you did not have to draw.
+    // The Ramp families. Each is mana you did not have to make, or a land you did not have to draw.
     [InlineData("Stone Calendar", "Artifact", "Spells you cast cost {1} less to cast.")]
     [InlineData("Wall of Roots", "Creature — Plant Wall",
         "Defender\nPut a -0/-1 counter on this creature: Add {G}. Activate only once each turn.")]
@@ -265,13 +247,11 @@ public sealed partial class EffectClassifierTests
     [InlineData("Veteran Explorer", "Creature — Human Soldier Scout",
         "When this creature dies, each player may search their library for up to two basic land cards, "
         + "put them onto the battlefield, then shuffle.")]
-    // A fetch aimed at TARGET player is one you point at yourself: Fertilid's
-    // Favor, tagged Ramp by the human on 2026-09-29.
+    // A fetch aimed at TARGET player is one you point at yourself (Fertilid's Favor).
     [InlineData("Fertilid's Favor", "Instant",
         "Target player searches their library for a basic land card, puts it onto the battlefield tapped, "
         + "then shuffles. Put two +1/+1 counters on up to one target artifact or creature.")]
-    // Mana a PERMANENT adds on a trigger, read since 2026-09-29 (10 of 12 reviewed
-    // permanents written this way are tagged).
+    // Mana a PERMANENT adds on a trigger.
     [InlineData("Electro, Assaulting Battery", "Legendary Creature — Human Villain",
         "Flying\nYou don't lose unspent red mana as steps and phases end.\nWhenever you cast an instant or "
         + "sorcery spell, add {R}.\nWhen Electro leaves the battlefield, you may pay {X}. When you do, he deals "
@@ -286,9 +266,8 @@ public sealed partial class EffectClassifierTests
     // at the land's own first line.
     [InlineData("Tangled Florahedron // Tangled Vale", "Creature — Elemental // Land",
         "{T}: Add {G}.\nThis land enters tapped.\n{T}: Add {G}.")]
-    // A land onto the battlefield in three more wordings, read 2026-09-29: dug up
-    // and put there in a second sentence, a search whose put comes after a full
-    // stop, and a land token.
+    // A land onto the battlefield in three more wordings: dug up and put there in a second sentence, a search
+    // whose put comes after a full stop, and a land token.
     [InlineData("Clifftop Lookout", "Creature — Frog Scout",
         "Reach\nWhen this creature enters, reveal cards from the top of your library until you reveal a land "
         + "card. Put that card onto the battlefield tapped and the rest on the bottom of your library in a "
@@ -303,8 +282,7 @@ public sealed partial class EffectClassifierTests
         + "counters and isn't a creature until the last is removed. At the beginning of your end step, remove a "
         + "time counter from it.)\nWhenever this permanent enters or attacks, create a tapped colorless land "
         + "token named Everywhere that is every basic land type.")]
-    // A spell's mana after a comma or counted before the symbol, read 2026-09-29:
-    // Energy Tap, Burnt Offering.
+    // A spell's mana after a comma or counted before the symbol (Energy Tap, Burnt Offering).
     [InlineData("Energy Tap", "Sorcery",
         "Tap target untapped creature you control. If you do, add an amount of {C} equal to that creature's "
         + "mana value.")]
@@ -331,11 +309,9 @@ public sealed partial class EffectClassifierTests
     [InlineData("Renewal", "Sorcery",
         "As an additional cost to cast this spell, sacrifice a land.\n"
         + "Search your library for a basic land card, put that card onto the battlefield, then shuffle.")]
-    // A mana ability in quotes that is a TOKEN's own (an Eldrazi Spawn's
-    // "Sacrifice this token: Add {C}") or the victim's Treasure ("sacrifice this
-    // artifact", Kitesail Larcenist) is not the card's, read with the quoted mana
-    // abilities on 2026-09-29. Since 2026-11-09 a Spawn is read as a Treasure,
-    // and Chittering Dispatcher's ONE, once, is still a rider.
+    // A mana ability in quotes on the victim's Treasure ("sacrifice this artifact", Kitesail Larcenist) is
+    // not the card's. An Eldrazi Spawn is read as a Treasure, and ONE, once (Chittering Dispatcher), is a
+    // rider.
     [InlineData("Chittering Dispatcher", "Creature — Eldrazi Drone",
         "Devoid (This card has no color.)\nMyriad\nWhen this creature leaves the battlefield, create a 0/1 "
         + "colorless Eldrazi Spawn creature token with \"Sacrifice this token: Add {C}.\"")]
@@ -350,9 +326,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A Saga chapter's burst of mana is not Ramp, ruled 2026-09-29 (4 of the 6
-    // reviewed chapters that add mana are untagged, Maximum Carnage and Esper
-    // Origins among them).
+    // A Saga chapter's burst of mana is not Ramp (Maximum Carnage, Esper Origins).
     [InlineData("The Bath Song", "Enchantment — Saga",
         "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — "
         + "Draw two cards, then discard a card.\nIII — Shuffle any number of target cards from your graveyard "
@@ -367,11 +341,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The LAND FACE of a modal double-faced card is a land, whose mana is just a
-    // land's: 9 of the 10 reviewed pay-3-life MDFCs are untagged, and the human
-    // left Boggart Bog without Ramp on 2026-09-23. (Drowner of Truth // Drowned
-    // Jungle was pinned here too until 2026-11-09, when its front's two Eldrazi
-    // Spawn became Ramp as Treasures; its land face still adds none.)
+    // The LAND FACE of a modal double-faced card is a land, whose mana is just a land's (Boggart Bog).
     [InlineData("Boggart Trawler // Boggart Bog", "Creature — Goblin // Land",
         "When this creature enters, exile target player's graveyard.\nAs this land enters, you may pay 3 life. "
         + "If you don't, it enters tapped.\n{T}: Add {B}.")]
@@ -381,10 +351,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Two land wordings the human does not count as Ramp: a land put onto the
-    // battlefield only INSTEAD of into the hand (Embermouth Sentinel, ManaFixing),
-    // and the lands of a graveyard returned to the battlefield (1 of 8 reviewed
-    // tagged, measured 2026-09-29).
+    // Two land wordings that are not Ramp: a land put onto the battlefield only INSTEAD of into the hand
+    // (Embermouth Sentinel, ManaFixing), and the lands of a graveyard returned to the battlefield.
     [InlineData("Embermouth Sentinel", "Artifact Creature — Chimera",
         "When this creature enters, you may search your library for a basic land card, reveal it, then "
         + "shuffle and put that card on top. If you control a Dragon, put that card onto the battlefield tapped "
@@ -399,25 +367,20 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-10 under the 11-09 definition (a land of yours in play):
-    // Elemental Teachings' lands put onto the battlefield as the rest after the
-    // opponent's pick (+Ramp ruled that day). A Desert or Cave searched alone
-    // was pinned here too and moved below with the ruling of that evening.
+    // Lands put onto the battlefield as the rest after the opponent's pick are lands of yours in play
+    // (Elemental Teachings).
     [InlineData("Elemental Teachings", "Instant — Lesson",
         "Search your library for up to four land cards with different names and reveal them. An opponent "
         + "chooses two of those cards. Put the chosen cards into your graveyard and the rest onto the "
         + "battlefield tapped, then shuffle.")]
-    public void Classify_TheNovember10Readings_TheRestOntoTheBattlefield_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_TheRestOfAPickOntoTheBattlefield_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // RULED 2026-11-10 evening ("L'ho tenuto sulle carte che prendono anche
-    // terre base"), overturning the reading of that morning: a search for a land
-    // SUBTYPE alone is not Ramp (Colossal Rattlewurm, Cosmium Confluence
-    // untagged; Sand Scout reached and handed back). And a land
-    // out of an opponent's hand (Rona, Filter alone by hand, read the same day).
+    // A search for a land SUBTYPE alone is not Ramp (Colossal Rattlewurm, Cosmium Confluence, Sand Scout):
+    // only a search that takes basic lands too is. Nor is a land out of an opponent's hand (Rona).
     [InlineData("Colossal Rattlewurm", "Creature — Wurm",
         "Colossal Rattlewurm has flash as long as you control a Desert.\nTrample\n{1}{G}, Exile this card from "
         + "your graveyard: Search your library for a Desert card, put it onto the battlefield tapped, then "
@@ -438,7 +401,7 @@ public sealed partial class EffectClassifierTests
         + "life.)\nTrample\nWhenever a source deals damage to Rona, that source's controller exiles a card from "
         + "their hand at random. If it's a land card, you may put it onto the battlefield under your control. "
         + "Otherwise, you may cast it without paying its mana cost.")]
-    public void Classify_TheNovember10Ruling_ALandSubtypeAloneOrALandOfTheirs_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_ALandSubtypeAloneOrALandOfTheirs_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
@@ -450,18 +413,15 @@ public sealed partial class EffectClassifierTests
         "This land enters tapped.\n{T}: Add {C}.\n{3}, {T}, Return this land to its owner's hand: Search your "
         + "library for a Gate card, put it onto the battlefield, then shuffle. If you control ten or more Gates "
         + "with different names, you win the game.")]
-    public void Classify_TheNovember10Readings_AGateFetchedByALand_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_AGateFetchedByALand_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // A spell's mana that rides on an answer — a kill, a counter, a sweep, a
-    // regrowth — is not Ramp: 4 of 5 reviewed (Narset's Rebuke, Mana Drain,
-    // Reckless Blaze, Sorceress's Schemes); The Last Agni Kai, the fifth, lost its
-    // hand Ramp on 2026-11-09. And
-    // mana in a keyword's reminder is not the spell's (Fire Nation Attacks'
-    // firebending).
+    // A spell's mana that rides on an answer (a kill, a counter, a sweep, a regrowth) is not Ramp (Narset's
+    // Rebuke, Mana Drain, Reckless Blaze, Sorceress's Schemes, The Last Agni Kai). And mana in a keyword's
+    // reminder is not the spell's (Fire Nation Attacks' firebending).
     [InlineData("Narset's Rebuke", "Instant",
         "Narset's Rebuke deals 5 damage to target creature. Add {U}{R}{W}. If that creature would die this "
         + "turn, exile it instead.")]
@@ -478,13 +438,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // …but not mana from an ATTACK or combat damage that is lost as the step
-    // ends (Tesak; mana that stays the turn is Ramp since 2026-11-12, see
-    // TheNovember12Ruling_AttackManaThatStays_IsRamp), a SPELL's trigger that
-    // rides on what it does (Reckless Blaze), or ONE Eldrazi Spawn per trigger
-    // (Basking Broodscale) —
-    // read as the token's own mana until 2026-11-09, and since then as a
-    // Treasure, which one per trigger never ramps.
+    // …but not mana from an ATTACK or combat damage that is lost as the step ends (Tesak; mana that stays the
+    // turn is Ramp), a SPELL's trigger that rides on what it does (Reckless Blaze), or ONE Eldrazi Spawn per
+    // trigger (Basking Broodscale): a Spawn is a Treasure, and one per trigger never ramps.
     [InlineData("Tesak, Judith's Hellhound", "Legendary Creature — Elemental Dog",
         "Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it "
         + "has a +1/+1 counter on it.)\nOther Dogs you control have unleash.\nCreatures you control with counters "
@@ -496,14 +452,11 @@ public sealed partial class EffectClassifierTests
         "Devoid (This card has no color.)\n{1}{G}: Adapt 1. (If this creature has no +1/+1 counters on it, put "
         + "a +1/+1 counter on it.)\nWhenever one or more +1/+1 counters are put on this creature, you may create "
         + "a 0/1 colorless Eldrazi Spawn creature token with \"Sacrifice this token: Add {C}.\"")]
-    // Mana an attack keeps only until end of COMBAT is not the mana that stays
-    // (2026-11-12, 0 of 2 reviewed: Avatar Roku, Fire Lord Ozai).
+    // Mana an attack keeps only until end of COMBAT is not the mana that stays (Avatar Roku, Fire Lord Ozai).
     [InlineData("Avatar Roku, Firebender", "Legendary Creature — Human Avatar",
         "Whenever a player attacks, add six {R}. Until end of combat, you don't lose this mana as steps "
         + "end.\n{R}{R}{R}: Target creature gets +3/+0 until end of turn.")]
-    // Ruled 2026-12-13 ('svista'): Gleaming Splendor's one Treasure when an
-    // opponent draws their second card was Ramp by hand 12-09; the rule that one
-    // Treasure per trigger never ramps stands.
+    // One Treasure per trigger never ramps, as Gleaming Splendor's when an opponent draws their second card.
     [InlineData("Gleaming Splendor", "Enchantment",
         "Whenever an opponent draws their second card each turn, you create a Treasure token.\n{2}{W}: Two "
         + "target players each draw a card.")]
@@ -568,11 +521,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-29 (1 of 1): a token whose own mana is more than one is the
-    // mana itself, however it is made. Kwia Vigorbloom's Lotus adds three, once a
-    // turn on a trigger, and is Ramp by hand; the one Treasure per trigger of
-    // 09-29 is one mana that fixes. Arzakon's Black Lotus token follows,
-    // unreviewed.
+    // A token whose own mana is more than one is the mana itself, however it is made: Kwia Vigorbloom's Lotus
+    // adds three, once a turn on a trigger, and Arzakon's Black Lotus token follows. One Treasure per trigger
+    // is one mana that fixes.
     [InlineData("Kwia Vigorbloom", "Legendary Creature — Elder Sphinx",
         "Flying, vigilance, lifelink, ward {2}\nWhenever you gain life, create a colorless artifact token "
         + "named Lotus with \"{T}, Sacrifice this token: Add three mana of any one color.\" This ability triggers "
@@ -581,15 +532,14 @@ public sealed partial class EffectClassifierTests
         "+2: Arzakon deals 3 damage to any other target.\n−3: Create a Black Lotus token. (It's a {0} artifact "
         + "with \"{T}, Sacrifice this token: Add three mana of any one color.\")\n−7: Each player shuffles their "
         + "hand and graveyard into their library, then draws seven cards.\nArzakon can be your commander.")]
-    public void Classify_TheNovember29Reading_ATokenWithMoreThanOneMana_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_ATokenWithMoreThanOneMana_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Guild Globe pays {2} for two mana, which adds none, and Civic Gardener
-    // untaps "target creature or land" (0 of 8 reviewed). Both untagged Ramp
-    // 2026-10-29.
+    // Guild Globe pays {2} for two mana, which adds none, and Civic Gardener untaps "target creature or
+    // land".
     [InlineData("Guild Globe", "Artifact",
         "When this artifact enters, draw a card.\n{2}, {T}, Sacrifice this artifact: Add two mana of different "
         + "colors.")]
@@ -601,16 +551,12 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-10-24: mana KEPT from one step to the next for good is Ramp
-    // (Horizon Stone, tagged by hand; Kruphix with it). Read the same day, one
-    // reviewed card each, Ramp by hand: a spell's mode that adds mana (Jeska's
-    // Will), lands an opponent searches put under your control (Rootweaver Druid),
-    // mana for each player (Yurlok of Scorch Thrash), X mana a sentence after a
-    // charge counter (Empowered Autogenerator), a mana token made by an activated
-    // ability (Kibo, Uktabi Prince), lands searched before a d20 (Druid of the
-    // Emerald Grove), and 'until you exile a land card' (Venture Forth). A spell's
-    // own subtype is no tribe, and neither is face-down: Uncle Iroh and Dream
-    // Chisel keep their cost reduction.
+    // Mana KEPT from one step to the next for good is Ramp (Horizon Stone, Kruphix). So are a spell's mode
+    // that adds mana (Jeska's Will), lands an opponent searches put under your control (Rootweaver Druid),
+    // mana for each player (Yurlok of Scorch Thrash), X mana a sentence after a charge counter (Empowered
+    // Autogenerator), a mana token made by an activated ability (Kibo, Uktabi Prince), lands searched before
+    // a d20 (Druid of the Emerald Grove), and 'until you exile a land card' (Venture Forth). A spell's own
+    // subtype is no tribe, and neither is face-down: Uncle Iroh and Dream Chisel keep their cost reduction.
     [InlineData("Horizon Stone", "Artifact",
         "If you would lose unspent mana, that mana becomes colorless instead.")]
     [InlineData("Kruphix, God of Horizons", "Legendary Enchantment Creature — God",
@@ -655,23 +601,17 @@ public sealed partial class EffectClassifierTests
     // steps and phases end'.
     [InlineData("Upwelling", "Enchantment",
         "Players don't lose unspent mana as steps and phases end.")]
-    public void Classify_TheOctober24RampPass_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_KeptManaAndOtherWordingsOfManaAndLands_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Ruled 2026-10-24: a cost reduction for a TRIBE's spells is nothing (Gargos's
-    // Hydras, Herald of Slaanesh's Demons, Nogi's Dragons). Kept mana from
-    // attacking (Fangorn, Tree Shepherd; Ozai, the Phoenix King's firebending)
-    // was pinned here as not Ramp until 2026-11-12, when "Resta = Ramp" moved it
-    // — see TheNovember12Ruling_AttackManaThatStays_IsRamp. Read the same day, untagged by hand: the
-    // land the owner of a shuffled permanent finds (Audacious Swap), one land
-    // sacrificed for one (Elvish Reclaimer), one Treasure from exiling the card
-    // (Halo Scarab) or when its last counter is gone (Reckoner Bankbuster), and a
-    // one-time mana mode on a permanent's trigger (Zuko, Conflicted). (Natural
-    // Balance, the lands each player short of them searches for, was pinned here
-    // until 2026-11-09, when it was ruled Ramp — see TheNovember9RampPass_IsRamp.)
+    // A cost reduction for a TRIBE's spells is nothing (Gargos's Hydras, Herald of Slaanesh's Demons, Nogi's
+    // Dragons). None of these is Ramp either: the land the owner of a shuffled permanent finds (Audacious
+    // Swap), one land sacrificed for one (Elvish Reclaimer), one Treasure from exiling the card (Halo Scarab)
+    // or when its last counter is gone (Reckoner Bankbuster), and a one-time mana mode on a permanent's
+    // trigger (Zuko, Conflicted).
     [InlineData("Gargos, Vicious Watcher", "Legendary Creature — Hydra",
         "Vigilance\nHydra spells you cast cost {4} less to cast.\nWhenever a creature you control becomes the "
         + "target of a spell, Gargos fights up to one target creature you don't control.")]
@@ -704,17 +644,15 @@ public sealed partial class EffectClassifierTests
         "At the beginning of your first main phase, choose one that hasn't been chosen and you lose 2 life "
         + "—\n• Draw a card.\n• Put a +1/+1 counter on Zuko.\n• Add {R}.\n• Exile Zuko, then return him to the "
         + "battlefield under an opponent's control.")]
-    public void Classify_TheOctober24RampPass_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_TribeDiscountsOneLandSwapsAndOneTimeMana_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Mana from an attack or combat damage that STAYS the turn is Ramp, ruled
-    // 2026-11-12 ("Resta = Ramp", superseding "mai Ramp dall'attacco" of 09-29 for
-    // this shape): Kessig Naturalist and Klauth by hand, Brazen Collector and
-    // Tanuki Transplanter handed back; and mana from attacking kept for good
-    // (Fangorn, Ozai, the Phoenix King), handed back.
+    // Mana from an attack or combat damage that STAYS the turn is Ramp (Kessig Naturalist, Klauth, Brazen
+    // Collector, Tanuki Transplanter), and so is mana from attacking kept for good (Fangorn, Ozai, the
+    // Phoenix King).
     [InlineData("Kessig Naturalist // Lord of the Ulvenwald", "Creature — Human Werewolf // Creature — Werewolf",
         "Whenever this creature attacks, add {R} or {G}. Until end of turn, you don't lose this mana as steps "
         + "and phases end.\nDaybound (If a player casts no spells during their own turn, it becomes night next "
@@ -734,11 +672,9 @@ public sealed partial class EffectClassifierTests
     [InlineData("Ozai, the Phoenix King", "Legendary Creature — Human Noble",
         "Trample, firebending 4, haste\nIf you would lose unspent mana, that mana becomes red instead.\nOzai "
         + "has flying and indestructible as long as you have six or more unspent mana.")]
-    // Ruled 2026-12-13 (Ramp.md, Attacks and combat damage): lands untapped by an
-    // attack or by combat damage outlast the combat like the mana that stays the
-    // turn, so they are Ramp. Bumi, Unleashed and Pip-Boy 3000's Check Map mode
-    // were reviewed untagged / Filter before the ruling; the other three were
-    // never proposed.
+    // Lands untapped by an attack or by combat damage outlast the combat like the mana that stays the turn,
+    // so they are Ramp (Ramp.md, Attacks and combat damage): Bumi, Unleashed and Pip-Boy 3000's Check Map
+    // mode.
     [InlineData("Pip-Boy 3000", "Artifact — Equipment",
         "Whenever equipped creature attacks, choose one —\n• Sort Inventory — Draw a card, then discard a "
         + "card.\n• Pick a Perk — Put a +1/+1 counter on that creature.\n• Check Map — Untap up to two target "
@@ -758,14 +694,13 @@ public sealed partial class EffectClassifierTests
     [InlineData("Nature's Will", "Enchantment",
         "Whenever one or more creatures you control deal combat damage to a player, tap all lands that player "
         + "controls and untap all lands you control.")]
-    public void Classify_TheNovember12Ruling_AttackManaThatStays_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_AttackManaThatStays_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Treasures 'target opponent creates' are theirs (Vazi, Keen Negotiator,
-    // CardAdvantage and Buff by hand, read 2026-10-24; Wanted Scoundrels with it).
+    // Treasures 'target opponent creates' are theirs (Vazi, Keen Negotiator; Wanted Scoundrels).
     [InlineData("Vazi, Keen Negotiator", "Legendary Creature — Human Advisor",
         "Haste\n{T}: Target opponent creates X Treasure tokens, where X is the number of Treasure tokens you "
         + "created this turn.\nWhenever an opponent casts a spell or activates an ability, if mana from a "
@@ -774,7 +709,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Wanted Scoundrels", "Creature — Human Pirate",
         "When this creature dies, target opponent creates two Treasure tokens. (They're artifacts with \"{T}, "
         + "Sacrifice this token: Add one mana of any color.\")")]
-    public void Classify_TheOctober24RampPass_TreasuresForATargetOpponent_AreNeitherRampNorManaFixing(string name, string typeLine, string oracle)
+    public void Classify_TreasuresForATargetOpponent_AreNeitherRampNorManaFixing(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -783,10 +718,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Readings of 2026-10-16: a chapter's Treasure for each, a land that puts
-    // itself from your hand, mana added after an if-you-do, a tap ability that
-    // adds mana a sentence later, and lands searched, exiled, then put onto the
-    // battlefield.
+    // A chapter's Treasure for each, a land that puts itself from your hand, mana added after an if-you-do, a
+    // tap ability that adds mana a sentence later, and lands searched, exiled, then put onto the battlefield.
     [InlineData("Vault 21: House Gambit", "Enchantment — Saga",
         "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — "
         + "Discard a card, then draw a card.\nIII — Reveal up to five nonland cards from your hand. For each of "
@@ -807,18 +740,16 @@ public sealed partial class EffectClassifierTests
         "When this enchantment enters, search your library for up to five land cards that have different "
         + "names, exile them, then shuffle.\nAt the beginning of your end step, choose a card at random exiled "
         + "with this enchantment and put it onto the battlefield tapped.")]
-    public void Classify_TheOctober16RampPass_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_ManaAndLandsInRoundaboutWordings_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Ruled 2026-10-16: Terra loses Ramp ("Togli Ramp"), and a free cast of a
-    // tribe is nothing (C1, Dracogenesis and Charred Foyer). Vetoes: lands
-    // untapped beside you can't cast spells, mana only for upkeep costs, a land
-    // put from your hand for a creature returned, the mana an Aura gives an
-    // opponent's creature, a Moon's basic, a land the dead card becomes, and a
-    // Treasure for each outside a Saga's chapter.
+    // A free cast of a tribe is nothing (Dracogenesis, Charred Foyer), and Terra is not Ramp either. Vetoes:
+    // lands untapped beside you can't cast spells, mana only for upkeep costs, a land put from your hand for
+    // a creature returned, the mana an Aura gives an opponent's creature, a Moon's basic, a land the dead
+    // card becomes, and a Treasure for each outside a Saga's chapter.
     [InlineData("Terra, Magical Adept // Esper Terra", "Legendary Creature — Human Wizard Warrior // Legendary Enchantment Creature — Saga Wizard",
         "When Terra enters, mill five cards. Put up to one enchantment card milled this way into your "
         + "hand.\nTrance — {4}{R}{G}, {T}: Exile Terra, then return it to the battlefield transformed under its "
@@ -864,16 +795,14 @@ public sealed partial class EffectClassifierTests
     [InlineData("Cataclysmic Prospecting", "Sorcery",
         "Cataclysmic Prospecting deals X damage to each creature. For each mana from a Desert spent to cast "
         + "this spell, create a tapped Treasure token.")]
-    public void Classify_TheOctober16RampPass_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_ManaWithStringsLandSwapsAndTribalFreeCasts_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Ruled 2026-11-03 (Morophon, the Boundless is Ramp): a cost reduction for
-    // OTHER spells written with several coloured symbols is the same discount as
-    // one symbol, and a chosen type is no tribe (2026-10-30). Avatar Aang is a
-    // reviewed card (09-11, no Ramp) the rule reaches; it is handed back.
+    // A cost reduction for OTHER spells written with several coloured symbols is the same discount as one
+    // symbol (Morophon, the Boundless; Avatar Aang), and a chosen type is no tribe.
     [InlineData("Morophon, the Boundless", "Legendary Creature — Shapeshifter",
         "Changeling (This card is every creature type.)\nAs Morophon enters, choose a creature type.\nSpells of "
         + "the chosen type you cast cost {W}{U}{B}{R}{G} less to cast. This effect reduces only the amount of "
@@ -889,14 +818,14 @@ public sealed partial class EffectClassifierTests
         + "less to cast. (This can reduce generic costs.)\nAt the beginning of each upkeep, you may transform "
         + "Aang, Master of Elements. If you do, you gain 4 life, draw four cards, put four +1/+1 counters on "
         + "him, and he deals 4 damage to each opponent.")]
-    public void Classify_TheNovember3RampPass_ARunOfColouredSymbolsLess_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_ARunOfColouredSymbolsLess_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // A tribe's coloured discount stays nothing with several symbols (2026-10-24,
-    // tribal): Edgewalker's Clerics and Ragemonger's Minotaurs.
+    // A tribe's coloured discount stays nothing with several symbols (Edgewalker's Clerics and Ragemonger's
+    // Minotaurs).
     [InlineData("Edgewalker", "Creature — Human Cleric",
         "Cleric spells you cast cost {W}{B} less to cast. This effect reduces only the amount of colored mana "
         + "you pay. (For example, if you cast a Cleric spell with mana cost {1}{W}, it costs {1} to cast.)")]
@@ -909,17 +838,15 @@ public sealed partial class EffectClassifierTests
     [InlineData("Even the Score", "Instant",
         "This spell costs {U}{U}{U} less to cast if an opponent has drawn four or more cards this turn.\nDraw "
         + "X cards.")]
-    public void Classify_TheNovember3RampPass_ATribesRunOfSymbolsLess_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_ATribesRunOfSymbolsLess_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Read 2026-11-05: a land onto the battlefield by any wording is Ramp
-    // (Ramp.md). The gap before onto the battlefield runs past 60 characters
-    // (Jaheira's Respite, Harvest Season, Sylvan Primordial), and the put sits
-    // behind a condition (Scholar of New Horizons, Stoic Farmer, Ruin in Their
-    // Wake, Boreas Charger).
+    // A land onto the battlefield by any wording is Ramp (Ramp.md). The gap before onto the battlefield runs
+    // past 60 characters (Jaheira's Respite, Harvest Season, Sylvan Primordial), and the put sits behind a
+    // condition (Scholar of New Horizons, Stoic Farmer, Ruin in Their Wake, Boreas Charger).
     [InlineData("Jaheira's Respite", "Instant",
         "Search your library for up to X basic land cards, where X is the number of creatures attacking you, "
         + "put those cards onto the battlefield tapped, then shuffle.\nPrevent all combat damage that would be "
@@ -949,7 +876,7 @@ public sealed partial class EffectClassifierTests
         "Flying\nWhen this creature leaves the battlefield, choose an opponent who controls more lands than "
         + "you. Search your library for a number of Plains cards equal to the difference, reveal those cards, "
         + "put one of them onto the battlefield tapped and the rest into your hand, then shuffle.")]
-    public void Classify_TheNovember5Readings_ALandOntoTheBattlefield_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_ALandOntoTheBattlefieldByAnyWording_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
@@ -962,16 +889,14 @@ public sealed partial class EffectClassifierTests
         "When this creature enters, you may search your library for a basic land card, reveal it, then "
         + "shuffle and put that card on top. If you control a Dragon, put that card onto the battlefield tapped "
         + "instead.")]
-    public void Classify_TheNovember5Readings_AFallbackPutInsteadOfOnTop_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_AFallbackPutInsteadOfOnTop_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Read 2026-11-05 under the 2026-10-30 Guild Globe ruling: mana that costs
-    // mana and adds the same amount adds none. Jenson Carthalion pays {5} for
-    // WUBRG (reviewed 11-03, no Ramp); the Eggs and Kaleidostone pay as much as
-    // they add.
+    // Mana that costs mana and adds the same amount adds none. Jenson Carthalion pays {5} for WUBRG; the Eggs
+    // and Kaleidostone pay as much as they add.
     [InlineData("Jenson Carthalion, Druid Exile", "Legendary Creature — Human Druid",
         "Whenever you cast a multicolored spell, scry 1. If that spell was all colors, create a 4/4 white "
         + "Angel creature token with flying and vigilance.\n{5}, {T}: Add {W}{U}{B}{R}{G}.")]
@@ -981,7 +906,7 @@ public sealed partial class EffectClassifierTests
         "When this artifact enters, draw a card.\n{5}, {T}, Sacrifice this artifact: Add {W}{U}{B}{R}{G}.")]
     [InlineData("Coal Golem", "Artifact Creature — Golem",
         "{3}, Sacrifice this creature: Add {R}{R}{R}.")]
-    public void Classify_TheNovember5Readings_APaidAbilityThatAddsAsMuchAsItCosts_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_APaidAbilityThatAddsAsMuchAsItCosts_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
@@ -999,15 +924,13 @@ public sealed partial class EffectClassifierTests
     [InlineData("Cormela, Glamour Thief", "Legendary Creature — Vampire Rogue",
         "Haste\n{1}, {T}: Add {U}{B}{R}. Spend this mana only to cast instant and/or sorcery spells.\nWhen "
         + "Cormela dies, return up to one target instant or sorcery card from your graveyard to your hand.")]
-    public void Classify_TheNovember5Readings_APaidAbilityThatAddsMoreThanItCosts_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_APaidAbilityThatAddsMoreThanItCosts_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Read 2026-11-05 under the 2026-10-15 No Ramp ruling: one Treasure from an
-    // ability that discards the card itself is a rider, like the sacrifice (Magma
-    // Opus, untagged by hand).
+    // One Treasure from an ability that discards the card itself is a rider, like the sacrifice (Magma Opus).
     [InlineData("Magma Opus", "Instant",
         "Magma Opus deals 4 damage divided as you choose among any number of targets. Tap two target "
         + "permanents. Create a 4/4 blue and red Elemental creature token. Draw two cards.\n{U/R}{U/R}, Discard "
@@ -1019,21 +942,18 @@ public sealed partial class EffectClassifierTests
     [InlineData("Elemental Masterpiece", "Sorcery",
         "Create two 4/4 blue and red Elemental creature tokens.\n{U/R}{U/R}, Discard this card: Create a "
         + "Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")")]
-    public void Classify_TheNovember5Readings_ADiscardedCardsTreasure_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_ADiscardedCardsTreasure_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Ruled 2026-11-09, the Ramp definition (mana YOURS beyond the land of the
-    // turn, Rampant Growth): an Eldrazi Spawn or Scion is a Treasure ('Come i
-    // Treasure'), so two Scions at every end step (Spawnbed Protector), three when
-    // cast (Spawn-Gang Commander) and 'that many' from combat damage (Rapacious
-    // One, as the 11 reviewed Treasure cards that make several from combat: 'Solo
-    // i Treasure') are Ramp; the lands each player short of them searches for are
-    // yours too (Natural Balance, '+Ramp', as Veteran Explorer); and a mana mode
-    // on a trigger whose modes come back every turn (Galadriel, Light of Valinor,
-    // read).
+    // Ramp is mana YOURS beyond the land of the turn (Rampant Growth). An Eldrazi Spawn or Scion is a
+    // Treasure, so two Scions at every end step (Spawnbed Protector), three when cast (Spawn-Gang Commander)
+    // and 'that many' from combat damage (Rapacious One, as the Treasure cards that make several from combat)
+    // are Ramp; the lands each player short of them searches for are yours too (Natural Balance, as Veteran
+    // Explorer); and so is a mana mode on a trigger whose modes come back every turn (Galadriel, Light of
+    // Valinor).
     [InlineData("Spawnbed Protector", "Creature — Eldrazi",
         "At the beginning of your end step, return up to one target Eldrazi creature card from your graveyard "
         + "to your hand. Create two 1/1 colorless Eldrazi Scion creature tokens with \"Sacrifice this token: Add "
@@ -1054,18 +974,14 @@ public sealed partial class EffectClassifierTests
         "Alliance — Whenever another creature you control enters, choose one that hasn't been chosen this "
         + "turn —\n• Add {G}{G}{G}.\n• Put a +1/+1 counter on each creature you control.\n• Scry 2, then draw a "
         + "card.")]
-    public void Classify_TheNovember9RampPass_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_SpawnAsTreasuresEveryonesLandsAndRecurringMana_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // The NEXT spell of a tribe costing less is the tribe's (Invasion of the
-    // Giants, read); a creature typed Treasure cracking itself is one Treasure,
-    // colour ('-Ramp +ManaFixing': Goldhound). Lands untapped by an attack were
-    // pinned here as not Ramp on 2026-11-09, overturned 2026-12-13: Pip-Boy 3000
-    // and Bumi, Unleashed are in the IsRamp theory
-    // (TheNovember12Ruling_AttackManaThatStays_IsRamp).
+    // The NEXT spell of a tribe costing less is the tribe's (Invasion of the Giants); a creature typed
+    // Treasure cracking itself is one Treasure: colour, not Ramp (Goldhound).
     [InlineData("Invasion of the Giants", "Enchantment — Saga",
         "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Scry "
         + "2.\nII — Draw a card. Then you may reveal a Giant card from your hand. When you do, this Saga deals 2 "
@@ -1074,20 +990,18 @@ public sealed partial class EffectClassifierTests
     [InlineData("Goldhound", "Artifact Creature — Treasure Dog",
         "First strike\nMenace (This creature can't be blocked except by two or more creatures.)\n{T}, Sacrifice "
         + "this creature: Add one mana of any color.")]
-    public void Classify_TheNovember9RampPass_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_ATribesCheaperSpellAndACreatureTreasure_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Ruled 2026-11-09 ('-Ramp +ManaFixing'): the 2026-10-15 ruling on a card
-    // typed Treasure cracking itself covers a creature too, so Goldhound fixes
-    // once like Buried Treasure, while the untyped Lotus Petal and Blood Pet stay
-    // Ramp.
+    // A card typed Treasure cracking itself fixes once, a creature too: Goldhound is like Buried Treasure,
+    // while the untyped Lotus Petal and Blood Pet stay Ramp.
     [InlineData("Goldhound", "Artifact Creature — Treasure Dog",
         "First strike\nMenace (This creature can't be blocked except by two or more creatures.)\n{T}, Sacrifice "
         + "this creature: Add one mana of any color.")]
-    public void Classify_TheNovember9RampPass_ACreatureTypedTreasure_IsManaFixingNotRamp(string name, string typeLine, string oracle)
+    public void Classify_ACreatureTypedTreasure_IsManaFixingNotRamp(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1096,9 +1010,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-12: a land search whose put onto the battlefield runs past 60
-    // characters or says 'both cards', mana for each colour among your permanents,
-    // and a tap-and-sacrifice whose mana comes a sentence after.
+    // A land search whose put onto the battlefield runs past 60 characters or says 'both cards', mana for
+    // each colour among your permanents, and a tap-and-sacrifice whose mana comes a sentence after.
     [InlineData("Celebrate the Harvest", "Sorcery",
         "Search your library for up to X basic land cards, where X is the number of different powers among "
         + "creatures you control. Put those cards onto the battlefield tapped, then shuffle.")]
@@ -1113,56 +1026,52 @@ public sealed partial class EffectClassifierTests
     [InlineData("Priest of Forgotten Gods", "Creature — Human Cleric",
         "{T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a "
         + "creature of their choice. You add {B}{B} and draw a card. (Activate only as an instant.)")]
-    public void Classify_TheNovember12Readings_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_LongSearchesColourCountsAndLateMana_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Read 2026-11-12: two Treasures an opponent creates are theirs (Ingenious
-    // Mastery, CardAdvantage alone by hand).
+    // Two Treasures an opponent creates are theirs (Ingenious Mastery).
     [InlineData("Ingenious Mastery", "Sorcery",
         "You may pay {2}{U} rather than pay this spell's mana cost.\nIf the {2}{U} cost was paid, you draw "
         + "three cards, then an opponent creates two Treasure tokens and they scry 2. If that cost wasn't paid, "
         + "you draw X cards.")]
-    public void Classify_TheNovember12Readings_TreasureForAnOpponent_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_TreasureForAnOpponent_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // 2026-11-24: Klothys exiles a card from a graveyard and adds mana if it was a
-    // land (mana every turn, conditioned on a land in a graveyard); Nissa of
-    // Shadowed Boughs stays Ramp.
+    // Klothys exiles a card from a graveyard and adds mana if it was a land: mana every turn, conditioned on
+    // a land in a graveyard.
     [InlineData("Klothys, God of Destiny", "Legendary Enchantment Creature — God",
         "Indestructible\nAs long as your devotion to red and green is less than seven, Klothys isn't a "
         + "creature.\nAt the beginning of your first main phase, exile target card from a graveyard. If it was a "
         + "land card, add {R} or {G}. Otherwise, you gain 2 life and Klothys deals 2 damage to each opponent.")]
-    public void Classify_TheNovember24Readings_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_ManaForExilingALandFromAGraveyard_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // 2026-11-24: Mystic Skull pays {1} for its mana and grants lands a tap (mana
-    // that costs mana); Lithoform Blight turns a land into one that taps for one.
+    // Mystic Skull pays {1} for its mana and grants lands a tap (mana that costs mana); Lithoform Blight
+    // turns a land into one that taps for one.
     [InlineData("Mystic Skull // Mystic Monstrosity", "Artifact // Artifact Creature — Construct",
         "{1}, {T}: Add one mana of any color.\n{5}, {T}: Transform this artifact.\nLands you control have \"{T}: "
         + "Add one mana of any color.\"")]
     [InlineData("Lithoform Blight", "Enchantment — Aura",
         "Enchant land\nWhen this Aura enters, draw a card.\nEnchanted land loses all land types and abilities "
         + "and has \"{T}: Add {C}\" and \"{T}, Pay 1 life: Add one mana of any color.\"")]
-    public void Classify_TheNovember24Readings_ManaThatCostsManaOrALandThatTapsForOne_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_ManaThatCostsManaOrALandThatTapsForOne_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Read 2026-11-29, each tagged Ramp by hand: attack
-    // mana that stays the turn behind 'if you do, draw that many cards and add'
-    // (Neheb), 'If ..., add' in a later sentence of a trigger (Omnath, Locus of
-    // Creation), 'If you do, add' on a loyalty ability (Thomil), creatures that
-    // are Forest lands (Ashaya) and the abilities of all lands on the battlefield
+    // Attack mana that stays the turn behind 'if you do, draw that many cards and add' (Neheb), 'If ..., add'
+    // in a later sentence of a trigger (Omnath, Locus of Creation), 'If you do, add' on a loyalty ability
+    // (Thomil), creatures that are Forest lands (Ashaya) and the abilities of all lands on the battlefield
     // (Manascape Refractor).
     [InlineData("Neheb, Dreadhorde Champion", "Legendary Creature — Zombie Minotaur Warrior",
         "Trample\nWhenever Neheb deals combat damage to a player or planeswalker, you may discard any number "
@@ -1186,16 +1095,15 @@ public sealed partial class EffectClassifierTests
         "This artifact enters tapped.\nThis artifact has all activated abilities of all lands on the "
         + "battlefield.\nYou may spend mana as though it were mana of any color to pay the activation costs of "
         + "this artifact's abilities.")]
-    public void Classify_TheNovember29Readings_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_AttackManaLaterClausesAndLandsMadeSources_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Read 2026-11-29: a threaten's mana rides on the steal (Traitorous Greed,
-    // Ramp taken off by hand); lands without a basic type
-    // do not tap for mana (Toph, the First Metalbender); the abilities of land
-    // cards in a graveyard are not a source (Steward of the Harvest).
+    // A threaten's mana rides on the steal (Traitorous Greed); lands without a basic type do not tap for mana
+    // (Toph, the First Metalbender); the abilities of land cards in a graveyard are not a source (Steward of
+    // the Harvest).
     [InlineData("Traitorous Greed", "Sorcery",
         "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of "
         + "turn. Add two mana of any one color. (The creature can attack and {T} this turn.)")]
@@ -1207,16 +1115,14 @@ public sealed partial class EffectClassifierTests
     [InlineData("Steward of the Harvest", "Creature — Human Druid",
         "When this creature enters, exile up to three target land cards from your graveyard.\nCreatures you "
         + "control have all activated abilities of all land cards exiled with this creature.")]
-    public void Classify_TheNovember29Readings_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_StolenManaUntypedLandsAndGraveyardAbilities_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Read 2026-12-08, each a reviewed card tagged
-    // Ramp and never proposed. A land that counts the board for its mana
-    // (Gaea's Cradle, Serra's Sanctum, Tolarian Academy), paid as well, where {B}
-    // for each is X written another way (Cabal Coffers, Magus of the Coffers).
+    // A land that counts the board for its mana (Gaea's Cradle, Serra's Sanctum, Tolarian Academy), paid as
+    // well, where {B} for each is X written another way (Cabal Coffers, Magus of the Coffers).
     [InlineData("Gaea's Cradle", "Legendary Land",
         "{T}: Add {G} for each creature you control.")]
     [InlineData("Serra's Sanctum", "Legendary Land",
@@ -1227,8 +1133,7 @@ public sealed partial class EffectClassifierTests
         "{2}, {T}: Add {B} for each Swamp you control.")]
     [InlineData("Magus of the Coffers", "Creature — Human Wizard",
         "{2}, {T}: Add {B} for each Swamp you control.")]
-    // Ruled 2026-12-06 (Ramp a tutte le storage): a storage land, its counters
-    // removed any number at a time or X at a time, a tribe's mana included.
+    // A storage land, its counters removed any number at a time or X at a time, a tribe's mana included.
     [InlineData("Mercadian Bazaar", "Land",
         "This land enters tapped.\n{T}: Put a storage counter on this land.\n{T}, Remove any number of storage "
         + "counters from this land: Add {R} for each storage counter removed this way.")]
@@ -1255,16 +1160,14 @@ public sealed partial class EffectClassifierTests
     [InlineData("Piracy", "Sorcery",
         "Until end of turn, you may tap lands you don't control for mana. Spend this mana only to cast "
         + "spells.")]
-    public void Classify_TheDecember6Readings_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_LandsCountingTheBoardAndStorageLands_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // The two reviewed lines of the family of a land that counts the board for
-    // its mana, without Ramp by hand: the count behind
-    // an ability word and a condition (Urza's Workshop, 10-16), and a transformed
-    // land face counting a tribe (Jurassic Park, 10-26), which is not asked.
+    // Two lands that count the board are not Ramp: the count behind an ability word and a condition (Urza's
+    // Workshop), and a transformed land face counting a tribe (Jurassic Park), which is not asked.
     [InlineData("Urza's Workshop", "Land — Urza's",
         "{T}: Add {C}.\nMetalcraft — {T}: Add {C} for each Urza's land you control. Activate only if you "
         + "control three or more artifacts.")]
@@ -1277,30 +1180,28 @@ public sealed partial class EffectClassifierTests
         + "your graveyard has escape. The escape cost is equal to the card's mana cost plus exile three other "
         + "cards from your graveyard. (You may cast cards from your graveyard for their escape cost.)\n{T}: Add "
         + "{G} for each Dinosaur you control.")]
-    public void Classify_TheDecember6Readings_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_AConditionalOrTransformedBoardCount_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // 2026-12-12: '{T}, Mill a card: For each colored mana symbol in the milled
-    // card's mana cost, add one mana of that color' (Charmed Pendant, Ramp by hand
-    // 12-10) is an activated mana ability like Millikin's.
+    // '{T}, Mill a card: For each colored mana symbol in the milled card's mana cost, add one mana of that
+    // color' (Charmed Pendant) is an activated mana ability like Millikin's.
     [InlineData("Charmed Pendant", "Artifact",
         "{T}, Mill a card: For each colored mana symbol in the milled card's mana cost, add one mana of that "
         + "color. (Activate only as an instant. For example, if the card's mana cost is {3}{U}{U}{B}, you add "
         + "{U}{U}{B}.)")]
-    public void Classify_TheDecember12Reading_ManaCountedOffAMilledCard_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_ManaCountedOffAMilledCard_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Readings of 2026-12-20: a land that sacrifices itself for two lands is one
-    // land for two, like Harrow, even entering tapped; a spell's mana after
-    // ", then" (Mana Seism); lands sacrificed for as many searched keep the Ramp
-    // of a land fetched elsewhere on the card (Genesis Device); lands from hand
-    // for each player include yours (Show and Tell).
+    // A land that sacrifices itself for two lands is one land for two, like Harrow, even entering tapped; a
+    // spell's mana after ", then" (Mana Seism); lands sacrificed for as many searched keep the Ramp of a land
+    // fetched elsewhere on the card (Genesis Device); lands from hand for each player include yours (Show and
+    // Tell).
     [InlineData("Krosan Verge", "Land",
         "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for a "
         + "Forest card and a Plains card, put them onto the battlefield tapped, then shuffle.")]
@@ -1317,16 +1218,15 @@ public sealed partial class EffectClassifierTests
     [InlineData("Show and Tell", "Sorcery",
         "Each player may put an artifact, creature, enchantment, or land card from their hand onto the "
         + "battlefield.")]
-    public void Classify_TheDecember20Readings_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_TwoForOneLandsLateManaAndLandsFromEveryHand_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Readings of 2026-12-20: lands paid for as many lands are a swap (Crop
-    // Rotation, Gaea's Balance), and so is a land of yours destroyed for one land
-    // token (Genesis Effect); lands an opponent alone puts from their hand are
-    // theirs (Metamorphose, Tempting Wurm).
+    // Lands paid for as many lands are a swap (Crop Rotation, Gaea's Balance), and so is a land of yours
+    // destroyed for one land token (Genesis Effect); lands an opponent alone puts from their hand are theirs
+    // (Metamorphose, Tempting Wurm).
     [InlineData("Crop Rotation", "Instant",
         "As an additional cost to cast this spell, sacrifice a land.\nSearch your library for a land card, put "
         + "that card onto the battlefield, then shuffle.")]
@@ -1346,19 +1246,18 @@ public sealed partial class EffectClassifierTests
     [InlineData("Scapeshift", "Sorcery",
         "Sacrifice any number of lands. Search your library for up to that many land cards, put them onto the "
         + "battlefield tapped, then shuffle.")]
-    public void Classify_TheDecember20Readings_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_LandSwapsAndAnOpponentsLandsFromHand_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
 
     [Theory]
-    // Ruled 2026-12-20: a spell's mana in the sentence after it destroys a
-    // permanent rides on the kill, whatever the permanent.
+    // A spell's mana in the sentence after it destroys a permanent rides on the kill, whatever the permanent.
     [InlineData("Deconstruct", "Sorcery",
         "Destroy target artifact. Add {G}{G}{G}.")]
     [InlineData("Turn to Dust", "Instant",
         "Destroy target Equipment. Add {G}.")]
-    public void Classify_TheDecember20Ruling_ManaAfterADestroy_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_ManaAfterADestroy_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
@@ -1371,7 +1270,7 @@ public sealed partial class EffectClassifierTests
         + "1/1 white Human Soldier creature token.\nII — Put three +1/+1 counters on target creature you "
         + "control.\nIII — If you control a creature with power 4 or greater, draw two cards.\nIV — Create a Gold "
         + "token. (It's an artifact with \"Sacrifice this token: Add one mana of any color.\")")]
-    public void Classify_TheDecember24Ruling_OneGoldToken_IsNotRamp(string name, string typeLine, string oracle)
+    public void Classify_OneGoldToken_IsNotRamp(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }
@@ -1381,7 +1280,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Eureka", "Sorcery",
         "Starting with you, each player may put a permanent card from their hand onto the battlefield. Repeat "
         + "this process until no one puts a card onto the battlefield.")]
-    public void Classify_TheDecember24Reading_AnyPermanentFromEveryHand_IsRamp(string name, string typeLine, string oracle)
+    public void Classify_AnyPermanentFromEveryHand_IsRamp(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
     }

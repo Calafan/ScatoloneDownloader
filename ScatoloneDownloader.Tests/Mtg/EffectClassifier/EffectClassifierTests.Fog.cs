@@ -6,7 +6,7 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Theory]
-    // All combat damage of the turn, by an instant, a mode, a kicker or an ability. Ruled 2026-12-25.
+    // All combat damage of the turn, by an instant, a mode, a kicker or an ability.
     [InlineData("Fog", "Instant",
         "Prevent all combat damage that would be dealt this turn.")]
     [InlineData("Tangle", "Instant",
@@ -30,7 +30,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Some creatures still deal their damage, or only theirs is prevented. Ruled 2026-12-25.
+    // Some creatures still deal their damage, or only theirs is prevented.
     [InlineData("Moonmist", "Instant",
         "Transform all Humans. Prevent all combat damage that would be dealt this turn by creatures other "
         + "than Werewolves and Wolves. (Only double-faced cards can be transformed.)")]
@@ -67,7 +67,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Every source of a colour, printed or chosen. Ruled 2026-12-25.
+    // Every source of a colour, printed or chosen.
     [InlineData("Prismatic Strands", "Instant",
         "Prevent all damage that sources of the color of your choice would deal this turn.\nFlashback—Tap an "
         + "untapped white creature you control. (You may cast this card from your graveyard for its flashback "
@@ -80,7 +80,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Only the player is saved, once. Ruled 2026-12-25.
+    // Only the player is saved, once.
     [InlineData("Riot Control", "Instant",
         "You gain 1 life for each creature your opponents control. Prevent all damage that would be dealt to "
         + "you this turn.")]
@@ -114,7 +114,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The damage lands on something else. Ruled 2026-12-25.
+    // The damage lands on something else.
     [InlineData("Gideon's Sacrifice", "Instant",
         "Choose a creature or planeswalker you control. All damage that would be dealt this turn to you and "
         + "permanents you control is dealt to the chosen permanent instead (if it's still on the battlefield).")]
@@ -132,7 +132,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The attack does not happen: ended, skipped, forbidden, or emptied of attackers. Ruled 2026-12-25.
+    // The attack does not happen: ended, skipped, forbidden, or emptied of attackers.
     [InlineData("Mandate of Peace", "Instant",
         "Cast this spell only during combat.\nYour opponents can't cast spells this turn.\nEnd the combat "
         + "phase. (Remove all attackers and blockers from combat. Exile all spells and abilities from the "
@@ -165,7 +165,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Protection for the player, or a life total that cannot move, for the turn. Ruled 2026-12-25.
+    // Protection for the player, or a life total that cannot move, for the turn.
     [InlineData("Teferi's Protection", "Instant",
         "Until your next turn, your life total can't change and you gain protection from everything. All "
         + "permanents you control phase out. (While they're phased out, they're treated as though they don't "
@@ -196,7 +196,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // One creature is Pacify, and one source stopped for everybody answers a threat. Ruled 2026-12-25.
+    // One creature is Pacify, and one source stopped for everybody answers a threat.
     [InlineData("Maze of Ith", "Land",
         "{T}: Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by "
         + "that creature this turn.")]
@@ -223,7 +223,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The attack still hits you, or only yours are saved: Protection. Ruled 2026-12-25.
+    // The attack still hits you, or only yours are saved: Protection.
     [InlineData("Divine Light", "Sorcery",
         "Prevent all damage that would be dealt this turn to creatures you control.")]
     [InlineData("Forfend", "Instant",
@@ -240,7 +240,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // It only covers the creature that attacks. Ruled 2026-12-25.
+    // It only covers the creature that attacks.
     [InlineData("Leery Fogbeast", "Creature — Beast",
         "Whenever this creature becomes blocked, prevent all combat damage that would be dealt this turn.")]
     [InlineData("Loafing Giant", "Creature — Giant",
@@ -252,7 +252,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The attack is harmless and your creatures are saved with you: both tags. Ruled 2026-12-25.
+    // The attack is harmless and your creatures are saved with you: both tags.
     [InlineData("Safe Passage", "Instant",
         "Prevent all damage that would be dealt to you and creatures you control this turn.")]
     [InlineData("Endure", "Instant",
@@ -275,8 +275,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A shield on the player alone saves nothing else and stops no creature, repeated or not. Ruled
-    // 2026-12-25.
+    // A shield on the player alone saves nothing else and stops no creature, repeated or not.
     [InlineData("Conservator", "Artifact",
         "{3}, {T}: Prevent the next 2 damage that would be dealt to you this turn.")]
     [InlineData("Circle of Protection: Red", "Enchantment",
@@ -328,7 +327,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The attack is off for a turn, and no creature is locked. Ruled 2026-12-25.
+    // The attack is off for a turn, and no creature is locked.
     [InlineData("Selfless Squire", "Creature — Human Soldier",
         "Flash\nWhen this creature enters, prevent all damage that would be dealt to you this turn.\nWhenever "
         + "damage that would be dealt to you is prevented, put that many +1/+1 counters on this creature.")]
@@ -352,7 +351,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The attackers also stay tapped. Ruled 2026-12-25.
+    // The attackers also stay tapped.
     [InlineData("Tangle", "Instant",
         "Prevent all combat damage that would be dealt this turn.\nEach attacking creature doesn't untap "
         + "during its controller's next untap step.")]
@@ -376,8 +375,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // An attack tax that lasts is Pacify, an area shield is Protection, and the card's own damage is
-    // neither. Ruled 2026-12-25.
+    // An attack tax that lasts is Pacify, an area shield is Protection, and the card's own damage is neither.
     [InlineData("Propaganda", "Enchantment",
         "Creatures can't attack you unless their controller pays {2} for each creature they control that's "
         + "attacking you.")]
@@ -401,7 +399,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Cast on their turn it ends the attack, beside the stack. Ruled 2026-12-25.
+    // Cast on their turn it ends the attack, beside the stack.
     [InlineData("Time Stop", "Instant",
         "End the turn. (Exile all spells and abilities, including this spell. The player whose turn it is "
         + "discards down to their maximum hand size. Damage heals and \"this turn\" and \"until end of turn\" "
@@ -427,7 +425,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Yours are saved with you, or in your place: both tags. Ruled 2026-12-25.
+    // Yours are saved with you, or in your place: both tags.
     [InlineData("Divine Deflection", "Instant",
         "Prevent the next X damage that would be dealt to you and/or permanents you control this turn. If "
         + "damage is prevented this way, Divine Deflection deals that much damage to any target.")]
@@ -448,8 +446,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Your own turn ended, a defeat put off, and damage lessened or sent to a creature leave the attack
-    // on. Ruled 2026-12-25.
+    // Your own turn ended, a defeat put off, and damage lessened or sent to a creature leave the attack on.
     [InlineData("Ultima", "Sorcery",
         "Destroy all artifacts and creatures. End the turn. (Exile all spells and abilities from the stack, "
         + "including this card. The player whose turn it is discards down to their maximum hand size. Damage "

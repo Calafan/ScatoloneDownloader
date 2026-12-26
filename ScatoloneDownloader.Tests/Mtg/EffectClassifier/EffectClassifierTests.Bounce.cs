@@ -6,8 +6,7 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Fact]
-    // The owner's choice of top or bottom of the library: 9 of 9 reviewed
-    // cards are tagged Bounce (2026-09-25).
+    // The owner's choice of top or bottom of the library.
     public void Classify_TopOrBottomOfTheLibrary_IsBounce()
     {
         Assert.True(EffectClassifier.Classify(MakeCard("Trip Up", "Instant",
@@ -46,15 +45,12 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-09-29, each shape tagged on every reviewed card using it: a
-    // target put on TOP of its owner's library (Time Ebb, Ether Well), SECOND or
-    // THIRD from the top (Deem Inferior, Riptide Gearhulk), "the OWNER OF TARGET
-    // … puts it on their choice of the top or bottom" (Riverwalk Technique), the
-    // owner as the target (Hurkyl's Recall), creatures the opponents chose
-    // (Summon: Valefor). A permanent of YOURS in the same clause as one of theirs
-    // still bounces theirs (Aether Tradewinds), the Auras you own on the target
-    // are not the target (Word of Undoing), and lands paid as a cost do not
-    // hide the creature bounced (Flooded Shoreline).
+    // Each of these shapes is Bounce: a target put on TOP of its owner's library (Time Ebb, Ether Well),
+    // SECOND or THIRD from the top (Deem Inferior, Riptide Gearhulk), "the OWNER OF TARGET … puts it on their
+    // choice of the top or bottom" (Riverwalk Technique), the owner as the target (Hurkyl's Recall),
+    // creatures the opponents chose (Summon: Valefor). A permanent of YOURS in the same clause as one of
+    // theirs still bounces theirs (Aether Tradewinds), the Auras you own on the target are not the target
+    // (Word of Undoing), and lands paid as a cost do not hide the creature bounced (Flooded Shoreline).
     [InlineData("Time Ebb", "Sorcery",
         "Put target creature on top of its owner's library.")]
     [InlineData("Ether Well", "Instant",
@@ -128,12 +124,10 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-09-29: AIRBEND aimed where an opponent's permanent can be is
-    // Bounce (Airbending Lesson, Aang the Last Airbender, Avatar's Wrath); an
-    // Aura's creature returned is Bounce whoever pays (Phantom Wings, Sun Clasp —
-    // "bounce entrambe"); and a permanent exiled until the card leaves or dies,
-    // then returned to its owner's hand, is Bounce and — for the graveyard cards
-    // exiled with it — Regrowth (Aurelia's Vindicator, The Spot).
+    // AIRBEND aimed where an opponent's permanent can be is Bounce (Airbending Lesson, Aang the Last
+    // Airbender, Avatar's Wrath); an Aura's creature returned is Bounce whoever pays (Phantom Wings, Sun
+    // Clasp); and a permanent exiled until the card leaves or dies, then returned to its owner's hand, is
+    // Bounce and — for the graveyard cards exiled with it — Regrowth (Aurelia's Vindicator, The Spot).
     [InlineData("Airbending Lesson", "Instant — Lesson",
         "Airbend target nonland permanent. (Exile it. While it's exiled, its owner may cast it for {2} rather "
         + "than its mana cost.)\nDraw a card.")]
@@ -164,8 +158,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Fact]
-    // A spell returned to hand is Counter and not Bounce; "spell OR nonland
-    // permanent" keeps Bounce for its permanent (2026-10-13).
+    // A spell returned to hand is Counter and not Bounce; "spell OR nonland permanent" keeps Bounce for its
+    // permanent.
     public void Classify_ASpellReturnedToHand_IsNotBounceUnlessAPermanentIsToo()
     {
         Assert.False(EffectClassifier.Classify(MakeCard("Reprieve", "Instant",
@@ -178,7 +172,7 @@ public sealed partial class EffectClassifierTests
     [Fact]
     public void Classify_AnExileItsOwnerMayPlayFrom_IsBounceNotRemoval()
     {
-        // The card is as good as back in its owner's hand (2026-10-09).
+        // The card is as good as back in its owner's hand.
         var effect = EffectClassifier.Classify(MakeCard("Extraordinary Journey", "Enchantment",
             "When this enchantment enters, exile up to X target creatures. For each of those cards, its owner "
             + "may play it for as long as it remains exiled.\nWhenever one or more nontoken creatures enter, if "
@@ -189,9 +183,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The owner may play it 'for as long as that card remains exiled', the other
-    // word order of Extraordinary Journey (Prowl, Bounce by hand), read
-    // 2026-10-27.
+    // The owner may play it 'for as long as that card remains exiled', the other word order of Extraordinary
+    // Journey (Prowl).
     [InlineData("Prowl, Stoic Strategist // Prowl, Pursuit Vehicle", "Legendary Artifact Creature — Robot // Legendary Artifact — Vehicle",
         "More Than Meets the Eye {2}{W} (You may cast this card converted for {2}{W}.)\nWhenever Prowl "
         + "attacks, exile up to one other target tapped creature or Vehicle. For as long as that card remains "
@@ -199,23 +192,20 @@ public sealed partial class EffectClassifierTests
         + "convert Prowl.\nLiving metal (During your turn, this Vehicle is also a creature.)\nWhenever another "
         + "creature or Vehicle you control enters, put a +1/+1 counter on Prowl. If this is the second time "
         + "this ability has resolved this turn, convert Prowl.")]
-    public void Classify_TheOctober27RemovalPass_OwnerMayPlayWhileExiled_IsBounce(string name, string typeLine, string oracle)
+    public void Classify_OwnerMayPlayWhileExiled_IsBounce(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Bounce));
     }
 
     [Theory]
-    // Defined 2026-11-08 from Unsummon: a nonland permanent that can be somebody
-    // else's leaves the battlefield and stays its owner's, in hand, on or near the
-    // top of the library. Read the same day: the owner of a longer target list
-    // (Endless Detour) or of up to one other target (Plan for All Outcomes); any
-    // nonland permanent put on top, not a creature alone (Disempower, corrected by
-    // name; Temporal Eddy, Metamorphose, Dovin's Dismissal); 'and/or' and 'non-
-    // Spacecraft' in the list (Sea God's Scorn, Roaming Ghostlight, Specimen
-    // Freighter, handed back); an Aura's creature put near the top (Shattered
-    // Ego); a CLEAVE card read with the cost paid (Lunar Rejection, Alchemist's
-    // Retrieval). Creatures on the battlefield beside creature cards in graveyards
-    // still bounce (Soulquake).
+    // Bounce, defined from Unsummon: a nonland permanent that can be somebody else's leaves the battlefield
+    // and stays its owner's, in hand, on or near the top of the library. This takes in the owner of a longer
+    // target list (Endless Detour) or of up to one other target (Plan for All Outcomes); any nonland
+    // permanent put on top, not a creature alone (Disempower, Temporal Eddy, Metamorphose, Dovin's
+    // Dismissal); 'and/or' and 'non-Spacecraft' in the list (Sea God's Scorn, Roaming Ghostlight, Specimen
+    // Freighter); an Aura's creature put near the top (Shattered Ego); a CLEAVE card read with the cost paid
+    // (Lunar Rejection, Alchemist's Retrieval). Creatures on the battlefield beside creature cards in
+    // graveyards still bounce (Soulquake).
     [InlineData("Endless Detour", "Instant",
         "The owner of target spell, nonland permanent, or card in a graveyard puts it on their choice of the "
         + "top or bottom of their library.")]
@@ -255,18 +245,16 @@ public sealed partial class EffectClassifierTests
         + "brackets.)\nReturn target nonland permanent [you control] to its owner's hand.")]
     [InlineData("Soulquake", "Sorcery",
         "Return all creatures on the battlefield and all creature cards in graveyards to their owners' hands.")]
-    public void Classify_TheNovember8BounceDefinition_IsBounce(string name, string typeLine, string oracle)
+    public void Classify_APermanentThatStaysItsOwners_IsBounce(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Bounce));
     }
 
     [Theory]
-    // Not a permanent, 2026-11-08: every card exiled with the card (Bag of
-    // Holding, untagged by hand; Asmodeus, Northampton Farm) and a card from a
-    // graveyard, which is Regrowth (Disturbing Plot, Saprazzan Bailiff). A
-    // commander sent to the command zone: a cube game has no commander, as for
-    // Lieutenant (Leadership Vacuum, corrected by name). A land alone on top stays
-    // out (Uproot).
+    // Not a permanent: every card exiled with the card (Bag of Holding, Asmodeus, Northampton Farm) and a
+    // card from a graveyard, which is Regrowth (Disturbing Plot, Saprazzan Bailiff). A commander sent to the
+    // command zone does not count: a cube game has no commander, as for Lieutenant (Leadership Vacuum). A
+    // land alone on top stays out (Uproot).
     [InlineData("Bag of Holding", "Artifact",
         "Whenever you discard a card, exile that card from your graveyard.\n{2}, {T}: Draw a card, then "
         + "discard a card.\n{4}, {T}, Sacrifice this artifact: Return all cards exiled with this artifact to "
@@ -292,14 +280,14 @@ public sealed partial class EffectClassifierTests
         + "card.")]
     [InlineData("Uproot", "Sorcery — Arcane",
         "Put target land on top of its owner's library.")]
-    public void Classify_TheNovember8BounceDefinition_IsNotBounce(string name, string typeLine, string oracle)
+    public void Classify_ACardACommanderOrALandAlone_IsNotBounce(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Bounce));
     }
 
     [Theory]
-    // Ruled 2026-11-08: an exile its owner may play only until the end of their
-    // next turn is played again at once, a bounce like Soul Partition.
+    // An exile its owner may play only until the end of their next turn is played again at once, a bounce
+    // like Soul Partition.
     [InlineData("Suspend Aggression", "Instant",
         "Exile target nonland permanent and the top card of your library. For each of those cards, its owner "
         + "may play it until the end of their next turn.")]
@@ -312,12 +300,10 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled and read 2026-11-24, Bounce by hand on each reviewed card: Underdark
-    // Rift (into its owner's library just beneath the top X cards, so Quarry
-    // Colossus and Unexpectedly Absent, unreviewed, come with it), Split the Party
-    // (half the creatures a player controls), Decoy Gambit (returned unless its
-    // controller pays the price), Multiple Choice (a chosen player returns a
-    // creature they control).
+    // Underdark Rift (into its owner's library just beneath the top X cards, so Quarry Colossus and
+    // Unexpectedly Absent come with it), Split the Party (half the creatures a player controls), Decoy Gambit
+    // (returned unless its controller pays the price), Multiple Choice (a chosen player returns a creature
+    // they control).
     [InlineData("Underdark Rift", "Land",
         "{T}: Add {C}.\n{5}, {T}, Exile this land: Roll a d10. Put target artifact, creature, or planeswalker "
         + "into its owner's library just beneath the top X cards of that library, where X is the result. "
@@ -336,18 +322,15 @@ public sealed partial class EffectClassifierTests
         "If X is 1, scry 1, then draw a card.\nIf X is 2, you may choose a player. They return a creature they "
         + "control to its owner's hand.\nIf X is 3, create a 4/4 blue and red Elemental creature token.\nIf X is "
         + "4 or more, do all of the above.")]
-    public void Classify_TheNovember24Readings_IsBounce(string name, string typeLine, string oracle)
+    public void Classify_DeeperInTheLibraryByHalvesOrByTheirChoice_IsBounce(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Bounce));
     }
 
     [Theory]
-    // Ruled 2026-12-13, read 2026-12-14: a PERMANENT the victim picks, a land
-    // allowed, is not Bounce, the land being their way out as for a choice edict;
-    // they return a land and play it again, so no nonland permanent is forced.
-    // Teferi, Temporal Pilgrim's -12 was Bounce by hand and proposed until then
-    // (the store hand tag is proposed -Bounce); the others were never proposed and
-    // stay out.
+    // A PERMANENT the victim picks, a land allowed, is not Bounce, the land being their way out as for a
+    // choice edict; they return a land and play it again, so no nonland permanent is forced (Teferi, Temporal
+    // Pilgrim's -12).
     [InlineData("Teferi, Temporal Pilgrim", "Legendary Planeswalker — Teferi",
         "Whenever you draw a card, put a loyalty counter on Teferi.\n0: Draw a card.\n−2: Create a 2/2 blue "
         + "Spirit creature token with vigilance and \"Whenever you draw a card, put a +1/+1 counter on this "
@@ -368,11 +351,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-24: an exile with time counters that gives the creature
-    // suspend is Bounce and not Removal, because its owner casts it again for free
-    // (Suspend, Bounce by hand). The same effect with UP TO ONE target on a death
-    // trigger goes with it, ruled the same day ("Concierge Bounce": Sinister
-    // Concierge, Removal by hand since 2026-10-11).
+    // An exile with time counters that gives the creature suspend is Bounce and not Removal, because its
+    // owner casts it again for free (Suspend). The same effect with UP TO ONE target on a death trigger goes
+    // with it (Sinister Concierge).
     [InlineData("Suspend", "Instant",
         "Exile target creature and put two time counters on it. If it doesn't have suspend, it gains suspend. "
         + "(At the beginning of its owner's upkeep, they remove a time counter. When the last is removed, they "
@@ -383,7 +364,7 @@ public sealed partial class EffectClassifierTests
         + "suspend gains suspend. (For each card with suspend, its owner removes a time counter from it at the "
         + "beginning of their upkeep. When the last is removed, they may cast it without paying its mana cost. "
         + "Those creature spells have haste.)")]
-    public void Classify_TheNovember24Ruling_ASuspendExile_IsBounceNotRemoval(string name, string typeLine, string oracle)
+    public void Classify_ASuspendExile_IsBounceNotRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -392,13 +373,12 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // 2026-12-12: 'Their controller chooses and sacrifices one of them. Return the
-    // other to its owner's hand' returns a target of the card (Barrin's Spite,
-    // Bounce by hand, 1 of 1 reviewed).
+    // 'Their controller chooses and sacrifices one of them. Return the other to its owner's hand' returns a
+    // target of the card (Barrin's Spite).
     [InlineData("Barrin's Spite", "Sorcery",
         "Choose two target creatures controlled by the same player. Their controller chooses and sacrifices "
         + "one of them. Return the other to its owner's hand.")]
-    public void Classify_TheDecember12Reading_AnEdictThatReturnsTheOtherTarget_IsBounce(string name, string typeLine, string oracle)
+    public void Classify_AnEdictThatReturnsTheOtherTarget_IsBounce(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Bounce));
     }
@@ -412,7 +392,7 @@ public sealed partial class EffectClassifierTests
         + "the bottom.")]
     [InlineData("Rebuking Ceremony", "Sorcery",
         "Put two target artifacts on top of their owners' libraries.")]
-    public void Classify_TheDecember23Reading_OnTopOfTheLibraryByChoiceOrInPairs_IsBounce(string name, string typeLine, string oracle)
+    public void Classify_OnTopOfTheLibraryByChoiceOrInPairs_IsBounce(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Bounce));
     }
@@ -421,7 +401,7 @@ public sealed partial class EffectClassifierTests
     // Lands alone are the mana base set back, not a permanent bounced.
     [InlineData("Plow Under", "Sorcery",
         "Put two target lands on top of their owners' libraries.")]
-    public void Classify_TheDecember23Border_LandsAlonePutOnTop_IsNotBounce(string name, string typeLine, string oracle)
+    public void Classify_LandsAlonePutOnTop_IsNotBounce(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Bounce));
     }

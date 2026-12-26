@@ -6,11 +6,8 @@ namespace ScatoloneDownloader.Tests.Mtg;
 public sealed partial class EffectClassifierTests
 {
     [Theory]
-    // A +1/+1 counter is Buff in the other vocabulary, ruled 2026-09-15, and so
-    // are support and distribute. "One counter on one creature counts" was
-    // OVERTURNED for one-shots on 2026-09-25 — Cloudbound Moogle moved to the
-    // size-and-purpose tests below — so a counter every combat on a
-    // noncreature stands here instead.
+    // A +1/+1 counter is Buff in the other vocabulary, and so are support and distribute. A one-shot with one
+    // counter on one creature does not count, so a counter every combat on a noncreature stands here.
     [InlineData("Innkeeper's Talent", "Enchantment — Class",
         "(Gain the next level as a sorcery to add its ability.)\nAt the beginning of combat on your turn, put a "
         + "+1/+1 counter on target creature you control.\n{G}: Level 2\nPermanents you control with counters on "
@@ -26,8 +23,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A pump restricted to one creature TYPE is not Buff, ruled 2026-09-15: it
-    // promises a payoff a cube with no Minotaur deck cannot collect.
+    // A pump restricted to one creature TYPE is not Buff: it promises a payoff a cube with no Minotaur deck
+    // cannot collect.
     [InlineData("Anaba Spirit Crafter", "Creature — Minotaur Shaman", "Minotaur creatures get +1/+0.")]
     [InlineData("Muscle Sliver", "Creature — Sliver", "All Sliver creatures get +1/+1.")]
     [InlineData("Zuberi, Golden Feather", "Legendary Creature — Griffin",
@@ -43,9 +40,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A pump for the creatures that share the card's NAME goes to its own copies,
-    // which is the card pumping itself: the human took Buff off Gruff Triplets on
-    // 2026-09-29.
+    // A pump for the creatures that share the card's NAME goes to its own copies, which is the card pumping
+    // itself (Gruff Triplets).
     [InlineData("Gruff Triplets", "Creature — Satyr Warrior",
         "Trample\nWhen this creature enters, if it isn't a token, create two tokens that are copies of "
         + "it.\nWhen this creature dies, put a number of +1/+1 counters equal to its power on each creature you "
@@ -59,9 +55,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A pump sized by X or by a count is still a pump; the rules only read
-    // digits. Added 2026-09-18 INSIDE the beneficiary guard, which is the whole
-    // point — see the next test.
+    // A pump sized by X or by a count is still a pump. It is read inside the beneficiary guard.
     [InlineData("Berserk", "Instant",
         "Cast this spell only before the combat damage step.\nTarget creature gains trample and gets +X/+0 until end of turn, where X is its power.")]
     [InlineData("Soulshriek", "Instant",
@@ -74,9 +68,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Buff acts on power and/or toughness, ruled 2026-09-18 — and DOUBLE STRIKE
-    // is the one keyword that does, because doubling the damage is doubling the
-    // power by another name.
+    // Buff acts on power and/or toughness, and DOUBLE STRIKE is the one keyword that does, because doubling
+    // the damage is doubling the power by another name.
     [InlineData("Dual-Sun Technique", "Instant",
         "Target creature you control gains double strike until end of turn. If it has a +1/+1 counter on it, draw a card.")]
     [InlineData("Genji Glove", "Artifact — Equipment",
@@ -116,8 +109,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // The ACTIVATION COST was being read as the beneficiary: the creature you tap
-    // to pay is not the creature being pumped. Found 2026-09-17.
+    // The creature you tap to pay is not the creature being pumped: the ACTIVATION COST is not the
+    // beneficiary.
     [InlineData("Llanowar Behemoth", "Creature — Elemental",
         "Tap an untapped creature you control: This creature gets +1/+1 until end of turn.")]
     [InlineData("Karplusan Giant", "Creature — Giant",
@@ -143,11 +136,8 @@ public sealed partial class EffectClassifierTests
     [Fact]
     public void Classify_ALandHandedAQuotedPump_IsBuff()
     {
-        // Overturned twice. This was the exception to the quotes rule, then on
-        // 2026-09-21 it pinned the opposite: what a granted ability does belongs
-        // to whatever received it. Ruled back on 2026-10-16 for an ENCHANTED
-        // LAND only ("Buff a entrambe", with Mystic Might): a land is no creature
-        // to own the pump, so the Aura is what hands it out.
+        // What a granted ability does belongs to whatever received it. An ENCHANTED LAND is the exception: a
+        // land is no creature to own the pump, so the Aura is what hands it out (Mystic Might).
         CardEffect result = EffectClassifier.Classify(MakeCard("Forbidden Lore", "Enchantment — Aura",
             "Enchant land\nEnchanted land has \"{T}: Target creature gets +2/+1 until end of turn.\""));
 
@@ -155,12 +145,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-09-21, four families at once. A pump inside PARENTHESES is a
-    // keyword's reminder text and does nothing; an Aura that pumps the creature
-    // it just took is paying for it; a pump bundled with a shrink or a fight is
-    // a rider on the answer; and a lord is not this tag however the tribe is
-    // named — listed, or named as a card. (A CHOSEN type was one of them until
-    // 2026-10-30: Patchwork Banner moved to the theory after this one.)
+    // A pump inside PARENTHESES is a keyword's reminder text and does nothing; an Aura that pumps the
+    // creature it just took is paying for it; a pump bundled with a shrink or a fight is a rider on the
+    // answer; and a lord is not this tag however the tribe is named, listed or named as a card.
     [InlineData("Gabriel Angelfire", "Legendary Creature — Angel",
         "At the beginning of your upkeep, choose flying, first strike, trample, or rampage 3. Gabriel "
         + "Angelfire gains that ability until your next upkeep. (Whenever a creature with rampage 3 "
@@ -182,10 +169,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A type CHOSEN as the card enters is no tribe in any tag, ruled 2026-10-30
-    // ("Se scegli tu il tipo quando gioco la carta è diverso da un tribale
-    // fisso"): its anthem is Buff like any other. Patchwork Banner pinned the
-    // opposite from 2026-09-21.
+    // A type CHOSEN as the card enters is no tribe in any tag: its anthem is Buff like any other.
     [InlineData("Patchwork Banner", "Artifact",
         "As this artifact enters, choose a creature type.\nCreatures you control of the chosen type get "
         + "+1/+1.\n{T}: Add one mana of any color.")]
@@ -241,13 +225,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-12-13 (Buff.md, Tribes and tokens): a CARD TYPE is no tribe, so
-    // an anthem for artifact, enchantment or land creatures is Buff like the
-    // team's, however it opens the clause. Urza, Prince of Kroog, Class-4 Tactical
-    // Cube, The Best of Both Worlds' chapter II, Blossoming Tortoise and Toph,
-    // Greatest Earthbender were read as a tribe (capitalised opener) and are
-    // untagged by hand before the ruling; Tempered Steel is unreviewed. Counted
-    // 2026-12-14: 7 reviewed cards gain Buff, 7 unreviewed.
+    // A CARD TYPE is no tribe, so an anthem for artifact, enchantment or land creatures is Buff like the
+    // team's, however it opens the clause (Buff.md, Tribes and tokens).
     [InlineData("Urza, Prince of Kroog", "Legendary Creature — Human Artificer",
         "Artifact creatures you control get +2/+2.\n{6}: Create a token that's a copy of target artifact you "
         + "control, except it's a 1/1 Soldier creature in addition to its other types.")]
@@ -271,7 +250,7 @@ public sealed partial class EffectClassifierTests
         + "control have double strike.")]
     [InlineData("Tempered Steel", "Enchantment",
         "Artifact creatures you control get +2/+2.")]
-    public void Classify_TheDecember13ACardTypeIsNoTribe_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_ACardTypeIsNoTribe_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
@@ -300,17 +279,15 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A SMALL pump that is not what the card is for, ruled 2026-09-25.
-    // B1 — one-shot at sorcery speed: "1 segnalino o un +1/+1 a sorcery non fa
-    // niente". This was Buff under the 2026-09-15 counter ruling.
+    // A SMALL pump that is not what the card is for. One-shot at sorcery speed: one counter or one +1/+1 does
+    // nothing.
     [InlineData("Cloudbound Moogle", "Creature — Moogle",
         "Flying\nWhen this creature enters, put a +1/+1 counter on target creature.")]
     [InlineData("Keen-Eyed Raven", "Creature — Bird",
         "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature "
         + "enters, put a +1/+1 counter on another target creature you control.")]
-    // Honor stood here until the same day's re-review overturned it: a spell
-    // that is ONLY the pump is Buff. See Classify_APumpRuledIn_IsBuff.
-    // B1 now covers a sorcery that does something else as well.
+    // A sorcery that does something else as well: the small pump is a rider. A spell that is ONLY the pump
+    // is Buff.
     [InlineData("Aggressive Negotiations", "Sorcery",
         "Target opponent reveals their hand. You choose a nonland card from it and exile that card. Put a "
         + "+1/+1 counter on up to one target creature you control.")]
@@ -318,15 +295,14 @@ public sealed partial class EffectClassifierTests
     [InlineData("Wither and Bloom", "Instant",
         "Target creature gets -3/-3 until end of turn.\n{1}{B}, Exile this card from your graveyard: Put a +1/+1 "
         + "counter on target creature you control. Activate only as a sorcery.")]
-    // B2 — at instant speed, beside something the card is really for:
-    // Protection with a rider.
+    // At instant speed too, beside something the card is really for: Protection with a rider.
     [InlineData("Magic Damper", "Instant",
         "Target creature you control gets +1/+1 and gains hexproof until end of turn. Untap it.")]
     [InlineData("Lightfoot Technique", "Instant",
         "Put a +1/+1 counter on target creature. It gains flying and indestructible until end of turn. (Damage "
         + "and effects that say \"destroy\" don't destroy it.)")]
-    // B3 — repeated, but a small extra on a CREATURE judged as a whole, and
-    // since 2026-10-14 only when it wears off: a counter stays Buff.
+    // Repeated, but a small extra on a CREATURE judged as a whole, and only when it wears off: a counter
+    // stays Buff.
     [InlineData("Infantry Veteran", "Creature — Human Soldier",
         "{T}: Target attacking creature gets +1/+1 until end of turn.")]
     // A BITE is Removal alone, whatever the size: the pump aims it.
@@ -344,8 +320,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // A pump on ITSELF, refused since 2026-09-18, in the three wordings the
-    // earlier gate could not see — found in the 2026-09-25 pass.
+    // A pump on ITSELF is refused in these three wordings too.
+    //
     // "It gets", when the card is what the sentence is about.
     [InlineData("Slimy Piper", "Creature — Fungus Bard",
         "Whenever this creature attacks, it gets +1/+1 until end of turn. If you control four or more creatures, "
@@ -386,8 +362,8 @@ public sealed partial class EffectClassifierTests
     [InlineData("Growth Cycle", "Instant",
         "Target creature gets +3/+3 until end of turn. It gets an additional +2/+2 until end of turn for each card "
         + "named Growth Cycle in your graveyard.")]
-    // One counter on entry is B1, but DOUBLING them on every attack is a
-    // repeated, big pump, and keeps it.
+    // One counter on entry is a small one-shot, but DOUBLING them on every attack is a repeated, big pump,
+    // and keeps it.
     [InlineData("Seismic Tutelage", "Enchantment — Aura",
         "Enchant creature\nWhen this Aura enters, put a +1/+1 counter on enchanted creature.\nWhenever enchanted "
         + "creature attacks, double the number of +1/+1 counters on it.")]
@@ -397,7 +373,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // …and the pumps that keep it. B2's other half: the pump IS the card.
+    // …and the pumps that keep it: the pump IS the card.
     [InlineData("Gift of the Viper", "Instant",
         "Put a +1/+1 counter, a reach counter, and a deathtouch counter on target creature. Untap it.")]
     [InlineData("Guided Strike", "Instant",
@@ -419,7 +395,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Ashroot Animist", "Creature — Lizard Druid",
         "Trample\nWhenever this creature attacks, another target creature you control gains trample and gets "
         + "+X/+X until end of turn, where X is this creature's power.")]
-    // A double strike grant is not judged by size at all (ruled 2026-09-18).
+    // A double strike grant is not judged by size at all.
     [InlineData("Origin of Spider-Man", "Enchantment — Saga",
         "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Create a 2/1 "
         + "green Spider creature token with reach.\nII — Put a +1/+1 counter on target creature you control. It "
@@ -431,8 +407,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Three cards the human ruled by name on 2026-09-25, each for a reason the
-    // size rule does not cover. A STATE in front of a tribe is still a tribe.
+    // A STATE in front of a tribe is still a tribe.
     [InlineData("Gornog, the Red Reaper", "Legendary Creature — Minotaur Warrior",
         "Haste\nCowards can't block Warriors.\nWhenever one or more Warriors you control attack a player, target "
         + "creature that player controls becomes a Coward.\nAttacking Warriors you control get +X/+0, where X is the "
@@ -448,13 +423,12 @@ public sealed partial class EffectClassifierTests
         + "token: Draw a card.\")\nTo solve — You control three or more artifacts. (If unsolved, solve at the "
         + "beginning of your end step.)\nSolved — {2}{U}, Sacrifice this Case: Put four +1/+1 counters on target "
         + "noncreature artifact. It becomes a 0/0 Bird creature with flying in addition to its other types.")]
-    // …and on a land the next sentence turns into a creature (2026-09-25).
+    // …and on a land the next sentence turns into a creature.
     [InlineData("Rootwise Survivor", "Creature — Human Survivor",
         "Haste\nSurvival — At the beginning of your second main phase, if this creature is tapped, put three "
         + "+1/+1 counters on up to one target land you control. That land becomes a 0/0 Elemental creature in "
         + "addition to its other types. It gains haste until your next turn.")]
-    // A tribe in the other vocabularies, ruled on the 2024 re-review of
-    // 2026-09-25: counters on each of a tribe…
+    // A tribe in the other vocabularies: counters on each of a tribe…
     [InlineData("Camellia, the Seedmiser", "Legendary Creature — Squirrel Warlock",
         "Menace\nOther Squirrels you control have menace.\nWhenever you sacrifice one or more Foods, create a "
         + "1/1 green Squirrel creature token.\n{2}, Forage: Put a +1/+1 counter on each other Squirrel you "
@@ -490,7 +464,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled Buff by name on 2026-09-25: a big pump that repeats…
+    // A big pump that repeats…
     [InlineData("Hurska Sweet-Tooth", "Legendary Creature — Bear",
         "Whenever Hurska attacks, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: "
         + "You gain 3 life.\")\nWhenever you gain life, you may pay {G/W}. When you do, target creature gets +X/+X "
@@ -509,9 +483,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Fact]
-    // Several targets and a shield: Buff and Protection, ruled 2026-09-25. Moved
-    // 2026-11-10 (Protection.md, Held up): the shield's recipient is chosen at sorcery
-    // speed, so it answers nothing and the card is Buff alone.
+    // Several targets and a shield: the shield's recipient is chosen at sorcery speed, so it answers nothing
+    // and the card is Buff alone (Protection.md, Held up).
     public void Classify_EnduranceBobblehead_IsBuffNotProtection()
     {
         CardEffect result = EffectClassifier.Classify(MakeCard("Endurance Bobblehead", "Artifact — Bobblehead",
@@ -524,7 +497,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Fact]
-    // +5/+5 AND a shield: both tags, named by the human on 2026-09-25.
+    // +5/+5 AND a shield: both tags.
     public void Classify_StonewoodInvocation_IsBuffAndProtection()
     {
         CardEffect result = EffectClassifier.Classify(MakeCard("Stonewood Invocation", "Instant",
@@ -537,9 +510,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Buff the human tagged on the 2024 re-review of 2026-09-25 and the
-    // classifier could not read. Double strike outside the quotes that pump a
-    // token:
+    // Double strike outside the quotes that pump a token:
     [InlineData("Blacksmith's Talent", "Enchantment — Class",
         "(Gain the next level as a sorcery to add its ability.)\nWhen this Class enters, create a colorless "
         + "Equipment artifact token named Sword with \"Equipped creature gets +1/+1\" and equip {2}.\n{2}{R}: "
@@ -564,8 +535,7 @@ public sealed partial class EffectClassifierTests
         + "counter on a creature you control. It gains vigilance and trample until end of turn.\n{P}{P} — Choose "
         + "artifact or enchantment. Destroy all permanents of the chosen type.\n{P}{P}{P} — Draw cards equal to "
         + "the greatest power among creatures you control.")]
-    // A creature that grows another with a counter, again and again — the B3
-    // exception, widened 2026-10-14 from connecting to any repeated counter:
+    // A creature that grows another with a counter, again and again, whether or not it has to connect:
     [InlineData("Loxodon Battle Priest", "Creature — Elephant Cleric",
         "At the beginning of combat on your turn, put a +1/+1 counter on another target creature you control.")]
     [InlineData("Prowler, Misguided Mentor", "Legendary Creature — Human Rogue Villain",
@@ -604,8 +574,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Four rulings of 2026-09-25, Buff side. A spell that is ONLY the pump is
-    // Buff however small, at sorcery speed too — "anche se fa schifo".
+    // A spell that is ONLY the pump is Buff however small, at sorcery speed too.
     [InlineData("Honor", "Sorcery",
         "Put a +1/+1 counter on target creature.\nDraw a card.")]
     // The raised bar is for COUNTERS a creature hands out as it enters: a
@@ -628,11 +597,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Read 2026-11-29, both Buff by hand. A lord whose tribe the card itself
-    // hands to any creature, again and again, is no tribe (Beorn the Fierce makes
-    // a Bear each combat). A creature prepared again on every trigger casts
-    // its spell face each time, so its one counter is a repeated pump (Abigale,
-    // Poet Laureate).
+    // A lord whose tribe the card itself hands to any creature, again and again, is no tribe (Beorn the
+    // Fierce makes a Bear each combat). A creature prepared again on every trigger casts its spell face each
+    // time, so its one counter is a repeated pump (Abigale, Poet Laureate).
     [InlineData("Beorn the Fierce", "Legendary Creature — Bear Shapeshifter Warrior",
         "Trample\nOther Bears you control get +2/+2.\nAt the beginning of combat on your turn, put a trample "
         + "counter on up to one target creature you control. It becomes a Bear in addition to its other types. "
@@ -640,33 +607,28 @@ public sealed partial class EffectClassifierTests
     [InlineData("Abigale, Poet Laureate // Heroic Stanza", "Legendary Creature — Bird Bard // Sorcery",
         "Flying\nWhenever you cast a creature spell, Abigale becomes prepared. (While it's prepared, you may "
         + "cast a copy of its spell. Doing so unprepares it.)\nPut a +1/+1 counter on target creature.")]
-    public void Classify_TheNovember29Readings_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_ASelfMadeTribeOrACounterPreparedAgain_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // The two boundaries of the readings above. Prepared once as it enters, a one-
-    // counter spell face stays a creature's small rider (Adventurous Eater,
-    // untagged 11-29). A tribe that must already be there to make more of itself
-    // is still a tribe (Captivating Vampire taps five Vampires to steal and make
-    // one).
+    // Prepared once as it enters, a one-counter spell face stays a creature's small rider (Adventurous
+    // Eater). A tribe that must already be there to make more of itself is still a tribe (Captivating Vampire
+    // taps five Vampires to steal and make one).
     [InlineData("Adventurous Eater // Have a Bite", "Creature — Human Warlock // Sorcery",
         "This creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so "
         + "unprepares it.)\nPut a +1/+1 counter on target creature. You gain 1 life.")]
     [InlineData("Captivating Vampire", "Creature — Vampire",
         "Other Vampire creatures you control get +1/+1.\nTap five untapped Vampires you control: Gain control "
         + "of target creature. It becomes a Vampire in addition to its other types.")]
-    public void Classify_TheNovember29Readings_TheBoundaries_AreNotBuff(string name, string typeLine, string oracle)
+    public void Classify_ACounterPreparedOnceAndATribeThatMustBeThere_AreNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Apothecary Stomper's two counters on entry ("come se fosse un 6/6") stood
-    // here until 2026-11-13, when "Basta 2 per entrambi" overturned the bar of
-    // three. See Classify_TheNovember13BuffPass_IsBuff.
-    // "+1/+1 a velocità sorcery è irrilevante come effetto. La carta fa altro."
+    // A +1/+1 at sorcery speed is irrelevant as an effect: the card does something else.
     [InlineData("Starnheim Memento", "Artifact",
         "{T}: Add {W}.\n{1}{W}, {T}: Target creature gets +1/+1 and gains flying until end of turn. Activate "
         + "only as a sorcery.")]
@@ -688,14 +650,12 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Buff's misses of October 2026, every one hand-tagged. A ROLE is a pump
-    // with no numbers in it.
+    // A ROLE is a pump with no numbers in it.
     [InlineData("Become Brutes", "Sorcery",
         "One or two target creatures each gain haste until end of turn. For each of those creatures, create a "
         + "Monster Role token attached to it. (If you control another Role on it, put that one into the "
         + "graveyard. Enchanted creature gets +1/+1 and has trample.)")]
-    // B3 narrowed: a creature handing ANOTHER creature a Role or a counter
-    // every turn.
+    // A creature handing ANOTHER creature a Role or a counter every turn.
     [InlineData("Gylwain, Casting Director", "Legendary Creature — Human Bard",
         "Whenever Gylwain or another nontoken creature you control enters, choose one —\n• Create a Royal Role "
         + "token attached to that creature.\n• Create a Sorcerer Role token attached to that creature.\n• Create "
@@ -761,22 +721,19 @@ public sealed partial class EffectClassifierTests
     [InlineData("Tale of Katara and Toph", "Enchantment",
         "Creatures you control have \"Whenever this creature becomes tapped for the first time during each of "
         + "your turns, put a +1/+1 counter on it.\"")]
-    public void Classify_TheOctoberBuffGaps_AreBuff(string name, string typeLine, string oracle)
+    public void Classify_RolesAndOtherWordingsOfAPump_AreBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // A Role made once, as a creature enters, is B1's small one-shot.
+    // A Role made once, as a creature enters, is a small one-shot.
     [InlineData("Charmed Clothier", "Creature — Faerie Advisor",
         "Flying\nWhen this creature enters, create a Royal Role token attached to another target creature you "
         + "control. (If you control another Role on it, put that one into the graveyard. Enchanted creature "
         + "gets +1/+1 and has ward {1}.)")]
-    // Sandsteppe Scavenger's bolster 2 on entry stood here until 2026-11-13: two
-    // counters on entry are enough now. See Classify_TheNovember13BuffPass_IsBuff.
-    // "With a +1/+1 counter on it" says who dies, not what is put. The real card
-    // also has warp, which makes its counter two (2026-11-13); this text without
-    // it pins the condition alone.
+    // "With a +1/+1 counter on it" says who dies, not what is put. The real card also has warp, which makes
+    // its counter two; this text without it pins the condition alone.
     [InlineData("Rayblade Trooper", "Creature — Human Soldier",
         "When this creature enters, put a +1/+1 counter on target creature you control.\nWhenever a nontoken "
         + "creature you control with a +1/+1 counter on it dies, create a 1/1 white Human Soldier creature "
@@ -817,7 +774,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Monster // Sorcerer", "Token Enchantment — Aura Role // Token Enchantment — Aura Role",
         "Enchant creature\nEnchanted creature gets +1/+1 and has trample.\nEnchant creature\nEnchanted creature "
         + "gets +1/+1 and has \"Whenever this creature attacks, scry 1.\"")]
-    public void Classify_TheOctoberBuffMisreadings_AreNotBuff(string name, string typeLine, string oracle)
+    public void Classify_SmallPumpsTribesLockedBasesAndARoleCard_AreNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
@@ -863,7 +820,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Caduceus, Staff of Hermes", "Legendary Artifact — Equipment",
         "Equipped creature has lifelink.\nAs long as you have 30 or more life, equipped creature gets +5/+5 "
         + "and has indestructible and \"Prevent all damage that would be dealt to this creature.\"\nEquip {W}{W}")]
-    // A +N/-M on your own creature, ruled 2026-10-16.
+    // A +N/-M on your own creature.
     [InlineData("Ashnod's Battle Gear", "Artifact",
         "You may choose not to untap this artifact during your untap step.\n{2}, {T}: Target creature you "
         + "control gets +2/-2 for as long as this artifact remains tapped.")]
@@ -875,14 +832,13 @@ public sealed partial class EffectClassifierTests
     [InlineData("Flare of Faith", "Instant",
         "Target creature gets +2/+2 until end of turn. If it's a Human, instead it gets +3/+3 and gains "
         + "indestructible until end of turn.")]
-    public void Classify_TheMidOctoberBuffGaps_AreBuff(string name, string typeLine, string oracle)
+    public void Classify_ConditionalPlusMinusAndReinforcedPumps_AreBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // A one-shot pump said with a shield, on a card that is Protection, ruled
-    // 2026-10-16.
+    // A one-shot pump said with a shield, on a card that is Protection.
     [InlineData("Dark Endurance", "Instant",
         "This spell costs {1} less to cast if it targets a blocking creature.\nTarget creature gets +2/+0 and "
         + "gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)")]
@@ -920,12 +876,12 @@ public sealed partial class EffectClassifierTests
         + "control. Put two +1/+1 counters on it and tap it. It's goaded for the rest of the game and it gains "
         + "\"This creature can't be sacrificed.\" (It attacks each combat if able and attacks a player other than "
         + "you if able.)\nWhenever a creature you own but don't control attacks, you draw a card.")]
-    // The +N/-M an Aura gives is not Buff, ruled 2026-10-16.
+    // The +N/-M an Aura gives is not Buff.
     [InlineData("Grave Servitude", "Enchantment — Aura",
         "You may cast this spell as though it had flash. If you cast it any time a sorcery couldn't have been "
         + "cast, the controller of the permanent it becomes sacrifices it at the beginning of the next cleanup "
         + "step.\nEnchant creature\nEnchanted creature gets +3/-1 and is black.")]
-    // Exalted and rampage are keywords, never Buff, ruled 2026-10-16.
+    // Exalted and rampage are keywords, never Buff.
     [InlineData("Emissary of Soulfire", "Creature — Djinn Monk",
         "When this creature enters, you get {E}{E}{E} (three energy counters).\nPay {E}{E}: Put an exalted "
         + "counter on target creature you control. Activate only as a sorcery. (Whenever a creature you control "
@@ -936,9 +892,8 @@ public sealed partial class EffectClassifierTests
         + "turn. If it doesn't have rampage, that creature gains rampage 2 until end of turn. (Whenever the "
         + "creature becomes blocked, it gets +2/+2 until end of turn for each creature blocking it beyond the "
         + "first.)")]
-    // Melee is a keyword, never Buff, ruled 2026-11-05 like exalted and rampage:
-    // the team that is handed it (Skyhunter Strike Force, Drogskol Reinforcements
-    // for Spirits, Depthshaker Titan beside its Tokens) is untagged.
+    // Melee is a keyword, never Buff, like exalted and rampage, and handing it to the team is no Buff either
+    // (Skyhunter Strike Force, Drogskol Reinforcements for Spirits, Depthshaker Titan beside its Tokens).
     [InlineData("Skyhunter Strike Force", "Creature — Cat Knight",
         "Flying\nMelee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you "
         + "attacked this combat.)\nLieutenant — As long as you control your commander, other creatures you "
@@ -952,14 +907,13 @@ public sealed partial class EffectClassifierTests
         + "artifact creatures. Sacrifice them at the beginning of the next end step.\nEach artifact creature you "
         + "control has melee, trample, and haste. (Whenever a creature with melee attacks, it gets +1/+1 until "
         + "end of turn for each opponent you attacked this combat.)")]
-    public void Classify_TheMidOctoberBuffMisreadings_AreNotBuff(string name, string typeLine, string oracle)
+    public void Classify_ShieldRidersTribesAurasAndKeywords_AreNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Denry Klin puts the same number of each kind of counter on the creature that
-    // enters, Buff by hand (2026-10-27, read 10-30).
+    // Denry Klin puts the same number of each kind of counter on the creature that enters.
     [InlineData("Denry Klin, Editor in Chief", "Legendary Creature — Cat Advisor",
         "Denry Klin enters with your choice of a +1/+1, first strike, or vigilance counter on it.\nWhenever a "
         + "nontoken creature you control enters, if Denry Klin has counters on it, put the same number of each "
@@ -970,10 +924,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Omarthis's "whenever you put one or more +1/+1 counters on another colorless
-    // creature" pays Omarthis (0 of 4 reviewed), and Go-Shintai of Boundless
-    // Vigor's counter goes on "target Shrine for each Shrine you control", a tribe
-    // (0 of 11). Both untagged 2026-10-29.
+    // Omarthis's "whenever you put one or more +1/+1 counters on another colorless creature" pays Omarthis,
+    // and Go-Shintai of Boundless Vigor's counter goes on "target Shrine for each Shrine you control", a
+    // tribe.
     [InlineData("Omarthis, Ghostfire Initiate", "Legendary Creature — Spirit Snake",
         "Omarthis enters with X +1/+1 counters on it.\nWhenever you put one or more +1/+1 counters on another "
         + "colorless creature, you may put a +1/+1 counter on Omarthis.\nWhen Omarthis dies, manifest a number "
@@ -987,9 +940,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Return to Action's +1/+0 and lifelink beside a granted return from death is
-    // Buff and Protection by hand (2026-10-27), as Scales of Shale's is; the same
-    // shield beside a bare pump is Protection alone (Presumed Dead).
+    // Return to Action's +1/+0 and lifelink beside a granted return from death is Buff and Protection, as
+    // Scales of Shale's is; the same shield beside a bare pump is Protection alone (Presumed Dead).
     [InlineData("Return to Action", "Instant",
         "Until end of turn, target creature gets +1/+0 and gains lifelink and \"When this creature dies, "
         + "return it to the battlefield tapped under its owner's control.\"")]
@@ -1002,13 +954,11 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Buff pass of 2026-10-27, wordings the rules could not read: a counter on any
-    // attacking creature paid for (Anointer of Valor), on the creature chosen the
-    // sentence before (Dig Deep, Elspeth Resplendent's +1), on the equipped
-    // creature by its own trigger, a mode or anybody's death (Greatsword of Tyr,
-    // Lost Jitte; Tarrian's Soulcleaver ruled Buff by name), a new base for one
-    // creature of yours that is the whole card (Scale Up), and an instant that is
-    // only a +1/+1 and keyword counters (Gift of the Viper, B2's own example).
+    // More wordings: a counter on any attacking creature paid for (Anointer of Valor), on the creature chosen
+    // the sentence before (Dig Deep, Elspeth Resplendent's +1), on the equipped creature by its own trigger,
+    // a mode or anybody's death (Greatsword of Tyr, Lost Jitte; Tarrian's Soulcleaver), a new base for one
+    // creature of yours that is the whole card (Scale Up), and an instant that is only a +1/+1 and keyword
+    // counters (Gift of the Viper).
     [InlineData("Anointer of Valor", "Creature — Angel",
         "Flying\nWhenever a creature attacks, you may pay {3}. When you do, put a +1/+1 counter on that "
         + "creature.")]
@@ -1036,20 +986,18 @@ public sealed partial class EffectClassifierTests
         "Until end of turn, target creature you control becomes a green Wurm with base power and toughness "
         + "6/4.\nOverload {4}{G}{G} (You may cast this spell for its overload cost. If you do, change \"target\" "
         + "in its text to \"each.\")")]
-    public void Classify_TheOctober27BuffPass_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_CountersPutInOtherWaysOrABaseThatIsTheCard_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Buff pass of 2026-10-27: a pump beside a return from death OR exile is the
-    // shield's rider (Ashnod's Intervention); a tribe with a hyphen, as a
-    // condition, as a clause after each creature you control, or as the plural
-    // target of distributed counters (Autonomous Assembler, Goatnap, Kibo, Numa),
-    // including the tribe the card makes itself (Vault 12); a creature's one-shot
-    // counters beside keyword counters (Scavenged Brawler); a team base X/X (The
-    // Meep, ruled a slip by name); a token made a creature (Halsin, Tokens by
-    // name); and a base that is one mode of a Protection spell (Secret Identity).
+    // A pump beside a return from death OR exile is the shield's rider (Ashnod's Intervention); a tribe with
+    // a hyphen, as a condition, as a clause after each creature you control, or as the plural target of
+    // distributed counters (Autonomous Assembler, Goatnap, Kibo, Numa), including the tribe the card makes
+    // itself (Vault 12); a creature's one-shot counters beside keyword counters (Scavenged Brawler); a team
+    // base X/X (The Meep); a token made a creature (Halsin, which is Tokens); and a base that is one mode of
+    // a Protection spell (Secret Identity).
     [InlineData("Ashnod's Intervention", "Instant",
         "Until end of turn, target creature gets +2/+0 and gains \"When this creature dies or is put into "
         + "exile from the battlefield, return it to its owner's hand.\"")]
@@ -1090,17 +1038,16 @@ public sealed partial class EffectClassifierTests
         "Choose one —\n• Conceal — Until end of turn, target creature you control becomes a Citizen with base "
         + "power and toughness 1/1 and gains hexproof.\n• Reveal — Until end of turn, target creature you "
         + "control becomes a Hero with base power and toughness 3/4 and gains flying and vigilance.")]
-    public void Classify_TheOctober27BuffPass_IsNotBuff(string name, string typeLine, string oracle)
+    public void Classify_AShieldRiderATribeOrAnotherBodyBeingMade_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Ruled 2026-11-05: unearth and encore SUM the card's entries for Buff as they
-    // do for Tokens (2026-10-27). Simian Simulacrum puts two counters on entry,
-    // four with its unearth; Kinsbaile Courier puts one, three with its encore
-    // (the cube is played 2vs2, so encore makes two copies). Since 2026-11-13 the
-    // bar is two, so Simian's own entry would do; Kinsbaile's one still needs it.
+    // Unearth and encore SUM the card's entries for Buff as they do for Tokens. Simian Simulacrum puts two
+    // counters on entry, four with its unearth; Kinsbaile Courier puts one, three with its encore (the cube
+    // is played 2vs2, so encore makes two copies). The bar is two, so Simian's own entry does it; Kinsbaile's
+    // one still needs the sum.
     [InlineData("Simian Simulacrum", "Artifact Creature — Ape",
         "When this creature enters, put two +1/+1 counters on target creature you control.\nUnearth {2}{G}{G} "
         + "({2}{G}{G}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the "
@@ -1110,16 +1057,14 @@ public sealed partial class EffectClassifierTests
         + "card from your graveyard: For each opponent, create a token copy that attacks that opponent this "
         + "turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only "
         + "as a sorcery.)")]
-    public void Classify_TheNovember5UnearthAndEncoreSumTheEntries_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_UnearthAndEncoreSumTheEntries_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Read 2026-11-05 under the quoted-pump ruling of 2026-10-14: a Background's
-    // static quoted pump for the commander (Criminal Past) and an emblem that
-    // pumps every creature you control (Ellywick Tumblestrum's minus seven) are
-    // the team's pump handed through one step.
+    // A Background's static quoted pump for the commander (Criminal Past) and an emblem that pumps every
+    // creature you control (Ellywick Tumblestrum's minus seven) are the team's pump handed through one step.
     [InlineData("Criminal Past", "Legendary Enchantment — Background",
         "Commander creatures you own have menace and \"This creature gets +X/+0, where X is the number of "
         + "creature cards in your graveyard.\" (A creature with menace can't be blocked except by two or more "
@@ -1130,7 +1075,7 @@ public sealed partial class EffectClassifierTests
         + "hand. If it's legendary, you gain 3 life. Put the rest on the bottom of your library in a random "
         + "order.\n−7: You get an emblem with \"Creatures you control have trample and haste and get +2/+2 for "
         + "each differently named dungeon you've completed.\"")]
-    public void Classify_TheNovember5ABackgroundOrAnEmblemHandingTheTeamAPump_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_ABackgroundOrAnEmblemHandingTheTeamAPump_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
@@ -1156,37 +1101,33 @@ public sealed partial class EffectClassifierTests
         + "control that share a creature type with it each get +2/+0 and gain undying until end of turn.\" (When "
         + "a creature with undying dies, if it had no +1/+1 counters on it, return it to the battlefield under "
         + "its owner's control with a +1/+1 counter on it.)")]
-    public void Classify_TheNovember5ABackgroundHandingTheCommanderItsOwnBusiness_IsNotBuff(string name, string typeLine, string oracle)
+    public void Classify_ABackgroundHandingTheCommanderItsOwnBusiness_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Read 2026-11-05: doubling the power of one creature type is a pump
-    // restricted to that type (Buff.md, 2026-09-15). Thrakkus the Butcher is
-    // untagged by hand; Double Trouble's each creature you control stays Buff (see
-    // the base-or-doubling theory).
+    // Doubling the power of one creature type is a pump restricted to that type (Buff.md): Thrakkus the
+    // Butcher. Double Trouble's each creature you control stays Buff.
     [InlineData("Thrakkus the Butcher", "Legendary Creature — Dragon Peasant",
         "Trample\nWhenever Thrakkus attacks, double the power of each Dragon you control until end of turn.")]
-    public void Classify_TheNovember5DoublingATribe_IsNotBuff(string name, string typeLine, string oracle)
+    public void Classify_DoublingATribe_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Read 2026-11-05: Hungry Ridgewolf's as-long-as another condition names the
-    // creature that must be there, not the one pumped; the pump is this creature's
-    // own and the card is untagged by hand.
+    // Hungry Ridgewolf's as-long-as-another condition names the creature that must be there, not the one
+    // pumped; the pump is this creature's own.
     [InlineData("Hungry Ridgewolf", "Creature — Wolf",
         "As long as you control another Wolf or Werewolf, this creature gets +1/+0 and has trample.")]
-    public void Classify_TheNovember5ASelfPumpNamingAnotherInItsCondition_IsNotBuff(string name, string typeLine, string oracle)
+    public void Classify_ASelfPumpNamingAnotherInItsCondition_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Read 2026-11-05: the NAME of a mode is no fight. You're Ambushed on the
-    // Road's Stand and Fight bullet is a +1/+3 pump (Buff and Protection by hand).
+    // The NAME of a mode is no fight: You're Ambushed on the Road's Stand and Fight bullet is a +1/+3 pump.
     [InlineData("You're Ambushed on the Road", "Instant",
         "Choose one —\n• Make a Retreat — Return target creature you control to its owner's hand.\n• Stand and "
         + "Fight — Target creature gets +1/+3 until end of turn.")]
@@ -1197,7 +1138,7 @@ public sealed partial class EffectClassifierTests
         + "— Choose one at random —\n• Combine Powers! — Put three +1/+1 counters on target creature.\n• Defense! "
         + "— Put a shield counter on target creature. You gain 3 life.\n• Fight! — This creature fights up to "
         + "one target creature an opponent controls.\nHaste")]
-    public void Classify_TheNovember5AModeNamedFight_IsNotABite_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_AModeNamedFightThatIsNoBite_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
@@ -1215,22 +1156,21 @@ public sealed partial class EffectClassifierTests
         "Whenever you cast a noncreature spell, create a 1/1 colorless Servo artifact creature token.\n−2: "
         + "Target artifact you control becomes a copy of another target artifact or creature you control until "
         + "end of turn, except it's an artifact in addition to its other types.")]
-    public void Classify_TheNovember5AnEmblemForOneTribe_IsNotBuff(string name, string typeLine, string oracle)
+    public void Classify_AnEmblemForOneTribe_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Ruled 2026-11-05 twice: the melee Vivien's Stampede hands the team is a
-    // keyword, never Buff (Skyhunter Strike Force, Drogskol Reinforcements and
-    // Depthshaker Titan are untagged), and its draw a card for each player who was
-    // dealt combat damage is CardAdvantage like the family (7 tagged to 1).
+    // The melee Vivien's Stampede hands the team is a keyword, never Buff (as with Skyhunter Strike Force,
+    // Drogskol Reinforcements and Depthshaker Titan), and its draw a card for each player who was dealt
+    // combat damage is CardAdvantage like the family.
     [InlineData("Vivien's Stampede", "Sorcery",
         "Each creature you control gains vigilance, trample, and melee until end of turn. (Whenever a "
         + "creature with melee attacks, it gets +1/+1 until end of turn for each opponent you attacked this "
         + "combat.)\nAt the beginning of the next main phase this turn, draw a card for each player who was "
         + "dealt combat damage this turn.")]
-    public void Classify_TheNovember5VivienStampede_IsCardAdvantageNotBuff(string name, string typeLine, string oracle)
+    public void Classify_VivienStampede_IsCardAdvantageNotBuff(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1239,11 +1179,9 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Ruled 2026-11-05 (Buff se forza >= 3): a new BASE power and toughness for
-    // ANY target creature is Buff when it is the whole card, a cantrip no other
-    // effect, and the base power is three or more. Serpentine Ambush is tagged by
-    // hand; Suit Up is reached and handed back; Startling Development,
-    // Mordenkainen's Polymorph is unreviewed.
+    // A new BASE power and toughness for ANY target creature is Buff when it is the whole card, a cantrip no
+    // other effect, and the base power is three or more (Serpentine Ambush, Suit Up, Startling Development,
+    // Mordenkainen's Polymorph).
     [InlineData("Serpentine Ambush", "Instant",
         "Until end of turn, target creature becomes a blue Serpent with base power and toughness 5/5.")]
     [InlineData("Suit Up", "Instant",
@@ -1255,7 +1193,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Mordenkainen's Polymorph", "Instant",
         "Until end of turn, target creature becomes a Dragon with base power and toughness 4/4 and gains "
         + "flying. (It loses all other creature types.)")]
-    public void Classify_TheNovember5ABigBaseForAnyCreature_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_ABigBaseForAnyCreature_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
@@ -1271,41 +1209,37 @@ public sealed partial class EffectClassifierTests
         "Flying\nWhen this creature enters, venture into the dungeon. (Enter the first room or advance to the "
         + "next room.)\nAt the beginning of combat on your turn, if you've completed a dungeon, up to one target "
         + "creature becomes a Bird with base power and toughness 1/1 and flying until end of turn.")]
-    public void Classify_TheNovember5AShrinkingBase_IsNotBuff(string name, string typeLine, string oracle)
+    public void Classify_AShrinkingBase_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Ruled 2026-12-13 (Buff.md, Bases): a base a CREATURE hands another every
-    // turn until end of turn is an extra of the body, like its small repeated
-    // pump. Omnibian is unreviewed and the only card of the store that says it; it
-    // was Buff by the big-base reading of 2026-11-05 until the ruling.
+    // A base a CREATURE hands another every turn until end of turn is an extra of the body, like its small
+    // repeated pump (Omnibian; Buff.md, Bases).
     [InlineData("Omnibian", "Creature — Frog",
         "{T}: Target creature becomes a Frog with base power and toughness 3/3 until end of turn.")]
-    public void Classify_TheDecember13ABaseACreatureHandsEveryTurn_IsNotBuff(string name, string typeLine, string oracle)
+    public void Classify_ABaseACreatureHandsEveryTurn_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Read 2026-11-12: a big base HAD by a target creature (the 2026-11-05 'Buff
-    // se forza >= 3' ruling, Square Up), and an activation that names its target
-    // and puts the counter on it (Tyrite Sanctum).
+    // A big base HAD by a target creature, three or more in power (Square Up), and an activation that names
+    // its target and puts the counter on it (Tyrite Sanctum).
     [InlineData("Square Up", "Instant",
         "Target creature has base power and toughness 4/4 until end of turn.")]
     [InlineData("Tyrite Sanctum", "Land",
         "{T}: Add {C}.\n{2}, {T}: Target legendary creature becomes a God in addition to its other types. Put "
         + "a +1/+1 counter on it.\n{4}, {T}, Sacrifice this land: Put an indestructible counter on target God.")]
-    public void Classify_TheNovember12Readings_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_ABigBaseOnATargetOrACounterOnANamedTarget_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Read 2026-11-12: the counters that size what the card animated (Rise and
-    // Shine) and a tribe's anthem behind an ability word's dash (Scuttletide's
-    // Crabs).
+    // The counters that size what the card animated (Rise and Shine) and a tribe's anthem behind an ability
+    // word's dash (Scuttletide's Crabs).
     [InlineData("Rise and Shine", "Sorcery",
         "Target noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 counters on "
         + "each artifact that became a creature this way.\nOverload {4}{U}{U} (You may cast this spell for its "
@@ -1313,20 +1247,16 @@ public sealed partial class EffectClassifierTests
     [InlineData("Scuttletide", "Enchantment",
         "{1}, Discard a card: Create a 0/3 blue Crab creature token.\nDelirium — Crabs you control get +1/+1 "
         + "as long as there are four or more card types among cards in your graveyard.")]
-    public void Classify_TheNovember12Readings_IsNotBuff(string name, string typeLine, string oracle)
+    public void Classify_CountersSizingAnAnimationOrATribesAnthem_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Buff pass of 2026-11-13 under the definition (Glorious Anthem). Counters a
-    // creature hands out as it enters meet the bar of two like a temporary pump on
-    // entry ('Basta 2 per entrambi', overturning the bar of three of 2026-09-25):
-    // Apothecary Stomper, Caldaia Strongarm, bolster 2. An Equipment goes only on
-    // your creatures, so its +N/-M is Buff (Barbed Batterfist; Skullclamp beside
-    // its CardAdvantage, 'Buff e CardAdvantage'). Warp sums the entries like
-    // unearth ('Warp somma le entrate'): one counter is two (Drix Fatemaker,
-    // Rayblade Trooper).
+    // Counters a creature hands out as it enters meet the bar of two like a temporary pump on entry
+    // (Apothecary Stomper, Caldaia Strongarm, bolster 2). An Equipment goes only on your creatures, so its
+    // +N/-M is Buff (Barbed Batterfist; Skullclamp beside its CardAdvantage). Warp sums the entries like
+    // unearth: one counter is two (Drix Fatemaker, Rayblade Trooper).
     [InlineData("Apothecary Stomper", "Creature — Elephant",
         "Vigilance (Attacking doesn't cause this creature to tap.)\nWhen this creature enters, choose one —\n• "
         + "Put two +1/+1 counters on target creature you control.\n• You gain 4 life.")]
@@ -1353,18 +1283,16 @@ public sealed partial class EffectClassifierTests
         + "creature you control with a +1/+1 counter on it dies, create a 1/1 white Human Soldier creature "
         + "token.\nWarp {1}{W} (You may cast this card from your hand for its warp cost. Exile this creature at "
         + "the beginning of the next end step, then you may cast it from exile on a later turn.)")]
-    public void Classify_TheNovember13BuffPass_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_EntryCountersWarpAndAnEquipmentsPlusMinus_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Buff pass of 2026-11-13, the other side. A counter WITH which a creature is
-    // named is a condition, not a pump over an area (Duskshell Crawler, untagged
-    // 2026-11-11). The bigger count only a tribe gets INSTEAD is the tribe's: the
-    // one counter for everybody is judged (Wakandan Royal Guard, Elder Cathar). A
-    // team base SETS rather than adds, raising the small and lowering the big, and
-    // stays out (0 of 9 reviewed; Candlekeep Inspiration).
+    // A counter WITH which a creature is named is a condition, not a pump over an area (Duskshell Crawler).
+    // The bigger count only a tribe gets INSTEAD is the tribe's: the one counter for everybody is judged
+    // (Wakandan Royal Guard, Elder Cathar). A team base SETS rather than adds, raising the small and lowering
+    // the big, and stays out (Candlekeep Inspiration).
     [InlineData("Duskshell Crawler", "Creature — Insect",
         "When this creature enters, put a +1/+1 counter on target creature.\nEach creature you control with a "
         + "+1/+1 counter on it has trample. (It can deal excess combat damage to the player or planeswalker "
@@ -1379,14 +1307,13 @@ public sealed partial class EffectClassifierTests
         "Until end of turn, creatures you control have base power and toughness X/X, where X is the number of "
         + "cards you own in exile and in your graveyard that are instant cards, are sorcery cards, and/or have "
         + "an Adventure.")]
-    public void Classify_TheNovember13BuffPass_IsNotBuff(string name, string typeLine, string oracle)
+    public void Classify_ACounterAsConditionATribesBonusOrATeamBase_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // 2026-11-24: double strike given to the team or several creatures, third
-    // family of three.
+    // Double strike given to the team or several creatures.
     [InlineData("Terror of Mount Velus", "Creature — Dragon",
         "Flying\nDouble strike (This creature deals both first-strike and regular combat damage.)\nWhen this "
         + "creature enters, creatures you control gain double strike until end of turn.")]
@@ -1396,23 +1323,21 @@ public sealed partial class EffectClassifierTests
     [InlineData("Resolute Blademaster", "Creature — Human Soldier Ally",
         "Rally — Whenever this creature or another Ally you control enters, creatures you control gain double "
         + "strike until end of turn.")]
-    public void Classify_TheNovember24Readings_DoubleStrikeToTheTeam_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_DoubleStrikeToTheTeam_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Buff and Removal by hand, 1 of 1: Double Jump's
-    // 'Put a flying counter on target creature you control. Until end of turn, it
-    // has base power and toughness 5/5.' is Scale Up's form (Buff.md, 2026-10-27);
-    // the fused half Flying Kick is the bite, so the Removal stays beside it
-    // (Buff.md, 2026-12-12).
+    // Double Jump's 'Put a flying counter on target creature you control. Until end of turn, it has base
+    // power and toughness 5/5.' is Scale Up's form (Buff.md); the fused half Flying Kick is the bite, so the
+    // Removal stays beside it.
     [InlineData("Double Jump // Flying Kick", "Instant // Instant",
         "Put a flying counter on target creature you control. Until end of turn, it has base power and "
         + "toughness 5/5.\nFuse (You may cast one or both halves of this card from your hand.)\nTarget creature "
         + "you control deals damage equal to its power to target creature an opponent controls.\nFuse (You may "
         + "cast one or both halves of this card from your hand.)")]
-    public void Classify_TheDecember12Reading_AFusedHalfThatSetsABaseOnOneOfYours_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_AFusedHalfThatSetsABaseOnOneOfYours_IsBuff(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1421,9 +1346,8 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // 'base power and toughness 5/5' is 4 tagged / 5 untagged and is NOT a broad
-    // rule. These five (self-animations, the Elves, a tiered Aura state and a
-    // transformation) are untagged by hand and stay so (Buff.md, 2026-12-12).
+    // 'base power and toughness 5/5' is NOT a broad rule. Self-animations, the Elves, a tiered Aura state and
+    // a transformation stay out (Buff.md).
     [InlineData("Allosaurus Shepherd", "Creature — Elf Shaman",
         "This spell can't be countered.\nGreen spells you control can't be countered.\n{4}{G}{G}: Until end of "
         + "turn, each Elf creature you control has base power and toughness 5/5 and becomes a Dinosaur in "
@@ -1437,21 +1361,19 @@ public sealed partial class EffectClassifierTests
         + "long as this creature is enchanted by exactly two Auras, it has base power and toughness 5/5 and "
         + "vigilance.\nAs long as this creature is enchanted by three or more Auras, it has base power and "
         + "toughness 10/10, vigilance, and trample.")]
-    public void Classify_TheDecember12Reading_OtherBasesOfFiveFive_AreNotBuff(string name, string typeLine, string oracle)
+    public void Classify_OtherBasesOfFiveFive_AreNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Buff and Removal by hand, 1 of 1: Pemmin's
-    // Aura's '{1}: Enchanted creature gets +1/-1 or -1/+1 until end of turn' is
-    // repeated and picked by the Aura's controller, Buff beside the shrink
-    // (Buff.md, 2026-12-12).
+    // Pemmin's Aura's '{1}: Enchanted creature gets +1/-1 or -1/+1 until end of turn' is repeated and picked
+    // by the Aura's controller, Buff beside the shrink (Buff.md).
     [InlineData("Pemmin's Aura", "Enchantment — Aura",
         "Enchant creature\n{U}: Untap enchanted creature.\n{U}: Enchanted creature gains flying until end of "
         + "turn.\n{U}: Enchanted creature gains shroud until end of turn. (It can't be the target of spells or "
         + "abilities.)\n{1}: Enchanted creature gets +1/-1 or -1/+1 until end of turn.")]
-    public void Classify_TheDecember12Reading_AnAuraThatPumpsEitherWay_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_AnAuraThatPumpsEitherWay_IsBuff(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
 
@@ -1460,54 +1382,48 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // Endling's own '{1}: This creature gets +1/-1 or -1/+1 until end of turn'
-    // pumps itself, untagged by hand; the Aura reading names the ENCHANTED
-    // creature only (Buff.md, 2026-12-12).
+    // Endling's own '{1}: This creature gets +1/-1 or -1/+1 until end of turn' pumps itself; the Aura reading
+    // names the ENCHANTED creature only (Buff.md).
     [InlineData("Endling", "Creature — Zombie Shapeshifter",
         "{B}: This creature gains menace until end of turn.\n{B}: This creature gains deathtouch until end of "
         + "turn.\n{B}: This creature gains undying until end of turn. (When this creature dies, if it had no "
         + "+1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on "
         + "it.)\n{1}: This creature gets +1/-1 or -1/+1 until end of turn.")]
-    public void Classify_TheDecember12Reading_ACreaturePumpingItselfEitherWay_IsNotBuff(string name, string typeLine, string oracle)
+    public void Classify_ACreaturePumpingItselfEitherWay_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Buff by hand, 1 of 1: Sauron, Dino Devotee's
-    // 'Put a saurian counter on another target creature. It's a green Dinosaur
-    // with base power and toughness 5/5 for as long as it has a saurian counter on
-    // it', on enters and attacks, is the big base of 2026-11-05 written as a
-    // counter (Buff.md, 2026-12-12).
+    // Sauron, Dino Devotee's 'Put a saurian counter on another target creature. It's a green Dinosaur with
+    // base power and toughness 5/5 for as long as it has a saurian counter on it', on enters and attacks, is
+    // a big base written as a counter (Buff.md).
     [InlineData("Sauron, Dino Devotee", "Legendary Creature — Dinosaur Vampire Villain",
         "Flying\nWhenever Sauron enters or attacks, choose one —\n• Cure Cancer — You gain 3 life.\n• Turn "
         + "People into Dinosaurs — Put a saurian counter on another target creature. It's a green Dinosaur with "
         + "base power and toughness 5/5 for as long as it has a saurian counter on it.")]
-    public void Classify_TheDecember12Reading_ACounterThatMakesABigBase_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_ACounterThatMakesABigBase_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Veto, untagged by hand after a Buff proposal, 0 of 1: Erithizon's 'put a
-    // +1/+1 counter on target creature of defending player's choice' goes where
-    // the defender picks, not to a creature of yours (Buff.md, 2026-12-12).
+    // Erithizon's 'put a +1/+1 counter on target creature of defending player's choice' goes where the
+    // defender picks, not to a creature of yours (Buff.md).
     [InlineData("Erithizon", "Creature — Beast",
         "Whenever this creature attacks, put a +1/+1 counter on target creature of defending player's choice.")]
-    public void Classify_TheDecember12Reading_TheCounterOfTheDefendersChoice_IsNotBuff(string name, string typeLine, string oracle)
+    public void Classify_TheCounterOfTheDefendersChoice_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Ruled 2026-12-20. A base of power three or more in one mode of a spell is a
-    // big pump, Buff beside the other modes (Quandrix Charm, Perfected Theory). A
-    // creature that refills its +1/+1 counters and moves them onto other creatures
-    // hands out counters every turn (Forgotten Ancient, Tester of the Tangential).
-    // The pair a trigger names gets the counter (Love on the Battlefield), and a
-    // type of your choice is the chosen type, no tribe (Tribal Forcemage). An
-    // Aura's pump beside can't block or can't attack alone keeps Buff (Maniacal
-    // Rage, Sightless Brawler).
+    // A base of power three or more in one mode of a spell is a big pump, Buff beside the other modes
+    // (Quandrix Charm, Perfected Theory). A creature that refills its +1/+1 counters and moves them onto
+    // other creatures hands out counters every turn (Forgotten Ancient, Tester of the Tangential). The pair a
+    // trigger names gets the counter (Love on the Battlefield), and a type of your choice is the chosen type,
+    // no tribe (Tribal Forcemage). An Aura's pump beside can't block, or beside can't attack alone, keeps
+    // Buff (Maniacal Rage, Sightless Brawler).
     [InlineData("Quandrix Charm", "Instant",
         "Choose one —\n• Counter target spell unless its controller pays {2}.\n• Destroy target enchantment.\n• "
         + "Target creature has base power and toughness 5/5 until end of turn.")]
@@ -1536,18 +1452,16 @@ public sealed partial class EffectClassifierTests
         "Bestow {4}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. "
         + "It becomes a creature again if it's not attached.)\nThis creature can't attack alone.\nEnchanted "
         + "creature gets +3/+2 and can't attack alone.")]
-    public void Classify_TheDecember20Rulings_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_BigModesCounterEnginesPairsAndChosenTypes_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
 
     [Theory]
-    // Ruled 2026-12-20. An Aura's pump said with can't attack is how it pacifies
-    // (Cagemail), and a creature that changes hands every upkeep pumps for whoever
-    // holds it (Karona, False God). A base in a mode stays out on a card that is
-    // Protection (Secret Identity, Storvald, Frost Giant Jarl beside its ward), and
-    // a fixed stock of counters moved away is no engine (Steel Dromedary,
-    // Scrounging Bandar).
+    // An Aura's pump said with can't attack is how it pacifies (Cagemail), and a creature that changes hands
+    // every upkeep pumps for whoever holds it (Karona, False God). A base in a mode stays out on a card that
+    // is Protection (Secret Identity, Storvald, Frost Giant Jarl beside its ward), and a fixed stock of
+    // counters moved away is no engine (Steel Dromedary, Scrounging Bandar).
     [InlineData("Cagemail", "Enchantment — Aura",
         "Enchant creature\nEnchanted creature gets +2/+2 and can't attack.")]
     [InlineData("Karona, False God", "Legendary Creature — Avatar",
@@ -1569,7 +1483,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Scrounging Bandar", "Creature — Cat Monkey",
         "This creature enters with two +1/+1 counters on it.\nAt the beginning of your upkeep, you may move "
         + "any number of +1/+1 counters from this creature onto another target creature.")]
-    public void Classify_TheDecember20Rulings_IsNotBuff(string name, string typeLine, string oracle)
+    public void Classify_APacifyingOrShiftingPumpAndAFixedStock_IsNotBuff(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
@@ -1584,7 +1498,7 @@ public sealed partial class EffectClassifierTests
     [InlineData("Power Fist", "Artifact — Equipment",
         "Equipped creature has trample and \"Whenever this creature deals combat damage to a player, put that "
         + "many +1/+1 counters on it.\"\nEquip {2}")]
-    public void Classify_TheDecember23Reading_AQuotedPumpBehindAKeyword_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_AQuotedPumpBehindAKeyword_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
@@ -1595,7 +1509,7 @@ public sealed partial class EffectClassifierTests
         "Enchant creature\nWhenever enchanted creature attacks, put a +1/+1 counter on it. Then if it has "
         + "three or more +1/+1 counters on it, sacrifice this Aura.\nWhen you sacrifice this Aura, target player "
         + "discards two cards.")]
-    public void Classify_TheDecember24Reading_AnAurasCounterOnEachAttack_IsBuff(string name, string typeLine, string oracle)
+    public void Classify_AnAurasCounterOnEachAttack_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));
     }
