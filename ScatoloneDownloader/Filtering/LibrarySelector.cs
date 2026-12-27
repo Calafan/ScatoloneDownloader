@@ -19,13 +19,13 @@ namespace ScatoloneDownloader.Filtering
         /// <summary>
         /// The token-layout cards the library keeps without tokens being requested, by
         /// name (the user's list): the reminders of a rule — The Monarch, day
-        /// and night, the city's blessing, the Ring, speed — and the predefined
-        /// non-creature tokens, each named after its own subtype (Treasure, Clue, Food
-        /// and the like). Dungeons (the Initiative's Undercity too) pass the token gate
-        /// on their type and the Role tokens have a flip layout, so neither is listed.
+        /// and night, the city's blessing, the Ring, speed, rad counters — and Incubator,
+        /// whose two-faced name hides it from <see cref="IsNamedAfterItsSubtype"/>.
+        /// Dungeons (the Initiative's Undercity too) pass the token gate on their type
+        /// and the Role tokens have a flip layout, so neither is listed.
         /// Planeswalker tokens pass on their type (<see cref="IsKeptToken"/>).
         /// Creature tokens are not wanted; the other reminders (energy, poison,
-        /// experience, foretell, plot, emblems) were offered and not chosen.
+        /// experience, foretell, plot, adventure, companion, emblems) were offered and not chosen.
         /// </summary>
         internal static readonly HashSet<string> KeptTokens = new(StringComparer.Ordinal)
         {
@@ -34,28 +34,28 @@ namespace ScatoloneDownloader.Filtering
             "City's Blessing",
             "The Ring // The Ring Tempts You",
             "Start Your Engines! // Max Speed",
-            "Treasure",
-            "Clue",
-            "Food",
-            "Blood",
-            "Gold",
-            "Map",
-            "Powerstone",
-            "Junk",
+            "Radiation",
             "Incubator // Phyrexian",
-            "Shard",
-            "Lander",
-            "Mutagen",
-            "Vibranium",
-            "Heartwood",
         };
 
         /// <summary>
         /// A token-layout card the library keeps without tokens being requested: one of
-        /// the <see cref="KeptTokens"/>, or any planeswalker token, whatever its name
-        /// (the user's rule; for example Jace, Reality Fracture).
+        /// the <see cref="KeptTokens"/>, a predefined token, or any planeswalker token,
+        /// whatever its name (the user's rule; for example Jace, Reality Fracture).
         /// </summary>
-        internal static bool IsKeptToken(Card c) => KeptTokens.Contains(c.Name) || c.IsPlaneswalkerToken;
+        internal static bool IsKeptToken(Card c) => KeptTokens.Contains(c.Name) || c.IsPlaneswalkerToken || IsNamedAfterItsSubtype(c);
+
+        /// <summary>
+        /// A predefined token, which many cards make, is named after its own subtype
+        /// ("Treasure", "Token Artifact — Treasure"), so a new one comes in by itself; the
+        /// token of a single card is not (Etherium Cell, or Axe, an Equipment). Vehicle is
+        /// the exception: the subtype is not a predefined token. Creature tokens are named
+        /// this way too, and <see cref="Select"/> has already dropped them.
+        /// </summary>
+        private static bool IsNamedAfterItsSubtype(Card c)
+        {
+            return c.IsTokenType && c.Name != "Vehicle" && c.TypeLine.EndsWith(" — " + c.Name, StringComparison.Ordinal);
+        }
 
         /// <summary>
         /// Library exclusions: funny and Vanguard set types, planar and Vanguard layouts,
