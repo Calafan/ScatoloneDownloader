@@ -163,9 +163,9 @@ when the stop can save one of yours (phasing, a flicker).
   happening (2026-10-27): the attack trigger (Seasoned Marshal, Sidar Jabari, Conformer Shuriken,
   Thunder Lasso, Web-Shooters, and Kimahri's "at the beginning of combat on your turn"), "attacks
   alone" (Imperial Subduer), a boast or "activate only if <name> is attacking" (Goldmaw Champion,
-  Gerrard Capashen; 2026-11-05), "whenever you attack a player, tap target creature that player
-  controls" (Karazikar, the Eye Tyrant; 2026-11-12), a tap of up to two (Cho-Arrim Bruiser;
-  2026-12-06), a twiddle of any permanent on the attack (Curse of Inertia, Ghostly Touch) or on its
+  Gerrard Capashen; 2026-11-05), a tap of ALL their creatures (Torrent Elemental; 2026-12-27),
+  "whenever you attack a player, tap target creature that player controls" (Karazikar, the Eye
+  Tyrant; 2026-11-12), a tap of up to two (Cho-Arrim Bruiser; 2026-12-06), a twiddle of any permanent on the attack (Curse of Inertia, Ghostly Touch) or on its
   combat damage (Derevi, Empyrial Tactician) (2026-12-25).
 - A tap at the END STEP stops nobody (Angel's Trumpet's "tap all untapped creatures that player
   controls that didn't attack this turn"; 2026-12-12), and a tap that makes the creature deal its

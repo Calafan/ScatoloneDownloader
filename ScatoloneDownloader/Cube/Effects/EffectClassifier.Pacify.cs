@@ -266,13 +266,13 @@ namespace ScatoloneDownloader.Cube
             + @"|\bthis turn and next turn, creatures can't attack\b"
             + @"|\buntil your next turn, creatures can't attack you\.");
 
-        // It clears a blocker for its own swing (Seasoned Marshal), also at the beginning of combat
-        // (Kimahri), said of the whole attack (Karazikar), or with the victim named first (Vengeful
-        // Villagers). With a stun counter it outlasts the swing (Mjölnir). A twiddle on combat damage comes
-        // later still (Derevi, Empyrial Tactician).
+        // It clears a blocker for its own swing (Seasoned Marshal), or all of them (Torrent Elemental), also
+        // at the beginning of combat (Kimahri), said of the whole attack (Karazikar), or with the victim named
+        // first (Vengeful Villagers). With a stun counter it outlasts the swing (Mjölnir). A twiddle on combat
+        // damage comes later still (Derevi, Empyrial Tactician).
         private static readonly Regex TapsOnItsOwnAttack = Rx(
-            @"(?:whenever|when)[^\n]{0,60}attacks?(?: alone)?,[^\n]{0,40}tap (?:up to \w+ )?target[\w ,'-]{0,40}creature"
-            + @"(?![^.\n]{0,40}\band put a stun counter on it)"
+            @"(?:whenever|when)[^\n]{0,60}attacks?(?: alone)?,[^\n]{0,40}tap (?:(?:up to \w+ )?target[\w ,'-]{0,40}creature|all [\w ,'-]{0,35}creatures)"
+            + @"(?![^.\n]{0,40}\band put a stun counter on (?:it|each))"
             + @"|at the beginning of combat on your turn,[^\n]{0,90}tap target[\w ,'-]{0,40}creature"
             + @"|(?:whenever|when) you attack(?: a player| an opponent)?,[^\n]{0,40}tap (?:up to one )?target[\w ,'-]{0,40}creature"
             + @"|(?:whenever|when)[^\n]{0,60}attacks?, choose target[\w ,'-]{0,40}creature"

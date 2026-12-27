@@ -129,6 +129,10 @@ public sealed partial class EffectClassifierTests
         "Flying\nWhenever this creature deals combat damage to a player, look at the top three cards of that "
         + "player's library, exile one of them face down, then put the rest into their graveyard. You may cast "
         + "that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.")]
+    // Exiled from their top is lost all the same, and an activation repeats.
+    [InlineData("Thoughtpicker Witch", "Creature — Human Wizard",
+        "{1}, Sacrifice a creature: Look at the top two cards of target opponent's library, then exile one of "
+        + "them.")]
     public void Classify_AnotherPlayersTopIntoTheirGraveyard_IsMill(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));
@@ -200,6 +204,10 @@ public sealed partial class EffectClassifierTests
         "Choose one —\n• Counter target sorcery spell.\n• Destroy target creature with power 2 or less.\n• Look "
         + "at the top three cards of target player's library. Put one back and the rest into that player's "
         + "graveyard.")]
+    // One card exiled out of a look at their top, once.
+    [InlineData("Sealed Fate", "Sorcery",
+        "Look at the top X cards of target opponent's library. Exile one of those cards and put the rest back "
+        + "on top of that player's library in any order.")]
     public void Classify_OneOrTwoCardsMilledOnce_IsNotMill(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Mill));

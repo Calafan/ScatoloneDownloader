@@ -56,7 +56,8 @@ serves another effect; what a token does.
   theirs (2026-11-10).
 - A top LOOKED AT or revealed, the cards for the graveyard CHOSEN by you: a card chosen out of their
   top is still a card they lose (Wand of Denial, Lurking Informant, Thief of Sanity, Bamboozle,
-  Balshan Beguiler, Dakra Mystic; 2026-11-10), within the count above.
+  Balshan Beguiler, Dakra Mystic; 2026-11-10), within the count above. The same when the chosen card
+  is EXILED (Thoughtpicker Witch's activation; 2026-12-27), so Sealed Fate's one card once is out.
 - Not a player who reveals their top and KEEPS part of it: the card they named into their hand
   (Petra Sphinx, Vexing Arcanix), the revealed permanents onto their own battlefield (Over the Top),
   Guild Feud, Pyxis of Pandemonium (2026-11-10). The card hands them something, so it is no attack

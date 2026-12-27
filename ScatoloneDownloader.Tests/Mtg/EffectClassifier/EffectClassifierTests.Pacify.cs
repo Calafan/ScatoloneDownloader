@@ -460,6 +460,10 @@ public sealed partial class EffectClassifierTests
         "Exile any number of target creatures. At the beginning of the next end step, return those cards to "
         + "the battlefield tapped under their owners' control.\nUntil your next turn, prevent all damage that "
         + "would be dealt to you.\nExile Morningtide's Light.")]
+    // The attack trigger that clears every blocker is the same combat trick.
+    [InlineData("Torrent Elemental", "Creature — Elemental",
+        "Flying\nWhenever this creature attacks, tap all creatures defending player controls.\n{3}{B/G}{B/G}: "
+        + "Put this card from exile onto the battlefield tapped. Activate only as a sorcery.")]
     public void Classify_WhatOnlyLooksLikeALock_IsNotPacify(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Pacify));
