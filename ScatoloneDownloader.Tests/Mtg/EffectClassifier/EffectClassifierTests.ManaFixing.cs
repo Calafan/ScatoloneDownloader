@@ -568,6 +568,21 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // A filter land takes one mana of either colour and gives back two in any
+    // pairing: the colour you lack.
+    [InlineData("Mystic Gate", "Land",
+        "{T}: Add {C}.\n{W/U}, {T}: Add {W}{W}, {W}{U}, or {U}{U}.")]
+    [InlineData("Graven Cairns", "Land",
+        "{T}: Add {C}.\n{B/R}, {T}: Add {B}{B}, {B}{R}, or {R}{R}.")]
+    public void Classify_AFilterLand_IsManaFixing(string name, string typeLine, string oracle)
+    {
+        CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));
+
+        Assert.True(result.HasFlag(CardEffect.ManaFixing));
+        Assert.False(result.HasFlag(CardEffect.Ramp));
+    }
+
+    [Theory]
     // A paid ability that adds a colour FOR EACH thing you control is more mana, not the same mana in another
     // colour (Cabal Coffers, Magus of the Coffers).
     [InlineData("Cabal Coffers", "Land",

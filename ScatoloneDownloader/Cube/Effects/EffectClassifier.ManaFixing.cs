@@ -39,7 +39,8 @@ namespace ScatoloneDownloader.Cube
         private static bool StillFixes(string text) => ManaFixingPatterns.Any(p => p.IsMatch(text));
 
         private static bool LandFixes(string text) =>
-            LandFetchesALand.IsMatch(text) || LandOfAChosenColour.IsMatch(text) || LandTapsForTwoColours.IsMatch(text);
+            LandFetchesALand.IsMatch(text) || LandOfAChosenColour.IsMatch(text) || LandTapsForTwoColours.IsMatch(text)
+            || LandFiltersTwoColours.IsMatch(text);
 
         private static readonly Regex FixesColourOnThisLine = Rx(
             @"mana of any (?:one )?color|add \{[wubrg]\} or \{[wubrg]\}|add \{[wubrg]\}, \{[wubrg]\}"
@@ -120,6 +121,11 @@ namespace ScatoloneDownloader.Cube
         // The bare tap only (Azorius Chancery): a land that sacrifices itself for two colours does it once.
         private static readonly Regex LandTapsForTwoColours = Rx(
             @"^\{t\}: add \{([wubrg])\}\{(?!\1)[wubrg]\}\.", RegexOptions.Multiline);
+
+        // Either colour in, any pair of the two out (Mystic Gate). The hybrid cost is no single colour, so the
+        // filter patterns above cannot compare it with what comes out.
+        private static readonly Regex LandFiltersTwoColours = Rx(
+            @"^\{([wubrg])/([wubrg])\}, \{t\}: add \{\1\}\{\1\}, \{\1\}\{\2\}, or \{\2\}\{\2\}", RegexOptions.Multiline);
 
         // By a tap (Thawing Glaciers), as it enters (Brokers Hideout), or two lands of different types
         // (Krosan Verge); two of one type fix nothing (Myriad Landscape).
