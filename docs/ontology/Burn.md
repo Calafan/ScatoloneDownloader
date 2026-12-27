@@ -32,7 +32,8 @@ target"), beside Wipe when a sweeper catches the players too.
   players" (Soulfire Eruption), "target creature token, player, or planeswalker" (Coalborn Entity)
   (2026-10-23); a player in an "each of up to" list (Volatile Arsonist; 2026-11-05); "X damage to
   each of X targets" (Firestorm), and the same with a multiplied amount, "five times X damage to
-  each of up to X targets" (Crackle with Power), Removal as well (2026-12-13).
+  each of up to X targets" (Crackle with Power), Removal as well (2026-12-13), as is "each of one or
+  two targets" (Prismari Charm, Storm of Steel; 2026-12-27).
 - OTHER NAMES FOR A FACE: "each of your opponents" (Aurelia, the Law Above; 2026-10-16); the player
   the card CHOSE earlier (The Lord of Pain, Saskia the Unyielding, Stuffy Doll), while Sawhorn
   Nemesis only doubles the damage dealt to the chosen player and stays out (2026-11-05); "up to one

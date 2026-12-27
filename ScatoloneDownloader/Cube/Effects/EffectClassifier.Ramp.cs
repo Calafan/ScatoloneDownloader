@@ -221,9 +221,10 @@ namespace ScatoloneDownloader.Cube
             @"\b(?:creatures?|artifacts?|permanents?)[\w ]{0,20} you control are (?:forest|plains|island|swamp|mountain)s?(?: lands?)? in addition to their other types"
             + @"|\bhas all activated abilities of all lands on the battlefield\b");
 
-        // The Treasure's reading for another token (Kibo, Uktabi Prince).
+        // The Treasure's reading for another token (Kibo, Uktabi Prince; Tezzeret the Schemer). No bracket
+        // before the quotes: that is the Treasure's own reminder.
         private static readonly Regex ActivatedManaTokenMaker = Rx(
-            @"^[^\n:""]{1,70}: (?:each player|you) creates? [^\n""]{0,80}\btoken[^\n""]{0,40} with ""\{t\}, sacrifice this token: add ",
+            @"^[^\n:""]{1,70}: (?:(?:each player|you) )?creates? [^\n""]{0,80}\btoken[^\n""(]{0,40} with ""\{t\}, sacrifice this token: add ",
             RegexOptions.Multiline);
 
         // More than one mana in the token is the mana itself, however it is made (Kwia Vigorbloom's Lotus).
@@ -371,10 +372,12 @@ namespace ScatoloneDownloader.Cube
             + @"|(?:two|three|four|\d+) (?:tapped )?treasure tokens");
 
         // Several at once on a spell or an enters trigger (Covetous Elegy). The count may come first on a
-        // chapter only (Vault 21: House Gambit): on a spell it is a rider (Cataclysmic Prospecting).
+        // chapter (Vault 21: House Gambit) or when it counts what you control (Brass's Bounty): a count of
+        // what the spell has just done is a rider (Cataclysmic Prospecting).
         private static readonly Regex TreasureForEach = Rx(
             @"treasure tokens? for each"
-            + @"|^[ivx]+(?:, [ivx]+)* — [^\n]*\bfor each [^.\n]{0,100}, create (?:a|one) (?:tapped )?treasure token",
+            + @"|^[ivx]+(?:, [ivx]+)* — [^\n]*\bfor each [^.\n]{0,100}, create (?:a|one) (?:tapped )?treasure token"
+            + @"|^for each [^.\n]{1,60} you control, create (?:a|one) (?:tapped )?treasure token",
             RegexOptions.Multiline);
 
         // A removal spell's rider (Hell to Pay).

@@ -93,7 +93,9 @@ creature type can use; a save held up for what died this turn.
 - A card bringing ITSELF back is never this tag, by unearth, escape, an activation from the
   graveyard or a death trigger (Helbrute, Wave of Rats, Lunar Hatchling, Balustrade Wurm,
   Bloodfeather Phoenix, Necrosavant, Skeleton Crew; 2026-10-13), an Aura returning itself from its
-  owner's graveyard among them (Traveling Plague, Necrotic Plague; 2026-12-12).
+  owner's graveyard among them (Traveling Plague, Necrotic Plague; 2026-12-12). So is every card
+  with its own name (Demigod of Revenge, Myr Servitor), and the return done by the token it leaves
+  behind (Deathpact Angel, Rekindling Phoenix) (2026-12-27).
 
 ## Held up
 

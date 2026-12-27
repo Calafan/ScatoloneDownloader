@@ -41,9 +41,11 @@ namespace ScatoloneDownloader.Cube
             Rx(@"\bif (?:a nontoken|a|an|another|one or more) (?!spell cast this way)(?:(?!dealt damage|you control|this way|token)[^.\n]){0,100}"
                 + @"\bwould (?:be put into (?:a|an opponent's|enchanted player's) graveyard(?: from anywhere)?|die)(?! this turn)"
                 + @"[^.\n]{0,60}\b(?:exile (?:it|that card)|put on the bottom)\b"),
-            // The same as a trigger (Planar Void, Patron of the Vein, Tinybones, Bauble Burglar).
+            // The same as a trigger (Planar Void, Patron of the Vein, Tinybones, Bauble Burglar). Not when the
+            // cards exiled before go back there (Mimic Vat).
             Rx(@"\bwhenever (?:another|a creature) card is put into (?:a|an opponent's) graveyard from (?:anywhere|their library), exile that card\b"),
-            Rx(@"\bwhenever (?:a|another) (?:nontoken )?creature (?:an opponent controls )?dies, (?:if [^,.\n]*, )?(?:you may )?exile (?:it|that card)\b"),
+            Rx(@"\bwhenever (?:a|another) (?:nontoken )?creature (?:an opponent controls )?dies, (?:if [^,.\n]*, )?(?:you may )?exile (?:it|that card)\b"
+                + @"(?![^\n]*\breturn each other card exiled with\b)"),
             Rx(@"\bwhenever an opponent discards a card, exile it from their graveyard\b"),
             Rx(@"\bcreature enchanted player controls dies, exile it\b"),
             Rx(@"\btarget [\w ]+ card from an opponent's graveyard\. copy\b"),

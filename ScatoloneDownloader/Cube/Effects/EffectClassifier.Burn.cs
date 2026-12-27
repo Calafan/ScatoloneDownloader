@@ -191,7 +191,7 @@ namespace ScatoloneDownloader.Cube
         private const string BurnTarget =
             @"(?:any (?:other )?target|target player|target opponent|each player|each opponent"
             + @"|each other (?:player|opponent)|that player|defending player|the player|them"
-            + @"|each of (?:up to )?(?:[\dX]+|\w+) targets|the controller of|its controller"
+            + @"|each of (?:(?:up to )?(?:[\dX]+|\w+)|one or two) targets|the controller of|its controller"
             + @"|(?:another )?target battle or opponent"
             + @"|target creature or player"
             + @"|each of your opponents"

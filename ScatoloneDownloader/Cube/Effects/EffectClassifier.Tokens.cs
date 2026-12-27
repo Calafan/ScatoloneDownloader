@@ -157,9 +157,9 @@ namespace ScatoloneDownloader.Cube
             @"token that's a copy|token cop(?:y|ies)|tokens that are copies");
 
         // A "permanent card" asks for no creature (Tamiyo, Compleated Sage); a permanent on the battlefield
-        // may be one (Doppelgang).
+        // may be one (Doppelgang). In "exiled with this artifact" the type is the card's own (Mimic Vat).
         private static readonly Regex NoncreatureBeingCopied = Rx(
-            @"\b(?:artifact|equipment|enchantment|land|vehicle|clue|treasure|food|permanent card)\b");
+            @"(?<!\bexiled with this )\b(?:artifact|equipment|enchantment|land|vehicle|clue|treasure|food|permanent card)\b");
 
         // Keywords that make a body and are often printed with no reminder. Not "cloak them", creatures
         // already yours (Expose the Culprit), nor a trigger that watches a manifest dread (Paranormal

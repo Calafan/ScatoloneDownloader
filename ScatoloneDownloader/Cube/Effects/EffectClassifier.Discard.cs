@@ -112,7 +112,8 @@ namespace ScatoloneDownloader.Cube
             // A punisher for every player, you included (Tomb of Annihilation, Doom Foretold).
             + @"|each player [^.\n]{0,60}\bunless they discard (?:a|two) cards?"
             + @"|at the beginning of each player's upkeep, that player [^\n]{0,200}?\bthey discard (?:a|two) cards?"
-            // The toll on their spell (Westgate Regent).
-            + @"|\bward—discard [^\n]*");
+            // The toll on their spell (Westgate Regent), spelled out too (Reality Smasher).
+            + @"|\bward—discard [^\n]*"
+            + @"|\bbecomes the target of [^,\n]{0,60}, counter [^.\n]{0,40} unless [^.\n]*\bdiscards?\b[^.\n]*");
     }
 }

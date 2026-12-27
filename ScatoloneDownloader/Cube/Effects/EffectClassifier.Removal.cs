@@ -70,7 +70,7 @@ namespace ScatoloneDownloader.Cube
             // The amount is written freely (Banshee, Meteor Shower, Crackle with Power), and so is "any
             // target" (Self-Destruct, Firestorm).
             Rx(@"deals? (?:half |\w+ times )?[\dX]+(?: plus \d+)? damage(?:, rounded (?:down|up),)? "
-                + @"to (?:any (?:other )?target|that creature(?!'s)|each of (?:up to )?(?:[\dX]+|two|three) targets)"),
+                + @"to (?:any (?:other )?target|that creature(?!'s)|each of (?:up to )?(?:[\dX]+|two|three|one or two) targets)"),
             // The second half of a split shot has no "deals" of its own (Invasion of Regatha).
             Rx(@"\band [\dX]+ damage to (?:up to one )?target [\w ]{0,20}(?<!non)creature"),
             // The qualifier may not cross a comma, or it runs into the next clause. "Target player and each

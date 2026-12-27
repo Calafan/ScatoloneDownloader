@@ -31,6 +31,10 @@ namespace ScatoloneDownloader.Cube
         private const string TheRestBackInTheirLibrary =
             @"\bputs? the rest on the bottom of their library";
 
+        private const string LooksAtTheirTopAndExilesSome =
+            @"\blook at the top [\w ]{0,20}of (?:their|(?:target|each|that) (?:player|opponent)'s) library(?:, then|\.)"
+            + @" exile (?:one|two) of (?:them|those cards)";
+
         private static readonly Regex[] MillPatterns =
         [
             // "Target player mills". The run in between may not say "you": "for each opponent,
@@ -84,18 +88,21 @@ namespace ScatoloneDownloader.Cube
                 + @"[^.\n]{0,20}\breveals?|\blook at) [\w ]{0,30}?\btop\b[\w ]{0,30}?\bof (?:their|(?:target|each|that) (?:player|opponent)'s) library"
                 + @"[^\n]*?\binto (?:their|that player's|their owners'?) graveyards?",
                 RegexOptions.Multiline),
+            // Their top looked at and part of it exiled (Thoughtpicker Witch).
+            Rx(LooksAtTheirTopAndExilesSome),
             // Rad counters mill the player who gets them, unless that is you.
             Rx(@"(?<!\byou (?:may )?)\bgets? [\w ]{0,25}\brad counters?|\bgive each (?:player|opponent) [\w ]{0,10}\brad counters?"),
         ];
 
-        // One or two cards, milled or put into the graveyard from a look at the top. "For each"
+        // One or two cards, milled, or put into the graveyard or exiled from a look at the top. "For each"
         // before the mill makes it an amount that is not fixed, which counts (Sanity Grinding).
         private static readonly Regex AFewMilledOnce = Rx(
             @"(?<!\bfor each\b[^.\n]*)" + OtherPlayer + @"(?:(?!\byou\b)[\w ,]){0,40}\bmills? (?:a|one|two) cards?\b"
             + @"|\blook at the top [\w ]{0,20}of (?:their|(?:target|each|that) (?:player|opponent)'s) library\.[^\n]*?"
             + @"\bput (?:that card|it|one of (?:them|those cards)) into (?:their|that player's) graveyard"
             + @"|\blook at the top (?:two|three) cards of (?:their|(?:target|each|that) (?:player|opponent)'s) library\.[^\n]*?"
-            + @"\bput one back and the rest into (?:their|that player's) graveyard");
+            + @"\bput one back and the rest into (?:their|that player's) graveyard"
+            + "|" + LooksAtTheirTopAndExilesSome);
 
         // The quoted ability of a token the card makes: what the token mills is the token's
         // (Ashiok, Nightmare Muse).

@@ -42,6 +42,12 @@ public sealed partial class EffectClassifierTests
     // as Firestorm's is: Burn and Removal.
     [InlineData("Crackle with Power", "Sorcery",
         "Crackle with Power deals five times X damage to each of up to X targets.")]
+    // 'Each of one or two targets' is damage to each of N targets too.
+    [InlineData("Prismari Charm", "Instant",
+        "Choose one —\n• Surveil 2, then draw a card.\n• Prismari Charm deals 1 damage to each of one or two "
+        + "targets.\n• Return target nonland permanent to its owner's hand.")]
+    [InlineData("Storm of Steel", "Sorcery",
+        "Storm of Steel deals 2 damage to each of one or two targets.")]
     public void Classify_DamageAtAnyTarget_IsBothBurnAndRemoval(string name, string typeLine, string oracle)
     {
         CardEffect result = EffectClassifier.Classify(MakeCard(name, typeLine, oracle));

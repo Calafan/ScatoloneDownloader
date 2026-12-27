@@ -3776,6 +3776,21 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // Several off the top of their library, one of them put onto the battlefield
+    // under your control.
+    [InlineData("Lord of the Void", "Creature — Demon",
+        "Flying\nWhenever this creature deals combat damage to a player, exile the top seven cards of that "
+        + "player's library, then put a creature card from among them onto the battlefield under your control.")]
+    [InlineData("Ashiok, Nightmare Weaver", "Legendary Planeswalker — Ashiok",
+        "+2: Exile the top three cards of target opponent's library.\n−X: Put a creature card with mana value "
+        + "X exiled with Ashiok onto the battlefield under your control. That creature is a Nightmare in "
+        + "addition to its other types.\n−10: Exile all cards from all opponents' hands and graveyards.")]
+    public void Classify_TheirExiledCardsPutOntoTheBattlefield_IsCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
     // The card exiled only sizes the damage.
     [InlineData("Undying Flames", "Sorcery",
         "Exile cards from the top of your library until you exile a nonland card. Undying Flames deals damage "
@@ -3783,6 +3798,26 @@ public sealed partial class EffectClassifierTests
         + "spells. At the beginning of each of your upkeeps, copy this spell except for its epic ability. You "
         + "may choose a new target for the copy.)")]
     public void Classify_ACardExiledToCountItsManaValue_IsNotCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
+    // Cards off the top of their library that are never played nor put onto the
+    // battlefield do not reach you.
+    [InlineData("Mindreaver", "Creature — Human Wizard",
+        "Heroic — Whenever you cast a spell that targets this creature, exile the top three cards of target "
+        + "player's library.\n{U}{U}, Sacrifice this creature: Counter target spell with the same name as a card "
+        + "exiled with this creature.")]
+    [InlineData("Grimoire Thief", "Creature — Merfolk Rogue",
+        "Whenever this creature becomes tapped, exile the top three cards of target opponent's library face "
+        + "down.\nYou may look at cards exiled with this creature.\n{U}, Sacrifice this creature: Turn all cards "
+        + "exiled with this creature face up. Counter all spells with those names.")]
+    [InlineData("Jester's Scepter", "Artifact",
+        "When this artifact enters, exile the top five cards of target player's library face down. You may "
+        + "look at those cards for as long as they remain exiled.\n{2}, {T}, Put a card exiled with this "
+        + "artifact into its owner's graveyard: Counter target spell if it has the same name as that card.")]
+    public void Classify_TheirCardsExiledOnlyToNameASpellToCounter_IsNotCardAdvantage(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
     }

@@ -120,7 +120,9 @@ attack or combat damage only what outlasts the combat counts (2026-12-13).
   "add {G}{G}" each first main phase is Ramp, Ultimate Green Goblin's Treasure each upkeep is not.
   Several from one trigger stay (Gluntch, Ziatora). "A Treasure for each" is several at once on a
   spell (Covetous Elegy) and one per trigger on a trigger (Edward Kenway); ten Treasures are Ramp
-  (Ancient Adamantoise; 2026-10-15).
+  (Ancient Adamantoise; 2026-10-15). With the count first, a spell is Ramp when it counts what you
+  control (Brass's Bounty's lands), not what it has just done, which is a rider (Blood Money,
+  Cataclysmic Prospecting, Visions of Ruin) (2026-12-27).
 - Left on purpose: Quark, Humble Proprietor's Treasure at each upkeep (every player's) is Ramp by
   hand, a ruling on the card alone. The code proposes ManaFixing only, as for the other reviewed
   cards that make a Treasure on a shared step (Relic Retriever, Smuggler's Share; 2026-12-13).
@@ -134,7 +136,8 @@ attack or combat damage only what outlasts the combat counts (2026-12-13).
   are Ramp (Spawnbed Protector's two Scions at every end step); one per trigger is not (Basking
   Broodscale; 2026-11-09).
 - A token with its own mana ability made by an activation, not named Treasure, is Ramp (Kibo, Uktabi
-  Prince's Bananas; 2026-10-24). A token whose own mana is MORE than one is the mana itself, however
+  Prince's Bananas; 2026-10-24), a planeswalker's too (Tezzeret the Schemer's Etherium Cell;
+  2026-12-27). A token whose own mana is MORE than one is the mana itself, however
   it is made (Kwia Vigorbloom's Lotus, "{T}, Sacrifice this token: Add three mana of any one color";
   Arzakon's Black Lotus; 2026-11-29).
 - A POWERSTONE is Ramp however many and however made, one included (11 of 11 reviewed, unlike the
