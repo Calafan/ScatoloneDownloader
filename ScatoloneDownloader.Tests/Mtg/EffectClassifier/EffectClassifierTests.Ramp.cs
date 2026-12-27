@@ -538,6 +538,22 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // A Treasure for each land you control is several at once, and a token that
+    // sacrifices itself for mana, made by an activation, comes again.
+    [InlineData("Brass's Bounty", "Sorcery",
+        "For each land you control, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this "
+        + "token: Add one mana of any color.\")")]
+    [InlineData("Tezzeret the Schemer", "Legendary Planeswalker — Tezzeret",
+        "+1: Create a colorless artifact token named Etherium Cell with \"{T}, Sacrifice this token: Add one "
+        + "mana of any color.\"\n−2: Target creature gets +X/-X until end of turn, where X is the number of "
+        + "artifacts you control.\n−7: You get an emblem with \"At the beginning of combat on your turn, target "
+        + "artifact you control becomes an artifact creature with base power and toughness 5/5.\"")]
+    public void Classify_ATreasureForEachPermanentYouControlOrAManaTokenOnActivation_IsRamp(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Ramp));
+    }
+
+    [Theory]
     // Guild Globe pays {2} for two mana, which adds none, and Civic Gardener untaps "target creature or
     // land".
     [InlineData("Guild Globe", "Artifact",

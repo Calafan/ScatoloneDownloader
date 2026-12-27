@@ -126,7 +126,9 @@ that only watches a discard; a card they lose and may still play; a hand reset b
   Specter).
 - WARD paid in a discard is the toll on THEIR spell, the way ward paid in life is Protection:
   Westgate Regent's "Ward—Discard a card" (Spectral Snatcher, Titania, Rugged Rumbler; 9 of 10
-  reviewed untagged; 2026-11-24).
+  reviewed untagged; 2026-11-24). So is the same toll spelled out, "becomes the target of a spell an
+  opponent controls, counter that spell unless its controller discards a card" (Reality Smasher;
+  2026-12-27).
 
 ## Open
 

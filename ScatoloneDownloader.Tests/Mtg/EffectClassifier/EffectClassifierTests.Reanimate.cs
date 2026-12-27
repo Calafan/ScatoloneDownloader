@@ -57,6 +57,22 @@ public sealed partial class EffectClassifierTests
     [InlineData("Akuta, Born of Ash", "Legendary Creature — Spirit",
         "Haste\nAt the beginning of your upkeep, if you have more cards in hand than each opponent, you may "
         + "sacrifice a Swamp. If you do, return Akuta from your graveyard to the battlefield.")]
+    // Every card with its own name, and the token it leaves behind to bring it
+    // back, are the card itself.
+    [InlineData("Demigod of Revenge", "Creature — Spirit Avatar",
+        "When you cast this spell, return all cards named Demigod of Revenge from your graveyard to the "
+        + "battlefield.\nFlying, haste")]
+    [InlineData("Myr Servitor", "Artifact Creature — Myr",
+        "At the beginning of your upkeep, if this creature is on the battlefield, each player returns all "
+        + "cards named Myr Servitor from their graveyard to the battlefield.")]
+    [InlineData("Deathpact Angel", "Creature — Angel",
+        "Flying\nWhen this creature dies, create a 1/1 white and black Cleric creature token. It has "
+        + "\"{3}{W}{B}{B}, {T}, Sacrifice this token: Return a card named Deathpact Angel from your graveyard to "
+        + "the battlefield.\"")]
+    [InlineData("Rekindling Phoenix", "Creature — Phoenix",
+        "Flying\nWhen this creature dies, create a 0/1 red Elemental creature token with \"At the beginning of "
+        + "your upkeep, sacrifice this token and return target card named Rekindling Phoenix from your "
+        + "graveyard to the battlefield. It gains haste until end of turn.\"")]
     public void Classify_ACardBringingItselfBack_IsNotReanimate(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Reanimate));

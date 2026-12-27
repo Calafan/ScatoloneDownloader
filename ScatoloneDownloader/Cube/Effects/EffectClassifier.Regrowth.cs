@@ -117,6 +117,8 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex SelfRecursionWording = Rx(
             @"[^.\n]*returns? (?:this card|this creature|this permanent|this Aura|SELFNAME) from (?:your|its owner's) graveyard to "
             + @"(?:the battlefield|your hand|its owner's hand)[^.\n]*"
+            // Through a token it leaves behind too (Deathpact Angel).
+            + @"|[^.\n]*\breturns? (?:a |all |target )?cards? named SELFNAME from (?:your|their) graveyard to the battlefield[^.\n]*"
             + @"|^(?:unearth|escape|sarcophagus|embalm|eternalize)\b[^\n]*"
             + @"|[^.\n]*you may cast (?:this card|SELFNAME) from your graveyard[^.\n]*"
             + @"|[^.\n]*when (?:this creature|SELFNAME) dies[^.\n]{0,80}return it to the battlefield[^.\n]*",

@@ -269,6 +269,9 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
   and one-shots that take several (Shadow of the Enemy, Flotsam // Jetsam, Ensnared by the Mara).
   Not their top exiled once and played through a mode bought with a permanent, beside another mode
   (Lobelia, Defender of Bag End; 2026-12-20).
+- Several off their library are this tag only if you play them or put them onto the battlefield
+  (Lord of the Void, Ashiok, Nightmare Weaver). Exiled just to name a spell to counter they never
+  reach you: Counter and Mill (Mindreaver, Grimoire Thief, Jester's Scepter; 2026-12-27).
 - THEIR DRAW is theirs: "that player draws" after combat damage (Red Death, Shipwrecker), "if the
   player does, they draw" after their discard (Skullknocker Ogre), their own wheel (Miss Highwater),
   a draw they pay for (Hold for Ransom). A draw each player may take on their own step is Howling

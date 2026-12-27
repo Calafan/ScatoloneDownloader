@@ -124,11 +124,12 @@ namespace ScatoloneDownloader.Cube
             RegexOptions.CultureInvariant);
 
         // Several off the top, yours or theirs (Three Wishes, Outrageous Robbery). One is the impulse, a
-        // rider.
+        // rider. Theirs only if the card then plays them or puts them onto the battlefield (Lord of the
+        // Void): exiled to name a spell to counter, they never reach you (Grimoire Thief).
         private static readonly Regex ExileSeveralAndPlayThem = Rx(
             @"exiles? the top (?:two|three|four|five|six|seven|eight|nine|ten|x|\d+) cards?"
             + @"[^\n]{0,160}(?:you may (?:play|cast)|may play|may cast)"
-            + @"|exiles? the top \w+ cards? of (?:target |that )?(?:opponent|player)"
+            + @"|exiles? the top \w+ cards? of (?:target |that )?(?:opponent|player)(?=[\s\S]*\b(?:play|cast|onto the battlefield)\b)"
             // Virtue of Courage.
             + @"|exiles? that many cards from the top of your library[^\n]{0,60}you may play"
             // Neriv, Crackling Vanguard.

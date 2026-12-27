@@ -259,6 +259,12 @@ public sealed partial class EffectClassifierTests
         "Trample\nYou may exert this creature as it attacks. When you do, create a tapped and attacking token "
         + "that's a copy of target creature you control. Sacrifice the token at the beginning of the next end "
         + "step. (An exerted creature won't untap during your next untap step.)")]
+    // 'Exiled with this artifact' names the card itself, not the type of what is
+    // copied.
+    [InlineData("Mimic Vat", "Artifact",
+        "Imprint — Whenever a nontoken creature dies, you may exile that card. If you do, return each other "
+        + "card exiled with this artifact to its owner's graveyard.\n{3}, {T}: Create a token that's a copy of a "
+        + "card exiled with this artifact. It gains haste. Exile it at the beginning of the next end step.")]
     public void Classify_ATokenCopyOfACreature_IsTokens(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));
@@ -288,6 +294,10 @@ public sealed partial class EffectClassifierTests
         + "that Aura attached to that creature.")]
     [InlineData("True Polymorph", "Instant",
         "Target artifact or creature becomes a copy of another target artifact or creature.")]
+    // 'This artifact' as what is copied is a noncreature.
+    [InlineData("Skyclave Relic", "Artifact",
+        "Kicker {3}\nIndestructible\nWhen this artifact enters, if it was kicked, create two tapped tokens that "
+        + "are copies of this artifact.\n{T}: Add one mana of any color.")]
     public void Classify_ATokenCopyOfSomethingElse_IsNotTokens(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Tokens));

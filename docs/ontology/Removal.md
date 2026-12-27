@@ -37,7 +37,8 @@ a token's one-point ping.
   (Meteor Shower), "X damage to each of X targets" (Firestorm) (2026-09-19); "that much" and "twice
   that much" (2026-10-14); "that amount of" and "twice X" (Fear of Burning Alive, Torch the
   Witness), and "that permanent" after a target chosen first (Galvanic Discharge) (2026-10-16);
-  "five times X damage to each of up to X targets" (Crackle with Power; 2026-12-13).
+  "five times X damage to each of up to X targets" (Crackle with Power; 2026-12-13); "each of one or
+  two targets" (Prismari Charm, Storm of Steel; 2026-12-27).
 - A TRIGGER's damage to any target (Spider-Man 2099, Sawblade Skinripper), a repeatable ping at an
   attacking or blocking creature (Crimson Manticore, Marjhan, Sawback Manticore), a tapped bite that
   takes the reply (Gargantuan Gorilla, Karplusan Yeti), each creature you control dealing damage to

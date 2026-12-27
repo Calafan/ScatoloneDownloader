@@ -126,6 +126,11 @@ public sealed partial class EffectClassifierTests
     [InlineData("Curse of Clinging Webs", "Enchantment — Aura Curse",
         "Enchant player\nWhenever a nontoken creature enchanted player controls dies, exile it and you create "
         + "a 1/2 green Spider creature token with reach.")]
+    // Every creature that dies, and none goes back.
+    [InlineData("Koh, the Face Stealer", "Legendary Creature — Shapeshifter Spirit",
+        "When Koh enters, exile up to one other target creature.\nWhenever another nontoken creature dies, you "
+        + "may exile it.\nPay 1 life: Choose a creature card exiled with Koh.\nKoh has all activated and "
+        + "triggered abilities of the last chosen card.")]
     public void Classify_ExiledBeforeItGetsThere_IsGraveyardHate(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.GraveyardHate));
@@ -222,6 +227,11 @@ public sealed partial class EffectClassifierTests
     [InlineData("Kumano, Master Yamabushi", "Legendary Creature — Human Shaman",
         "{1}{R}: Kumano deals 1 damage to any target.\nIf a creature dealt damage by Kumano this turn would "
         + "die, exile it instead.")]
+    // The cards exiled before go back to the graveyard: one is out at a time.
+    [InlineData("Mimic Vat", "Artifact",
+        "Imprint — Whenever a nontoken creature dies, you may exile that card. If you do, return each other "
+        + "card exiled with this artifact to its owner's graveyard.\n{3}, {T}: Create a token that's a copy of a "
+        + "card exiled with this artifact. It gains haste. Exile it at the beginning of the next end step.")]
     public void Classify_YourOwnGraveyardOrAUseOfTheirs_IsNotGraveyardHate(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.GraveyardHate));

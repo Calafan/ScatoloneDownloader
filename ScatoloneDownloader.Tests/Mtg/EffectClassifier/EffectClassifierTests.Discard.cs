@@ -289,6 +289,10 @@ public sealed partial class EffectClassifierTests
     [InlineData("Sunset Saboteur", "Creature — Human Rogue",
         "Menace\nWard—Discard a card.\nWhenever this creature attacks, put a +1/+1 counter on target creature "
         + "an opponent controls.")]
+    // The same toll with no ward.
+    [InlineData("Reality Smasher", "Creature — Eldrazi",
+        "({C} represents colorless mana.)\nTrample, haste\nWhenever this creature becomes the target of a spell "
+        + "an opponent controls, counter that spell unless its controller discards a card.")]
     public void Classify_AWardPaidInADiscard_IsNotDiscard(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Discard));

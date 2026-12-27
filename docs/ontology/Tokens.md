@@ -102,6 +102,8 @@ body on a tribe's trigger the card cannot set off by itself.
   Extravagant Replication, Moonlit Meditation); a copy of a nonland permanent CARD out of a
   graveyard asks for no creature and is not (Tamiyo, Compleated Sage), while a "creature or
   Equipment card" does (Nahiri, the Unforgiving) (2026-10-24).
+- In "a copy of a card exiled with this artifact" the type is the card's own, not that of what is
+  copied, and the copy is a body (Mimic Vat; 2026-12-27).
 - A copy of a CREATURE SPELL becomes a token and counts, never saying "create" (Case of the Shifting
   Visage, Jackal, Genius Geneticist; 2026-09-28): "you may copy it" (Donal, Herald of Wings;
   2026-11-10), a storm creature whose copies become tokens (Stormscale Scion; 2026-10-15). A copied
