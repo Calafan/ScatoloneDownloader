@@ -198,8 +198,8 @@
 
             [CardEffect.DeathAffinity] =
                 "Pays you when other permanents die or are sacrificed, whoever they belong to (Blood Artist, Mayhem Devil), or for "
-                + "what died this turn (morbid). Making somebody sacrifice is Sacrifice. Not what only leaves the battlefield "
-                + "(revolt), the card's own death, the enchanted creature's, one this card killed, or a tribe's.",
+                + "what died this turn (morbid). Making somebody sacrifice is Sacrifice. Not what only leaves the battlefield, "
+                + "the sacrifice of one type (a Clue, a Treasure), a tribe's death, the card's own, or one it killed or enchants.",
 
             [CardEffect.ExtraTurn] =
                 "One more turn (Time Walk) or one more combat phase (Relentless Assault), also if you lose the game later. "
