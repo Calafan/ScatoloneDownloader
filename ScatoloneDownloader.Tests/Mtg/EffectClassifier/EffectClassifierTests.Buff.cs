@@ -1075,6 +1075,11 @@ public sealed partial class EffectClassifierTests
         + "hand. If it's legendary, you gain 3 life. Put the rest on the bottom of your library in a random "
         + "order.\n−7: You get an emblem with \"Creatures you control have trample and haste and get +2/+2 for "
         + "each differently named dungeon you've completed.\"")]
+    // Double strike in an emblem is the team's pump too.
+    [InlineData("Domri Rade", "Legendary Planeswalker — Domri",
+        "+1: Look at the top card of your library. If it's a creature card, you may reveal it and put it into "
+        + "your hand.\n−2: Target creature you control fights another target creature.\n−7: You get an emblem "
+        + "with \"Creatures you control have double strike, trample, hexproof, and haste.\"")]
     public void Classify_ABackgroundOrAnEmblemHandingTheTeamAPump_IsBuff(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Buff));

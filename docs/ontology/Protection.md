@@ -33,9 +33,11 @@ itself destroys; a shield for one tribe or for tokens, read as tribes are read f
 - WARD written out over you and your permanents (Parnesse, the Subtle Brush; 2026-10-24), and a TAX
   on the spells that target a group of your permanents, ward by another name: Callaphe, Beloved of
   the Sea's "Creatures and enchantments you control have 'Spells your opponents cast that target
-  this permanent cost {1} more to cast'", Jubilant Skybonder's flyers (2026-11-24). A tax on the
-  spells aimed at the card itself is a price (Charix, Boreal Elemental, Pursued Whale), and one on
-  "one or more commanders" is out, a cube having none (Esior, Wardwing Familiar) (2026-11-24).
+  this permanent cost {1} more to cast'", Jubilant Skybonder's flyers, or the same tax without
+  quotes (Kasmina, Enigmatic Mentor's creatures and planeswalkers, a mode of Monastery Siege;
+  2026-12-27). Not for one tribe (Kopala, Warden of Waves). A tax on the spells aimed at the card
+  itself is a price (Charix, Boreal Elemental, Pursued Whale), and one on "one or more commanders"
+  is out, a cube having none (Esior, Wardwing Familiar) (2026-11-24).
 - Prevention, redirection, returns from death, blinks, unsummons and phasing have their own sections
   below.
 

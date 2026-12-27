@@ -123,8 +123,9 @@ namespace ScatoloneDownloader.Cube
                 + @"(?:""[^""\n]*"" and )?""[^""\n]*\bat the beginning of your upkeep, this token deals? [\dX]+ damage to you"),
             // Life or a sacrifice (Archfiend of Spite).
             Rx(@"\bloses? (?:that much|[\dX]+) life unless (?:they|that player) sacrifices?\b"),
-            // The life at the end of a list of what the opponent does (Dusk Mangler).
-            Rx(@"\b(?:each|target|an) (?:opponent|player)s? (?:sacrifices?|discards?|mills?)\b[^.\n]{0,90}, and loses? (?:[2-9]|\d\d+|x) life"),
+            // The life at the end of what the opponent does, one thing (Baron Vladimir Harkonnen) or a list
+            // (Dusk Mangler).
+            Rx(@"\b(?:each|target|an) (?:opponent|player)s? (?:sacrifices?|discards?|mills?)\b[^.\n]{0,90},? and loses? (?:[2-9]|\d\d+|x) life"),
             // Players among the targets, and the damage in a later sentence (Soulfire Eruption).
             Rx(@"\btarget [\w ,]{0,40}\band/or players\b[^\n]{0,200}\bdeals? damage\b"),
             // A body that attacks once and is gone is damage. Here a hasty token (Urabrask's Forge), a copy

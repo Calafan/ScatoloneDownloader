@@ -38,10 +38,10 @@ does; a small pump said beside a shield (Protection); a team base, which sets ra
   a mode of the equipped creature's attack (The Spear of Leonidas), in the team's list of keywords
   (Bleeding Effect; 2026-10-16), to the team or to several creatures (Terror of Mount Velus's
   "creatures you control gain double strike", Sigarda's Vanguard, Resolute Blademaster, War Machine,
-  Avenging Arsenal; 2026-11-24), beside a quoted token pump (Blacksmith's Talent; 2026-09-25). It
-  keeps the tag whatever the size of the pumps around it (Origin of Spider-Man's chapter III;
-  2026-09-25). DOUBLING the team's power is a pump too (Double Trouble's "each creature you
-  control"; 2026-11-05).
+  Avenging Arsenal; 2026-11-24), in an EMBLEM for the team (Domri Rade's -7; 2026-12-27), beside a
+  quoted token pump (Blacksmith's Talent; 2026-09-25). It keeps the tag whatever the size of the
+  pumps around it (Origin of Spider-Man's chapter III; 2026-09-25). DOUBLING the team's power is a
+  pump too (Double Trouble's "each creature you control"; 2026-11-05).
 - Every other KEYWORD is out, however good: flying, deathtouch, lifelink, first strike and
   indestructible change what a creature does, not its numbers, and the reviewed cards granting one
   were 49 untagged to 5 tagged when it was ruled (Flickering Ward, The Wind Crystal; 2026-10-16). So

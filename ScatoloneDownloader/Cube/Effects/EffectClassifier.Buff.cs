@@ -212,9 +212,10 @@ namespace ScatoloneDownloader.Cube
         private static readonly Regex CounterMakesABigBase = Rx(
             @"put an? [\w-]+ counter on (?:another )?target creature\. it's an? [^.\n]{0,60}with base power and toughness (?:[3-9]|\d{2,})/\d+");
 
+        // "You get an emblem" names no tribe (Domri Rade).
         private static readonly Regex TribalPump = new(
             ClauseStart + @"(?:[Aa]ll |[Oo]ther |[Ee]ach )?" + StateBeforeATribe + NotATribe + @"[A-Z][\w']+s? creatures? (?:you control )?(?:get|have)\b"
-            + @"|" + ClauseStart + @"(?:[Aa]ll |[Oo]ther |[Ee]ach )?" + StateBeforeATribe + NotATribe + @"[A-Z][\w']+s? (?:you control )?(?:get|have)\b"
+            + @"|" + ClauseStart + @"(?:[Aa]ll |[Oo]ther |[Ee]ach )?" + StateBeforeATribe + NotATribe + @"(?!You\b)[A-Z][\w']+s? (?:you control )?(?:get|have)\b"
             + @"|[Tt]arget " + NotATribe + @"[A-Z][\w']+ creature gets"
             + @"|" + ClauseStart + @"(?:[Aa]ll |[Oo]ther |[Ee]ach )?" + StateBeforeATribe + NotATribe + @"[A-Z][\w']+s? creatures? get \+"
             // The other names of a tribe: a card name (Rohgahh of Kher Keep), a clause after the noun
