@@ -24,6 +24,8 @@ land; a land is never asked whether its mana is free.
 - A land with TWO mana abilities of different colours, the whole modern cycle (Bleachbone Verge;
   2026-09-15), and a land whose one tap adds two different colours, the ten Ravnica Karoos (Azorius
   Chancery; 2026-10-13). The one-colour Karoos and Guildless Commons are just lands.
+- A FILTER LAND, paid one mana of either of two colours and giving back two in any pairing of them
+  (Mystic Gate's "{W/U}, {T}: Add {W}{W}, {W}{U}, or {U}{U}", the ten of the cycle; 2026-12-27).
 - A land of the colour or basic land type CHOSEN as it enters (Mirage Mesa, Night Market,
   Multiversal Passage; 2026-09-29), a chosen colour beside a fixed one, and the colours of what the
   land exiled (Citadel Gate, Pit of Offerings; 2026-10-15).
