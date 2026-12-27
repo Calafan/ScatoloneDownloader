@@ -454,12 +454,14 @@ public sealed class LibrarySelectorTests
         Assert.Single(LibrarySelector.Select([spirit], false, true, false));
     }
 
-    [Fact]
-    public void Select_KeepsListedTokenOnATokenLayout()
+    [Theory]
+    [InlineData("The Monarch")]
+    [InlineData("Radiation")]
+    public void Select_KeepsListedTokenOnATokenLayout(string name)
     {
-        Card monarch = Make("The Monarch", oracle: "o", layout: "token", typeLine: "Card", legalities: NotLegal());
+        Card reminder = Make(name, oracle: "o", layout: "token", typeLine: "Card", legalities: NotLegal());
 
-        Assert.Single(LibrarySelector.Select([monarch], false, false, false));
+        Assert.Single(LibrarySelector.Select([reminder], false, false, false));
     }
 
     [Fact]
@@ -480,12 +482,28 @@ public sealed class LibrarySelectorTests
         Assert.Single(LibrarySelector.Select([treasure], false, false, false));
     }
 
-    [Fact]
-    public void Select_DropsUnlistedTokenOnATokenLayout()
+    [Theory]
+    [InlineData("Treasure", "Token Artifact — Treasure")]
+    [InlineData("Shard", "Token Enchantment — Shard")]
+    [InlineData("Incubator // Phyrexian", "Token Artifact — Incubator // Token Artifact Creature — Phyrexian")]
+    public void Select_KeepsAPredefinedToken(string name, string typeLine)
     {
-        Card cell = Make("Etherium Cell", oracle: "o", layout: "token", typeLine: "Token Artifact");
+        Card token = Make(name, oracle: "o", layout: "token", typeLine: typeLine, legalities: NotLegal());
 
-        Assert.Empty(LibrarySelector.Select([cell], false, false, false));
+        Assert.Single(LibrarySelector.Select([token], false, false, false));
+    }
+
+    [Theory]
+    [InlineData("Etherium Cell", "Token Artifact")]
+    [InlineData("Axe", "Token Artifact — Equipment")]
+    [InlineData("Vehicle", "Token Artifact — Vehicle")]
+    [InlineData("Goblin", "Token Creature — Goblin")]
+    [InlineData("Clue // Clue", "Token Artifact — Clue // Token Artifact — Clue")]
+    public void Select_DropsATokenThatIsNotPredefined(string name, string typeLine)
+    {
+        Card token = Make(name, oracle: "o", layout: "token", typeLine: typeLine, legalities: NotLegal());
+
+        Assert.Empty(LibrarySelector.Select([token], false, false, false));
     }
 
     [Fact]
