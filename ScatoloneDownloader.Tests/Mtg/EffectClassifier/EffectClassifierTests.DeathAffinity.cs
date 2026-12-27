@@ -58,7 +58,7 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
-    // By you or by anybody, resource tokens included.
+    // By you or by anybody, of any type.
     [InlineData("Mayhem Devil", "Creature — Devil",
         "Whenever a player sacrifices a permanent, this creature deals 1 damage to any target.")]
     [InlineData("Mazirek, Kraul Death Priest", "Legendary Creature — Insect Shaman",
@@ -69,23 +69,26 @@ public sealed partial class EffectClassifierTests
         + "put that card from a graveyard onto the battlefield under your control.\n{T}: Target player loses 3 "
         + "life unless they sacrifice a nonland permanent of their choice or discard a card.\n{3}{B}: Untap "
         + "Tergrid's Lantern.")]
-    [InlineData("Nuka-Cola Vending Machine", "Artifact",
-        "{1}, {T}: Create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 "
-        + "life.\")\nWhenever you sacrifice a Food, create a tapped Treasure token. (It's an artifact with \"{T}, "
-        + "Sacrifice this token: Add one mana of any color.\")")]
-    [InlineData("Camellia, the Seedmiser", "Legendary Creature — Squirrel Warlock",
-        "Menace\nOther Squirrels you control have menace.\nWhenever you sacrifice one or more Foods, create a "
-        + "1/1 green Squirrel creature token.\n{2}, Forage: Put a +1/+1 counter on each other Squirrel you "
-        + "control. (To forage, exile three cards from your graveyard or sacrifice a Food.)")]
     [InlineData("Jaws, Relentless Predator", "Legendary Creature — Shark",
         "Trample, haste\nWhenever Jaws deals combat damage to a player, create that many Blood tokens. "
         + "(They're artifacts with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")\nWhenever a "
         + "noncreature artifact is sacrificed or destroyed, Jaws deals 1 damage to each opponent.")]
-    [InlineData("Desert Warfare", "Enchantment",
-        "Whenever you sacrifice a Desert and whenever a Desert card is put into your graveyard from your hand "
-        + "or library, put that card onto the battlefield under your control at the beginning of your next end "
-        + "step.\nAt the beginning of combat on your turn, if you control five or more Deserts, create that many "
-        + "1/1 red, green, and white Sand Warrior creature tokens. They gain haste.")]
+    // An artifact or a token of any type, the card itself or another creature, and
+    // one type beside a creature's death.
+    [InlineData("Biotech Specialist", "Creature — Insect Scientist",
+        "When this creature enters, create a Lander token. (It's an artifact with \"{2}, {T}, Sacrifice this "
+        + "token: Search your library for a basic land card, put it onto the battlefield tapped, then "
+        + "shuffle.\")\nWhenever you sacrifice an artifact, this creature deals 2 damage to target opponent.")]
+    [InlineData("Mirkwood Bats", "Creature — Bat",
+        "Flying\nWhenever you create or sacrifice a token, each opponent loses 1 life.")]
+    [InlineData("Kingpin, Wilson Fisk", "Legendary Creature — Human Villain",
+        "Menace\nWhenever you sacrifice Kingpin or another creature, create two Treasure tokens. This ability "
+        + "triggers only once each turn. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of "
+        + "any color.\")")]
+    [InlineData("Ulvenwald Mysteries", "Enchantment",
+        "Whenever a nontoken creature you control dies, investigate. (Create a Clue token. It's an artifact "
+        + "with \"{2}, Sacrifice this token: Draw a card.\")\nWhenever you sacrifice a Clue, create a 1/1 white "
+        + "Human Soldier creature token.")]
     public void Classify_EachSacrifice_IsDeathAffinity(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.DeathAffinity));
@@ -161,6 +164,44 @@ public sealed partial class EffectClassifierTests
         "{2}, {T}, Sacrifice a creature: Draw a card.\nAs long as you control a Cleric, this artifact has "
         + "\"Whenever a creature you control dies, each opponent loses 1 life and you gain 1 life.\"")]
     public void Classify_ATribesDeath_IsNotDeathAffinity(string name, string typeLine, string oracle)
+    {
+        Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.DeathAffinity));
+    }
+
+    [Theory]
+    // A resource token, a Desert, or a creature type the card makes itself; each
+    // one, a number of them, or one this turn.
+    [InlineData("Captain Lannery Storm", "Legendary Creature — Human Pirate",
+        "Haste\nWhenever Captain Lannery Storm attacks, create a Treasure token. (It's an artifact with \"{T}, "
+        + "Sacrifice this token: Add one mana of any color.\")\nWhenever you sacrifice a Treasure, Captain "
+        + "Lannery Storm gets +1/+0 until end of turn.")]
+    [InlineData("Nuka-Cola Vending Machine", "Artifact",
+        "{1}, {T}: Create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 "
+        + "life.\")\nWhenever you sacrifice a Food, create a tapped Treasure token. (It's an artifact with \"{T}, "
+        + "Sacrifice this token: Add one mana of any color.\")")]
+    [InlineData("Camellia, the Seedmiser", "Legendary Creature — Squirrel Warlock",
+        "Menace\nOther Squirrels you control have menace.\nWhenever you sacrifice one or more Foods, create a "
+        + "1/1 green Squirrel creature token.\n{2}, Forage: Put a +1/+1 counter on each other Squirrel you "
+        + "control. (To forage, exile three cards from your graveyard or sacrifice a Food.)")]
+    [InlineData("Briarbridge Patrol", "Creature — Human Warrior",
+        "Whenever this creature deals damage to one or more creatures, investigate. (Create a Clue token. "
+        + "It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nAt the beginning of each end step, "
+        + "if you sacrificed three or more Clues this turn, you may put a creature card from your hand onto the "
+        + "battlefield.")]
+    [InlineData("Elanor Gardner", "Legendary Creature — Halfling Scout",
+        "When Elanor enters, create a Food token.\nAt the beginning of your end step, if you sacrificed a Food "
+        + "this turn, you may search your library for a basic land card, put that card onto the battlefield "
+        + "tapped, then shuffle.")]
+    [InlineData("Desert Warfare", "Enchantment",
+        "Whenever you sacrifice a Desert and whenever a Desert card is put into your graveyard from your hand "
+        + "or library, put that card onto the battlefield under your control at the beginning of your next end "
+        + "step.\nAt the beginning of combat on your turn, if you control five or more Deserts, create that many "
+        + "1/1 red, green, and white Sand Warrior creature tokens. They gain haste.")]
+    [InlineData("Writhing Chrysalis", "Creature — Eldrazi Drone",
+        "Devoid (This card has no color.)\nWhen you cast this spell, create two 0/1 colorless Eldrazi Spawn "
+        + "creature tokens with \"Sacrifice this token: Add {C}.\"\nReach\nWhenever you sacrifice another Eldrazi, "
+        + "put a +1/+1 counter on this creature.")]
+    public void Classify_TheSacrificeOfOneType_IsNotDeathAffinity(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.DeathAffinity));
     }
