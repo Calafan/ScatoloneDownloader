@@ -193,7 +193,8 @@ namespace ScatoloneDownloader.Cube
         // - prevention for the group (Inner Sanctum), or damage redirected to this creature (Ancient
         //   Adamantoise);
         // - prevention for you and them (Blessed Sanctuary), but not "this turn", which is a fog;
-        // - ward written out (Parnesse, the Subtle Brush), or as a tax (Callaphe, Beloved of the Sea).
+        // - ward written out (Parnesse, the Subtle Brush), or as a tax, granted (Callaphe, Beloved of the
+        //   Sea) or plain (Kasmina, Enigmatic Mentor), also in a mode (Monastery Siege).
         private static readonly Regex AreaShield = Rx(
             @"^(?:[^.\n]{0,60}\b)?(?:(?:non\w+|white|blue|black|red|green|colorless|multicolored|artifact|enchantment|legendary|other) )*"
             + @"(?:creatures|permanents|artifacts|lands|enchantments|planeswalkers) you control (?:have|has)\b[^.\n]{0,60}"
@@ -207,7 +208,8 @@ namespace ScatoloneDownloader.Cube
             + @"|damage that would be dealt to you and other permanents you control is dealt to this creature instead"
             + @"|^prevent all (?:noncombat |combat )?damage that would be dealt to you and (?:other )?(?:creatures|permanents) you control\b(?![^.\n]*\bthis turn\b)"
             + @"|^whenever (?:you or )?(?:a|another) (?:permanent|creature) you control becomes the target of a spell or ability an opponent controls, counter that spell or ability"
-            + @"|^(?:(?:creatures|permanents|artifacts|enchantments)(?: and )?)+ you control(?: with \w+)? have ""spells your opponents cast that target this (?:creature|permanent) cost \{\d+\} more to cast",
+            + @"|^(?:(?:creatures|permanents|artifacts|enchantments)(?: and )?)+ you control(?: with \w+)? have ""spells your opponents cast that target this (?:creature|permanent) cost \{\d+\} more to cast"
+            + @"|^(?:• \w+ — )?spells your opponents cast that target (?:you or a permanent|a creature or planeswalker) you control cost \{\d+\} more to cast",
             RegexOptions.Multiline);
 
         // The area sits in the trigger (Valkyrie's Call), or has persist or undying (Mikaeus, the

@@ -16,8 +16,8 @@ Sacrifice.
   Grave Pact), and any permanent put into a graveyard from the battlefield (Disciple of the Vault,
   Titania, Protector of Argoth; 2026-12-26).
 - The EQUIPPED creature dying (Skullclamp): the Equipment moves to the next one (2026-12-26).
-- EACH SACRIFICE, by you or by anybody, of a permanent, a creature, an artifact or a token of any type
-  (Mayhem Devil, Tergrid, God of Fright, Biotech Specialist, Mirkwood Bats; 2026-12-27).
+- EACH SACRIFICE, by you or by anybody, of a permanent, a creature, an artifact or a token of any
+  type (Mayhem Devil, Tergrid, God of Fright, Biotech Specialist, Mirkwood Bats; 2026-12-27).
 - THE DEAD OF THIS TURN: morbid, a count of them, what was sacrificed, their return (Tragic Slip,
   Season of Loss, Brought Back; 2026-12-26).
 - A payoff for dying GIVEN TO ALL your creatures (Mikaeus, the Unhallowed; 2026-12-26).
@@ -33,7 +33,8 @@ Sacrifice.
   2026-12-26).
 - The sacrifice of ONE TYPE: a resource token (Tireless Tracker's Clue, Captain Lannery Storm's
   Treasure, Trail of Crumbs' Food), a Desert (Desert Warfare), or a creature type even when the card
-  makes it itself (Writhing Chrysalis; 2026-12-27).
+  makes it itself (Writhing Chrysalis); also your Clue put into a graveyard (Teysa, Opulent
+  Oligarch). Ygra, Eater of All stays in: every creature is a Food there (2026-12-27).
 - A permanent that LEAVES THE BATTLEFIELD in any way, each time (Genku, Future Shaper) or once this
   turn (Fatal Push; 2026-12-26).
 - The dead only EXILED (Cry of the Carnarium), and a sacrifice paid once (Village Rites;

@@ -3422,6 +3422,17 @@ public sealed partial class EffectClassifierTests
     }
 
     [Theory]
+    // With two players your vote is enough for the tie, so it draws every turn.
+    [InlineData("Coercive Portal", "Artifact",
+        "Will of the council — At the beginning of your upkeep, starting with you, each player votes for "
+        + "carnage or homage. If carnage gets more votes, sacrifice this artifact and destroy all nonland "
+        + "permanents. If homage gets more votes or the vote is tied, draw a card.")]
+    public void Classify_ADrawVotedEveryUpkeep_IsCardAdvantage(string name, string typeLine, string oracle)
+    {
+        Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.CardAdvantage));
+    }
+
+    [Theory]
     // Said once or as a standing line: Diviner's Lockbox (a guessed draw is a card), Mathemagics' 2 to the X,
     // Memory Jar's seven cards, Guided Passage's three chosen cards, Trade Secrets' four for your part,
     // Synapse Sliver's controller drawing, Sprouting Vines' storm, Yawgmoth's Agenda's play lands and cast

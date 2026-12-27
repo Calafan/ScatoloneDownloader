@@ -15,7 +15,7 @@ namespace ScatoloneDownloader.Cube
         private static bool IsDeathAffinity(Card card, string text)
         {
             string rules = OnlyForATribe.Replace(WithItselfNamed(card, Parenthetical.Replace(text, string.Empty)), " ");
-            rules = SacrificeOfOneType.Replace(rules, " ");
+            rules = LossOfOneType.Replace(rules, " ");
 
             return !GivenToTheCommander.IsMatch(rules)
                 && DeathAffinityPatterns.Any(pattern => pattern.Matches(rules).Any(death => !NamesATribe(death.Groups["who"].Value, rules)));
@@ -27,10 +27,12 @@ namespace ScatoloneDownloader.Cube
             @"\b[Ww]hen(?:ever)? [^,\n]* dies, (?:[^.\n]* )?if it(?: was|'s) an? " + ACreatureType + @"[^\n]*"
             + @"|\bAs long as you control an? " + ACreatureType + @", [^\n]*", RegexOptions.CultureInvariant);
 
-        // A Clue, a Treasure, a Desert, or a type the card makes itself (Writhing Chrysalis). Case-sensitive:
-        // the type is told by its capital letter.
-        private static readonly Regex SacrificeOfOneType = new(
-            @"\b[Ss]acrificed? (?:an?|another|(?:one|three) or more) [A-Z][\w'-]+", RegexOptions.CultureInvariant);
+        // A Clue, a Treasure, a Desert, or a type the card makes itself (Writhing Chrysalis), also as an
+        // artifact of yours that goes to the graveyard (Teysa, Opulent Oligarch). Case-sensitive: the type is
+        // told by its capital letter.
+        private static readonly Regex LossOfOneType = new(
+            @"\b[Ss]acrificed? (?:an?|another|(?:one|three) or more) [A-Z][\w'-]+"
+            + @"|\b[Ww]henever an? [A-Z][\w'-]+ you control is put into a graveyard\b", RegexOptions.CultureInvariant);
 
         // "This or another" included. The card's own death, or that of the creature it enchants, is not here.
         private const string AnotherPermanent =

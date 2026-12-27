@@ -1025,6 +1025,15 @@ public sealed partial class EffectClassifierTests
     [InlineData("Jubilant Skybonder", "Creature — Human Wizard",
         "Flying\nCreatures you control with flying have \"Spells your opponents cast that target this creature "
         + "cost {2} more to cast.\"")]
+    // The tax without quotes, over your creatures and planeswalkers or, in a mode,
+    // over all you have.
+    [InlineData("Kasmina, Enigmatic Mentor", "Legendary Planeswalker — Kasmina",
+        "Spells your opponents cast that target a creature or planeswalker you control cost {2} more to "
+        + "cast.\n−2: Create a 2/2 blue Wizard creature token. Draw a card, then discard a card.")]
+    [InlineData("Monastery Siege", "Enchantment",
+        "As this enchantment enters, choose Khans or Dragons.\n• Khans — At the beginning of your draw step, "
+        + "draw an additional card, then discard a card.\n• Dragons — Spells your opponents cast that target you "
+        + "or a permanent you control cost {2} more to cast.")]
     public void Classify_AChosenShieldAFlashAuraReturnAndATargetTax_IsProtection(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));
@@ -1061,6 +1070,10 @@ public sealed partial class EffectClassifierTests
     [InlineData("Esior, Wardwing Familiar", "Legendary Creature — Bird",
         "Flying\nSpells your opponents cast that target one or more commanders you control cost {3} more to "
         + "cast.\nPartner (You can have two commanders if both have partner.)")]
+    // A tax for one tribe.
+    [InlineData("Kopala, Warden of Waves", "Legendary Creature — Merfolk Wizard",
+        "Spells your opponents cast that target a Merfolk you control cost {2} more to cast.\nAbilities your "
+        + "opponents activate that target a Merfolk you control cost {2} more to activate.")]
     public void Classify_AHostShieldAPlainAuraAndATaxOnOne_IsNotProtection(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Protection));

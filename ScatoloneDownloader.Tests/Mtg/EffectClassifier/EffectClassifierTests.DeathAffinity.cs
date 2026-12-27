@@ -52,6 +52,11 @@ public sealed partial class EffectClassifierTests
     [InlineData("Liability", "Enchantment",
         "Whenever a nontoken permanent is put into a player's graveyard from the battlefield, that player "
         + "loses 1 life.")]
+    // Every creature is a Food here.
+    [InlineData("Ygra, Eater of All", "Legendary Creature — Elemental Cat",
+        "Ward—Sacrifice a Food.\nOther creatures are Food artifacts in addition to their other types and have "
+        + "\"{2}, {T}, Sacrifice this permanent: You gain 3 life.\"\nWhenever a Food is put into a graveyard from "
+        + "the battlefield, put two +1/+1 counters on Ygra.")]
     public void Classify_OthersPutIntoAGraveyard_IsDeathAffinity(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.DeathAffinity));
@@ -201,6 +206,11 @@ public sealed partial class EffectClassifierTests
         "Devoid (This card has no color.)\nWhen you cast this spell, create two 0/1 colorless Eldrazi Spawn "
         + "creature tokens with \"Sacrifice this token: Add {C}.\"\nReach\nWhenever you sacrifice another Eldrazi, "
         + "put a +1/+1 counter on this creature.")]
+    // Your Clue going to the graveyard is its sacrifice in other words.
+    [InlineData("Teysa, Opulent Oligarch", "Legendary Creature — Human Advisor",
+        "Deathtouch\nAt the beginning of your end step, investigate for each opponent who lost life this "
+        + "turn.\nWhenever a Clue you control is put into a graveyard from the battlefield, create a 1/1 white "
+        + "and black Spirit creature token with flying. This ability triggers only once each turn.")]
     public void Classify_TheSacrificeOfOneType_IsNotDeathAffinity(string name, string typeLine, string oracle)
     {
         Assert.False(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.DeathAffinity));

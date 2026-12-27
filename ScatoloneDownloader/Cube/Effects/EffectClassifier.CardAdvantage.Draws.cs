@@ -120,9 +120,9 @@ namespace ScatoloneDownloader.Cube
                 + @"|^(?:whenever|at the beginning of)[^\n]*(?:\band you draw (?:a|one) card|\. (?:then )?draw (?:a|one) card\.$"
                 + @"|\. (?:then )?if [^.\n]{0,80}, (?:you )?draw (?:a|one) card\.(?: \([^)\n]*\))?$)",
                 RegexOptions.Multiline),
-            // Éowyn, Shieldmaiden; Galadriel, Elven-Queen.
-            Rx(@"^(?:will of the council — )?at the beginning of combat on your turn,[^\n]*(?:\. then if you control [^,\n]{0,40}, draw (?:a|one) card\.$"
-                + @"|guidance gets more votes or the vote is tied, draw (?:a|one) card\.$)",
+            // Éowyn, Shieldmaiden; Galadriel, Elven-Queen; Coercive Portal.
+            Rx(@"^(?:will of the council — )?at the beginning of (?:combat on your turn|your upkeep),[^\n]*(?:\. then if you control [^,\n]{0,40}, draw (?:a|one) card\.$"
+                + @"|(?:guidance|homage) gets more votes or the vote is tied, draw (?:a|one) card\.$)",
                 RegexOptions.Multiline),
             // Arcane Bombardment.
             Rx(@"then copy each card exiled with this \w+\. you may cast any number of the copies"),

@@ -63,9 +63,10 @@ target"), beside Wipe when a sweeper catches the players too.
 - "LOSES LIFE EQUAL TO" splits on whose life it is: four cards say YOU lose it, a price, and none is
   tagged (Reanimate, Lich, Teval, Darkstar Augur); when somebody else loses it, it is this tag
   (2026-09-20).
-- A life loss at the END OF A LIST of what the opponent does, "sacrifices a creature of their
-  choice, discards a card, and loses 4 life" (Dusk Mangler, Scarring Memories; 2026-10-23); Mind
-  Drain's one point stays under the threshold.
+- A life loss at the END of what the opponent does, one thing, "sacrifices a nontoken creature of
+  their choice and loses 3 life" (Baron Vladimir Harkonnen; 2026-12-27), or a list, "sacrifices a
+  creature of their choice, discards a card, and loses 4 life" (Dusk Mangler, Scarring Memories);
+  Mind Drain's one point stays under the threshold.
 - "That much life" lost answering a LIFE GAIN (Enduring Tenacity; 2026-10-16).
 - HALF THEIR LIFE, lost by an opponent, a target player, a defending player (Alpharael, Stonechosen,
   Betor, Kin to All; 2026-10-16) or each player (Scourge of the Skyclaves, Fraying Omnipotence, Pox

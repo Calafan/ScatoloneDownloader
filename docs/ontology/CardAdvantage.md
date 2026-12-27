@@ -279,6 +279,8 @@ does not. A loot, one drawn and one discarded, is the plainest parity.
   Sentry's chosen opponent stays theirs; "its controller", when that is you, keeps the tag (Gix,
   Yawgmoth Praetor, Synapse Sliver); the owner's draw after the shuffle is theirs (Oblation)
   (2026-11-29).
+- A VOTE every turn whose tie draws you a card is a repeated draw: with two players your vote is
+  enough (Galadriel, Elven-Queen, Coercive Portal; 2026-12-27).
 - SYMMETRY is not parity when everybody gains: Howling Mine, Sylvan Library, Parker Luck, Keen
   Duelist, Master of Ceremonies (2026-11-13).
 - The loot is read with somebody else's discard blanked out: "each opponent discards a card and you

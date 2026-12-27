@@ -443,6 +443,10 @@ public sealed partial class EffectClassifierTests
         "{1}{R}{R}, {T}: Search your library for a Dragon permanent card, put that card onto the battlefield, "
         + "then shuffle. That Dragon gains haste until end of turn. Exile it at the beginning of the next end "
         + "step.")]
+    // The life at the end of a single thing the opponent does.
+    [InlineData("Baron Vladimir Harkonnen", "Legendary Creature — Human Noble",
+        "Whenever an opponent sacrifices a nontoken creature, you draw a card.\n{T}, Sacrifice another "
+        + "legendary creature: Target opponent sacrifices a nontoken creature of their choice and loses 3 life.")]
     public void Classify_HastyAndGoneTokensAndListedLifeLoss_IsBurn(string name, string typeLine, string oracle)
     {
         Assert.True(EffectClassifier.Classify(MakeCard(name, typeLine, oracle)).HasFlag(CardEffect.Burn));
