@@ -653,6 +653,29 @@ public sealed class LibrarySelectorTests
     }
 
     [Fact]
+    public void BasicLandArtworks_AnArtworkWithNoEnglishPrinting_KeepsTheForeignOneAfterTheEnglish()
+    {
+        Card digital = Make("Forest", id: "arena", typeLine: BasicForest, illustration: "a", games: ["arena"]);
+        Card foreign = Make("Forest", id: "ja", typeLine: BasicForest, illustration: "a", language: "ja", released: "1995-01-01");
+        Card english = Make("Forest", id: "en", typeLine: BasicForest, illustration: "b");
+
+        List<Card> picked = LibrarySelector.BasicLandArtworks([foreign], [foreign, digital, english]);
+
+        Assert.Equal(["en", "ja"], picked.Select(c => c.Id));
+    }
+
+    [Fact]
+    public void BasicLandArtworks_AForeignPrintingOlderThanTheEnglishOne_KeepsTheEnglish()
+    {
+        Card foreign = Make("Forest", id: "ja", typeLine: BasicForest, illustration: "a", language: "ja", released: "1995-01-01");
+        Card english = Make("Forest", id: "en", typeLine: BasicForest, illustration: "a");
+
+        List<Card> picked = LibrarySelector.BasicLandArtworks([foreign], [foreign, english]);
+
+        Assert.Equal("en", Assert.Single(picked).Id);
+    }
+
+    [Fact]
     public void BasicLandArtworks_TheSameArtworkInSeveralPrintings_KeepsTheOneOfTheUniqueArtworkFile()
     {
         Card chosen = Make("Forest", id: "chosen", typeLine: BasicForest, illustration: "a", released: "2020-01-01");

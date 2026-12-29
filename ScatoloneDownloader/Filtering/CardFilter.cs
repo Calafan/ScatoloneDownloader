@@ -177,15 +177,16 @@ namespace ScatoloneDownloader.Filtering
         }
 
         /// <summary>
-        /// Collection rule for the <c>lands</c> command: keep every English paper basic
+        /// Collection rule for the <c>lands</c> command: keep every paper basic
         /// land. Unlike <see cref="IsDownloadable"/> this applies no reprint/variant
         /// gate — the goal is the full set of printed basic-land artworks, one per
         /// illustration (see <see cref="LibrarySelector.BasicLandArtworks"/>).
+        /// Nor a language gate: some artworks are printed in Japanese alone (the Godzilla lands).
         /// A land legal in no format is a playtest card (Barry's Land), not a real basic.
         /// </summary>
         internal static bool IsCollectibleBasicLand(Card card)
         {
-            return card.IsBasicLand && IsEnglish(card) && IsPaperGame(card) && !card.NeverLegal;
+            return card.IsBasicLand && IsPaperGame(card) && !card.NeverLegal;
         }
 
         /// <summary>Keeps only the collectible basic lands from the given list.</summary>

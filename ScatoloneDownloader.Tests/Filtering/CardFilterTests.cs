@@ -115,7 +115,7 @@ public sealed class CardFilterTests
     }
 
     [Fact]
-    public void IsCollectibleBasicLand_KeepsEnglishPaperBasics_AndDropsForeignNonBasic()
+    public void IsCollectibleBasicLand_KeepsPaperBasicsInAnyLanguage()
     {
         Card plainsEn = Card("Plains", layout: "normal", typeLine: "Basic Land — Plains");
         Card plainsIt = Card("Pianura", layout: "normal", typeLine: "Basic Land — Plains", language: "it");
@@ -123,7 +123,7 @@ public sealed class CardFilterTests
         Card bear = Card("Grizzly Bears", typeLine: "Creature — Bear");
 
         Assert.True(CardFilter.IsCollectibleBasicLand(plainsEn));
-        Assert.False(CardFilter.IsCollectibleBasicLand(plainsIt));
+        Assert.True(CardFilter.IsCollectibleBasicLand(plainsIt));
         Assert.False(CardFilter.IsCollectibleBasicLand(plainsMtgo));
         Assert.False(CardFilter.IsCollectibleBasicLand(bear));
     }
@@ -146,13 +146,13 @@ public sealed class CardFilterTests
     }
 
     [Fact]
-    public void ValidateBasicLands_KeepsEnglishPaperBasics_Only()
+    public void ValidateBasicLands_KeepsPaperBasics_Only()
     {
         List<Card?> cards =
         [
             null,
             Card("Island", layout: "normal", typeLine: "Basic Land — Island"),
-            Card("Pianura", layout: "normal", typeLine: "Basic Land — Plains", language: "it"),
+            Card("Plains", layout: "normal", typeLine: "Basic Land — Plains", games: ["mtgo"]),
             Card("Grizzly Bears", typeLine: "Creature — Bear"),
         ];
 

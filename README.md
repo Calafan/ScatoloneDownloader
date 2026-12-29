@@ -99,7 +99,8 @@ Command-specific options:
   `-p/--print-only` copies and downloads nothing.
 - `lands` — takes only `-o/--output`, `-c/--clear` and `-p/--print-only`. The
   reprint, token and land filters do not apply: it downloads every basic land
-  artwork printed on paper in English, one image each, except the playtest
+  artwork printed on paper, one image each, in English when that printing
+  exists and otherwise in another language (the Godzilla lands), except the playtest
   cards legal in no format (Barry's Land). A reversible basic land, with a
   different art on each side, is two images.
 

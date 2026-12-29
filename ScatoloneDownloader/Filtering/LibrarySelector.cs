@@ -327,6 +327,8 @@ namespace ScatoloneDownloader.Filtering
         /// foreign the filter drops it: the best collectible printing of
         /// <paramref name="bulk"/> takes its place. The file repeats a few artworks, a foil
         /// beside the plain printing: the best of those is kept.
+        /// An artwork with no English printing takes a foreign one. Those come last: the image
+        /// files are numbered in this order.
         /// </summary>
         internal static List<Card> BasicLandArtworks(IEnumerable<Card> uniqueArtwork, IEnumerable<Card> bulk)
         {
@@ -334,10 +336,13 @@ namespace ScatoloneDownloader.Filtering
             printings.Sort(CompareStrict);
 
             IEnumerable<Card> chosen = CardFilter.ValidateBasicLands(uniqueArtwork)
+                .Where(CardFilter.IsEnglish)
                 .GroupBy(ArtworkKey)
                 .Select(copies => Best(copies, CompareStrict)!);
 
-            return chosen.Concat(printings).DistinctBy(ArtworkKey).ToList();
+            IEnumerable<Card> english = chosen.Concat(printings.Where(CardFilter.IsEnglish));
+
+            return english.Concat(printings).DistinctBy(ArtworkKey).ToList();
         }
 
         /// <summary>A land with no illustration (a text-only one) counts as its own artwork.</summary>
