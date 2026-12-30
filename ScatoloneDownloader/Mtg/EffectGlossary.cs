@@ -209,6 +209,11 @@
                 "A copy of another permanent or card on the battlefield: it enters or becomes a copy, also for a turn (Clone, "
                 + "Mirrorweave), or a token copies another card (Rite of Replication; Tokens too). Not a token copy of the card itself "
                 + "or of a token (Esika's Chariot, populate): Tokens alone. Not a copy of a spell (Twincast).",
+
+            [CardEffect.Draft] =
+                "Works during the draft or on what happened in it: an extra pick (Cogwork Librarian), something noted or "
+                + "chosen as you drafted it (Garbage Fire), a card you drafted and left out of the deck (Arcane Savant). "
+                + "Every Conspiracy too (Backup Plan). Its other tags stay.",
         };
 
         /// <summary>The line for one effect, or an empty string when a member has

@@ -246,6 +246,11 @@ namespace ScatoloneDownloader.Cube
                 result |= CardEffect.Clone;
             }
 
+            if (IsDraft(card, text))
+            {
+                result |= CardEffect.Draft;
+            }
+
             return WithoutWhatNeedsATribe(card, text, result);
         }
 
