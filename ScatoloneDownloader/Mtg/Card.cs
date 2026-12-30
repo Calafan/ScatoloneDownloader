@@ -62,6 +62,18 @@ namespace ScatoloneDownloader.Mtg
         internal List<string> Games { get; init; }
         internal List<string> FrameEffects { get; init; }
 
+        /// <summary>Scryfall <c>frame</c>: the edition of the card frame ("1997", "2015").
+        /// The legendary crown is a <see cref="FrameEffects"/> entry, not another frame.</summary>
+        internal string Frame { get; init; }
+
+        /// <summary>True when the printing exists only in foil, whose scan comes out dull. A
+        /// printing with no <c>finishes</c> listed does not count.</summary>
+        internal bool IsFoilOnly { get; init; }
+
+        /// <summary>True when Scryfall has no high-resolution scan of the printing (its
+        /// <c>image_status</c> says otherwise). A printing with no status does not count.</summary>
+        internal bool IsLowResolution { get; init; }
+
         internal bool Reprint { get; init; }
         internal bool Variation { get; init; }
         internal bool Textless { get; init; }
@@ -193,6 +205,9 @@ namespace ScatoloneDownloader.Mtg
 
             BorderColor = jsonCard.BorderColor ?? string.Empty;
             FrameEffects = jsonCard.FrameEffects ?? [];
+            Frame = jsonCard.Frame ?? string.Empty;
+            IsFoilOnly = jsonCard.Finishes is { Count: > 0 } finishes && !finishes.Contains("nonfoil");
+            IsLowResolution = jsonCard.ImageStatus is { } imageStatus && imageStatus != "highres_scan";
 
             Cmc = jsonCard.Cmc;
             ColorIdentity = jsonCard.ColorIdentity ?? [];

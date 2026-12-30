@@ -9,7 +9,8 @@ namespace ScatoloneDownloader.Filtering
     /// creature token and only the token-layout cards of <see cref="IsKeptToken"/> unless
     /// tokens are requested, no Alchemy card, nothing not yet released, and for a card
     /// with no plain printing a fallback to a plain-looking printing from any set, else
-    /// to the earliest variant.
+    /// to the earliest variant. A pick printed only in foil gives way to a nonfoil
+    /// printing of the same artwork (<see cref="NonfoilTwin"/>).
     /// <see cref="Select"/> applies the rules; <see cref="WithFallback"/> keeps the
     /// plain validation (used by <c>set</c> and <c>--no-rules</c>) and only adds the
     /// variant fallback.
@@ -235,6 +236,29 @@ namespace ScatoloneDownloader.Filtering
         }
 
         /// <summary>
+        /// The best nonfoil printing with the artwork and the frame of a foil-only
+        /// <paramref name="pick"/>, from any set: the scan of a foil is dull (the face
+        /// commanders of the Commander decks). Null when the pick is not foil-only or has no
+        /// such printing. The legendary crown may differ; an older frame is another look.
+        /// A low-resolution scan would be no better than the foil one.
+        /// </summary>
+        private static Card? NonfoilTwin(Card pick, IEnumerable<Card> group, bool tokens)
+        {
+            if (!pick.IsFoilOnly || pick.IllustrationId.Length == 0)
+            {
+                return null;
+            }
+
+            IEnumerable<Card> twins = group.Where(c => !c.IsFoilOnly
+                && !c.IsLowResolution
+                && c.IllustrationId == pick.IllustrationId
+                && c.Frame == pick.Frame
+                && IsPlainStandIn(c, tokens));
+
+            return Best(twins, CompareStrict);
+        }
+
+        /// <summary>
         /// The printings <c>all</c> and <c>years</c> download under the library rules, as of
         /// today: one per card, no reprints, tokens or basic lands.
         /// </summary>
@@ -247,7 +271,8 @@ namespace ScatoloneDownloader.Filtering
         /// Library rules ON. Drops excluded cards; with <paramref name="reprints"/> returns
         /// every eligible printing; otherwise keeps every eligible basic land plus one
         /// printing per card (the best strict rank among the eligible, else the
-        /// <see cref="FallbackPick"/>). The selection is global: callers
+        /// <see cref="FallbackPick"/>; its <see cref="NonfoilTwin"/> when that is
+        /// foil-only). The selection is global: callers
         /// filter by year after selecting, so a card first printed in 2010 and reprinted
         /// in 2024 is picked in 2010 and absent from a 2024 download.
         /// <para>
@@ -280,7 +305,7 @@ namespace ScatoloneDownloader.Filtering
 
                 if (pick != null)
                 {
-                    result.Add(pick);
+                    result.Add(NonfoilTwin(pick, group, tokens) ?? pick);
                 }
             }
 

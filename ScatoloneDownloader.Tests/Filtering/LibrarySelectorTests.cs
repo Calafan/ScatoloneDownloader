@@ -380,6 +380,88 @@ public sealed class LibrarySelectorTests
     public void Select_StandIn_SkipsATokenLayout() =>
         AssertStandInSkips(Make("Bolt", id: "f", oracle: "o", reprint: true, layout: "token", released: "2021-01-01"));
 
+    // --- Select: nonfoil twin of a foil-only pick --------------------------------
+
+    [Fact]
+    public void Select_FoilOnlyPick_GivesWayToTheEarliestNonfoilPrintingOfTheArtwork()
+    {
+        // Kynaios and Tiro of Meletis: foil-only in Commander 2016, nonfoil in The List.
+        Card foil = MakeFoil("Kynaios", id: "foil");
+        Card late = Make("Kynaios", id: "late", oracle: "o", reprint: true, illustration: "art", frame: "2015", released: "2022-01-01");
+        Card list = Make("Kynaios", id: "list", oracle: "o", setType: "masters", reprint: true, illustration: "art", frame: "2015", finishes: ["nonfoil"], released: "2020-01-01");
+
+        Assert.Same(list, Assert.Single(LibrarySelector.Select([foil, late, list], false, false, false)));
+    }
+
+    [Fact]
+    public void Select_FoilOnlyPick_AcceptsATwinWithTheLegendaryCrown()
+    {
+        Card foil = MakeFoil("Kess", id: "foil");
+        Card crowned = Make("Kess", id: "crowned", oracle: "o", reprint: true, illustration: "art", frame: "2015", frameEffects: ["legendary"], released: "2019-01-01");
+
+        Assert.Same(crowned, Assert.Single(LibrarySelector.Select([foil, crowned], false, false, false)));
+    }
+
+    [Fact]
+    public void Select_FoilOnlyPick_StaysWhenTheNonfoilHasAnotherFrame() =>
+        // Silas Renn, Seeker Adept: the nonfoil printing of the artwork has the 1997 frame.
+        AssertFoilStays(Make("Bolt", id: "n", oracle: "o", reprint: true, illustration: "art", frame: "1997", released: "2024-01-01"));
+
+    [Fact]
+    public void Select_FoilOnlyPick_StaysWhenTheNonfoilHasAnotherArtwork() =>
+        AssertFoilStays(Make("Bolt", id: "n", oracle: "o", reprint: true, illustration: "other", frame: "2015", released: "2024-01-01"));
+
+    [Fact]
+    public void Select_FoilOnlyPick_StaysWhenTheTwinIsFoilOnlyToo() =>
+        AssertFoilStays(Make("Bolt", id: "n", oracle: "o", setType: "masters", reprint: true, illustration: "art", frame: "2015", finishes: ["foil", "etched"], released: "1999-01-01"));
+
+    [Fact]
+    public void Select_FoilOnlyPick_StaysWhenTheNonfoilDoesNotLookPlain() =>
+        AssertFoilStays(Make("Bolt", id: "n", oracle: "o", reprint: true, illustration: "art", frame: "2015", frameEffects: ["showcase"], released: "2024-01-01"));
+
+    [Fact]
+    public void Select_FoilOnlyPick_StaysWhenTheNonfoilHasALowResolutionScan() =>
+        // Nogi, Draco-Zealot: the first nonfoil printing has only a low-resolution scan.
+        AssertFoilStays(Make("Bolt", id: "n", oracle: "o", reprint: true, illustration: "art", frame: "2015", imageStatus: "lowres", released: "2024-01-01"));
+
+    [Fact]
+    public void Select_FoilOnlyPick_WithNoIllustrationId_Stays()
+    {
+        Card foil = Make("Bolt", id: "foil", oracle: "o", finishes: ["foil"]);
+        Card nonfoil = Make("Bolt", id: "n", oracle: "o", reprint: true, released: "2024-01-01");
+
+        Assert.Same(foil, Assert.Single(LibrarySelector.Select([foil, nonfoil], false, false, false)));
+    }
+
+    [Theory]
+    [InlineData("foil", "nonfoil")]
+    [InlineData]
+    public void Select_PickNotPrintedOnlyInFoil_Stays(params string[] finishes)
+    {
+        // The masters printing would win the strict rank among the twins.
+        Card pick = Make("Bolt", id: "pick", oracle: "o", illustration: "art", finishes: [.. finishes], released: "2016-01-01");
+        Card older = Make("Bolt", id: "older", oracle: "o", setType: "masters", reprint: true, illustration: "art", released: "2015-01-01");
+
+        Assert.Same(pick, Assert.Single(LibrarySelector.Select([pick, older], false, false, false)));
+    }
+
+    [Fact]
+    public void Json_PopulatesFinishesFrameAndImageStatus()
+    {
+        const string json = """
+            {
+              "id": "abc", "name": "Test", "released_at": "2020-01-01", "frame": "2015", "finishes": ["foil"], "image_status": "lowres",
+              "image_uris": { "png": "https://test/img.png" }
+            }
+            """;
+
+        Card card = Card.CreateCard(JsonSerializer.Deserialize<JsonCard>(json)!);
+
+        Assert.Equal("2015", card.Frame);
+        Assert.True(card.IsFoilOnly);
+        Assert.True(card.IsLowResolution);
+    }
+
     // --- GroupKey -------------------------------------------------------------
 
     [Fact]
@@ -629,6 +711,20 @@ public sealed class LibrarySelectorTests
 
     private static Dictionary<string, string> NotLegal() => new() { ["standard"] = "not_legal", ["modern"] = "not_legal" };
 
+    /// <summary>The foil-only printing the strict rank picks, with the artwork "art" in the 2015 frame.</summary>
+    private static Card MakeFoil(string name, string id)
+    {
+        return Make(name, id: id, oracle: "o", illustration: "art", frame: "2015", finishes: ["foil"], released: "2016-01-01");
+    }
+
+    /// <summary>The foil-only pick keeps its place beside <paramref name="other"/>.</summary>
+    private static void AssertFoilStays(Card other)
+    {
+        Card foil = MakeFoil("Bolt", id: "foil");
+
+        Assert.Same(foil, Assert.Single(LibrarySelector.Select([foil, other], false, false, false)));
+    }
+
     /// <summary>A plain-looking reprint that fails one stand-in gate, dated between a
     /// borderless variant and a plain reprint that passes them all: the passing one wins.</summary>
     private static void AssertStandInSkips(Card failing)
@@ -741,7 +837,10 @@ public sealed class LibrarySelectorTests
         bool textless = false,
         List<string>? games = null,
         string language = "en",
-        string? illustration = null)
+        string? illustration = null,
+        string? frame = null,
+        List<string>? finishes = null,
+        string? imageStatus = null)
     {
         JsonCard json = TestCards.Json(
             name, typeLine, cmc: 0, id: id, oracleId: oracle, set: "set", setName: setName, setType: setType,
@@ -750,6 +849,9 @@ public sealed class LibrarySelectorTests
             games: games, frameEffects: frameEffects, promoTypes: promoTypes, legalities: legalities,
             faces: firstFaceOracle.Length > 0 ? [new JsonCardFace { OracleId = firstFaceOracle }] : null);
         json.IllustrationId = illustration;
+        json.Frame = frame;
+        json.Finishes = finishes;
+        json.ImageStatus = imageStatus;
 
         return Card.CreateCard(json);
     }

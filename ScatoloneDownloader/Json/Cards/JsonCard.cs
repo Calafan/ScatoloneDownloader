@@ -28,6 +28,9 @@ namespace ScatoloneDownloader.Json.Cards
         [JsonPropertyName("image_uris")]
         public JsonImageUris? ImageUris { get; set; }
 
+        [JsonPropertyName("image_status")]
+        public string? ImageStatus { get; set; }
+
         [JsonPropertyName("card_faces")]
         public List<JsonCardFace>? CardFaces { get; set; }
 
@@ -48,6 +51,12 @@ namespace ScatoloneDownloader.Json.Cards
 
         [JsonPropertyName("games")]
         public List<string>? Games { get; set; }
+
+        [JsonPropertyName("finishes")]
+        public List<string>? Finishes { get; set; }
+
+        [JsonPropertyName("frame")]
+        public string? Frame { get; set; }
 
         [JsonPropertyName("frame_effects")]
         public List<string>? FrameEffects { get; set; }

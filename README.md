@@ -71,13 +71,16 @@ plain one (non-promo set, no promo treatment). A card with no such printing
 takes a plain-looking printing from any set, even one Scryfall flags a reprint
 or a masters set (Commander Masters, Universes Within, The List), as long as it
 is legal somewhere; a card that exists only as a variant takes its earliest
-variant. Funny and Vanguard sets, planes, Alchemy cards, and cards legal in no
-format are left out, except dungeons and token-type cards. Without
-`--tokens` creature tokens stay out and only a few tokens come in: the reminders
-listed in `LibrarySelector.KeptTokens` (The Monarch, Day // Night, City's Blessing,
-The Ring, Start Your Engines!, Radiation), every predefined token, recognised because
-it is named after its own subtype (Treasure, Clue, Food; not Vehicle), dungeons, Role
-tokens and every planeswalker token (Jace, Reality Fracture).
+variant. When the printing chosen exists only in foil, whose scan is dull, a
+sharp nonfoil printing with the same artwork and frame takes its place, from any
+set (Kynaios and Tiro of Meletis from The List). Funny and Vanguard sets,
+planes, Alchemy cards, and cards legal in no format are left out, except
+dungeons and token-type cards. Without `--tokens` creature tokens stay out and
+only a few tokens come in: the reminders listed in `LibrarySelector.KeptTokens`
+(The Monarch, Day // Night, City's Blessing, The Ring, Start Your Engines!,
+Radiation), every predefined token, recognised because it is named after its own
+subtype (Treasure, Clue, Food; not Vehicle), dungeons, Role tokens and every
+planeswalker token (Jace, Reality Fracture).
 Cards of a set not yet released are left out until it is. The pick
 is global, so a card first printed in 2010 and reprinted in 2024 appears in the
 2010 download only. `--no-rules` restores the previous behaviour (every valid
