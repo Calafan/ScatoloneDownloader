@@ -71,5 +71,6 @@
         DeathAffinity     = 1L << 30,   // rulings: docs/ontology/DeathAffinity.md
         ExtraTurn         = 1L << 31,   // rulings: docs/ontology/ExtraTurn.md
         Clone             = 1L << 32,   // rulings: docs/ontology/Clone.md
+        Draft             = 1L << 33,   // rulings: docs/ontology/Draft.md
     }
 }
