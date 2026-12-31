@@ -6,7 +6,8 @@ using ScatoloneDownloader.Mtg;
 namespace ScatoloneDownloader.Tests.Cli;
 
 /// <summary>
-/// Covers <see cref="MakeListCommand.BuildListText"/>: the flat alphabetical
+/// Covers which cards <see cref="MakeListCommand.IsListed"/> lets in and
+/// <see cref="MakeListCommand.BuildListText"/>: the flat alphabetical
 /// pool body, the per-status sections written as <c>Name -- Status</c>, section
 /// ordering, and — critically — that a generated status line splits back to the
 /// right name and tag through the SAME logic the download reader uses.
@@ -26,7 +27,7 @@ public sealed class MakeListCommandTests
         string text = MakeListCommand.BuildListText(entries, "metadata");
         string[] lines = Lines(text);
 
-        Assert.Contains("-- Cube download list: pool (rating 3-5), 3 cards", lines);
+        Assert.Contains("-- Cube download list: pool (rating 3-5) plus Jolly and Heirloom at any rating, 3 cards", lines);
 
         int first = Array.FindIndex(lines, l => l.Length > 0 && !l.StartsWith("--"));
         Assert.Equal("Ancestral Recall", lines[first]);
@@ -59,10 +60,11 @@ public sealed class MakeListCommandTests
     }
 
     [Fact]
-    public void BuildListText_StatusSections_InFixedOrder_BannedReferenceJolly()
+    public void BuildListText_StatusSections_InFixedOrder_BannedReferenceJollyHeirloom()
     {
         CardMetadataEntry[] entries =
         [
+            Entry("H Card", 5, CardStatus.Heirloom),
             Entry("J Card", 5, CardStatus.Jolly),
             Entry("B Card", 5, CardStatus.Banned),
             Entry("R Card", 5, CardStatus.Reference),
@@ -73,8 +75,22 @@ public sealed class MakeListCommandTests
         int banned = text.IndexOf("-- Banned", StringComparison.Ordinal);
         int reference = text.IndexOf("-- Reference", StringComparison.Ordinal);
         int jolly = text.IndexOf("-- Jolly", StringComparison.Ordinal);
+        int heirloom = text.IndexOf("-- Heirloom", StringComparison.Ordinal);
 
-        Assert.True(banned >= 0 && banned < reference && reference < jolly);
+        Assert.True(banned >= 0 && banned < reference && reference < jolly && jolly < heirloom);
+    }
+
+    [Theory]
+    [InlineData(1, CardStatus.Heirloom, true)]
+    [InlineData(0, CardStatus.Heirloom, true)]
+    [InlineData(1, CardStatus.Jolly, true)]
+    [InlineData(2, CardStatus.None, false)]
+    [InlineData(2, CardStatus.Banned, false)]
+    [InlineData(2, CardStatus.Reference, false)]
+    [InlineData(3, CardStatus.None, true)]
+    public void IsListed_PoolRatings_AndJollyOrHeirloomAtAnyRating(int rating, CardStatus status, bool expected)
+    {
+        Assert.Equal(expected, MakeListCommand.IsListed(Entry("Card", rating, status)));
     }
 
     [Fact]

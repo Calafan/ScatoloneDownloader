@@ -14,5 +14,9 @@ namespace ScatoloneDownloader.Mtg
         Banned,
         Reference,
         Jolly,
+
+        /// <summary>Kept for its historical or sentimental value. The rating stays on
+        /// merit: like a Jolly, the card goes in the box whatever its rating.</summary>
+        Heirloom,
     }
 }
